@@ -82,7 +82,12 @@ function AccountPage() {
                 setDeleting(true);
                 setDeleteError(null);
                 try {
-                  await removeAccount();
+                  const result = await removeAccount();
+                  if (!result.success) {
+                    setDeleteError(result.message);
+                    setDeleting(false);
+                    return;
+                  }
                   try {
                     localStorage.removeItem("cosmic-dossier:stripe-session");
                   } catch {

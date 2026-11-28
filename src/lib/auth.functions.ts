@@ -217,31 +217,38 @@ export const changeRecoveredPassword = createServerFn({ method: "POST" })
 
 /** Development preview only. Auth foreign keys remove account-owned records. */
 export const deleteAccount = createServerFn({ method: "POST" }).handler(async () => {
+  const fail = (message: string) => {
+    console.warn("Account deletion:", message);
+    return { success: false as const, message };
+  };
   const { url } = config();
-  if (
-    process.env["VERCEL_ENV"] !== "preview" ||
-    new URL(url).origin !== "https://umcpchdifhxhxvhnatxo.supabase.co"
-  ) {
-    throw new Error("Account deletion is not available in this environment.");
+  if (process.env["VERCEL_ENV"] !== "preview") {
+    return fail("Deletion requires a Vercel preview.");
+  }
+  if (new URL(url).origin !== "https://umcpchdifhxhxvhnatxo.supabase.co") {
+    return fail("Preview is not connected to cosmicdev.");
   }
   const host = process.env["VERCEL_URL"];
   if (!host || getRequestHeader("origin") !== `https://${host}`) {
-    throw new Error("Invalid request.");
+    return fail("Preview origin verification failed.");
   }
   const token = getCookie(ACCESS);
   const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-  if (!token || !secret) throw new Error("Account deletion is unavailable.");
-  const user = await authRequest("user", undefined, token);
-  const id = user["id"];
+  if (!token) return fail("Please sign in again.");
+  if (!secret) return fail("Preview service role key is missing.");
+  const user = await authRequest("user", undefined, token).catch(() => null);
+  const id = user?.["id"];
   if (typeof id !== "string" || !z.string().uuid().safeParse(id).success) {
-    throw new Error("Invalid account.");
+    return fail("Account verification failed. Please sign in again.");
   }
   const response = await fetch(`${url}/auth/v1/admin/users/${id}`, {
     method: "DELETE",
     headers: { apikey: secret, Authorization: `Bearer ${secret}` },
     redirect: "error",
-  });
-  if (!response.ok) throw new Error("Account deletion failed.");
+  }).catch(() => null);
+  if (!response?.ok) {
+    return fail(`Supabase deletion failed (HTTP ${response?.status ?? "network error"}).`);
+  }
   clearTokens();
-  return { success: true };
+  return { success: true as const };
 });
