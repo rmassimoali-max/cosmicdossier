@@ -16,7 +16,9 @@ as $$
 declare
   v_now timestamptz;
 begin
-  if p_user_id is null then return false; end if;
+  if p_user_id is null or current_setting('transaction_isolation') <> 'read committed' then
+    return false;
+  end if;
   -- Serialize per account; take the timestamp after acquiring the lock.
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text, 873422));
   v_now := clock_timestamp();

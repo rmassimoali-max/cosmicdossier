@@ -31,6 +31,12 @@ for statement in   "delete from private.deletion_fresh_auth_attempts"   "update 
   grep -qi 'permission denied' "$tmp/denied"
 done
 rm -f "$tmp/denied"
+# Snapshot isolation cannot safely observe the previous lock holder's reservation.
+for isolation in "repeatable read" "serializable"; do
+  result=$(sql "begin isolation level $isolation; set local role deletion_fresh_auth_rate_ci; select private.reserve_deletion_fresh_auth_attempt('33333333-3333-4333-8333-333333333333'); commit;")
+  [[ "$result" == "f" ]]
+done
+[[ $(sql "select count(*) from private.deletion_fresh_auth_attempts;") == 0 ]]
 for i in 1 2 3 4; do
   sql "begin isolation level read committed; set local role deletion_fresh_auth_rate_ci; select private.reserve_deletion_fresh_auth_attempt('33333333-3333-4333-8333-333333333333'); select pg_sleep(1); commit;" > "$tmp/$i" &
   pids[$i]=$!
