@@ -3,6 +3,7 @@ import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
 import { useServerFn } from "@tanstack/react-start";
 import { createUnlockCheckout, getStripeConfig, verifyUnlockPayment } from "@/lib/stripe.functions";
+import { getCurrentAccount } from "@/lib/auth.functions";
 import { setUnlocked } from "@/lib/unlock";
 import { CButton } from "@/components/cosmic/ui";
 
@@ -17,6 +18,7 @@ export function StripeUnlockButton() {
   const config = useServerFn(getStripeConfig);
   const createSession = useServerFn(createUnlockCheckout);
   const verify = useServerFn(verifyUnlockPayment);
+  const getAccount = useServerFn(getCurrentAccount);
 
   const [cfg, setCfg] = useState<{
     publishableKey: string;
@@ -51,6 +53,24 @@ export function StripeUnlockButton() {
     }
   }, [createSession]);
 
+  const chooseCheckout = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const account = await getAccount();
+      if (account.email) {
+        setShowAccountChoice(false);
+        await start();
+      } else {
+        setShowAccountChoice(true);
+      }
+    } catch {
+      setError("Could not check account status. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const onComplete = useCallback(async () => {
     const id = sessionId.current;
     if (!id) return;
@@ -70,7 +90,7 @@ export function StripeUnlockButton() {
   return (
     <>
       <CButton
-        onClick={() => setShowAccountChoice(true)}
+        onClick={() => void chooseCheckout()}
         disabled={busy || (cfg !== null && !cfg.configured)}
       >
         {busy ? "Opening checkout…" : "Unlock full dossier — $4"}
