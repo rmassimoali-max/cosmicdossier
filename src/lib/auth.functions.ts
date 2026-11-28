@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
+import { deleteCookie, getCookie, getRequestHeader, setCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { getAuthCallbackUrl, readSupabasePublicConfig } from "./supabase-config";
 import { hasRecoveryAuthorization } from "./recovery-guards";
@@ -214,3 +214,34 @@ export const changeRecoveredPassword = createServerFn({ method: "POST" })
     clearTokens();
     return { success: true };
   });
+
+/** Development preview only. Auth foreign keys remove account-owned records. */
+export const deleteAccount = createServerFn({ method: "POST" }).handler(async () => {
+  const { url } = config();
+  if (
+    process.env["VERCEL_ENV"] !== "preview" ||
+    new URL(url).origin !== "https://umcpchdifhxhxvhnatxo.supabase.co"
+  ) {
+    throw new Error("Account deletion is not available in this environment.");
+  }
+  const host = process.env["VERCEL_URL"];
+  if (!host || getRequestHeader("origin") !== `https://${host}`) {
+    throw new Error("Invalid request.");
+  }
+  const token = getCookie(ACCESS);
+  const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+  if (!token || !secret) throw new Error("Account deletion is unavailable.");
+  const user = await authRequest("user", undefined, token);
+  const id = user["id"];
+  if (typeof id !== "string" || !z.string().uuid().safeParse(id).success) {
+    throw new Error("Invalid account.");
+  }
+  const response = await fetch(`${url}/auth/v1/admin/users/${id}`, {
+    method: "DELETE",
+    headers: { apikey: secret, Authorization: `Bearer ${secret}` },
+    redirect: "error",
+  });
+  if (!response.ok) throw new Error("Account deletion failed.");
+  clearTokens();
+  return { success: true };
+});

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
+import { deleteAccount, getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
 
 export const Route = createFileRoute("/account")({
   head: () => ({
@@ -16,6 +16,9 @@ export const Route = createFileRoute("/account")({
 function AccountPage() {
   const getAccount = useServerFn(getCurrentAccount);
   const signOut = useServerFn(signOutAccount);
+  const removeAccount = useServerFn(deleteAccount);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -66,6 +69,35 @@ function AccountPage() {
             >
               Sign out
             </button>
+            <button
+              type="button"
+              disabled={deleting}
+              className="mt-6 block text-sm text-destructive"
+              onClick={async () => {
+                if (
+                  !window.confirm("Permanently delete your account? Purchases are non-refundable.")
+                ) {
+                  return;
+                }
+                setDeleting(true);
+                setDeleteError(null);
+                try {
+                  await removeAccount();
+                  try {
+                    localStorage.removeItem("cosmic-dossier:stripe-session");
+                  } catch {
+                    // Browser storage may be unavailable.
+                  }
+                  window.location.assign("/");
+                } catch {
+                  setDeleteError("Could not delete your account. Please try again.");
+                  setDeleting(false);
+                }
+              }}
+            >
+              {deleting ? "Deleting account…" : "Delete account"}
+            </button>
+            {deleteError && <p role="alert">{deleteError}</p>}
           </>
         ) : (
           <p className="mt-4 text-muted-foreground">
