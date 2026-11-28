@@ -232,7 +232,9 @@ export const deleteAccount = createServerFn({ method: "POST" }).handler(async ()
   }
   const host = process.env["VERCEL_URL"];
   const origin = getRequestHeader("origin");
-  if (production ? origin !== "https://www.cosmicdossier.com" : !host || origin !== `https://${host}`) {
+  if (
+    production ? origin !== "https://www.cosmicdossier.com" : !host || origin !== `https://${host}`
+  ) {
     return fail("Request origin verification failed.");
   }
   const token = getCookie(ACCESS);
