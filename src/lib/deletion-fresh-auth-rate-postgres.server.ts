@@ -46,7 +46,10 @@ export async function openFreshAuthRatePostgres(env: Record<string, string | und
   });
   try {
     const executor = createRestrictedRateExecutor({
-      async query<T extends Record<string, unknown>>(statement: string, params: readonly unknown[]) {
+      async query<T extends Record<string, unknown>>(
+        statement: string,
+        params: readonly unknown[],
+      ) {
         try {
           const rows = await sql.begin("isolation level read committed", async (tx) => {
             await tx`set local role deletion_fresh_auth_rate_backend`;
