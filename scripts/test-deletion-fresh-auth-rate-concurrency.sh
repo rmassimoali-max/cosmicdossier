@@ -22,6 +22,15 @@ commit;
 """)
 PY
 trap cleanup EXIT
+# Reservation role must not erase history, invoke cleanup or access auth data.
+for statement in   "delete from private.deletion_fresh_auth_attempts"   "update private.deletion_fresh_auth_attempts set attempted_at = now()"   "truncate private.deletion_fresh_auth_attempts"   "select private.cleanup_deletion_fresh_auth_attempts()"   "select * from auth.users"; do
+  if sql "set role deletion_fresh_auth_rate_ci; $statement;" > "$tmp/denied" 2>&1; then
+    echo "Unexpected reservation role permission"
+    exit 1
+  fi
+  grep -qi 'permission denied' "$tmp/denied"
+done
+rm -f "$tmp/denied"
 for i in 1 2 3 4; do
   sql "begin isolation level read committed; set local role deletion_fresh_auth_rate_ci; select private.reserve_deletion_fresh_auth_attempt('33333333-3333-4333-8333-333333333333'); select pg_sleep(1); commit;" > "$tmp/$i" &
   pids[$i]=$!
