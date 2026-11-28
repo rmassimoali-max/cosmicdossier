@@ -215,27 +215,30 @@ export const changeRecoveredPassword = createServerFn({ method: "POST" })
     return { success: true };
   });
 
-/** Development preview only. Auth foreign keys remove account-owned records. */
+/** Auth foreign keys remove account-owned records. */
 export const deleteAccount = createServerFn({ method: "POST" }).handler(async () => {
   const fail = (message: string) => {
     console.warn("Account deletion:", message);
     return { success: false as const, message };
   };
   const { url } = config();
-  if (process.env["VERCEL_ENV"] !== "preview") {
-    return fail("Deletion requires a Vercel preview.");
-  }
-  if (new URL(url).origin !== "https://umcpchdifhxhxvhnatxo.supabase.co") {
-    return fail("Preview is not connected to cosmicdev.");
+  const production = process.env["VERCEL_ENV"] === "production";
+  const preview = process.env["VERCEL_ENV"] === "preview";
+  const expectedDatabase = production
+    ? "https://hbxvkmxxvokiwwyythvh.supabase.co"
+    : "https://umcpchdifhxhxvhnatxo.supabase.co";
+  if ((!production && !preview) || new URL(url).origin !== expectedDatabase) {
+    return fail("Account deletion is unavailable in this environment.");
   }
   const host = process.env["VERCEL_URL"];
-  if (!host || getRequestHeader("origin") !== `https://${host}`) {
-    return fail("Preview origin verification failed.");
+  const origin = getRequestHeader("origin");
+  if (production ? origin !== "https://www.cosmicdossier.com" : !host || origin !== `https://${host}`) {
+    return fail("Request origin verification failed.");
   }
   const token = getCookie(ACCESS);
   const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"];
   if (!token) return fail("Please sign in again.");
-  if (!secret) return fail("Preview service role key is missing.");
+  if (!secret) return fail("Account deletion is not configured.");
   const user = await authRequest("user", undefined, token).catch(() => null);
   const id = user?.["id"];
   if (typeof id !== "string" || !z.string().uuid().safeParse(id).success) {
