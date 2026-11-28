@@ -49,6 +49,7 @@ export const getStripeConfig = createServerFn({ method: "GET" }).handler(async (
 export const createUnlockCheckout = createServerFn({ method: "POST" }).handler(async () => {
   const session = await stripeCall("/checkout/sessions", secretKey(), {
     mode: "payment",
+    allow_promotion_codes: "true",
     ui_mode: "embedded_page",
     redirect_on_completion: "never",
     "line_items[0][quantity]": "1",
@@ -65,7 +66,7 @@ export const createUnlockCheckout = createServerFn({ method: "POST" }).handler(a
   };
 });
 
-/** Server-side confirmation that a session was actually paid. */
+/** Server-side confirmation of a paid or fully discounted checkout. */
 export const verifyUnlockPayment = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) =>
     z.object({ sessionId: z.string().regex(/^cs_(test|live)_[A-Za-z0-9]+$/) }).parse(input),
@@ -78,13 +79,15 @@ export const verifyUnlockPayment = createServerFn({ method: "POST" })
     const status = String(session["payment_status"] ?? "");
     const metadata = session["metadata"] as Record<string, unknown> | undefined;
     const validProduct = metadata?.["product"] === "cosmic-dossier-unlock";
-    const validAmount = session["amount_total"] === 400;
+    const total = session["amount_total"];
+    const validAmount =
+      session["amount_subtotal"] === 400 &&
+      ((status === "paid" && total === 400) || (status === "no_payment_required" && total === 0));
     const validCurrency = session["currency"] === "usd";
     const validMode = session["mode"] === "payment";
     const validStatus = session["status"] === "complete";
     return {
       paid:
-        status === "paid" &&
         validProduct &&
         validAmount &&
         validCurrency &&
