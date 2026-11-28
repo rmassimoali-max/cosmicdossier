@@ -82,7 +82,8 @@ export const verifyUnlockPayment = createServerFn({ method: "POST" })
     const total = session["amount_total"];
     const validAmount =
       session["amount_subtotal"] === 400 &&
-      ((status === "paid" && total === 400) || (status === "no_payment_required" && total === 0));
+      ((status === "paid" && total === 400) ||
+        ((status === "paid" || status === "no_payment_required") && total === 0));
     const validCurrency = session["currency"] === "usd";
     const validMode = session["mode"] === "payment";
     const validStatus = session["status"] === "complete";
