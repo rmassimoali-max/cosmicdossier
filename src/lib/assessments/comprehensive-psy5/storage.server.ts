@@ -1,7 +1,7 @@
 import { readSupabasePublicConfig } from "../../supabase-config";
 import { orderedItems, pages, pairs } from "./itemsData.server";
 import { scoreAssessment, type Responses } from "./scoringEngine";
-import { verifyAssessmentPayment } from "./payment.server";
+import { resumeAssessmentCheckout, verifyAssessmentPayment } from "./payment.server";
 
 type Result = ReturnType<typeof scoreAssessment>;
 export interface Attempt {
@@ -64,6 +64,19 @@ export async function rememberPendingCheckout(userId: string, sessionId: string)
     user_id: userId,
     session_id: sessionId,
   });
+}
+
+export async function findOpenCheckout(userId: string) {
+  const pending = await database<Purchase[]>("psy5_pending_checkouts", {
+    user_id: "eq." + userId,
+    select: "session_id,user_id",
+    order: "created_at.desc",
+  });
+  for (const checkout of pending) {
+    const open = await resumeAssessmentCheckout(userId, checkout.session_id);
+    if (open) return open;
+  }
+  return null;
 }
 
 export async function findPaidSession(userId: string): Promise<string | null> {
