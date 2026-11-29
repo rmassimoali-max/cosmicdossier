@@ -24,7 +24,7 @@ export const Route = createFileRoute("/assessments/comprehensive-psy5-personalit
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      ...(!loaderData?.available ? [{ name: "robots", content: "noindex,nofollow" }] : []),
+      ...(!loaderData?.indexable ? [{ name: "robots", content: "noindex,nofollow" }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
   }),
