@@ -142,10 +142,11 @@ export const PERSONALITY_ARTICLES: Article[] = [
   },
   {
     slug: "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+    seoTitle: "Same MBTI Type, Different Personalities: Why?",
     title: "Why Two People With the Same MBTI Type Can Be Completely Different",
     category: "Personality & MBTI",
     excerpt:
-      "Sharing four letters does not mean sharing the same emotional stability, values, habits, history, or relational style.",
+      "Why can two people with the same MBTI type be so different? Explore how Big Five traits, attachment, life experience and context shape personality.",
     readTime: "5 min read",
     content: [
       "It is common to meet two people who share the same four-letter MBTI type yet seem strikingly different in behavior, values, emotional style, or life choices. This is expected rather than surprising.",
