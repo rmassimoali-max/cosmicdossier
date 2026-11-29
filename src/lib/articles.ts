@@ -1,5 +1,6 @@
 export type Article = {
   slug: string;
+  seoTitle?: string;
   title: string;
   category: string;
   excerpt: string;
@@ -150,7 +151,9 @@ export const ATTACHMENT_ARTICLES: Article[] = [
 import { PERSONALITY_ARTICLES } from "./personalityArticles";
 import { TEST_ARTICLES } from "./testArticles";
 
-export const articles = [...ATTACHMENT_ARTICLES, ...PERSONALITY_ARTICLES, ...TEST_ARTICLES];
+import { SEO_BATCH_ONE_ARTICLES } from "./seoBatchOneArticles";
+
+export const articles = [...ATTACHMENT_ARTICLES, ...PERSONALITY_ARTICLES, ...TEST_ARTICLES, ...SEO_BATCH_ONE_ARTICLES];
 
 export function articleBySlug(slug: string) {
   return articles.find((article) => article.slug === slug);
