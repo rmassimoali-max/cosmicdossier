@@ -77,7 +77,19 @@ export const Route = createFileRoute("/articles/$slug")({
     if (!loaderData) {
       return { meta: [{ title: "Dossier File not found — Cosmic Dossier" }] };
     }
+    const canonical = `https://www.cosmicdossier.com/articles/${loaderData.slug}`;
+    const structuredArticle = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: loaderData.title,
+      description: loaderData.excerpt,
+      mainEntityOfPage: canonical,
+      author: { "@type": "Organization", name: "Cosmic Dossier" },
+      publisher: { "@type": "Organization", name: "Cosmic Dossier" },
+    };
     return {
+      links: [{ rel: "canonical", href: canonical }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredArticle).replace(/</g, "\\u003c") }],
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
           ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
@@ -104,6 +116,7 @@ export const Route = createFileRoute("/articles/$slug")({
               : loaderData.excerpt,
         },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: canonical },
         { name: "twitter:card", content: "summary_large_image" },
       ],
     };
