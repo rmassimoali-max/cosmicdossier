@@ -3,13 +3,15 @@ begin;
 create table public.psy5_purchases (
   user_id uuid not null references auth.users(id) on delete cascade,
   session_id text primary key check (session_id ~ '^cs_(test|live)_[A-Za-z0-9]+$'),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  unique (user_id, session_id)
 );
 create index psy5_purchases_user_idx on public.psy5_purchases(user_id);
 create table public.psy5_attempts (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  session_id text not null references public.psy5_purchases(session_id) on delete cascade,
+  session_id text not null,
+  foreign key (user_id, session_id) references public.psy5_purchases(user_id, session_id) on delete cascade,
   instrument_version text not null default 'CAT-PD-SF v1.1',
   revision integer not null default 1 check (revision > 0),
   page_index integer not null default 0 check (page_index between 0 and 11),
