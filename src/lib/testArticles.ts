@@ -43,10 +43,11 @@ export const TEST_ARTICLES: Article[] = [
   },
   {
     slug: "the-orchid-hypothesis-sensitivity-as-temperament",
+    seoTitle: "The Orchid Hypothesis: Orchids, Dandelions and Sensitivity",
     title: "The Orchid Hypothesis: Sensitivity as Temperament",
     category: "Sensitivity & Emotional Style",
     excerpt:
-      "Some nervous systems take in more of the world per second. High sensitivity is not a flaw. It is a temperament whose value depends on its environment.",
+      "Explore the orchid and dandelion hypothesis, sensory processing sensitivity and how supportive or stressful environments may shape well-being.",
     readTime: "6 min read",
     content: [
       "In the 1990s, psychologist Elaine Aron began studying people who described themselves as easily overwhelmed, deeply moved by art, and strongly affected by other people's moods. She found that these experiences tended to come together, and she proposed a single underlying temperament trait: sensory processing sensitivity. People high in it she called Highly Sensitive Persons.",
