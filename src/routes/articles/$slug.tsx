@@ -2,7 +2,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
-import { articleBySlug, articles } from "@/lib/articles";
+import { articleBySlug, articles, type Article } from "@/lib/articles";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 const allArticles = Array.from(
@@ -11,6 +11,16 @@ const allArticles = Array.from(
   ).values(),
 );
 const relatedSlugs: Record<string, string[]> = {
+  "cultural-dimensions-theory": ["typology-for-beginners"],
+  "disorganized-fearful-avoidant-attachment": ["codependency-vs-anxious-attachment", "love-bombing-trauma-bonding-toxic-relationships"],
+  "typology-for-beginners": ["carl-jung-theories-explained", "cultural-dimensions-theory"],
+  "sigmund-freud-theories-explained": ["carl-jung-theories-explained", "defense-mechanisms-examples"],
+  "carl-jung-theories-explained": ["sigmund-freud-theories-explained", "typology-for-beginners"],
+  "karpman-drama-triangle": ["codependency-vs-anxious-attachment"],
+  "codependency-vs-anxious-attachment": ["karpman-drama-triangle", "disorganized-fearful-avoidant-attachment"],
+  "love-bombing-trauma-bonding-toxic-relationships": ["codependency-vs-anxious-attachment", "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder"],
+  "defense-mechanisms-examples": ["sigmund-freud-theories-explained"],
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": ["understanding-the-dark-triad", "love-bombing-trauma-bonding-toxic-relationships"],
   "what-hexaco-adds-to-the-big-five": [
     "what-the-big-five-actually-measures",
     "understanding-the-dark-triad",
@@ -31,7 +41,7 @@ const relatedSlugs: Record<string, string[]> = {
 
 export const Route = createFileRoute("/articles/$slug")({
   loader: ({ params }) => {
-    const article =
+    const article: Article | undefined =
       articleBySlug(params.slug) ??
       STANDALONE_TEST_ARTICLES.find((item) => item.slug === params.slug);
     if (!article) throw notFound();
@@ -45,7 +55,7 @@ export const Route = createFileRoute("/articles/$slug")({
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
           ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
-          : { title: `${loaderData.title} | Cosmic Dossier` },
+          : { title: `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier` },
         {
           name: "description",
           content:
@@ -58,7 +68,7 @@ export const Route = createFileRoute("/articles/$slug")({
           content:
             loaderData.slug === "understanding-the-dark-triad"
               ? "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier"
-              : `${loaderData.title} | Cosmic Dossier`,
+              : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
         },
         {
           property: "og:description",
