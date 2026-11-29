@@ -11,6 +11,47 @@ const allArticles = Array.from(
   ).values(),
 );
 const readingReferences: Record<string, string[]> = {
+  "is-mbti-scientifically-valid": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "infj-vs-infp": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "intj-vs-infj": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "enfp-vs-infp": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "cognitive-functions-explained": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "common-mbti-typing-mistakes": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "can-your-mbti-type-change": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+    "Costa, P. T., Jr., & McCrae, R. R. (2006). Age changes in personality and their origins. Psychological Bulletin, 132, 26–28. DOI: 10.1037/0033-2909.132.1.26.",
+  ],
+  "famous-historical-figures-mbti-types": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
   "cultural-dimensions-theory": [
     "Hofstede, G. (2001). Culture's Consequences (2nd ed.). Sage.",
     "McSweeney, B. (2002). Hofstede's model of national cultural differences and their consequences: A triumph of faith, a failure of analysis. Human Relations, 55(1), 89–118.",
