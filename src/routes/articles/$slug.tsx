@@ -117,11 +117,33 @@ const portraits: Record<string, { file: string; caption: string; alt: string }> 
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "why-two-people-with-the-same-mbti-type-can-be-completely-different": [
+    "mbti-vs-big-five-whats-the-difference",
+    "is-mbti-scientifically-valid",
+    "can-your-mbti-type-change",
+    "common-mbti-typing-mistakes",
+  ],
+  "avoidance-vs-healthy-independence": [
+    "secure-attachment-vs-emotional-detachment",
+    "the-two-dimensions-of-attachment",
+    "disorganized-fearful-avoidant-attachment",
+  ],
+  "secure-attachment-vs-emotional-detachment": [
+    "avoidance-vs-healthy-independence",
+    "the-two-dimensions-of-attachment",
+    "disorganized-fearful-avoidant-attachment",
+  ],
+  "the-orchid-hypothesis-sensitivity-as-temperament": [
+    "introversion-vs-social-anxiety",
+    "what-the-big-five-actually-measures",
+    "emotional-intelligence-what-it-is-and-isnt",
+  ],
   "is-mbti-scientifically-valid": [
     "typology-for-beginners",
     "can-your-mbti-type-change",
     "common-mbti-typing-mistakes",
     "cognitive-functions-explained",
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
   ],
   "infj-vs-infp": [
     "intj-vs-infj",
@@ -148,6 +170,7 @@ const relatedSlugs: Record<string, string[]> = {
     "is-mbti-scientifically-valid",
     "common-mbti-typing-mistakes",
     "typology-for-beginners",
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
   ],
   "famous-historical-figures-mbti-types": [
     "typology-for-beginners",

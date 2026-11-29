@@ -88,10 +88,11 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "secure-attachment-vs-emotional-detachment",
+    seoTitle: "Secure Attachment vs. Emotional Detachment",
     title: "Secure Attachment vs. Emotional Detachment",
     category: "Attachment & Relationships",
     excerpt:
-      "Healthy independence can look like distance from the outside. The difference is what happens internally and relationally.",
+      "Learn how secure attachment differs from emotional detachment, including signs of healthy autonomy, emotional availability and defensive distancing.",
     readTime: "5 min read",
     content: [
       "Secure attachment and emotional detachment are sometimes confused, yet they are fundamentally different.",
@@ -118,10 +119,11 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "avoidance-vs-healthy-independence",
+    seoTitle: "Avoidant Attachment vs. Healthy Independence",
     title: "The Difference Between Avoidance and Healthy Independence",
     category: "Attachment & Relationships",
     excerpt:
-      "Both independence and avoidance involve space. The difference is whether that space is flexible and chosen or defensive and rigid.",
+      "How can you tell avoidant attachment from healthy independence? Learn how flexibility, emotional availability and boundaries distinguish the two.",
     readTime: "5 min read",
     content: [
       "Healthy independence and avoidant distancing are easy to confuse because both involve space and self-reliance. The internal experience and relational impact, however, differ significantly.",
