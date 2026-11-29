@@ -1,0 +1,21 @@
+name: PSY5 source verification
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify-psy5-source.mjs'
+      - 'src/lib/assessments/comprehensive-psy5/**'
+      - '.github/workflows/psy5-source-verification.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-psy5-source.mjs
