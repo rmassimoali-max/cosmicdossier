@@ -109,7 +109,7 @@ const LEARN_CARDS = [
     to: "/articles",
     kicker: "THE DOSSIER FILES",
     title: "Psychology, decoded.",
-    note: "Attachment, relationships, personality — 19 case files exploring the hidden dynamics between people.",
+    note: "Attachment, relationships, personality — case files exploring the hidden dynamics between people.",
   },
   {
     to: "/attachment",
