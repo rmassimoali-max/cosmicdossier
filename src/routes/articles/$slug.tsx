@@ -113,6 +113,12 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (paragraph.startsWith("## ")) {
+                return <h2 key={index} className="pt-4 font-display text-2xl text-gold">{paragraph.slice(3)}</h2>;
+              }
+              if (paragraph.startsWith("### ")) {
+                return <h3 key={index} className="font-display text-xl text-foreground">{paragraph.slice(4)}</h3>;
+              }
               if (paragraph.startsWith("Key distinguishing signs include:")) {
                 const [intro, ...items] = paragraph.split("\n\n");
                 return (
