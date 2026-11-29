@@ -12,7 +12,7 @@ for (let mask = 0; mask < 8; mask++) {
 test("missing or malformed flags fail closed", () => {
   assert.equal(isAssessmentEnabled({}), false);
   for (const key of keys) {
-    const env = Object.fromEntries(keys.map(k => [k, "true"]));
+    const env = Object.fromEntries(keys.map((k) => [k, "true"]));
     delete env[key];
     assert.equal(isAssessmentEnabled(env), false);
     env[key] = "TRUE";
