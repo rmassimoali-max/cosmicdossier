@@ -25,9 +25,9 @@ test("reverse keys and inverse disconstraint facets",()=>{
   assert.equal(result.domains.find(d=>d.domain==="DISC")?.mean,3.5);
 });
 test("infrequency boundary",()=>{
-  const responses=neutral();responses.check0=4;
+  const responses=neutral();responses["check0"]=4;
   assert.equal(score(responses).validity.metrics[0]!.flagged,false);
-  responses.check1=5;
+  responses["check1"]=5;
   assert.equal(score(responses).validity.metrics[0]!.flagged,true);
 });
 test("paired discrepancy boundary",()=>{
