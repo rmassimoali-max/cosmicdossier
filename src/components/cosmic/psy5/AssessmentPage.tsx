@@ -80,6 +80,8 @@ export function AssessmentPage({ onResult }: { onResult: (result: Result) => voi
   const finish = useServerFn(finishAssessment);
   const [available, setAvailable] = useState(false);
   const [paid, setPaid] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+  const [checking, setChecking] = useState(true);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [responses, setResponses] = useState<Responses>({});
   const [items, setItems] = useState<Question[]>([]);
@@ -122,18 +124,26 @@ export function AssessmentPage({ onResult }: { onResult: (result: Result) => voi
         try {
           const state = await status();
           if (!active) return;
+          setSignedIn(true);
           setPaid(state.paid);
+          if (state.paid && state.attempt?.result) {
+            clearBackup(state.attempt);
+            onResult(state.attempt.result);
+          }
         } catch {
           /* signed-out visitors may view the landing page */
         }
       })
       .catch(() => {
         if (active) setError("Assessment unavailable.");
+      })
+      .finally(() => {
+        if (active) setChecking(false);
       });
     return () => {
       active = false;
     };
-  }, [availability, status]);
+  }, [availability, status, onResult]);
   async function persist(pageIndex?: number) {
     const a = latest.current;
     if (!a || lock.current) return false;
@@ -231,7 +241,11 @@ export function AssessmentPage({ onResult }: { onResult: (result: Result) => voi
       <h1 className="font-display text-4xl text-gold">
         Comprehensive 5-Domain Personality &amp; Trait Inventory (216-Item Full Version)
       </h1>
-      {!attempt ? (
+      {checking ? (
+        <p role="status" className="mt-6 text-muted-foreground">
+          Loading assessment…
+        </p>
+      ) : !attempt ? (
         <section className="panel mt-6 p-6 space-y-5">
           <p>
             An in-depth, scientifically grounded 33-scale psychological trait profile modeled on the
@@ -264,7 +278,7 @@ export function AssessmentPage({ onResult }: { onResult: (result: Result) => voi
               Unlock Full Assessment ($4.00)
             </button>
           )}
-          {!paid && (
+          {!paid && !signedIn && (
             <a className="block text-primary" href="/sign-in">
               Sign in / Create account
             </a>
