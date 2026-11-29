@@ -27,7 +27,7 @@ async function database<T>(table: "psy5_purchases" | "psy5_attempts", query: Rec
   url.search = new URLSearchParams(query).toString();
   const response = await fetch(url, {
     method, headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json", Prefer: prefer },
-    body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", redirect: "error",
+    body: body === undefined ? null : JSON.stringify(body), cache: "no-store", redirect: "error",
   });
   if (!response.ok) throw new Error("Assessment storage request failed.");
   return await response.json() as T;
@@ -82,7 +82,9 @@ export async function loadQuestionPage(userId: string, id: string, pageIndex: nu
   const attempt = await ownedAttempt(userId, id);
   if (attempt.submitted_at) throw new Error("Assessment already submitted.");
   validateProgress(pageIndex, attempt.responses);
-  return pages[pageIndex].map(({ id, text }) => ({ id, text }));
+  const page = pages[pageIndex];
+  if (!page) throw new Error("Invalid page.");
+  return page.map(({ id, text }) => ({ id, text }));
 }
 export async function saveAttempt(userId: string, id: string, revision: number, pageIndex: number, responses: Responses) {
   validateProgress(pageIndex, responses);
