@@ -9,11 +9,12 @@ const ARTICLE_FILES = [
   "src/lib/personalityArticles.ts",
   "src/lib/testArticles.ts",
   "src/lib/standaloneTestArticles.ts",
+  "src/lib/seoBatchOneArticles.ts",
 ];
 
 function getArticleSlugs(filePath) {
   const source = fs.readFileSync(filePath, "utf8");
-  const pattern = /slug: "([^"]+)"/g;
+  const pattern = /(?:\bslug|"slug")\s*:\s*"([^"]+)"/g;
   const slugs = [];
 
   for (const match of source.matchAll(pattern)) {

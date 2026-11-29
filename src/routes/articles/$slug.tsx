@@ -2,7 +2,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
-import { articleBySlug, articles } from "@/lib/articles";
+import { articleBySlug, articles, type Article } from "@/lib/articles";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 const allArticles = Array.from(
@@ -10,7 +10,97 @@ const allArticles = Array.from(
     [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
   ).values(),
 );
+const readingReferences: Record<string, string[]> = {
+  "cultural-dimensions-theory": [
+    "Hofstede, G. (2001). Culture's Consequences (2nd ed.). Sage.",
+    "McSweeney, B. (2002). Hofstede's model of national cultural differences and their consequences: A triumph of faith, a failure of analysis. Human Relations, 55(1), 89–118.",
+    "Hall, E. T. (1976). Beyond Culture. Anchor Books.",
+  ],
+  "disorganized-fearful-avoidant-attachment": [
+    "Main, M., & Solomon, J. (1990). Procedures for identifying infants as disorganized/disoriented during the Ainsworth Strange Situation. In Attachment in the Preschool Years.",
+    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.",
+  ],
+  "typology-for-beginners": [
+    "Jung, C. G. (1921). Psychological Types.",
+    "McCrae, R. R., & Costa, P. T. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.",
+    "John, O. P., & Srivastava, S. (1999). The Big Five trait taxonomy. In Handbook of Personality: Theory and Research.",
+  ],
+  "sigmund-freud-theories-explained": [
+    "Freud, S. (1900). The Interpretation of Dreams.",
+    "Freud, S. (1923). The Ego and the Id.",
+    "Freud, A. (1936). The Ego and the Mechanisms of Defence.",
+  ],
+  "carl-jung-theories-explained": [
+    "Jung, C. G. (1921). Psychological Types.",
+    "Jung, C. G. (1959). The Archetypes and the Collective Unconscious.",
+    "Jung, C. G. (1952). Synchronicity: An Acausal Connecting Principle.",
+  ],
+  "karpman-drama-triangle": [
+    "Karpman, S. B. (1968). Fairy tales and script drama analysis. Transactional Analysis Bulletin, 7(26), 39–43.",
+    "Choy, A. (1990). The Winner's Triangle. Transactional Analysis Journal, 20(1), 40–46.",
+  ],
+  "codependency-vs-anxious-attachment": [
+    "Dear, G. E., & Roberts, C. M. (2005). Validation of the Holyoake Codependency Index. Journal of Psychology, 139(4), 293–314.",
+    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults. Journal of Personality and Social Psychology, 61(2), 226–244.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.",
+  ],
+  "love-bombing-trauma-bonding-toxic-relationships": [
+    "Dutton, D. G., & Painter, S. L. (1993). Emotional attachments in abusive relationships: A test of traumatic bonding theory. Violence and Victims, 8(2), 105–120.",
+    "World Health Organization (2013). Responding to intimate partner violence and sexual violence against women: WHO clinical and policy guidelines.",
+    "National Domestic Violence Hotline: thehotline.org.",
+  ],
+  "defense-mechanisms-examples": [
+    "Freud, A. (1936). The Ego and the Mechanisms of Defence.",
+    "Vaillant, G. E. (1992). Ego Mechanisms of Defense: A Guide for Clinicians and Researchers. American Psychiatric Press.",
+    "Cramer, P. (2006). Protecting the Self: Defense Mechanisms in Action. Guilford Press.",
+  ],
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": [
+    "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders (5th ed., text rev.).",
+    "Hare, R. D. (2003). The Hare Psychopathy Checklist–Revised (2nd ed.). Multi-Health Systems.",
+    "Skeem, J. L., et al. (2011). Psychopathic personality: Bridging the gap between scientific evidence and public policy. Psychological Science in the Public Interest, 12(3), 95–162.",
+  ],
+};
+
+const portraits: Record<string, { file: string; caption: string; alt: string }> = {
+  "sigmund-freud-theories-explained": {
+    file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
+    caption: "Max Halberstadt, 1921. Wikimedia Commons, public domain.",
+    alt: "Historical portrait of Sigmund Freud",
+  },
+  "carl-jung-theories-explained": {
+    file: "Jung_1910-crop.jpg",
+    caption: "Historical photograph, circa 1910. Wikimedia Commons.",
+    alt: "Historical portrait of Carl Gustav Jung",
+  },
+};
+
 const relatedSlugs: Record<string, string[]> = {
+  "cultural-dimensions-theory": ["typology-for-beginners"],
+  "disorganized-fearful-avoidant-attachment": [
+    "codependency-vs-anxious-attachment",
+    "love-bombing-trauma-bonding-toxic-relationships",
+  ],
+  "typology-for-beginners": ["carl-jung-theories-explained", "cultural-dimensions-theory"],
+  "sigmund-freud-theories-explained": [
+    "carl-jung-theories-explained",
+    "defense-mechanisms-examples",
+  ],
+  "carl-jung-theories-explained": ["sigmund-freud-theories-explained", "typology-for-beginners"],
+  "karpman-drama-triangle": ["codependency-vs-anxious-attachment"],
+  "codependency-vs-anxious-attachment": [
+    "karpman-drama-triangle",
+    "disorganized-fearful-avoidant-attachment",
+  ],
+  "love-bombing-trauma-bonding-toxic-relationships": [
+    "codependency-vs-anxious-attachment",
+    "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+  ],
+  "defense-mechanisms-examples": ["sigmund-freud-theories-explained"],
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": [
+    "understanding-the-dark-triad",
+    "love-bombing-trauma-bonding-toxic-relationships",
+  ],
   "what-hexaco-adds-to-the-big-five": [
     "what-the-big-five-actually-measures",
     "understanding-the-dark-triad",
@@ -31,7 +121,7 @@ const relatedSlugs: Record<string, string[]> = {
 
 export const Route = createFileRoute("/articles/$slug")({
   loader: ({ params }) => {
-    const article =
+    const article: Article | undefined =
       articleBySlug(params.slug) ??
       STANDALONE_TEST_ARTICLES.find((item) => item.slug === params.slug);
     if (!article) throw notFound();
@@ -41,11 +131,28 @@ export const Route = createFileRoute("/articles/$slug")({
     if (!loaderData) {
       return { meta: [{ title: "Dossier File not found — Cosmic Dossier" }] };
     }
+    const canonical = `https://www.cosmicdossier.com/articles/${loaderData.slug}`;
+    const structuredArticle = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: loaderData.title,
+      description: loaderData.excerpt,
+      mainEntityOfPage: canonical,
+      author: { "@type": "Organization", name: "Cosmic Dossier" },
+      publisher: { "@type": "Organization", name: "Cosmic Dossier" },
+    };
     return {
+      links: [{ rel: "canonical", href: canonical }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(structuredArticle).replace(/</g, "\\u003c"),
+        },
+      ],
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
           ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
-          : { title: `${loaderData.title} | Cosmic Dossier` },
+          : { title: `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier` },
         {
           name: "description",
           content:
@@ -58,7 +165,7 @@ export const Route = createFileRoute("/articles/$slug")({
           content:
             loaderData.slug === "understanding-the-dark-triad"
               ? "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier"
-              : `${loaderData.title} | Cosmic Dossier`,
+              : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
         },
         {
           property: "og:description",
@@ -68,6 +175,7 @@ export const Route = createFileRoute("/articles/$slug")({
               : loaderData.excerpt,
         },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: canonical },
         { name: "twitter:card", content: "summary_large_image" },
       ],
     };
@@ -77,6 +185,7 @@ export const Route = createFileRoute("/articles/$slug")({
 
 function ArticlePage() {
   const article = Route.useLoaderData();
+  const portrait = portraits[article.slug];
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
   const contextualRelated = (relatedSlugs[article.slug] ?? [])
@@ -100,9 +209,45 @@ function ArticlePage() {
           <p className="mt-4 text-xs text-muted-foreground">{article.readTime}</p>
         </header>
 
+        {portrait && (
+          <figure className="panel mx-auto mt-8 max-w-sm p-4">
+            <img
+              src={`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(portrait.file)}?width=640`}
+              alt={portrait.alt}
+              className="mx-auto max-h-96 w-full rounded object-contain"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+            />
+            <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+              <a
+                href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(portrait.file)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                {portrait.caption}
+              </a>
+            </figcaption>
+          </figure>
+        )}
+
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (paragraph.startsWith("## ")) {
+                return (
+                  <h2 key={index} className="pt-4 font-display text-2xl text-gold">
+                    {paragraph.slice(3)}
+                  </h2>
+                );
+              }
+              if (paragraph.startsWith("### ")) {
+                return (
+                  <h3 key={index} className="font-display text-xl text-foreground">
+                    {paragraph.slice(4)}
+                  </h3>
+                );
+              }
               if (paragraph.startsWith("Key distinguishing signs include:")) {
                 const [intro, ...items] = paragraph.split("\n\n");
                 return (
@@ -121,10 +266,34 @@ function ArticlePage() {
                   </div>
                 );
               }
+              if (/^1\. /.test(paragraph) && /\n2\. /.test(paragraph)) {
+                return (
+                  <ol key={index} className="list-decimal space-y-2 pl-6">
+                    {paragraph.split("\n").map((item, itemIndex) => (
+                      <li key={itemIndex}>{item.replace(/^\d+\. /, "")}</li>
+                    ))}
+                  </ol>
+                );
+              }
               return <p key={index}>{paragraph}</p>;
             })}
           </div>
         </div>
+
+        {readingReferences[article.slug] && (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">References and further reading</h2>
+            <ul className="mt-4 list-disc space-y-3 pl-5 text-sm text-muted-foreground">
+              {readingReferences[article.slug]?.map((reference) => (
+                <li key={reference}>{reference}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Cosmic Dossier editorial content. Historical theories are presented for educational
+              context, not as established clinical findings.
+            </p>
+          </section>
+        )}
 
         {contextualRelated.length > 0 ? (
           <section className="mt-8">
@@ -155,8 +324,9 @@ function ArticlePage() {
           <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
           <h2 className="mt-2 font-display text-2xl text-gold">See the pattern in context.</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Attachment is only one lens. Cosmic Dossier combines attachment style with personality
-            systems and symbolic astrology to create a broader, personalized picture.
+            Personality is best understood through multiple lenses. Cosmic Dossier combines
+            attachment style with personality systems and symbolic astrology to create a broader,
+            personalized picture.
           </p>
           <GoldLink to="/input" className="mt-5 inline-flex">
             Build My Dossier →
