@@ -7,7 +7,13 @@ const bank = await readFile(new URL("itemsData.server.ts", base), "utf8");
 const reliability = await readFile(new URL("reliabilityData.ts", base), "utf8");
 const response = await fetch(source);
 assert.ok(response.ok, "Official source unavailable");
-const html = await response.text();
+const bytes = await response.arrayBuffer();
+let html;
+try {
+  html = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+} catch {
+  html = new TextDecoder("windows-1252", { fatal: true }).decode(bytes);
+}
 const decode = (s) =>
   s
     .replace(/<[^>]*>/g, " ")
@@ -29,7 +35,9 @@ for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
   const cells = [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) =>
     decode(m[1]),
   );
-  const header = cells.join(" ").match(/^(.+?)\s*\((\d+) items;\s*Comm\s*α\s*=\s*([.\d]+),\s*Pat\s*α\s*=\s*([.\d]+)\)/i);
+  const header = cells
+      .join(" ")
+      .match(/^(.+?)\s*\((\d+) items;\s*Comm\s*α\s*=\s*([.\d]+),\s*Pat\s*α\s*=\s*([.\d]+)\)/i);
   if (header) {
     scale = header[1];
     assert.ok(!coefficients.has(scale), "Duplicate scale");
@@ -48,7 +56,11 @@ for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
 }
 assert.equal(expected.size, 216, "Source item count");
 assert.equal(coefficients.size, 33, "Source scale count");
-const actual = [...bank.matchAll(/id: "cat_pd_(\d+)",\s*sfId: (\d+),\s*catId: (\d+),\s*scale: "([^"]+)",\s*key: "([+-])",\s*text:\s*("(?:\\.|[^"\\])*"),/g)];
+const actual = [
+  ...bank.matchAll(
+    /id: "cat_pd_(\d+)",\s*sfId: (\d+),\s*catId: (\d+),\s*scale: "([^"]+)",\s*key: "([+-])",\s*text:\s*("(?:\\.|[^"\\])*"),/g,
+  ),
+];
 assert.equal(actual.length, 216);
 const seen = new Set();
 for (const [, id, sf, cat, name, key, wording] of actual) {
@@ -61,7 +73,11 @@ for (const [, id, sf, cat, name, key, wording] of actual) {
     "Mismatch for static-form item " + sf,
   );
 }
-const alphas = [...reliability.matchAll(/(?:^|\n)\s*(?:"([^"]+)"|([A-Za-z]+)):\s*\{\s*communityAlpha:\s*([.\d]+),\s*patientAlpha:\s*([.\d]+),\s*communityN:\s*(\d+),\s*patientN:\s*(\d+),/g)];
+const alphas = [
+  ...reliability.matchAll(
+    /(?:^|\n)\s*(?:"([^"]+)"|([A-Za-z]+)):\s*\{\s*communityAlpha:\s*([.\d]+),\s*patientAlpha:\s*([.\d]+),\s*communityN:\s*(\d+),\s*patientN:\s*(\d+),/g,
+  ),
+];
 assert.equal(alphas.length, 33);
 for (const [, quoted, bare, community, patient, cn, pn] of alphas) {
   const name = quoted || bare;
