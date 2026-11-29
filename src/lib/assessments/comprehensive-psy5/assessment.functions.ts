@@ -33,6 +33,7 @@ export const assessmentAvailability = createServerFn({ method: "GET" }).handler(
   const { isAssessmentEnabled, isAssessmentPreviewEnabled } = await import("./releaseConfig.mjs");
   return {
     available: isAssessmentEnabled(process.env) || isAssessmentPreviewEnabled(process.env),
+    indexable: isAssessmentEnabled(process.env) && process.env["VERCEL_ENV"] === "production",
   };
 });
 
