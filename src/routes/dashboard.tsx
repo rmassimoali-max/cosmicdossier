@@ -2,6 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { getCurrentAccount } from "@/lib/auth.functions";
+import {
+  assessmentAvailability,
+  assessmentStatus,
+} from "@/lib/assessments/comprehensive-psy5/assessment.functions";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -44,6 +48,12 @@ const destinations = [
 
 function DashboardPage() {
   const getAccount = useServerFn(getCurrentAccount);
+  const availability = useServerFn(assessmentAvailability);
+  const inventoryStatus = useServerFn(assessmentStatus);
+  const [inventory, setInventory] = useState<
+    "hidden" | "loading" | "unpaid" | "ready" | "progress" | "complete" | "error"
+  >("hidden");
+  const [answered, setAnswered] = useState(0);
   const [email, setEmail] = useState<string | null>(null);
   const [status, setStatus] = useState<"loading" | "signed-in" | "signed-out" | "error">("loading");
 
@@ -62,6 +72,35 @@ function DashboardPage() {
       active = false;
     };
   }, [getAccount]);
+
+  useEffect(() => {
+    if (status !== "signed-in") return;
+    let active = true;
+    void (async () => {
+      try {
+        const release = await availability();
+        if (!active || !release.available) return;
+        setInventory("loading");
+        const state = await inventoryStatus();
+        if (!active) return;
+        setAnswered(Object.keys(state.attempt?.responses ?? {}).length);
+        setInventory(
+          !state.paid
+            ? "unpaid"
+            : state.attempt?.submitted_at
+              ? "complete"
+              : state.attempt
+                ? "progress"
+                : "ready",
+        );
+      } catch {
+        if (active) setInventory("error");
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [status, availability, inventoryStatus]);
 
   if (status !== "signed-in") {
     return (
@@ -113,13 +152,59 @@ function DashboardPage() {
         </Link>
       </header>
 
+      {inventory !== "hidden" && (
+        <section className="panel mt-8 p-6" aria-labelledby="saved-psy5">
+          <h2 id="saved-psy5" className="font-display text-2xl text-gold">
+            Comprehensive Personality &amp; Trait Inventory
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            33 scales · 5 domains · Account-saved assessment
+          </p>
+          <p role="status" className="mt-4">
+            {inventory === "loading"
+              ? "Checking assessment…"
+              : inventory === "complete"
+                ? "Completed"
+                : inventory === "progress"
+                  ? "In progress"
+                  : inventory === "ready"
+                    ? "Purchased · Ready to begin"
+                    : inventory === "error"
+                      ? "Could not verify assessment status."
+                      : "Available for $4.00"}
+          </p>
+          {inventory === "progress" && (
+            <div className="mt-3">
+              <progress className="w-full" max={220} value={answered} />
+              <p className="text-sm">{answered} of 220 responses saved</p>
+            </div>
+          )}
+          {inventory !== "loading" && (
+            <a
+              href="/assessments/comprehensive-psy5-personality-inventory"
+              className="mt-5 inline-block text-primary"
+            >
+              {inventory === "complete"
+                ? "View results"
+                : inventory === "progress"
+                  ? "Resume assessment"
+                  : inventory === "ready"
+                    ? "Begin assessment"
+                    : inventory === "error"
+                      ? "Open assessment"
+                      : "Explore assessment ($4.00)"}
+            </a>
+          )}
+        </section>
+      )}
+
       <section aria-labelledby="dashboard-explore" className="mt-8">
         <h2 id="dashboard-explore" className="font-display text-3xl text-gold">
           Continue your exploration
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Your current assessments and reports remain on this device for now. Cloud saving is coming
-          in a future release.
+          Your existing free assessments and dossiers remain on this device. The comprehensive
+          inventory saves to your account when available.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {destinations.map((item) => (

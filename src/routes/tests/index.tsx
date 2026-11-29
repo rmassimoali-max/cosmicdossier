@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
+import { assessmentAvailability } from "@/lib/assessments/comprehensive-psy5/assessment.functions";
 import { TEST_CATEGORIES, testsInCategory } from "@/lib/tests";
 
 export const Route = createFileRoute("/tests/")({
+  loader: () => assessmentAvailability(),
   head: () => ({
     meta: [
       { title: "The Test Library — Cosmic Dossier" },
@@ -26,16 +28,38 @@ export const Route = createFileRoute("/tests/")({
 });
 
 function TestsHub() {
+  const { available } = Route.useLoaderData();
   return (
     <main className="relative min-h-screen">
       <StarField count={45} />
       <div className="relative mx-auto max-w-4xl px-5 py-16 sm:py-20">
         <SectionTitle kicker="THE TEST LIBRARY">Know the instrument.</SectionTitle>
+        {available && (
+          <section className="panel mt-6 border border-primary/40 p-6 sm:p-8">
+            <p className="tracking-cosmic text-xs text-primary">PREMIUM ASSESSMENT</p>
+            <h2 className="mt-3 font-display text-2xl text-gold">
+              Comprehensive 5-Domain Personality &amp; Trait Inventory (216-Item Full Version)
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              An in-depth, scientifically grounded 33-scale psychological trait profile modeled on
+              the PSY-5 framework. Includes detailed trait breakdowns and printable results.
+            </p>
+            <a
+              href="/assessments/comprehensive-psy5-personality-inventory"
+              className="mt-5 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              Unlock Full Assessment ($4.00)
+            </a>
+          </section>
+        )}
+        {available && (
+          <h2 className="mb-5 mt-10 font-display text-2xl text-gold">Free Assessments</h2>
+        )}
         <p className="-mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Free, anonymous assessments grounded in published research. Everything is scored in your
-          browser — nothing you answer is sent anywhere. Each result can feed directly into your
-          full Cosmic Dossier, where it can be considered alongside your other completed
-          assessments.
+          All assessments listed below are free and anonymous, grounded in published research. Each
+          is scored in your browser — nothing you answer is sent anywhere. Each result can feed
+          directly into your full Cosmic Dossier, where it can be considered alongside your other
+          completed assessments.
         </p>
 
         {TEST_CATEGORIES.map((category) => {

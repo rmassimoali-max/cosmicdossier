@@ -1,0 +1,68 @@
+import { reliability } from "@/lib/assessments/comprehensive-psy5/reliabilityData";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { AssessmentPage } from "@/components/cosmic/psy5/AssessmentPage";
+import { ResultsPage } from "@/components/cosmic/psy5/ResultsPage";
+import { assessmentAvailability } from "@/lib/assessments/comprehensive-psy5/assessment.functions";
+import type { scoreAssessment } from "@/lib/assessments/comprehensive-psy5/scoringEngine";
+
+const title =
+  "Comprehensive 216-Item Personality & Trait Assessment (PSY-5 / CAT-PD-SF) | Cosmic Dossier";
+const description =
+  "Take the full 216-item scientific personality assessment across 33 traits and 5 core psychological domains. Includes response validity checks and detailed visual trait breakdowns.";
+const url = "https://www.cosmicdossier.com/assessments/comprehensive-psy5-personality-inventory";
+export const Route = createFileRoute("/assessments/comprehensive-psy5-personality-inventory")({
+  loader: () => assessmentAvailability(),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      ...(!loaderData?.indexable ? [{ name: "robots", content: "noindex,nofollow" }] : []),
+    ],
+    links: [{ rel: "canonical", href: url }],
+  }),
+  component: InventoryRoute,
+});
+function InventoryRoute() {
+  const { available } = Route.useLoaderData();
+  const [result, setResult] = useState<ReturnType<typeof scoreAssessment> | null>(null);
+  const structured = {
+    "@context": "https://schema.org",
+    "@type": ["Quiz", "WebApplication"],
+    name: title,
+    description,
+    url,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "4.00", priceCurrency: "USD" },
+  };
+  if (!available)
+    return (
+      <main className="mx-auto max-w-3xl px-6 py-24">
+        <h1>Assessment unavailable</h1>
+        <a href="/">Return home</a>
+      </main>
+    );
+  return (
+    <>
+      <script type="application/ld+json">{JSON.stringify(structured)}</script>
+      {result ? (
+        <ResultsPage result={result} reliability={reliability} />
+      ) : (
+        <AssessmentPage
+          onResult={(value) => {
+            setResult(value);
+            window.scrollTo(0, 0);
+          }}
+        />
+      )}
+    </>
+  );
+}

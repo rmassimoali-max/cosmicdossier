@@ -1,3 +1,4 @@
+import { isAssessmentEnabled } from "../src/lib/assessments/comprehensive-psy5/releaseConfig.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -52,6 +53,9 @@ if (existingUrls.length < 100) {
 const staticUrls = existingUrls.filter((url) => !url.startsWith(`${SITE_URL}/articles/`));
 
 const allUrls = new Set(staticUrls);
+const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
+allUrls.delete(inventoryUrl);
+if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
 
 allUrls.add(`${SITE_URL}/articles`);
 
