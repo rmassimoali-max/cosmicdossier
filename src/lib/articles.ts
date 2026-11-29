@@ -153,7 +153,12 @@ import { TEST_ARTICLES } from "./testArticles";
 
 import { SEO_BATCH_ONE_ARTICLES } from "./seoBatchOneArticles";
 
-export const articles = [...ATTACHMENT_ARTICLES, ...PERSONALITY_ARTICLES, ...TEST_ARTICLES, ...SEO_BATCH_ONE_ARTICLES];
+export const articles = [
+  ...ATTACHMENT_ARTICLES,
+  ...PERSONALITY_ARTICLES,
+  ...TEST_ARTICLES,
+  ...SEO_BATCH_ONE_ARTICLES,
+];
 
 export function articleBySlug(slug: string) {
   return articles.find((article) => article.slug === slug);

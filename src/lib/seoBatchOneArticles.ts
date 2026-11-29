@@ -2,13 +2,14 @@ import type { Article } from "./articles";
 
 export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   {
-    "slug": "cultural-dimensions-theory",
-    "title": "Cultural Dimensions Theory: Why Cultures Think, Work and Relate Differently",
-    "seoTitle": "Cultural Dimensions Theory: Hofstede's 6 Dimensions Explained",
-    "category": "Psychology & Personality",
-    "excerpt": "Learn how Hofstede's cultural dimensions theory explains differences in power, individualism, risk and time across cultures, plus its limits and criticisms.",
-    "readTime": "4 min read",
-    "content": [
+    slug: "cultural-dimensions-theory",
+    title: "Cultural Dimensions Theory: Why Cultures Think, Work and Relate Differently",
+    seoTitle: "Cultural Dimensions Theory: Hofstede's 6 Dimensions Explained",
+    category: "Psychology & Personality",
+    excerpt:
+      "Learn how Hofstede's cultural dimensions theory explains differences in power, individualism, risk and time across cultures, plus its limits and criticisms.",
+    readTime: "4 min read",
+    content: [
       "Why do some cultures expect bosses to make every decision while others expect open debate? Why do some societies prize personal independence while others place the group first? Cultural dimensions theory is one of the best-known attempts to answer these questions with data rather than stereotypes.",
       "## What Is Cultural Dimensions Theory?",
       "Cultural dimensions theory was developed by Dutch social psychologist Geert Hofstede in the 1970s. He analyzed a large survey of IBM employees in dozens of countries and noticed that national averages differed in consistent ways, even though the employees worked for the same company in similar jobs. Hofstede proposed that national cultures can be compared along a small set of dimensions, each a spectrum rather than a category.",
@@ -36,17 +37,18 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "### Are cultural dimensions stereotypes?",
       "They are statistical averages for societies, not descriptions of individuals. Used carefully, they help explain patterns. Used carelessly, they can reinforce stereotypes.",
       "### Is Hofstede's model still used?",
-      "Yes, widely in business, education and cross-cultural psychology, though researchers often combine it with newer models."
-    ]
+      "Yes, widely in business, education and cross-cultural psychology, though researchers often combine it with newer models.",
+    ],
   },
   {
-    "slug": "disorganized-fearful-avoidant-attachment",
-    "title": "Disorganized (Fearful-Avoidant) Attachment: Wanting Love and Fearing It",
-    "seoTitle": "Disorganized Attachment: Signs, Causes & How to Heal",
-    "category": "Attachment & Relationships",
-    "excerpt": "Disorganized (fearful-avoidant) attachment means craving closeness while fearing it. Learn the signs, where it comes from, and how to move toward security.",
-    "readTime": "4 min read",
-    "content": [
+    slug: "disorganized-fearful-avoidant-attachment",
+    title: "Disorganized (Fearful-Avoidant) Attachment: Wanting Love and Fearing It",
+    seoTitle: "Disorganized Attachment: Signs, Causes & How to Heal",
+    category: "Attachment & Relationships",
+    excerpt:
+      "Disorganized (fearful-avoidant) attachment means craving closeness while fearing it. Learn the signs, where it comes from, and how to move toward security.",
+    readTime: "4 min read",
+    content: [
       "Some people want closeness desperately and feel an urge to run the moment they get it. They reach out, then pull back. They trust, then brace for harm. This push-pull pattern is often described as disorganized attachment, also called fearful-avoidant attachment in adults.",
       "## What Is Disorganized Attachment?",
       "Attachment theory describes how early bonds with caregivers shape expectations about closeness and safety. Researchers identified three organized strategies in infants: secure, anxious (ambivalent) and avoidant. In the 1980s, Mary Main and Judith Solomon identified a fourth group whose behavior did not fit a clear strategy, which they called disorganized.",
@@ -69,22 +71,23 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "Disorganized attachment is a description of a relational pattern, not a diagnosis or a character flaw. Online quizzes can offer a starting point for reflection, but they cannot diagnose anything. If your patterns cause significant distress, a licensed mental health professional can help.",
       "## Frequently Asked Questions",
       "### Is disorganized attachment the same as fearful-avoidant?",
-      "In adult research, the terms are used for closely related patterns. \"Disorganized\" is the term from infancy research, while \"fearful-avoidant\" is common for adults.",
+      'In adult research, the terms are used for closely related patterns. "Disorganized" is the term from infancy research, while "fearful-avoidant" is common for adults.',
       "### Can someone with disorganized attachment have a healthy relationship?",
       "Yes. With awareness, a safe partner and often professional support, many people move toward more secure functioning.",
       "### Is it caused by trauma?",
       "It is strongly associated with early trauma or frightening caregiving, but not everyone with the pattern has a clear trauma history.",
-      "This article is for educational purposes and is not a diagnosis or a substitute for professional care."
-    ]
+      "This article is for educational purposes and is not a diagnosis or a substitute for professional care.",
+    ],
   },
   {
-    "slug": "typology-for-beginners",
-    "title": "Typology for Beginners: A Plain-English Guide to Personality Types",
-    "seoTitle": "Typology for Beginners: MBTI, Jung & Personality Types",
-    "category": "Psychology & Personality",
-    "excerpt": "New to personality typology? Learn what the 16 types are, how Jung's ideas led to MBTI, what the four letters mean, and where typology falls short.",
-    "readTime": "3 min read",
-    "content": [
+    slug: "typology-for-beginners",
+    title: "Typology for Beginners: A Plain-English Guide to Personality Types",
+    seoTitle: "Typology for Beginners: MBTI, Jung & Personality Types",
+    category: "Psychology & Personality",
+    excerpt:
+      "New to personality typology? Learn what the 16 types are, how Jung's ideas led to MBTI, what the four letters mean, and where typology falls short.",
+    readTime: "3 min read",
+    content: [
       "Typology is the study of personality types: the idea that people can be grouped by consistent patterns in how they think, feel and act. If you have ever seen four letters like INFJ or ENTP and wondered what they mean, this guide will get you oriented.",
       "## Where Typology Comes From",
       "Modern typology traces back to Swiss psychiatrist Carl Jung, who published Psychological Types in 1921. Jung proposed that people differ in their basic attitude (introversion or extraversion) and in the mental functions they favor: thinking, feeling, sensation and intuition.",
@@ -109,17 +112,18 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "### Can my type change?",
       "Your underlying tendencies are fairly stable, but your test result can shift depending on mood, stress and how you answer.",
       "### What is the rarest type?",
-      "Estimates vary by sample, but INFJ is commonly cited as among the rarest."
-    ]
+      "Estimates vary by sample, but INFJ is commonly cited as among the rarest.",
+    ],
   },
   {
-    "slug": "sigmund-freud-theories-explained",
-    "title": "Sigmund Freud's Theories Explained: What Still Matters Today",
-    "seoTitle": "Sigmund Freud's Theories Explained: Id, Ego & Superego",
-    "category": "Psychology & Personality",
-    "excerpt": "A clear guide to Freud's psychoanalytic theory: the unconscious, id, ego, superego, psychosexual stages, and what still holds up today.",
-    "readTime": "3 min read",
-    "content": [
+    slug: "sigmund-freud-theories-explained",
+    title: "Sigmund Freud's Theories Explained: What Still Matters Today",
+    seoTitle: "Sigmund Freud's Theories Explained: Id, Ego & Superego",
+    category: "Psychology & Personality",
+    excerpt:
+      "A clear guide to Freud's psychoanalytic theory: the unconscious, id, ego, superego, psychosexual stages, and what still holds up today.",
+    readTime: "3 min read",
+    content: [
       "Sigmund Freud (1856 to 1939) founded psychoanalysis and permanently changed how the Western world talks about the mind. Even people who have never read him use his vocabulary: the unconscious, repression, denial, a Freudian slip. His ideas are controversial, and many have not held up scientifically, but his influence is impossible to ignore.",
       "## Who Was Freud?",
       "Freud was an Austrian neurologist who developed a method of treating psychological distress through conversation, which he called psychoanalysis. Working in Vienna, he developed theories about dreams, sexuality, childhood and the hidden forces behind behavior. His work laid the groundwork for modern psychotherapy, and also for many of its fiercest debates.",
@@ -134,10 +138,10 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "## The Psychosexual Stages",
       "Freud proposed that personality forms through childhood stages, each centered on a different source of pleasure:",
       "1. Oral (birth to about 18 months)\n2. Anal (about 18 months to 3 years)\n3. Phallic (about 3 to 6 years), including the Oedipus complex\n4. Latency (about 6 years to puberty)\n5. Genital (puberty onward)",
-      "He thought that unresolved conflicts at a stage could leave a person \"fixated,\" shaping adult traits. This is one of the least supported parts of his theory. There is little empirical evidence for these stages as he described them.",
+      'He thought that unresolved conflicts at a stage could leave a person "fixated," shaping adult traits. This is one of the least supported parts of his theory. There is little empirical evidence for these stages as he described them.',
       "## Freud's Legacy",
       "What endures:",
-      "The idea that early experience shapes adult life The importance of unconscious processes Defense mechanisms, developed further by his daughter Anna Freud The \"talking cure\" as a foundation for psychotherapy Attention to dreams, symbols and the inner world",
+      'The idea that early experience shapes adult life The importance of unconscious processes Defense mechanisms, developed further by his daughter Anna Freud The "talking cure" as a foundation for psychotherapy Attention to dreams, symbols and the inner world',
       "What has been criticized:",
       "Many claims are hard to test, so they are difficult to falsify His case studies relied on small samples and interpretation His focus on sexuality and his views on women have drawn strong criticism Modern evidence-based therapies often outperform classical psychoanalysis for specific conditions",
       "## Freud and Personality Typology",
@@ -148,17 +152,18 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "### What are Freud's three parts of the mind?",
       "The id, ego and superego.",
       "### What is a Freudian slip?",
-      "A verbal mistake that supposedly reveals a hidden thought. Researchers see slips as often caused by ordinary cognitive interference, though the idea remains popular."
-    ]
+      "A verbal mistake that supposedly reveals a hidden thought. Researchers see slips as often caused by ordinary cognitive interference, though the idea remains popular.",
+    ],
   },
   {
-    "slug": "carl-jung-theories-explained",
-    "title": "Carl Jung's Theories Explained: Archetypes, the Shadow and the Path to the Self",
-    "seoTitle": "Carl Jung's Theories Explained: Archetypes, Shadow & Self",
-    "category": "Psychology & Personality",
-    "excerpt": "Explore Carl Jung's key ideas: the collective unconscious, archetypes, the shadow, persona, individuation and psychological types, in plain language.",
-    "readTime": "4 min read",
-    "content": [
+    slug: "carl-jung-theories-explained",
+    title: "Carl Jung's Theories Explained: Archetypes, the Shadow and the Path to the Self",
+    seoTitle: "Carl Jung's Theories Explained: Archetypes, Shadow & Self",
+    category: "Psychology & Personality",
+    excerpt:
+      "Explore Carl Jung's key ideas: the collective unconscious, archetypes, the shadow, persona, individuation and psychological types, in plain language.",
+    readTime: "4 min read",
+    content: [
       "Carl Gustav Jung (1875 to 1961) was a Swiss psychiatrist whose ideas about the unconscious, symbols and personality reach far beyond the therapy room. Terms we use every day, such as introvert, extravert, persona and archetype, come from his work. His influence is visible in modern typology, dream interpretation, literature and popular culture.",
       "## Who Was Carl Jung?",
       "Jung trained in psychiatry in Zurich and worked closely with Sigmund Freud for several years. Around 1913 the two parted ways, in large part because Jung did not accept that sexuality was the main driver of the psyche, and because he saw the unconscious as richer and more creative than Freud did. He then developed his own approach, which he called analytical psychology.",
@@ -168,7 +173,7 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "The collective unconscious is one of Jung's most famous and most debated ideas. It is hard to test scientifically, but many people find it a useful way to think about why similar symbols recur across cultures.",
       "## Archetypes",
       "Archetypes are universal patterns or themes that shape how we experience life: the Mother, the Hero, the Trickster, the Wise Old Man, the Child. Jung did not mean fixed images, but inborn tendencies that take specific forms in different cultures and individuals. Four archetypes appear again and again in his writing:",
-      "The persona: The social mask we show the world. It is useful and necessary, but problems arise when we identify with it completely. The shadow: The parts of ourselves we reject, deny or never developed: not only weaknesses, but sometimes hidden strengths. Jung believed that ignoring the shadow does not remove it, and that it tends to appear in projection onto other people. The anima and animus: Jung's terms for the inner \"contra-sexual\" figures in the psyche, which he linked to how we relate to the opposite or less-developed side of ourselves. These concepts are rooted in early twentieth-century ideas about gender and are often reinterpreted today. The Self: The archetype of wholeness, the center and totality of the psyche.",
+      'The persona: The social mask we show the world. It is useful and necessary, but problems arise when we identify with it completely. The shadow: The parts of ourselves we reject, deny or never developed: not only weaknesses, but sometimes hidden strengths. Jung believed that ignoring the shadow does not remove it, and that it tends to appear in projection onto other people. The anima and animus: Jung\'s terms for the inner "contra-sexual" figures in the psyche, which he linked to how we relate to the opposite or less-developed side of ourselves. These concepts are rooted in early twentieth-century ideas about gender and are often reinterpreted today. The Self: The archetype of wholeness, the center and totality of the psyche.',
       "## Individuation",
       "Individuation is Jung's term for the lifelong process of becoming a whole, integrated person. It involves facing the shadow, loosening our grip on the persona and bringing unconscious material into awareness. For Jung it was not about perfection but about completeness, and it often unfolds in the second half of life.",
       "## Psychological Types",
@@ -186,24 +191,25 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "### Did Jung create the MBTI?",
       "No. Katharine Briggs and Isabel Briggs Myers built it on Jung's type theory.",
       "### Is Jungian psychology scientific?",
-      "Parts of it, such as introversion and extraversion, entered scientific research. Other parts, such as the collective unconscious, remain more philosophical than empirical."
-    ]
+      "Parts of it, such as introversion and extraversion, entered scientific research. Other parts, such as the collective unconscious, remain more philosophical than empirical.",
+    ],
   },
   {
-    "slug": "karpman-drama-triangle",
-    "title": "The Karpman Drama Triangle: Why We Get Stuck in Victim, Rescuer and Persecutor Roles",
-    "seoTitle": "The Karpman Drama Triangle: Roles, Examples & How to Escape",
-    "category": "Attachment & Relationships",
-    "excerpt": "The Karpman Drama Triangle describes how victim, persecutor and rescuer roles trap people in conflict. Learn the roles, real examples and how to break free.",
-    "readTime": "4 min read",
-    "content": [
+    slug: "karpman-drama-triangle",
+    title: "The Karpman Drama Triangle: Why We Get Stuck in Victim, Rescuer and Persecutor Roles",
+    seoTitle: "The Karpman Drama Triangle: Roles, Examples & How to Escape",
+    category: "Attachment & Relationships",
+    excerpt:
+      "The Karpman Drama Triangle describes how victim, persecutor and rescuer roles trap people in conflict. Learn the roles, real examples and how to break free.",
+    readTime: "4 min read",
+    content: [
       "Have you ever been caught in a conflict where everyone feels wronged, someone is saving someone else, and nothing ever actually changes? You may have been inside a drama triangle. The Karpman Drama Triangle is a simple model that explains how people fall into predictable roles during conflict and how to climb out.",
       "## What Is the Karpman Drama Triangle?",
       "The model was introduced in 1968 by Stephen Karpman, a psychiatrist trained in transactional analysis. He drew on the idea that people often play out scripts in relationships, and he showed that many dramatic conflicts follow the same three-role structure. The triangle describes patterns of interaction, not types of people. Anyone can play any role at different moments.",
       "## The Three Roles",
       "The Persecutor. Blames, criticizes, controls or punishes. They often believe they are right and that others are at fault. Beneath the anger can sit fear, insecurity or a need for control.",
-      "The Rescuer. Steps in to \"help\" without being asked, often doing for others what they could do for themselves. The rescuer gets to feel needed and good, but the help can keep the other person dependent and avoids the rescuer's own needs.",
-      "The Victim. Feels powerless, helpless or at the mercy of others. The role invites rescue or blame, and it avoids responsibility for change. Importantly, genuine victims of real harm exist. The \"victim\" role in the triangle describes a stance of helplessness, not a person who has actually been wronged.",
+      'The Rescuer. Steps in to "help" without being asked, often doing for others what they could do for themselves. The rescuer gets to feel needed and good, but the help can keep the other person dependent and avoids the rescuer\'s own needs.',
+      'The Victim. Feels powerless, helpless or at the mercy of others. The role invites rescue or blame, and it avoids responsibility for change. Importantly, genuine victims of real harm exist. The "victim" role in the triangle describes a stance of helplessness, not a person who has actually been wronged.',
       "## How the Triangle Works",
       "The roles are unstable. The drama continues because people switch between them:",
       "1. A victim complains about their partner (Victim).\n2. A friend steps in and fixes everything (Rescuer).\n3. The victim resents the interference or the advice isn't followed, so they blame the rescuer (now Persecutor).\n4. The rescuer feels hurt and unappreciated (now Victim).",
@@ -216,27 +222,28 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "In 1990, Acey Choy proposed the Winner's Triangle as an alternative, replacing each role with a healthier stance:",
       "Persecutor becomes Assertive: State needs and boundaries clearly without attacking. Rescuer becomes Caring: Offer support while trusting the other person to solve their own problems. Victim becomes Vulnerable: Acknowledge feelings and needs honestly without collapsing into helplessness.",
       "Practical steps:",
-      "Notice your role. Ask yourself which corner you are in right now. Pause before reacting. Triangles run on automatic responses. Ask before helping. \"Would you like advice, or just someone to listen?\" Take ownership. Focus on what you can control and request what you need directly. Set boundaries. Boundaries replace blame with clarity.",
+      'Notice your role. Ask yourself which corner you are in right now. Pause before reacting. Triangles run on automatic responses. Ask before helping. "Would you like advice, or just someone to listen?" Take ownership. Focus on what you can control and request what you need directly. Set boundaries. Boundaries replace blame with clarity.',
       "## A Word of Caution",
-      "The drama triangle is a helpful lens, but it should not be used to dismiss real abuse. If someone is being harmed, naming them \"the victim in the triangle\" can minimize genuine danger. In abusive situations, safety comes first, and professional support is important.",
+      'The drama triangle is a helpful lens, but it should not be used to dismiss real abuse. If someone is being harmed, naming them "the victim in the triangle" can minimize genuine danger. In abusive situations, safety comes first, and professional support is important.',
       "## Frequently Asked Questions",
       "### Who created the Karpman Drama Triangle?",
       "Stephen Karpman, in 1968.",
       "### Can you be in more than one role at once?",
-      "You can move between roles quickly, and many people have a favorite \"home\" role.",
+      'You can move between roles quickly, and many people have a favorite "home" role.',
       "### Is rescuing always bad?",
-      "No. Helping becomes part of the triangle when it is unrequested, resentful, or keeps the other person dependent."
-    ]
+      "No. Helping becomes part of the triangle when it is unrequested, resentful, or keeps the other person dependent.",
+    ],
   },
   {
-    "slug": "codependency-vs-anxious-attachment",
-    "title": "Codependency: What It Is, What It Isn't, and How It Relates to Anxious Attachment",
-    "seoTitle": "Codependency: Signs, What It Isn't & Anxious Attachment",
-    "category": "Attachment & Relationships",
-    "excerpt": "What is codependency? Learn the signs, how it differs from healthy support and why it often overlaps with anxious attachment, plus ways to heal.",
-    "readTime": "4 min read",
-    "content": [
-      "\"Codependent\" is one of the most used and most misused words in relationship psychology. People apply it to anyone who is caring, loyal or deeply invested in a partner. But codependency describes something more specific, and understanding the difference can change how you see your own relationships.",
+    slug: "codependency-vs-anxious-attachment",
+    title: "Codependency: What It Is, What It Isn't, and How It Relates to Anxious Attachment",
+    seoTitle: "Codependency: Signs, What It Isn't & Anxious Attachment",
+    category: "Attachment & Relationships",
+    excerpt:
+      "What is codependency? Learn the signs, how it differs from healthy support and why it often overlaps with anxious attachment, plus ways to heal.",
+    readTime: "4 min read",
+    content: [
+      '"Codependent" is one of the most used and most misused words in relationship psychology. People apply it to anyone who is caring, loyal or deeply invested in a partner. But codependency describes something more specific, and understanding the difference can change how you see your own relationships.',
       "## Where the Term Comes From",
       "The word emerged in the 1970s and 1980s within addiction treatment, where counselors noticed that family members of people with alcohol or drug problems developed their own patterns: organizing their lives around the addicted person, covering for them and neglecting themselves. The idea reached a wide audience through Melody Beattie's 1986 book Codependent No More.",
       "Today it is used more broadly for relationships in which one person's sense of worth and safety depends heavily on caretaking, pleasing or managing another person. Notably, codependency is not an official diagnosis in the DSM-5-TR or ICD. It is a descriptive concept, and researchers define it in slightly different ways.",
@@ -267,17 +274,18 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "Yes, and they often do, but each can occur without the other.",
       "### Can a codependent person become secure?",
       "Yes. With awareness, practice and support, people can build healthier boundaries and a stronger sense of self.",
-      "This article is for educational purposes and is not a diagnosis or a substitute for professional care."
-    ]
+      "This article is for educational purposes and is not a diagnosis or a substitute for professional care.",
+    ],
   },
   {
-    "slug": "love-bombing-trauma-bonding-toxic-relationships",
-    "title": "Love Bombing, Trauma Bonding and Why Toxic Relationships Feel Addictive",
-    "seoTitle": "Love Bombing & Trauma Bonding: Why Toxic Love Feels Addictive",
-    "category": "Attachment & Relationships",
-    "excerpt": "Why do toxic relationships feel so hard to leave? Learn how love bombing, intermittent reinforcement and trauma bonding work, and how to break free safely.",
-    "readTime": "4 min read",
-    "content": [
+    slug: "love-bombing-trauma-bonding-toxic-relationships",
+    title: "Love Bombing, Trauma Bonding and Why Toxic Relationships Feel Addictive",
+    seoTitle: "Love Bombing & Trauma Bonding: Why Toxic Love Feels Addictive",
+    category: "Attachment & Relationships",
+    excerpt:
+      "Why do toxic relationships feel so hard to leave? Learn how love bombing, intermittent reinforcement and trauma bonding work, and how to break free safely.",
+    readTime: "4 min read",
+    content: [
       "It can be hard to explain, even to yourself, why you stay attached to someone who hurts you. The relationship may swing between intense affection and painful cruelty, and the highs can feel better than anything you have known. Understanding love bombing, trauma bonding and intermittent reinforcement can make sense of what looks, from the outside, like a puzzling choice.",
       "## What Is Love Bombing?",
       "Love bombing is a pattern of overwhelming affection and attention, especially early in a relationship: constant messages, grand declarations, fast promises, intense compliments, talk of soulmates or a shared future within days or weeks. It is a term from popular psychology and not a formal clinical diagnosis, and it is often discussed alongside abusive or manipulative relationships.",
@@ -290,9 +298,9 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "## Why It Feels Addictive: Intermittent Reinforcement",
       "Psychologists have long known that behavior reinforced intermittently can be more resistant to extinction than behavior reinforced continuously. This is the principle behind slot machines. In relationships, unpredictable affection may contribute to a similar pattern: you never know when the warm version of your partner will appear, so you keep trying to bring them back.",
       "Several other forces compound this:",
-      "Stress chemistry. Fear and relief produce strong emotional highs and lows. Relief after distress can feel like deep intimacy. Hope. The loving early phase becomes the \"real person,\" and the current behavior is seen as a temporary lapse. Isolation. Controlling partners may cut you off from friends or family, so their perspective becomes your only reality. Self-blame. If you believe you caused the problem, you also believe you can fix it. Attachment history. Anxious or disorganized patterns can make unpredictability feel familiar, and sometimes even feel like love. See our article on why anxious and avoidant people become addicted to each other.",
+      'Stress chemistry. Fear and relief produce strong emotional highs and lows. Relief after distress can feel like deep intimacy. Hope. The loving early phase becomes the "real person," and the current behavior is seen as a temporary lapse. Isolation. Controlling partners may cut you off from friends or family, so their perspective becomes your only reality. Self-blame. If you believe you caused the problem, you also believe you can fix it. Attachment history. Anxious or disorganized patterns can make unpredictability feel familiar, and sometimes even feel like love. See our article on why anxious and avoidant people become addicted to each other.',
       "## Common Stages of the Cycle",
-      "1. Idealization: Intense affection and attention\n2. Devaluation: Criticism, withdrawal, control or cruelty\n3. Reconciliation or \"honeymoon\": Apologies, promises, renewed warmth\n4. Repeat: The cycle resumes, often with the lows deepening",
+      '1. Idealization: Intense affection and attention\n2. Devaluation: Criticism, withdrawal, control or cruelty\n3. Reconciliation or "honeymoon": Apologies, promises, renewed warmth\n4. Repeat: The cycle resumes, often with the lows deepening',
       "## Trauma Bonding vs. Healthy Attachment",
       "Healthy attachment makes you feel safe, supported and more like yourself over time. A trauma bond makes you feel anxious, preoccupied, drained or afraid, and it ties relief to the very person causing the distress. A useful question to ask is whether you feel calmer or more on edge around this person overall, not just on their best days.",
       "## How to Break Free",
@@ -306,17 +314,18 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "Trauma bonds involve emotional, practical and sometimes financial or safety factors. Staying is not weakness. It is a predictable response to these dynamics.",
       "### Can you have a trauma bond without physical abuse?",
       "Yes. Emotional abuse, manipulation and unpredictable affection can create strong bonds.",
-      "This article is for educational purposes and is not a diagnosis or a substitute for professional care."
-    ]
+      "This article is for educational purposes and is not a diagnosis or a substitute for professional care.",
+    ],
   },
   {
-    "slug": "defense-mechanisms-examples",
-    "title": "Defense Mechanisms: 12 Examples You Probably Recognize in Yourself",
-    "seoTitle": "Defense Mechanisms: 12 Common Examples You'll Recognize",
-    "category": "Psychology & Personality",
-    "excerpt": "Defense mechanisms are unconscious ways we protect ourselves from distress. Learn 12 common examples, from projection to rationalization, and how to spot yours.",
-    "readTime": "4 min read",
-    "content": [
+    slug: "defense-mechanisms-examples",
+    title: "Defense Mechanisms: 12 Examples You Probably Recognize in Yourself",
+    seoTitle: "Defense Mechanisms: 12 Common Examples You'll Recognize",
+    category: "Psychology & Personality",
+    excerpt:
+      "Defense mechanisms are unconscious ways we protect ourselves from distress. Learn 12 common examples, from projection to rationalization, and how to spot yours.",
+    readTime: "4 min read",
+    content: [
       "You forget an appointment you were dreading. You snap at your partner after a bad day at work. You explain away a mistake with a perfectly reasonable excuse. None of this is unusual, and most of it happens without you deciding to do it. These are defense mechanisms: unconscious mental strategies that protect us from anxiety, guilt, shame or pain.",
       "## What Are Defense Mechanisms?",
       "The concept comes from Sigmund Freud and was developed in detail by his daughter, Anna Freud, in her 1936 book The Ego and the Mechanisms of Defence. The core idea is simple: when a thought, feeling or situation is too threatening to face directly, the mind quietly distorts, avoids or redirects it.",
@@ -324,9 +333,9 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "Psychiatrist George Vaillant later organized defenses into levels, from immature (such as denial and projection) to more mature (such as humor and sublimation), showing that healthier adults tend to rely on more adaptive strategies.",
       "## 12 Common Defense Mechanisms With Examples",
       "1. Denial. Refusing to accept reality or facts. Example: Insisting a relationship is fine despite repeated warning signs, or brushing off a worrying medical symptom.",
-      "2. Repression. Pushing painful thoughts or memories out of awareness. Example: Having no clear memory of a stressful event, or \"forgetting\" something that would cause anxiety.",
+      '2. Repression. Pushing painful thoughts or memories out of awareness. Example: Having no clear memory of a stressful event, or "forgetting" something that would cause anxiety.',
       "3. Projection. Attributing your own unacceptable feelings or traits to someone else. Example: Accusing a partner of being dishonest when you are the one feeling guilty about something.",
-      "4. Rationalization. Creating logical-sounding excuses for behavior that is actually driven by something else. Example: \"I didn't get the job because the process was rigged\" instead of considering how the interview went.",
+      '4. Rationalization. Creating logical-sounding excuses for behavior that is actually driven by something else. Example: "I didn\'t get the job because the process was rigged" instead of considering how the interview went.',
       "5. Displacement. Redirecting emotion from its real target to a safer one. Example: Being furious at your boss and then snapping at your family at home.",
       "6. Reaction formation. Acting in the opposite way to how you really feel. Example: Being overly friendly to someone you actually dislike or feel threatened by.",
       "7. Regression. Reverting to earlier, more childlike behavior under stress. Example: Sulking, tantrums or needing to be comforted when overwhelmed.",
@@ -347,17 +356,18 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "### Are defense mechanisms conscious?",
       "Mostly not. They operate automatically, which is why they can be hard to see.",
       "### Are defense mechanisms always unhealthy?",
-      "No. Mature defenses such as humor and sublimation support well-being. Even less mature defenses can be useful temporarily."
-    ]
+      "No. Mature defenses such as humor and sublimation support well-being. Even less mature defenses can be useful temporarily.",
+    ],
   },
   {
-    "slug": "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
-    "title": "Psychopathy vs. Sociopathy vs. Antisocial Personality Disorder: What's the Difference?",
-    "seoTitle": "Psychopath vs. Sociopath vs. ASPD: The Real Differences",
-    "category": "Psychology & Personality",
-    "excerpt": "Psychopath, sociopath and antisocial personality disorder are often confused. Learn what each term means, how they differ, and what research says.",
-    "readTime": "5 min read",
-    "content": [
+    slug: "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+    title: "Psychopathy vs. Sociopathy vs. Antisocial Personality Disorder: What's the Difference?",
+    seoTitle: "Psychopath vs. Sociopath vs. ASPD: The Real Differences",
+    category: "Psychology & Personality",
+    excerpt:
+      "Psychopath, sociopath and antisocial personality disorder are often confused. Learn what each term means, how they differ, and what research says.",
+    readTime: "5 min read",
+    content: [
       "These three terms are used almost interchangeably in everyday conversation, in true-crime media and in articles about toxic relationships. But they are not the same. Only one of them is an official diagnosis, and the others sit in a fuzzier space between clinical research and popular language.",
       "## The Short Answer",
       "Antisocial personality disorder (ASPD) is the formal diagnosis in the DSM-5-TR, defined mainly by a long-term pattern of disregarding and violating other people's rights. Psychopathy is a personality construct studied in research and forensic settings, defined more by emotional and interpersonal traits such as lack of empathy and shallow emotion. Sociopathy is an informal, non-diagnostic term, often used for a more impulsive and unstable version of antisocial behavior.",
@@ -370,14 +380,14 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "Interpersonal and affective: Superficial charm, grandiosity, manipulation, shallow emotions, lack of empathy and remorse Lifestyle and antisocial: Impulsivity, irresponsibility, need for stimulation, and a history of antisocial behavior",
       "Psychopathy is therefore partly about how a person feels and relates, not only what they do. Researchers generally treat it as a dimension, meaning people vary in degree, though some clinical settings use cutoff scores. Psychopathy is far less common than ASPD, and not everyone with psychopathic traits is violent or criminal. Some may function in ordinary jobs and relationships.",
       "## Sociopathy",
-      "\"Sociopath\" was widely used in the early and mid-twentieth century and later fell out of formal use as the profession moved toward the term antisocial personality disorder. Today it has no official definition. In popular and some clinical discussions, it is often described as:",
+      '"Sociopath" was widely used in the early and mid-twentieth century and later fell out of formal use as the profession moved toward the term antisocial personality disorder. Today it has no official definition. In popular and some clinical discussions, it is often described as:',
       "More impulsive, erratic and emotionally reactive More likely to have some ability to form attachments, even limited ones More strongly shaped by environment, such as trauma or a harsh upbringing",
-      "By contrast, psychopathy is often portrayed as more calculated, with traits seen as more innate. Importantly, this distinction is a popular simplification, not an established scientific rule. Clinicians and researchers do not consistently agree on how to separate the two, and many avoid the word \"sociopath\" altogether.",
+      'By contrast, psychopathy is often portrayed as more calculated, with traits seen as more innate. Importantly, this distinction is a popular simplification, not an established scientific rule. Clinicians and researchers do not consistently agree on how to separate the two, and many avoid the word "sociopath" altogether.',
       "## Side-by-Side Comparison",
       "Official diagnosis? ASPD: yes, in the DSM-5-TR. Psychopathy: no, but widely researched. Sociopathy: no, informal term. Main focus: ASPD: behavior and rule-breaking. Psychopathy: emotional and interpersonal traits plus behavior. Sociopathy: popularly, impulsivity and instability.",
       "Typical assessment: ASPD: clinical interview and DSM criteria. Psychopathy: tools such as the PCL-R. Sociopathy: none standardized. Empathy and emotion: ASPD: variable. Psychopathy: marked reduction in empathy and shallow emotion. Sociopathy: described as reduced but possibly present. Overlap: Many people who meet criteria for psychopathy also meet criteria for ASPD, but most people with ASPD are not psychopaths.",
       "## Common Myths",
-      "\"Psychopaths are all violent criminals.\" Most people with psychopathic traits are not killers, and the stereotype comes largely from media and forensic samples. \"You can tell by looking.\" There are no reliable visual or behavioral shortcuts, and online checklists cannot diagnose anyone. \"It's the same as narcissism.\" There is overlap, such as grandiosity and entitlement, but narcissism typically involves a fragile need for admiration, while psychopathy is marked by low fear, shallow emotion and callousness. Both appear in the Dark Triad alongside Machiavellianism. \"Anyone who hurt me is a psychopath.\" People can behave cruelly without meeting any clinical criteria, and armchair diagnosis of others is unreliable.",
+      '"Psychopaths are all violent criminals." Most people with psychopathic traits are not killers, and the stereotype comes largely from media and forensic samples. "You can tell by looking." There are no reliable visual or behavioral shortcuts, and online checklists cannot diagnose anyone. "It\'s the same as narcissism." There is overlap, such as grandiosity and entitlement, but narcissism typically involves a fragile need for admiration, while psychopathy is marked by low fear, shallow emotion and callousness. Both appear in the Dark Triad alongside Machiavellianism. "Anyone who hurt me is a psychopath." People can behave cruelly without meeting any clinical criteria, and armchair diagnosis of others is unreliable.',
       "## Can Psychopathy or ASPD Be Treated?",
       "Treatment is difficult, especially for psychopathy, partly because people with these traits rarely seek help voluntarily. Some structured and long-term programs, especially for ASPD, show benefit for reducing aggression and offending, and research continues, particularly with younger people who show early callous-unemotional traits. Outcomes vary widely.",
       "## If You're Dealing With Someone Who Harms You",
@@ -386,12 +396,12 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "### Is a sociopath the same as a psychopath?",
       "No, though people use the terms loosely. Psychopathy has a research definition. Sociopathy has no official one.",
       "### Is psychopathy in the DSM-5-TR?",
-      "No. ASPD is, and the DSM notes a \"with psychopathic features\" specifier in its alternative model for personality disorders.",
+      'No. ASPD is, and the DSM notes a "with psychopathic features" specifier in its alternative model for personality disorders.',
       "### Can a person have ASPD without being a psychopath?",
       "Yes, and that is the more common situation.",
       "### Are psychopaths born or made?",
       "Research points to a combination of genetic and environmental influences, though the exact balance is still debated.",
-      "This article is for educational purposes and is not a diagnosis or a substitute for professional care."
-    ]
-  }
+      "This article is for educational purposes and is not a diagnosis or a substitute for professional care.",
+    ],
+  },
 ];
