@@ -19,9 +19,10 @@ async function context() {
   return { userId, payment, storage };
 }
 
-export const assessmentAvailability = createServerFn({ method: "GET" }).handler(async () => ({
-  available: process.env["PSY5_ASSESSMENT_ENABLED"] === "true",
-}));
+export const assessmentAvailability = createServerFn({ method: "GET" }).handler(async () => {
+  const { isAssessmentEnabled } = await import("./releaseConfig.mjs");
+  return { available: isAssessmentEnabled(process.env) };
+});
 
 export const assessmentStatus = createServerFn({ method: "POST" }).handler(async () => {
   const { userId, storage } = await context();
