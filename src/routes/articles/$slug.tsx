@@ -76,6 +76,51 @@ const portraits: Record<string, { file: string; caption: string; alt: string }> 
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "is-mbti-scientifically-valid": [
+    "typology-for-beginners",
+    "can-your-mbti-type-change",
+    "common-mbti-typing-mistakes",
+    "cognitive-functions-explained",
+  ],
+  "infj-vs-infp": [
+    "intj-vs-infj",
+    "enfp-vs-infp",
+    "cognitive-functions-explained",
+    "common-mbti-typing-mistakes",
+  ],
+  "intj-vs-infj": [
+    "infj-vs-infp",
+    "cognitive-functions-explained",
+    "is-mbti-scientifically-valid",
+  ],
+  "enfp-vs-infp": [
+    "infj-vs-infp",
+    "cognitive-functions-explained",
+    "can-your-mbti-type-change",
+  ],
+  "cognitive-functions-explained": [
+    "typology-for-beginners",
+    "carl-jung-theories-explained",
+    "is-mbti-scientifically-valid",
+    "infj-vs-infp",
+  ],
+  "common-mbti-typing-mistakes": [
+    "is-mbti-scientifically-valid",
+    "can-your-mbti-type-change",
+    "infj-vs-infp",
+    "intj-vs-infj",
+    "enfp-vs-infp",
+  ],
+  "can-your-mbti-type-change": [
+    "is-mbti-scientifically-valid",
+    "common-mbti-typing-mistakes",
+    "typology-for-beginners",
+  ],
+  "famous-historical-figures-mbti-types": [
+    "typology-for-beginners",
+    "is-mbti-scientifically-valid",
+    "cognitive-functions-explained",
+  ],
   "cultural-dimensions-theory": ["typology-for-beginners"],
   "disorganized-fearful-avoidant-attachment": [
     "codependency-vs-anxious-attachment",
