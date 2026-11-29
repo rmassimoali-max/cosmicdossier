@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { ARCHETYPES } from "@/lib/archetypes";
+import { assessmentAvailability } from "@/lib/assessments/comprehensive-psy5/assessment.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: () => assessmentAvailability(),
   component: Landing,
 });
 const PILLARS: {
@@ -125,6 +127,7 @@ const LEARN_CARDS = [
   },
 ];
 function Landing() {
+  const { available } = Route.useLoaderData();
   return (
     <main className="relative min-h-screen overflow-hidden">
       <StarField />
@@ -177,6 +180,16 @@ function Landing() {
           five separate verdicts.
         </p>
       </section>
+
+      {available && <section className="relative mx-auto max-w-4xl px-6 pb-24">
+        <article className="panel halo rounded-2xl p-8 sm:p-12">
+          <p className="tracking-cosmic text-xs text-primary">NEW ASSESSMENT</p>
+          <h2 className="mt-4 font-display text-3xl text-gold">Comprehensive 5-Domain Personality &amp; Trait Inventory (216-Item Full Version)</h2>
+          <p className="mt-4 text-muted-foreground">An in-depth, scientifically grounded 33-scale psychological trait profile modeled on the PSY-5 framework.</p>
+          <p className="mt-4 text-sm text-muted-foreground">33 trait scales · 5 core domains · 4 response validity checks · Printable results</p>
+          <a href="/assessments/comprehensive-psy5-personality-inventory" className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground">Unlock Full Assessment ($4.00)</a>
+        </article>
+      </section>}
 
       <section className="relative mx-auto max-w-4xl px-6 pb-24">
         <p className="tracking-cosmic text-center text-xs text-primary/80">
