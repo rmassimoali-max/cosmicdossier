@@ -13,8 +13,8 @@ jobs:
         with:
           node-version: 22
       - uses: oven-sh/setup-bun@v2
-      - run: npm ci
+      - run: bun install --frozen-lockfile
       - run: bun test src/lib/assessments/comprehensive-psy5/scoringEngine.test.ts
       - run: node --test scripts/psy5-release.test.mjs
-      - run: npm run build
-      - run: npx tsc --noEmit
+      - run: bun run build
+      - run: bunx tsc --noEmit
