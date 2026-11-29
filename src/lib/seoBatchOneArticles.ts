@@ -3,12 +3,13 @@ import type { Article } from './articles';
 export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   {
     "slug": "cultural-dimensions-theory",
-    "title": "Cultural Dimensions Theory: Why Cultures Think, Work and Relate Differently Why do some cultures expect bosses to make every decision while others expect open debate? Why do some societies prize personal independence while others place the group first? Cultural dimensions theory is one of the best-known attempts to answer these questions with data rather than stereotypes.",
+    "title": "Cultural Dimensions Theory: Why Cultures Think, Work and Relate Differently",
     "seoTitle": "Cultural Dimensions Theory: Hofstede's 6 Dimensions Explained",
     "category": "Psychology & Personality",
     "excerpt": "Learn how Hofstede's cultural dimensions theory explains differences in power, individualism, risk and time across cultures, plus its limits and criticisms.",
     "readTime": "4 min read",
     "content": [
+      "Why do some cultures expect bosses to make every decision while others expect open debate? Why do some societies prize personal independence while others place the group first? Cultural dimensions theory is one of the best-known attempts to answer these questions with data rather than stereotypes.",
       "What Is Cultural Dimensions Theory? Cultural dimensions theory was developed by Dutch social psychologist Geert Hofstede in the 1970s. He analyzed a large survey of IBM employees in dozens of countries and noticed that national averages differed in consistent ways, even though the employees worked for the same company in similar jobs. Hofstede proposed that national cultures can be compared along a small set of dimensions, each a spectrum rather than a category.",
       "It matters to remember what the theory describes: averages across a society, not the personality of any one person. A person from a high-collectivism country can be fiercely individualistic, and the reverse is also true.",
       "The Six Dimensions 1. Power distance. How comfortable a society is with unequal distribution of power. In high power distance cultures, hierarchy is expected and authority is rarely challenged. In low power distance cultures, people expect to question leaders and share decisions.",
@@ -30,12 +31,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "disorganized-fearful-avoidant-attachment",
-    "title": "Disorganized (Fearful-Avoidant) Attachment: Wanting Love and Fearing It Some people want closeness desperately and feel an urge to run the moment they get it. They reach out, then pull back. They trust, then brace for harm. This push-pull pattern is often described as disorganized attachment, also called fearful-avoidant attachment in adults.",
+    "title": "Disorganized (Fearful-Avoidant) Attachment: Wanting Love and Fearing It",
     "seoTitle": "Disorganized Attachment: Signs, Causes & How to Heal",
     "category": "Attachment & Relationships",
     "excerpt": "Disorganized (fearful-avoidant) attachment means craving closeness while fearing it. Learn the signs, where it comes from, and how to move toward security.",
     "readTime": "4 min read",
     "content": [
+      "Some people want closeness desperately and feel an urge to run the moment they get it. They reach out, then pull back. They trust, then brace for harm. This push-pull pattern is often described as disorganized attachment, also called fearful-avoidant attachment in adults.",
       "What Is Disorganized Attachment? Attachment theory describes how early bonds with caregivers shape expectations about closeness and safety. Researchers identified three organized strategies in infants: secure, anxious (ambivalent) and avoidant. In the 1980s, Mary Main and Judith Solomon identified a fourth group whose behavior did not fit a clear strategy, which they called disorganized.",
       "In adults, the closest equivalent is usually called fearful-avoidant. In the adult attachment model proposed by Kim Bartholomew and Leonard Horowitz, it combines high anxiety about rejection with high avoidance of intimacy. Both strategies are active at once, which is why the pattern can feel so confusing from the inside.",
       "Where It Comes From Disorganized attachment is most often linked to early experiences in which the person who was supposed to provide safety was also a source of fear. This can include abuse, neglect, frightening or unpredictable caregiving, or unresolved trauma and loss in the caregiver. The child faces an impossible bind: the person they need to run toward is the person they need to run from.",
@@ -56,12 +58,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "typology-for-beginners",
-    "title": "Typology for Beginners: A Plain-English Guide to Personality Types Typology is the study of personality types: the idea that people can be grouped by consistent patterns in how they think, feel and act. If you have ever seen four letters like INFJ or ENTP and wondered what they mean, this guide will get you oriented.",
+    "title": "Typology for Beginners: A Plain-English Guide to Personality Types",
     "seoTitle": "Typology for Beginners: MBTI, Jung & Personality Types",
     "category": "Psychology & Personality",
     "excerpt": "New to personality typology? Learn what the 16 types are, how Jung's ideas led to MBTI, what the four letters mean, and where typology falls short.",
     "readTime": "3 min read",
     "content": [
+      "Typology is the study of personality types: the idea that people can be grouped by consistent patterns in how they think, feel and act. If you have ever seen four letters like INFJ or ENTP and wondered what they mean, this guide will get you oriented.",
       "Where Typology Comes From Modern typology traces back to Swiss psychiatrist Carl Jung, who published Psychological Types in 1921. Jung proposed that people differ in their basic attitude (introversion or extraversion) and in the mental functions they favor: thinking, feeling,",
       "sensation and intuition.",
       "Decades later, Katharine Briggs and her daughter Isabel Briggs Myers built on Jung's ideas to create a questionnaire that became the Myers-Briggs Type Indicator (MBTI). It was designed to make Jung's concepts usable for ordinary people, and it became one of the most widely used personality tools in the world.",
@@ -81,12 +84,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "sigmund-freud-theories-explained",
-    "title": "Sigmund Freud's Theories Explained: What Still Matters Today Sigmund Freud (1856 to 1939) founded psychoanalysis and permanently changed how the Western world talks about the mind. Even people who have never read him use his vocabulary: the unconscious, repression, denial, a Freudian slip. His ideas are controversial, and many have not held up scientifically, but his influence is impossible to ignore.",
+    "title": "Sigmund Freud's Theories Explained: What Still Matters Today",
     "seoTitle": "Sigmund Freud's Theories Explained: Id, Ego & Superego",
     "category": "Psychology & Personality",
     "excerpt": "A clear guide to Freud's psychoanalytic theory: the unconscious, id, ego, superego, psychosexual stages, and what still holds up today.",
     "readTime": "3 min read",
     "content": [
+      "Sigmund Freud (1856 to 1939) founded psychoanalysis and permanently changed how the Western world talks about the mind. Even people who have never read him use his vocabulary: the unconscious, repression, denial, a Freudian slip. His ideas are controversial, and many have not held up scientifically, but his influence is impossible to ignore.",
       "Who Was Freud? Freud was an Austrian neurologist who developed a method of treating psychological distress through conversation, which he called psychoanalysis. Working in Vienna, he developed theories about dreams, sexuality, childhood and the hidden forces behind behavior. His work laid the groundwork for modern psychotherapy, and also for many of its fiercest debates.",
       "The Unconscious Mind Freud's central claim was that much of mental life happens outside awareness. Feelings, memories and desires that are too painful or unacceptable get pushed out of consciousness but continue to shape behavior. He believed that dreams, slips of the tongue and symptoms offer clues to what lies beneath.",
       "The broad idea that much mental processing is unconscious is now widely accepted in psychology. The specifics of Freud's version, such as repressed sexual drives, are far more contested.",
@@ -109,12 +113,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "carl-jung-theories-explained",
-    "title": "Carl Jung's Theories Explained: Archetypes, the Shadow and the Path to the Self Carl Gustav Jung (1875 to 1961) was a Swiss psychiatrist whose ideas about the unconscious, symbols and personality reach far beyond the therapy room. Terms we use every day, such as introvert, extravert, persona and archetype, come from his work. His influence is visible in modern typology, dream interpretation, literature and popular culture.",
+    "title": "Carl Jung's Theories Explained: Archetypes, the Shadow and the Path to the Self",
     "seoTitle": "Carl Jung's Theories Explained: Archetypes, Shadow & Self",
     "category": "Psychology & Personality",
     "excerpt": "Explore Carl Jung's key ideas: the collective unconscious, archetypes, the shadow, persona, individuation and psychological types, in plain language.",
     "readTime": "4 min read",
     "content": [
+      "Carl Gustav Jung (1875 to 1961) was a Swiss psychiatrist whose ideas about the unconscious, symbols and personality reach far beyond the therapy room. Terms we use every day, such as introvert, extravert, persona and archetype, come from his work. His influence is visible in modern typology, dream interpretation, literature and popular culture.",
       "Who Was Carl Jung? Jung trained in psychiatry in Zurich and worked closely with Sigmund Freud for several years. Around 1913 the two parted ways, in large part because Jung did not accept that sexuality was the main driver of the psyche, and because he saw the unconscious as richer and more creative than Freud did. He then developed his own approach, which he called analytical psychology.",
       "The Personal and Collective Unconscious Jung divided the unconscious into two layers:",
       "The personal unconscious: Forgotten, repressed or overlooked material from your own life. The collective unconscious: A deeper layer he believed was shared by all humans, containing inherited patterns of imagery and meaning that appear across cultures in myths, dreams and religions.",
@@ -134,12 +139,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "karpman-drama-triangle",
-    "title": "The Karpman Drama Triangle: Why We Get Stuck in Victim, Rescuer and Persecutor Roles Have you ever been caught in a conflict where everyone feels wronged, someone is saving someone else, and nothing ever actually changes? You may have been inside a drama triangle. The Karpman Drama Triangle is a simple model that explains how people fall into predictable roles during conflict and how to climb out.",
+    "title": "The Karpman Drama Triangle: Why We Get Stuck in Victim, Rescuer and Persecutor Roles",
     "seoTitle": "The Karpman Drama Triangle: Roles, Examples & How to Escape",
     "category": "Attachment & Relationships",
     "excerpt": "The Karpman Drama Triangle describes how victim, persecutor and rescuer roles trap people in conflict. Learn the roles, real examples and how to break free.",
     "readTime": "4 min read",
     "content": [
+      "Have you ever been caught in a conflict where everyone feels wronged, someone is saving someone else, and nothing ever actually changes? You may have been inside a drama triangle. The Karpman Drama Triangle is a simple model that explains how people fall into predictable roles during conflict and how to climb out.",
       "What Is the Karpman Drama Triangle? The model was introduced in 1968 by Stephen Karpman, a psychiatrist trained in transactional analysis. He drew on the idea that people often play out scripts in relationships, and he showed that many dramatic conflicts follow the same three-role structure. The triangle describes patterns of interaction, not types of people. Anyone can play any role at different moments.",
       "The Three Roles The Persecutor. Blames, criticizes, controls or punishes. They often believe they are right and that others are at fault. Beneath the anger can sit fear, insecurity or a need for control.",
       "The Rescuer. Steps in to \"help\" without being asked, often doing for others what they could do for themselves. The rescuer gets to feel needed and good, but the help can keep the other person dependent and avoids the rescuer's own needs.",
@@ -161,12 +167,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "codependency-vs-anxious-attachment",
-    "title": "Codependency: What It Is, What It Isn't, and How It Relates to Anxious Attachment \"Codependent\" is one of the most used and most misused words in relationship psychology. People apply it to anyone who is caring, loyal or deeply invested in a partner. But codependency describes something more specific, and understanding the difference can change how you see your own relationships.",
+    "title": "Codependency: What It Is, What It Isn't, and How It Relates to Anxious Attachment",
     "seoTitle": "Codependency: Signs, What It Isn't & Anxious Attachment",
     "category": "Attachment & Relationships",
     "excerpt": "What is codependency? Learn the signs, how it differs from healthy support and why it often overlaps with anxious attachment, plus ways to heal.",
     "readTime": "4 min read",
     "content": [
+      "\"Codependent\" is one of the most used and most misused words in relationship psychology. People apply it to anyone who is caring, loyal or deeply invested in a partner. But codependency describes something more specific, and understanding the difference can change how you see your own relationships.",
       "Where the Term Comes From The word emerged in the 1970s and 1980s within addiction treatment, where counselors noticed that family members of people with alcohol or drug problems developed their own patterns: organizing their lives around the addicted person, covering for them and neglecting themselves. The idea reached a wide audience through Melody Beattie's 1986 book Codependent No More.",
       "Today it is used more broadly for relationships in which one person's sense of worth and safety depends heavily on caretaking, pleasing or managing another person. Notably, codependency is not an official diagnosis in the DSM-5 or ICD. It is a descriptive concept, and researchers define it in slightly different ways.",
       "Common Signs of Codependency Feeling responsible for other people's feelings, choices or problems Difficulty saying no or setting boundaries Putting others' needs first to the point of neglecting your own Self-worth that depends on being needed Fear of abandonment, or of conflict that might cause rejection Trying to fix or control a partner's behavior Not knowing what you want or feel apart from the relationship Staying in unhealthy dynamics because leaving feels unbearable",
@@ -192,12 +199,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "love-bombing-trauma-bonding-toxic-relationships",
-    "title": "Love Bombing, Trauma Bonding and Why Toxic Relationships Feel Addictive It can be hard to explain, even to yourself, why you stay attached to someone who hurts you. The relationship may swing between intense affection and painful cruelty, and the highs can feel better than anything you have known. Understanding love bombing, trauma bonding and intermittent reinforcement can make sense of what looks, from the outside, like a puzzling choice.",
+    "title": "Love Bombing, Trauma Bonding and Why Toxic Relationships Feel Addictive",
     "seoTitle": "Love Bombing & Trauma Bonding: Why Toxic Love Feels Addictive",
     "category": "Attachment & Relationships",
     "excerpt": "Why do toxic relationships feel so hard to leave? Learn how love bombing, intermittent reinforcement and trauma bonding work, and how to break free safely.",
     "readTime": "4 min read",
     "content": [
+      "It can be hard to explain, even to yourself, why you stay attached to someone who hurts you. The relationship may swing between intense affection and painful cruelty, and the highs can feel better than anything you have known. Understanding love bombing, trauma bonding and intermittent reinforcement can make sense of what looks, from the outside, like a puzzling choice.",
       "What Is Love Bombing? Love bombing is a pattern of overwhelming affection and attention, especially early in a relationship: constant messages, grand declarations, fast promises, intense compliments, talk of soulmates or a shared future within days or weeks. It is a term from popular psychology and not a formal clinical diagnosis, and it is often discussed alongside abusive or manipulative relationships.",
       "Not every intense beginning is manipulation. Some people are simply enthusiastic. The difference lies in what follows and why. In love bombing, the affection can be used to create dependence, lower defenses and gain control, and it often changes when the person pulls back or sets a boundary.",
       "Warning Signs of Love Bombing Declarations of deep love or commitment far faster than the relationship has had time to justify Excessive gifts, attention or contact that feels hard to refuse Pressure to move quickly: exclusivity, moving in, big decisions Making you feel uniquely special, and others unworthy or dangerous Irritation or sulking when you want space Sudden coldness or criticism once you are emotionally invested",
@@ -218,12 +226,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "defense-mechanisms-examples",
-    "title": "Defense Mechanisms: 12 Examples You Probably Recognize in Yourself You forget an appointment you were dreading. You snap at your partner after a bad day at work. You explain away a mistake with a perfectly reasonable excuse. None of this is unusual, and most of it happens without you deciding to do it. These are defense mechanisms: unconscious mental strategies that protect us from anxiety, guilt, shame or pain.",
+    "title": "Defense Mechanisms: 12 Examples You Probably Recognize in Yourself",
     "seoTitle": "Defense Mechanisms: 12 Common Examples You'll Recognize",
     "category": "Psychology & Personality",
     "excerpt": "Defense mechanisms are unconscious ways we protect ourselves from distress. Learn 12 common examples, from projection to rationalization, and how to spot yours.",
     "readTime": "4 min read",
     "content": [
+      "You forget an appointment you were dreading. You snap at your partner after a bad day at work. You explain away a mistake with a perfectly reasonable excuse. None of this is unusual, and most of it happens without you deciding to do it. These are defense mechanisms: unconscious mental strategies that protect us from anxiety, guilt, shame or pain.",
       "What Are Defense Mechanisms? The concept comes from Sigmund Freud and was developed in detail by his daughter, Anna Freud, in her 1936 book The Ego and the Mechanisms of Defence. The core idea is simple: when a thought, feeling or situation is too threatening to face directly, the mind quietly distorts, avoids or redirects it.",
       "Defenses are not inherently bad. They help us get through hard moments and function in daily life. Problems appear when a defense becomes a rigid habit that keeps us from dealing with reality, or from understanding ourselves and others.",
       "Psychiatrist George Vaillant later organized defenses into levels, from immature (such as denial and projection) to more mature (such as humor and sublimation), showing that healthier adults tend to rely on more adaptive strategies.",
@@ -249,12 +258,13 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     "slug": "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
-    "title": "Psychopathy vs. Sociopathy vs. Antisocial Personality Disorder: What's the Difference? These three terms are used almost interchangeably in everyday conversation, in true- crime media and in articles about toxic relationships. But they are not the same. Only one of them is an official diagnosis, and the others sit in a fuzzier space between clinical research and popular language.",
+    "title": "Psychopathy vs. Sociopathy vs. Antisocial Personality Disorder: What's the Difference?",
     "seoTitle": "Psychopath vs. Sociopath vs. ASPD: The Real Differences",
     "category": "Psychology & Personality",
     "excerpt": "Psychopath, sociopath and antisocial personality disorder are often confused. Learn what each term means, how they differ, and what research says.",
     "readTime": "5 min read",
     "content": [
+      "These three terms are used almost interchangeably in everyday conversation, in true- crime media and in articles about toxic relationships. But they are not the same. Only one of them is an official diagnosis, and the others sit in a fuzzier space between clinical research and popular language.",
       "The Short Answer Antisocial personality disorder (ASPD) is the formal diagnosis in the DSM-5, defined mainly by a long-term pattern of disregarding and violating other people's rights. Psychopathy is a personality construct studied in research and forensic settings, defined more by emotional and interpersonal traits such as lack of empathy and shallow emotion. Sociopathy is an informal, non-diagnostic term, often used for a more impulsive and unstable version of antisocial behavior.",
       "Antisocial Personality Disorder (ASPD) ASPD is listed in the DSM-5. To meet the criteria, a person must be at least 18 and show a pervasive pattern of disregard for and violation of the rights of others since about age 15, with at least three features such as:",
       "Repeated unlawful behavior Deceitfulness, such as lying or conning Impulsivity or failure to plan ahead Irritability and aggression Reckless disregard for safety Consistent irresponsibility Lack of remorse",
