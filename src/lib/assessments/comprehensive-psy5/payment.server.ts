@@ -59,12 +59,18 @@ async function stripe(path: string, body?: Record<string, string>) {
   return (await response.json()) as Record<string, unknown>;
 }
 
-export async function createAssessmentCheckout(userId: string) {
+async function requirePaymentEnvironment() {
   requireAssessmentEnabled();
   if (isAssessmentPreviewEnabled(process.env)) {
     const account = await stripe("/account");
     if (account["id"] !== "acct_1U4J6MPod0N4kVf9") throw new Error("Invalid test account.");
   }
+  if (process.env["VERCEL_ENV"] === "production" && !secret().startsWith("sk_live_"))
+    throw new Error("Invalid production payment configuration.");
+}
+
+export async function createAssessmentCheckout(userId: string) {
+  await requirePaymentEnvironment();
   const session = await stripe("/checkout/sessions", {
     mode: "payment",
     ui_mode: "embedded_page",
@@ -87,7 +93,7 @@ export async function createAssessmentCheckout(userId: string) {
 }
 
 export async function verifyAssessmentPayment(userId: string, sessionId: string): Promise<boolean> {
-  requireAssessmentEnabled();
+  await requirePaymentEnvironment();
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return false;
   const session = await stripe("/checkout/sessions/" + encodeURIComponent(sessionId));
   const metadata = session["metadata"] as Record<string, unknown> | undefined;
