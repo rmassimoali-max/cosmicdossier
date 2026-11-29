@@ -212,7 +212,7 @@ function ArticlePage() {
           <section className="panel mt-8 p-6 sm:p-8">
             <h2 className="font-display text-xl text-gold">References and further reading</h2>
             <ul className="mt-4 list-disc space-y-3 pl-5 text-sm text-muted-foreground">
-              {readingReferences[article.slug].map((reference) => <li key={reference}>{reference}</li>)}
+              {readingReferences[article.slug]?.map((reference) => <li key={reference}>{reference}</li>)}
             </ul>
             <p className="mt-4 text-xs text-muted-foreground">Cosmic Dossier editorial content. Historical theories are presented for educational context, not as established clinical findings.</p>
           </section>
