@@ -4,10 +4,20 @@ import { z } from "zod";
 const attempt = z.object({ id: z.string().uuid() });
 const revision = attempt.extend({ revision: z.number().int().positive().max(2147483646) });
 const page = z.number().int().min(0).max(11);
-const session = z.object({ sessionId: z.string().regex(/^cs_(test|live)_[A-Za-z0-9]+$/).max(255) });
+const session = z.object({
+  sessionId: z
+    .string()
+    .regex(/^cs_(test|live)_[A-Za-z0-9]+$/)
+    .max(255),
+});
 const progress = revision.extend({
   pageIndex: page,
-  responses: z.record(z.string().regex(/^(cat_pd_[0-9]{3}|validity_v1_0[1-4])$/), z.number().int().min(1).max(5)).refine(value => Object.keys(value).length <= 220),
+  responses: z
+    .record(
+      z.string().regex(/^(cat_pd_[0-9]{3}|validity_v1_0[1-4])$/),
+      z.number().int().min(1).max(5),
+    )
+    .refine((value) => Object.keys(value).length <= 220),
 });
 
 async function context() {
@@ -27,14 +37,19 @@ export const assessmentAvailability = createServerFn({ method: "GET" }).handler(
 export const assessmentStatus = createServerFn({ method: "POST" }).handler(async () => {
   const { userId, storage } = await context();
   const paid = await storage.findPaidSession(userId);
-  return { paid: Boolean(paid), userId, attempt: paid ? await storage.loadLatestAttempt(userId) : null };
+  return {
+    paid: Boolean(paid),
+    userId,
+    attempt: paid ? await storage.loadLatestAttempt(userId) : null,
+  };
 });
 
 export const startAssessmentCheckout = createServerFn({ method: "POST" }).handler(async () => {
   const { userId, payment, storage } = await context();
   if (await storage.findPaidSession(userId)) return { alreadyPaid: true as const };
   const publishableKey = process.env["STRIPE_PUBLISHABLE_KEY"];
-  if (!publishableKey || !/^pk_(test|live)_/.test(publishableKey)) throw new Error("Checkout unavailable.");
+  if (!publishableKey || !/^pk_(test|live)_/.test(publishableKey))
+    throw new Error("Checkout unavailable.");
   const checkout = await payment.createAssessmentCheckout(userId);
   return { alreadyPaid: false as const, publishableKey, ...checkout };
 });
