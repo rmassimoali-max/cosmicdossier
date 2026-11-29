@@ -1,4 +1,4 @@
-import { isAssessmentEnabled } from "./releaseConfig.mjs";
+import { isAssessmentEnabled, isAssessmentPreviewEnabled } from "./releaseConfig.mjs";
 import { getCookie, getRequestHeader } from "@tanstack/react-start/server";
 import { readSupabasePublicConfig } from "../../supabase-config";
 
@@ -6,12 +6,14 @@ const product = "comprehensive-psy5-inventory";
 const price = 400;
 
 export function requireAssessmentEnabled() {
-  if (!isAssessmentEnabled(process.env)) throw new Error("Assessment unavailable.");
+  if (!isAssessmentEnabled(process.env) && !isAssessmentPreviewEnabled(process.env))
+    throw new Error("Assessment unavailable.");
 }
 
 export async function requireAssessmentAccount(): Promise<string> {
   const config = readSupabasePublicConfig(process.env);
   const token = getCookie("cd_auth_access");
+  if (getCookie("cd_auth_recovery")) throw new Error("Please sign in again.");
   if (!config || !token) throw new Error("Please sign in.");
   const response = await fetch(new URL("/auth/v1/user", config.url), {
     headers: { apikey: config.publishableKey, Authorization: "Bearer " + token },
@@ -59,6 +61,10 @@ async function stripe(path: string, body?: Record<string, string>) {
 
 export async function createAssessmentCheckout(userId: string) {
   requireAssessmentEnabled();
+  if (isAssessmentPreviewEnabled(process.env)) {
+    const account = await stripe("/account");
+    if (account["id"] !== "acct_1U4J6MPod0N4kVf9") throw new Error("Invalid test account.");
+  }
   const session = await stripe("/checkout/sessions", {
     mode: "payment",
     ui_mode: "embedded_page",
