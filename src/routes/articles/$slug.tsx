@@ -205,6 +205,29 @@ const relatedSlugs: Record<string, string[]> = {
   ],
 };
 
+function articleFaq(content: string[]) {
+  const start = content.indexOf("## Frequently Asked Questions");
+  if (start === -1) return [];
+  const questions: { "@type": "Question"; name: string; acceptedAnswer: { "@type": "Answer"; text: string } }[] = [];
+  for (let i = start + 1; i < content.length; i++) {
+    const heading = content[i];
+    if (heading.startsWith("## ")) break;
+    if (!heading.startsWith("### ")) continue;
+    const answers: string[] = [];
+    while (i + 1 < content.length && !content[i + 1].startsWith("#")) {
+      answers.push(content[++i]);
+    }
+    if (answers.length) {
+      questions.push({
+        "@type": "Question",
+        name: heading.slice(4),
+        acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
+      });
+    }
+  }
+  return questions;
+}
+
 export const Route = createFileRoute("/articles/$slug")({
   loader: ({ params }) => {
     const article: Article | undefined =
@@ -227,6 +250,7 @@ export const Route = createFileRoute("/articles/$slug")({
       author: { "@type": "Organization", name: "Cosmic Dossier" },
       publisher: { "@type": "Organization", name: "Cosmic Dossier" },
     };
+    const faq = articleFaq(loaderData.content);
     return {
       links: [{ rel: "canonical", href: canonical }],
       scripts: [
@@ -234,6 +258,7 @@ export const Route = createFileRoute("/articles/$slug")({
           type: "application/ld+json",
           children: JSON.stringify(structuredArticle).replace(/</g, "\\u003c"),
         },
+        ...(faq.length ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq }).replace(/</g, "\\u003c") }] : []),
       ],
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
@@ -292,7 +317,7 @@ function ArticlePage() {
           </p>
           <SectionTitle>{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
-          <p className="mt-4 text-xs text-muted-foreground">{article.readTime}</p>
+          <p className="mt-4 text-xs text-muted-foreground">{article.readTime} · Cosmic Dossier Editorial</p>
         </header>
 
         {portrait && (
