@@ -30,8 +30,10 @@ async function context() {
 }
 
 export const assessmentAvailability = createServerFn({ method: "GET" }).handler(async () => {
-  const { isAssessmentEnabled } = await import("./releaseConfig.mjs");
-  return { available: isAssessmentEnabled(process.env) };
+  const { isAssessmentEnabled, isAssessmentPreviewEnabled } = await import("./releaseConfig.mjs");
+  return {
+    available: isAssessmentEnabled(process.env) || isAssessmentPreviewEnabled(process.env),
+  };
 });
 
 export const assessmentStatus = createServerFn({ method: "POST" }).handler(async () => {
