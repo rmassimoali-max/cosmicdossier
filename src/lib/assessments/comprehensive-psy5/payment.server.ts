@@ -44,11 +44,12 @@ function secret() {
   return key;
 }
 
-async function stripe(path: string, body?: Record<string, string>) {
+async function stripe(path: string, body?: Record<string, string>, idempotencyKey?: string) {
   const response = await fetch("https://api.stripe.com/v1" + path, {
     method: body ? "POST" : "GET",
     headers: {
       Authorization: "Bearer " + secret(),
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
     },
     body: body ? new URLSearchParams(body) : null,
@@ -69,24 +70,28 @@ async function requirePaymentEnvironment() {
     throw new Error("Invalid production payment configuration.");
 }
 
-export async function createAssessmentCheckout(userId: string) {
+export async function createAssessmentCheckout(userId: string, previousSession: string | null) {
   await requirePaymentEnvironment();
-  const session = await stripe("/checkout/sessions", {
-    mode: "payment",
-    ui_mode: "embedded_page",
-    redirect_on_completion: "never",
-    allow_promotion_codes: "false",
-    "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(price),
-    "line_items[0][price_data][product_data][name]":
-      "Comprehensive 5-Domain Personality & Trait Inventory",
-    client_reference_id: userId,
-    "metadata[product]": product,
-    "metadata[user_id]": userId,
-    "payment_intent_data[metadata][product]": product,
-    "payment_intent_data[metadata][user_id]": userId,
-  });
+  const session = await stripe(
+    "/checkout/sessions",
+    {
+      mode: "payment",
+      ui_mode: "embedded_page",
+      redirect_on_completion: "never",
+      allow_promotion_codes: "false",
+      "line_items[0][quantity]": "1",
+      "line_items[0][price_data][currency]": "usd",
+      "line_items[0][price_data][unit_amount]": String(price),
+      "line_items[0][price_data][product_data][name]":
+        "Comprehensive 5-Domain Personality & Trait Inventory",
+      client_reference_id: userId,
+      "metadata[product]": product,
+      "metadata[user_id]": userId,
+      "payment_intent_data[metadata][product]": product,
+      "payment_intent_data[metadata][user_id]": userId,
+    },
+    `psy5:${userId}:${previousSession ?? "initial"}`,
+  );
   if (typeof session["id"] !== "string" || typeof session["client_secret"] !== "string")
     throw new Error("Checkout unavailable.");
   return { sessionId: session["id"], clientSecret: session["client_secret"] };
