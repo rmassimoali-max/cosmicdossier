@@ -1,3 +1,4 @@
+import { isAssessmentEnabled } from "./releaseConfig.mjs";
 import { getCookie, getRequestHeader } from "@tanstack/react-start/server";
 import { readSupabasePublicConfig } from "../../supabase-config";
 
@@ -5,7 +6,7 @@ const product = "comprehensive-psy5-inventory";
 const price = 400;
 
 export function requireAssessmentEnabled() {
-  if (process.env["PSY5_ASSESSMENT_ENABLED"] !== "true") throw new Error("Assessment unavailable.");
+  if (!isAssessmentEnabled(process.env)) throw new Error("Assessment unavailable.");
 }
 
 export async function requireAssessmentAccount(): Promise<string> {
