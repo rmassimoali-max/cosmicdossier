@@ -194,6 +194,15 @@ function ArticlePage() {
                   </div>
                 );
               }
+              if (/^1\. /.test(paragraph) && /\n2\. /.test(paragraph)) {
+                return (
+                  <ol key={index} className="list-decimal space-y-2 pl-6">
+                    {paragraph.split("\n").map((item, itemIndex) => (
+                      <li key={itemIndex}>{item.replace(/^\d+\. /, "")}</li>
+                    ))}
+                  </ol>
+                );
+              }
               return <p key={index}>{paragraph}</p>;
             })}
           </div>
