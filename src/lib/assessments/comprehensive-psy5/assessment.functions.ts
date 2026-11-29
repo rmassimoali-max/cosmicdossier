@@ -54,6 +54,7 @@ export const startAssessmentCheckout = createServerFn({ method: "POST" }).handle
   if (!publishableKey || !/^pk_(test|live)_/.test(publishableKey))
     throw new Error("Checkout unavailable.");
   const checkout = await payment.createAssessmentCheckout(userId);
+  await storage.rememberPendingCheckout(userId, checkout.sessionId);
   return { alreadyPaid: false as const, publishableKey, ...checkout };
 });
 
