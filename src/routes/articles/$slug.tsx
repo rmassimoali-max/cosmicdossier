@@ -129,16 +129,8 @@ const relatedSlugs: Record<string, string[]> = {
     "cognitive-functions-explained",
     "common-mbti-typing-mistakes",
   ],
-  "intj-vs-infj": [
-    "infj-vs-infp",
-    "cognitive-functions-explained",
-    "is-mbti-scientifically-valid",
-  ],
-  "enfp-vs-infp": [
-    "infj-vs-infp",
-    "cognitive-functions-explained",
-    "can-your-mbti-type-change",
-  ],
+  "intj-vs-infj": ["infj-vs-infp", "cognitive-functions-explained", "is-mbti-scientifically-valid"],
+  "enfp-vs-infp": ["infj-vs-infp", "cognitive-functions-explained", "can-your-mbti-type-change"],
   "cognitive-functions-explained": [
     "typology-for-beginners",
     "carl-jung-theories-explained",
@@ -208,7 +200,11 @@ const relatedSlugs: Record<string, string[]> = {
 function articleFaq(content: string[]) {
   const start = content.indexOf("## Frequently Asked Questions");
   if (start === -1) return [];
-  const questions: { "@type": "Question"; name: string; acceptedAnswer: { "@type": "Answer"; text: string } }[] = [];
+  const questions: {
+    "@type": "Question";
+    name: string;
+    acceptedAnswer: { "@type": "Answer"; text: string };
+  }[] = [];
   for (let i = start + 1; i < content.length; i++) {
     const heading = content[i];
     if (heading === undefined || heading.startsWith("## ")) break;
@@ -261,7 +257,18 @@ export const Route = createFileRoute("/articles/$slug")({
           type: "application/ld+json",
           children: JSON.stringify(structuredArticle).replace(/</g, "\\u003c"),
         },
-        ...(faq.length ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq }).replace(/</g, "\\u003c") }] : []),
+        ...(faq.length
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faq,
+                }).replace(/</g, "\\u003c"),
+              },
+            ]
+          : []),
       ],
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
@@ -320,7 +327,9 @@ function ArticlePage() {
           </p>
           <SectionTitle>{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
-          <p className="mt-4 text-xs text-muted-foreground">{article.readTime} · Cosmic Dossier Editorial</p>
+          <p className="mt-4 text-xs text-muted-foreground">
+            {article.readTime} · Cosmic Dossier Editorial
+          </p>
         </header>
 
         {portrait && (
