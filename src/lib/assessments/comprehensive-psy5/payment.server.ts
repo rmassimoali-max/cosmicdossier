@@ -42,7 +42,7 @@ async function stripe(path: string, body?: Record<string, string>) {
   const response = await fetch("https://api.stripe.com/v1" + path, {
     method: body ? "POST" : "GET",
     headers: { Authorization: "Bearer " + secret(), ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}) },
-    body: body ? new URLSearchParams(body) : undefined,
+    body: body ? new URLSearchParams(body) : null,
     cache: "no-store", redirect: "error",
   });
   if (!response.ok) throw new Error("Payment verification unavailable.");
@@ -64,27 +64,27 @@ export async function createAssessmentCheckout(userId: string) {
     "payment_intent_data[metadata][product]": product,
     "payment_intent_data[metadata][user_id]": userId,
   });
-  if (typeof session.id !== "string" || typeof session.client_secret !== "string") throw new Error("Checkout unavailable.");
-  return { sessionId: session.id, clientSecret: session.client_secret };
+  if (typeof session["id"] !== "string" || typeof session["client_secret"] !== "string") throw new Error("Checkout unavailable.");
+  return { sessionId: session["id"], clientSecret: session["client_secret"] };
 }
 
 export async function verifyAssessmentPayment(userId: string, sessionId: string): Promise<boolean> {
   requireAssessmentEnabled();
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return false;
   const session = await stripe("/checkout/sessions/" + encodeURIComponent(sessionId));
-  const metadata = session.metadata as Record<string, unknown> | undefined;
+  const metadata = session["metadata"] as Record<string, unknown> | undefined;
   const live = secret().startsWith("sk_live_");
-  if (session.livemode !== live || session.client_reference_id !== userId || metadata?.user_id !== userId || metadata?.product !== product ||
-      session.mode !== "payment" || session.status !== "complete" || session.payment_status !== "paid" ||
-      session.currency !== "usd" || session.amount_total !== price || session.amount_subtotal !== price ||
-      typeof session.payment_intent !== "string" || !/^pi_[A-Za-z0-9]+$/.test(session.payment_intent)) return false;
-  const intent = await stripe("/payment_intents/" + encodeURIComponent(session.payment_intent));
-  const intentMetadata = intent.metadata as Record<string, unknown> | undefined;
-  if (intent.status !== "succeeded" || intent.amount_received !== price || intent.currency !== "usd" ||
-      intent.livemode !== live || intentMetadata?.user_id !== userId || intentMetadata?.product !== product ||
-      typeof intent.latest_charge !== "string" || !/^ch_[A-Za-z0-9]+$/.test(intent.latest_charge)) return false;
-  const charge = await stripe("/charges/" + encodeURIComponent(intent.latest_charge));
-  return charge.paid === true && charge.captured === true && charge.refunded === false &&
-    charge.amount_refunded === 0 && charge.disputed === false && charge.amount === price &&
-    charge.currency === "usd" && charge.livemode === live && charge.payment_intent === session.payment_intent;
+  if (session["livemode"] !== live || session["client_reference_id"] !== userId || metadata?.["user_id"] !== userId || metadata?.["product"] !== product ||
+      session["mode"] !== "payment" || session["status"] !== "complete" || session["payment_status"] !== "paid" ||
+      session["currency"] !== "usd" || session["amount_total"] !== price || session["amount_subtotal"] !== price ||
+      typeof session["payment_intent"] !== "string" || !/^pi_[A-Za-z0-9]+$/.test(session["payment_intent"])) return false;
+  const intent = await stripe("/payment_intents/" + encodeURIComponent(session["payment_intent"]));
+  const intentMetadata = intent["metadata"] as Record<string, unknown> | undefined;
+  if (intent["status"] !== "succeeded" || intent["amount_received"] !== price || intent["currency"] !== "usd" ||
+      intent["livemode"] !== live || intentMetadata?.["user_id"] !== userId || intentMetadata?.["product"] !== product ||
+      typeof intent["latest_charge"] !== "string" || !/^ch_[A-Za-z0-9]+$/.test(intent["latest_charge"])) return false;
+  const charge = await stripe("/charges/" + encodeURIComponent(intent["latest_charge"]));
+  return charge["paid"] === true && charge["captured"] === true && charge["refunded"] === false &&
+    charge["amount_refunded"] === 0 && charge["disputed"] === false && charge["amount"] === price &&
+    charge["currency"] === "usd" && charge["livemode"] === live && charge["payment_intent"] === session["payment_intent"];
 }
