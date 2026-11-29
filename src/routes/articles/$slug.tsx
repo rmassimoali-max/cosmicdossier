@@ -10,6 +10,19 @@ const allArticles = Array.from(
     [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
   ).values(),
 );
+const readingReferences: Record<string, string[]> = {
+  "cultural-dimensions-theory": ["Hofstede, G. (2001). Culture's Consequences (2nd ed.). Sage.", "McSweeney, B. (2002). Hofstede's model of national cultural differences and their consequences: A triumph of faith, a failure of analysis. Human Relations, 55(1), 89–118.", "Hall, E. T. (1976). Beyond Culture. Anchor Books."],
+  "disorganized-fearful-avoidant-attachment": ["Main, M., & Solomon, J. (1990). Procedures for identifying infants as disorganized/disoriented during the Ainsworth Strange Situation. In Attachment in the Preschool Years.", "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244.", "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press."],
+  "typology-for-beginners": ["Jung, C. G. (1921). Psychological Types.", "McCrae, R. R., & Costa, P. T. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.", "John, O. P., & Srivastava, S. (1999). The Big Five trait taxonomy. In Handbook of Personality: Theory and Research."],
+  "sigmund-freud-theories-explained": ["Freud, S. (1900). The Interpretation of Dreams.", "Freud, S. (1923). The Ego and the Id.", "Freud, A. (1936). The Ego and the Mechanisms of Defence."],
+  "carl-jung-theories-explained": ["Jung, C. G. (1921). Psychological Types.", "Jung, C. G. (1959). The Archetypes and the Collective Unconscious.", "Jung, C. G. (1952). Synchronicity: An Acausal Connecting Principle."],
+  "karpman-drama-triangle": ["Karpman, S. B. (1968). Fairy tales and script drama analysis. Transactional Analysis Bulletin, 7(26), 39–43.", "Choy, A. (1990). The Winner's Triangle. Transactional Analysis Journal, 20(1), 40–46."],
+  "codependency-vs-anxious-attachment": ["Dear, G. E., & Roberts, C. M. (2005). Validation of the Holyoake Codependency Index. Journal of Psychology, 139(4), 293–314.", "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults. Journal of Personality and Social Psychology, 61(2), 226–244.", "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press."],
+  "love-bombing-trauma-bonding-toxic-relationships": ["Dutton, D. G., & Painter, S. L. (1993). Emotional attachments in abusive relationships: A test of traumatic bonding theory. Violence and Victims, 8(2), 105–120.", "World Health Organization (2013). Responding to intimate partner violence and sexual violence against women: WHO clinical and policy guidelines.", "National Domestic Violence Hotline: thehotline.org."],
+  "defense-mechanisms-examples": ["Freud, A. (1936). The Ego and the Mechanisms of Defence.", "Vaillant, G. E. (1992). Ego Mechanisms of Defense: A Guide for Clinicians and Researchers. American Psychiatric Press.", "Cramer, P. (2006). Protecting the Self: Defense Mechanisms in Action. Guilford Press."],
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": ["American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders (5th ed., text rev.).", "Hare, R. D. (2003). The Hare Psychopathy Checklist–Revised (2nd ed.). Multi-Health Systems.", "Skeem, J. L., et al. (2011). Psychopathic personality: Bridging the gap between scientific evidence and public policy. Psychological Science in the Public Interest, 12(3), 95–162."],
+};
+
 const portraits: Record<string, { file: string; caption: string; alt: string }> = {
   "sigmund-freud-theories-explained": {
     file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
@@ -173,6 +186,16 @@ function ArticlePage() {
           </div>
         </div>
 
+        {readingReferences[article.slug] && (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">References and further reading</h2>
+            <ul className="mt-4 list-disc space-y-3 pl-5 text-sm text-muted-foreground">
+              {readingReferences[article.slug].map((reference) => <li key={reference}>{reference}</li>)}
+            </ul>
+            <p className="mt-4 text-xs text-muted-foreground">Cosmic Dossier editorial content. Historical theories are presented for educational context, not as established clinical findings.</p>
+          </section>
+        )}
+
         {contextualRelated.length > 0 ? (
           <section className="mt-8">
             <div className="flex items-center gap-3 text-xs text-primary/80">
@@ -202,7 +225,7 @@ function ArticlePage() {
           <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
           <h2 className="mt-2 font-display text-2xl text-gold">See the pattern in context.</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Attachment is only one lens. Cosmic Dossier combines attachment style with personality
+            Personality is best understood through multiple lenses. Cosmic Dossier combines attachment style with personality
             systems and symbolic astrology to create a broader, personalized picture.
           </p>
           <GoldLink to="/input" className="mt-5 inline-flex">
