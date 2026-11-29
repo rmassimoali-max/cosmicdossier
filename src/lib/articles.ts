@@ -153,11 +153,14 @@ import { TEST_ARTICLES } from "./testArticles";
 
 import { SEO_BATCH_ONE_ARTICLES } from "./seoBatchOneArticles";
 
+import { SEO_BATCH_TWO_ARTICLES } from "./seoBatchTwoArticles";
+
 export const articles = [
   ...ATTACHMENT_ARTICLES,
   ...PERSONALITY_ARTICLES,
   ...TEST_ARTICLES,
   ...SEO_BATCH_ONE_ARTICLES,
+  ...SEO_BATCH_TWO_ARTICLES,
 ];
 
 export function articleBySlug(slug: string) {
