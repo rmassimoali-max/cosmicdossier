@@ -18,7 +18,7 @@ export const exampleTier = (value: number) => Math.round(value * 100) <= 233 ? "
 export function scoreAssessment(items: readonly Item[], pairs: readonly Pair[], responses: Responses, startedAt: number, submittedAt: number) {
   const ids = new Set(items.map(item => item.id));
   if (items.length !== 220 || ids.size !== 220 || Object.keys(responses).length !== 220 ||
-      items.some(item => !Object.prototype.hasOwnProperty.call(responses, item.id) || !Number.isInteger(responses[item.id]) || responses[item.id] < 1 || responses[item.id] > 5)) {
+      items.some(item => !Object.prototype.hasOwnProperty.call(responses, item.id) || !Number.isInteger(responses[item.id]!) || responses[item.id]! < 1 || responses[item.id]! > 5)) {
     throw new Error("All 220 responses are required.");
   }
   if (!Number.isSafeInteger(startedAt) || !Number.isSafeInteger(submittedAt) || startedAt <= 0 || submittedAt < startedAt) throw new Error("Invalid assessment timestamps.");
@@ -29,7 +29,7 @@ export function scoreAssessment(items: readonly Item[], pairs: readonly Pair[], 
     Object.entries(definitions).map(([name, count]) => {
       const members = traits.filter(item => item.scale === name);
       if (members.length !== count || members.some(item => item.key !== "+" && item.key !== "-")) throw new Error("Invalid scale configuration: " + name);
-      const rawSum = members.reduce((sum, item) => sum + (item.key === "-" ? 6 - responses[item.id] : responses[item.id]), 0);
+      const rawSum = members.reduce((sum, item) => sum + (item.key === "-" ? 6 - responses[item.id]! : responses[item.id]!), 0);
       const value = rawSum / count;
       return { name, domain: domain as Domain, itemCount: count, rawSum, mean: value, percentage: percentage(value), displayTier: displayTier(value), exampleTier: exampleTier(value) };
     })
@@ -38,19 +38,19 @@ export function scoreAssessment(items: readonly Item[], pairs: readonly Pair[], 
     const value = mean(scales.filter(scale => scale.domain === domain).map(scale => domain === "DISC" && inverse.has(scale.name) ? 6 - scale.mean : scale.mean));
     return { domain, mean: value, percentage: percentage(value), displayTier: displayTier(value) };
   });
-  const infrequency = checks.filter(item => responses[item.id] >= 4).length;
+  const infrequency = checks.filter(item => responses[item.id]! >= 4).length;
   const traitIds = new Set(traits.map(item => item.id));
   const pairIds = new Set<string>();
   const discrepancies = pairs.map(pair => {
     const key = [pair.a, pair.b].sort().join(":");
     if (pair.a === pair.b || !traitIds.has(pair.a) || !traitIds.has(pair.b) || pairIds.has(key)) throw new Error("Invalid consistency pair.");
     pairIds.add(key);
-    return Math.abs((pair.reverseA ? 6 - responses[pair.a] : responses[pair.a]) - (pair.reverseB ? 6 - responses[pair.b] : responses[pair.b]));
+    return Math.abs((pair.reverseA ? 6 - responses[pair.a]! : responses[pair.a]!) - (pair.reverseB ? 6 - responses[pair.b]! : responses[pair.b]!));
   });
   const vrin = mean(discrepancies);
   let longest = 0, run = 0, previous = 0;
   for (const item of items) {
-    const value = responses[item.id];
+    const value = responses[item.id]!;
     run = value === previous ? run + 1 : 1;
     longest = Math.max(longest, run);
     previous = value;
