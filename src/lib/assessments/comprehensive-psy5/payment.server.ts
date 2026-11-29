@@ -92,6 +92,27 @@ export async function createAssessmentCheckout(userId: string) {
   return { sessionId: session["id"], clientSecret: session["client_secret"] };
 }
 
+export async function resumeAssessmentCheckout(userId: string, sessionId: string) {
+  await requirePaymentEnvironment();
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return null;
+  const session = await stripe("/checkout/sessions/" + encodeURIComponent(sessionId));
+  const metadata = session["metadata"] as Record<string, unknown> | undefined;
+  if (
+    session["livemode"] !== secret().startsWith("sk_live_") ||
+    session["client_reference_id"] !== userId ||
+    metadata?.["user_id"] !== userId ||
+    metadata?.["product"] !== product ||
+    session["mode"] !== "payment" ||
+    session["status"] !== "open" ||
+    session["payment_status"] !== "unpaid" ||
+    session["currency"] !== "usd" ||
+    session["amount_total"] !== price ||
+    typeof session["client_secret"] !== "string"
+  )
+    return null;
+  return { sessionId, clientSecret: session["client_secret"] };
+}
+
 export async function verifyAssessmentPayment(userId: string, sessionId: string): Promise<boolean> {
   await requirePaymentEnvironment();
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return false;
