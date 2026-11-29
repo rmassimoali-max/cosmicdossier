@@ -1,4 +1,5 @@
 // Copyright (c) Lovable. All rights reserved.
+import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
@@ -10,6 +11,15 @@ const allArticles = Array.from(
     [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
   ).values(),
 );
+
+const categories = Array.from(new Set(allArticles.map((article) => article.category))).sort();
+const searchIndex = allArticles.map((article, index) => ({
+  article,
+  index,
+  text: [article.title, article.category, article.excerpt, ...article.content]
+    .join(" ")
+    .toLowerCase(),
+}));
 
 export const Route = createFileRoute("/articles/")({
   head: () => ({
@@ -32,6 +42,19 @@ export const Route = createFileRoute("/articles/")({
   component: ArticlesIndex,
 });
 function ArticlesIndex() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("");
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = searchIndex.filter(
+    (entry) =>
+      (!category || entry.article.category === category) &&
+      terms.every((term) => entry.text.includes(term)),
+  );
+  function clearFilters() {
+    setQuery("");
+    setCategory("");
+  }
+
   return (
     <main className="relative min-h-screen">
       <StarField count={45} />
@@ -46,13 +69,59 @@ function ArticlesIndex() {
             humans try to feel safe with one another.
           </p>
         </div>
-        <div className="mt-12 flex items-center gap-3 text-xs text-primary/80">
+        <div className="panel mt-10 grid gap-4 p-5 sm:grid-cols-2">
+          <label className="grid gap-2 text-sm text-foreground">
+            Search case files
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search topics, theories, or names..."
+              className="w-full rounded-md border border-primary/30 bg-background px-3 py-2 text-sm focus-visible:outline-primary"
+            />
+          </label>
+          <label className="grid gap-2 text-sm text-foreground">
+            Category
+            <select
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+              className="w-full rounded-md border border-primary/30 bg-background px-3 py-2 text-sm focus-visible:outline-primary"
+            >
+              <option value="">All categories</option>
+              {categories.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {(query || category) && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="justify-self-start text-sm text-primary hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+        <div className="mt-8 flex items-center gap-3 text-xs text-primary/80">
           <span className="tracking-cosmic">CASE FILES</span>
           <span className="h-px flex-1 bg-primary/20" />
-          <span>{allArticles.length} files</span>
+          <span role="status">
+            {matches.length} of {allArticles.length} files
+          </span>
         </div>
+        {matches.length === 0 && (
+          <div className="panel mt-5 p-8 text-center">
+            <p className="font-display text-xl">No matching case files</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Try a different search term or category.
+            </p>
+          </div>
+        )}
         <section className="mt-5 grid gap-4 md:grid-cols-2">
-          {allArticles.map((article, index) => (
+          {matches.map(({ article, index }) => (
             <Link
               key={article.slug}
               to="/articles/$slug"
