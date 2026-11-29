@@ -1,3 +1,4 @@
+import { reliability } from "@/lib/assessments/comprehensive-psy5/reliabilityData";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AssessmentPage } from "@/components/cosmic/psy5/AssessmentPage";
@@ -30,6 +31,6 @@ function InventoryRoute() {
   if (!available) return <main className="mx-auto max-w-3xl px-6 py-24"><h1>Assessment unavailable</h1><a href="/">Return home</a></main>;
   return <>
     <script type="application/ld+json">{JSON.stringify(structured)}</script>
-    {result ? <ResultsPage result={result}/> : <AssessmentPage onResult={value => { setResult(value); window.scrollTo(0,0); }}/>}
+    {result ? <ResultsPage result={result} reliability={reliability}/> : <AssessmentPage onResult={value => { setResult(value); window.scrollTo(0,0); }}/>}
   </>;
 }
