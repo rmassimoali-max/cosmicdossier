@@ -211,11 +211,14 @@ function articleFaq(content: string[]) {
   const questions: { "@type": "Question"; name: string; acceptedAnswer: { "@type": "Answer"; text: string } }[] = [];
   for (let i = start + 1; i < content.length; i++) {
     const heading = content[i];
-    if (heading.startsWith("## ")) break;
+    if (heading === undefined || heading.startsWith("## ")) break;
     if (!heading.startsWith("### ")) continue;
     const answers: string[] = [];
-    while (i + 1 < content.length && !content[i + 1].startsWith("#")) {
-      answers.push(content[++i]);
+    while (i + 1 < content.length) {
+      const next = content[i + 1];
+      if (next === undefined || next.startsWith("#")) break;
+      answers.push(next);
+      i++;
     }
     if (answers.length) {
       questions.push({
