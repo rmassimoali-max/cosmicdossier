@@ -11,6 +11,47 @@ const allArticles = Array.from(
   ).values(),
 );
 const readingReferences: Record<string, string[]> = {
+  "is-mbti-scientifically-valid": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "infj-vs-infp": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "intj-vs-infj": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "enfp-vs-infp": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "cognitive-functions-explained": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "common-mbti-typing-mistakes": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
+  "can-your-mbti-type-change": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+    "Costa, P. T., Jr., & McCrae, R. R. (2006). Age changes in personality and their origins. Psychological Bulletin, 132, 26–28. DOI: 10.1037/0033-2909.132.1.26.",
+  ],
+  "famous-historical-figures-mbti-types": [
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+  ],
   "cultural-dimensions-theory": [
     "Hofstede, G. (2001). Culture's Consequences (2nd ed.). Sage.",
     "McSweeney, B. (2002). Hofstede's model of national cultural differences and their consequences: A triumph of faith, a failure of analysis. Human Relations, 55(1), 89–118.",
@@ -76,6 +117,43 @@ const portraits: Record<string, { file: string; caption: string; alt: string }> 
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "is-mbti-scientifically-valid": [
+    "typology-for-beginners",
+    "can-your-mbti-type-change",
+    "common-mbti-typing-mistakes",
+    "cognitive-functions-explained",
+  ],
+  "infj-vs-infp": [
+    "intj-vs-infj",
+    "enfp-vs-infp",
+    "cognitive-functions-explained",
+    "common-mbti-typing-mistakes",
+  ],
+  "intj-vs-infj": ["infj-vs-infp", "cognitive-functions-explained", "is-mbti-scientifically-valid"],
+  "enfp-vs-infp": ["infj-vs-infp", "cognitive-functions-explained", "can-your-mbti-type-change"],
+  "cognitive-functions-explained": [
+    "typology-for-beginners",
+    "carl-jung-theories-explained",
+    "is-mbti-scientifically-valid",
+    "infj-vs-infp",
+  ],
+  "common-mbti-typing-mistakes": [
+    "is-mbti-scientifically-valid",
+    "can-your-mbti-type-change",
+    "infj-vs-infp",
+    "intj-vs-infj",
+    "enfp-vs-infp",
+  ],
+  "can-your-mbti-type-change": [
+    "is-mbti-scientifically-valid",
+    "common-mbti-typing-mistakes",
+    "typology-for-beginners",
+  ],
+  "famous-historical-figures-mbti-types": [
+    "typology-for-beginners",
+    "is-mbti-scientifically-valid",
+    "cognitive-functions-explained",
+  ],
   "cultural-dimensions-theory": ["typology-for-beginners"],
   "disorganized-fearful-avoidant-attachment": [
     "codependency-vs-anxious-attachment",
@@ -119,6 +197,36 @@ const relatedSlugs: Record<string, string[]> = {
   ],
 };
 
+function articleFaq(content: string[]) {
+  const start = content.indexOf("## Frequently Asked Questions");
+  if (start === -1) return [];
+  const questions: {
+    "@type": "Question";
+    name: string;
+    acceptedAnswer: { "@type": "Answer"; text: string };
+  }[] = [];
+  for (let i = start + 1; i < content.length; i++) {
+    const heading = content[i];
+    if (heading === undefined || heading.startsWith("## ")) break;
+    if (!heading.startsWith("### ")) continue;
+    const answers: string[] = [];
+    while (i + 1 < content.length) {
+      const next = content[i + 1];
+      if (next === undefined || next.startsWith("#")) break;
+      answers.push(next);
+      i++;
+    }
+    if (answers.length) {
+      questions.push({
+        "@type": "Question",
+        name: heading.slice(4),
+        acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
+      });
+    }
+  }
+  return questions;
+}
+
 export const Route = createFileRoute("/articles/$slug")({
   loader: ({ params }) => {
     const article: Article | undefined =
@@ -141,6 +249,7 @@ export const Route = createFileRoute("/articles/$slug")({
       author: { "@type": "Organization", name: "Cosmic Dossier" },
       publisher: { "@type": "Organization", name: "Cosmic Dossier" },
     };
+    const faq = articleFaq(loaderData.content);
     return {
       links: [{ rel: "canonical", href: canonical }],
       scripts: [
@@ -148,6 +257,18 @@ export const Route = createFileRoute("/articles/$slug")({
           type: "application/ld+json",
           children: JSON.stringify(structuredArticle).replace(/</g, "\\u003c"),
         },
+        ...(faq.length
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faq,
+                }).replace(/</g, "\\u003c"),
+              },
+            ]
+          : []),
       ],
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
@@ -206,7 +327,9 @@ function ArticlePage() {
           </p>
           <SectionTitle>{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
-          <p className="mt-4 text-xs text-muted-foreground">{article.readTime}</p>
+          <p className="mt-4 text-xs text-muted-foreground">
+            {article.readTime} · Cosmic Dossier Editorial
+          </p>
         </header>
 
         {portrait && (

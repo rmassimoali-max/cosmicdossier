@@ -10,6 +10,7 @@ const ARTICLE_FILES = [
   "src/lib/testArticles.ts",
   "src/lib/standaloneTestArticles.ts",
   "src/lib/seoBatchOneArticles.ts",
+  "src/lib/seoBatchTwoArticles.ts",
 ];
 
 function getArticleSlugs(filePath) {
