@@ -23,7 +23,7 @@ interface Purchase {
 const known = new Set(orderedItems.map((item) => item.id));
 
 async function database<T>(
-  table: "psy5_purchases" | "psy5_attempts",
+  table: "psy5_purchases" | "psy5_attempts" | "psy5_pending_checkouts",
   query: Record<string, string>,
   method = "GET",
   body?: unknown,
@@ -59,6 +59,13 @@ export async function recordPurchase(userId: string, sessionId: string) {
     "resolution=ignore-duplicates,return=representation",
   );
 }
+export async function rememberPendingCheckout(userId: string, sessionId: string) {
+  await database<Purchase[]>("psy5_pending_checkouts", {}, "POST", {
+    user_id: userId,
+    session_id: sessionId,
+  });
+}
+
 export async function findPaidSession(userId: string): Promise<string | null> {
   const purchases = await database<Purchase[]>("psy5_purchases", {
     user_id: "eq." + userId,
@@ -67,6 +74,17 @@ export async function findPaidSession(userId: string): Promise<string | null> {
   });
   for (const purchase of purchases) {
     if (await verifyAssessmentPayment(userId, purchase.session_id)) return purchase.session_id;
+  }
+  const pending = await database<Purchase[]>("psy5_pending_checkouts", {
+    user_id: "eq." + userId,
+    select: "session_id,user_id",
+    order: "created_at.desc",
+  });
+  for (const checkout of pending) {
+    if (await verifyAssessmentPayment(userId, checkout.session_id)) {
+      await recordPurchase(userId, checkout.session_id);
+      return checkout.session_id;
+    }
   }
   return null;
 }
