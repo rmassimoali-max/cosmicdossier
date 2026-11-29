@@ -10,6 +10,19 @@ const allArticles = Array.from(
     [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
   ).values(),
 );
+const portraits: Record<string, { file: string; caption: string; alt: string }> = {
+  "sigmund-freud-theories-explained": {
+    file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
+    caption: "Max Halberstadt, 1921. Wikimedia Commons, public domain.",
+    alt: "Historical portrait of Sigmund Freud",
+  },
+  "carl-jung-theories-explained": {
+    file: "Jung_1910-crop.jpg",
+    caption: "Historical photograph, circa 1910. Wikimedia Commons.",
+    alt: "Historical portrait of Carl Gustav Jung",
+  },
+};
+
 const relatedSlugs: Record<string, string[]> = {
   "cultural-dimensions-theory": ["typology-for-beginners"],
   "disorganized-fearful-avoidant-attachment": ["codependency-vs-anxious-attachment", "love-bombing-trauma-bonding-toxic-relationships"],
@@ -87,6 +100,7 @@ export const Route = createFileRoute("/articles/$slug")({
 
 function ArticlePage() {
   const article = Route.useLoaderData();
+  const portrait = portraits[article.slug];
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
   const contextualRelated = (relatedSlugs[article.slug] ?? [])
@@ -109,6 +123,23 @@ function ArticlePage() {
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
           <p className="mt-4 text-xs text-muted-foreground">{article.readTime}</p>
         </header>
+
+        {portrait && (
+          <figure className="panel mx-auto mt-8 max-w-sm p-4">
+            <img
+              src={`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(portrait.file)}?width=640`}
+              alt={portrait.alt}
+              className="mx-auto max-h-96 w-full rounded object-contain"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+            />
+            <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+              <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(portrait.file)}`} target="_blank" rel="noreferrer" className="underline">
+                {portrait.caption}
+              </a>
+            </figcaption>
+          </figure>
+        )}
 
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
