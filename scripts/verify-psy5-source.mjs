@@ -36,8 +36,8 @@ for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     decode(m[1]),
   );
   const header = cells
-      .join(" ")
-      .match(/^(.+?)\s*\((\d+) items;\s*Comm\s*α\s*=\s*([.\d]+),\s*Pat\s*α\s*=\s*([.\d]+)\)/i);
+    .join(" ")
+    .match(/^(.+?)\s*\((\d+) items;\s*Comm\s*α\s*=\s*([.\d]+),\s*Pat\s*α\s*=\s*([.\d]+)\)/i);
   if (header) {
     scale = header[1];
     assert.ok(!coefficients.has(scale), "Duplicate scale");
