@@ -60,10 +60,23 @@ export async function recordPurchase(userId: string, sessionId: string) {
   );
 }
 export async function rememberPendingCheckout(userId: string, sessionId: string) {
-  await database<Purchase[]>("psy5_pending_checkouts", {}, "POST", {
-    user_id: userId,
-    session_id: sessionId,
+  await database<Purchase[]>(
+    "psy5_pending_checkouts",
+    { on_conflict: "session_id" },
+    "POST",
+    { user_id: userId, session_id: sessionId },
+    "resolution=ignore-duplicates,return=representation",
+  );
+}
+
+export async function latestPendingSession(userId: string): Promise<string | null> {
+  const rows = await database<Purchase[]>("psy5_pending_checkouts", {
+    user_id: "eq." + userId,
+    select: "session_id,user_id",
+    order: "created_at.desc,session_id.desc",
+    limit: "1",
   });
+  return rows[0]?.session_id ?? null;
 }
 
 export async function findOpenCheckout(userId: string) {
