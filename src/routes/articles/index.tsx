@@ -1,161 +1,138 @@
 // Copyright (c) Lovable. All rights reserved.
 import { useState } from "react";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
-import { SectionTitle } from "@/components/cosmic/ui";
-import { articles } from "@/lib/articles";
-import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
+import { searchIndex, topics } from "@/lib/articleTopics";
+import { CaseCard, GuideCard } from "@/components/cosmic/ArticleTopics";
 
-const allArticles = Array.from(
-  new Map(
-    [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
-  ).values(),
-);
-
-const categories = Array.from(new Set(allArticles.map((article) => article.category))).sort();
-const searchIndex = allArticles.map((article, index) => ({
-  article,
-  index,
-  text: [article.title, article.category, article.excerpt, ...article.content]
-    .join(" ")
-    .toLowerCase(),
-}));
+const title = "Psychology Articles & Guides | Cosmic Dossier";
+const description =
+  "Explore psychology articles and core guides on attachment, relationships, personality traits, personality disorders and astrology in one organized library.";
+const url = "https://www.cosmicdossier.com/articles";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: topics.map((topic, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: topic.label,
+      url: url + "/" + topic.id,
+    })),
+  },
+};
 
 export const Route = createFileRoute("/articles/")({
   head: () => ({
     meta: [
-      { title: "Dossier Files — Psychology & Relationships | Cosmic Dossier" },
-      {
-        name: "description",
-        content:
-          "Psychology and relationship insights covering attachment, intimacy, emotional patterns, and the hidden dynamics between people.",
-      },
-      { property: "og:title", content: "Dossier Files — Cosmic Dossier" },
-      {
-        property: "og:description",
-        content:
-          "Explore psychology, attachment, relationships, and the patterns hiding underneath human behavior.",
-      },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
     ],
   }),
   component: ArticlesIndex,
 });
+
 function ArticlesIndex() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("");
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = searchIndex.filter(
-    (entry) =>
-      (!category || entry.article.category === category) &&
-      terms.every((term) => entry.text.includes(term)),
-  );
-  function clearFilters() {
-    setQuery("");
-    setCategory("");
-  }
+  const matches = searchIndex.filter((entry) => terms.every((term) => entry.text.includes(term)));
 
   return (
     <main className="relative min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <StarField count={45} />
-      <div className="relative mx-auto max-w-5xl px-5 py-16 sm:py-20">
-        <Link to="/" className="text-xs text-muted-foreground hover:text-primary">
-          ← Cosmic Dossier
-        </Link>
-        <div className="mt-10 max-w-3xl">
-          <SectionTitle kicker="The Dossier Files">Psychology, decoded.</SectionTitle>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            The patterns beneath attraction, attachment, intimacy, distance, and the strange ways
-            humans try to feel safe with one another.
-          </p>
-        </div>
-        <div className="panel mt-10 grid gap-4 p-5 sm:grid-cols-2">
+      <div id="all" className="relative mx-auto max-w-5xl px-5 pt-24 pb-16">
+        <h1 className="font-display text-4xl text-gold sm:text-5xl">
+          Psychology articles &amp; guides
+        </h1>
+        <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+          Explore the patterns beneath personality, relationships and human behavior in the Dossier
+          Library.
+        </p>
+        <div className="panel mt-6 p-4">
           <label className="grid gap-2 text-sm text-foreground">
-            Search case files
+            Search guides and case files
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search topics, theories, or names..."
-              className="w-full rounded-md border border-primary/30 bg-background px-3 py-2 text-sm focus-visible:outline-primary"
+              className="min-h-11 w-full min-w-0 rounded-md border border-primary/30 bg-background px-3 py-2 text-base focus-visible:outline-primary"
             />
           </label>
-          <label className="grid gap-2 text-sm text-foreground">
-            Category
-            <select
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
-              className="w-full rounded-md border border-primary/30 bg-background px-3 py-2 text-sm focus-visible:outline-primary"
-            >
-              <option value="">All categories</option>
-              {categories.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          {(query || category) && (
+          {query && (
             <button
               type="button"
-              onClick={clearFilters}
-              className="justify-self-start text-sm text-primary hover:underline"
+              onClick={() => setQuery("")}
+              className="min-h-11 text-sm text-primary"
             >
-              Clear filters
+              Clear search
             </button>
           )}
         </div>
-        <div className="mt-8 flex items-center gap-3 text-xs text-primary/80">
-          <span className="tracking-cosmic">CASE FILES</span>
-          <span className="h-px flex-1 bg-primary/20" />
-          <span role="status">
-            {matches.length} of {allArticles.length} files
-          </span>
-        </div>
-        {matches.length === 0 && (
-          <div className="panel mt-5 p-8 text-center">
-            <p className="font-display text-xl">No matching case files</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Try a different search term or category.
-            </p>
+        {terms.length === 0 ? (
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {topics.map((topic) => {
+              const count = searchIndex.filter((entry) => entry.topic === topic.id).length + 1;
+              return (
+                <a
+                  key={topic.id}
+                  href={"/articles/" + topic.id}
+                  className="panel group flex min-w-0 flex-col p-6"
+                >
+                  <h2 className="font-display text-2xl text-gold">{topic.label}</h2>
+                  <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">
+                    {topic.description}
+                  </p>
+                  <p className="mt-4 text-sm text-muted-foreground">
+                    {count === 1 ? "1 guide" : count + " guides & case files"}
+                  </p>
+                  <span className="mt-4 text-primary">Explore topic →</span>
+                </a>
+              );
+            })}
           </div>
+        ) : (
+          <section className="mt-6">
+            <h2 className="font-display text-2xl">Search results</h2>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              {topics
+                .filter((topic) =>
+                  terms.every((term) =>
+                    [topic.label, topic.guide, topic.description]
+                      .join(" ")
+                      .toLowerCase()
+                      .includes(term),
+                  ),
+                )
+                .map((topic) => (
+                  <GuideCard key={topic.id} topic={topic} />
+                ))}
+              {matches.map((entry) => (
+                <CaseCard key={entry.article.slug} {...entry} />
+              ))}
+            </div>
+            {matches.length === 0 &&
+              !topics.some((topic) =>
+                terms.every((term) =>
+                  [topic.label, topic.guide, topic.description]
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(term),
+                ),
+              ) && <p className="mt-4 text-muted-foreground">No matching guides or case files.</p>}
+          </section>
         )}
-        <section className="mt-5 grid gap-4 md:grid-cols-2">
-          {matches.map(({ article, index }) => (
-            <Link
-              key={article.slug}
-              to="/articles/$slug"
-              params={{ slug: article.slug }}
-              className="panel group block p-6 transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="flex items-center justify-between gap-4 text-[0.68rem] uppercase tracking-widest text-primary/70">
-                <span>Dossier #{String(index + 1).padStart(2, "0")}</span>
-                <span>{article.readTime}</span>
-              </div>
-              <h2 className="mt-4 font-display text-2xl leading-tight text-foreground transition-colors group-hover:text-gold">
-                {article.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {article.excerpt}
-              </p>
-              <span className="mt-5 inline-block text-xs text-primary">Open case file →</span>
-            </Link>
-          ))}
-        </section>
-        <div className="panel mt-10 p-6 text-center sm:p-8">
-          <p className="font-display text-xl text-foreground">
-            Curious how these patterns show up in you?
-          </p>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            Build a personalized Cosmic Dossier across attachment, personality, astrology, and more.
-          </p>
-          <Link
-            to="/input"
-            className="mt-5 inline-flex rounded-full border border-primary/50 px-5 py-2 text-sm text-primary hover:bg-primary/10"
-          >
-            Build My Dossier →
-          </Link>
-        </div>
       </div>
     </main>
   );
