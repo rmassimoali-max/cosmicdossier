@@ -135,7 +135,10 @@ function Landing() {
           className="flex snap-x snap-mandatory gap-4 overflow-x-auto md:grid md:grid-cols-3"
           onScroll={(event) => {
             const el = event.currentTarget;
-            const width = el.children[1]?.getBoundingClientRect().left - el.children[0]?.getBoundingClientRect().left;
+            const first = el.children.item(0);
+            const second = el.children.item(1);
+            if (!first || !second) return;
+            const width = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
             if (width > 0) setActive(Math.min(SAMPLE_EXCERPTS.length - 1, Math.round(el.scrollLeft / width)));
           }}
         >
