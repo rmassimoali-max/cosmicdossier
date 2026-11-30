@@ -12,6 +12,7 @@ const ARTICLE_FILES = [
   "src/lib/standaloneTestArticles.ts",
   "src/lib/seoBatchOneArticles.ts",
   "src/lib/seoBatchTwoArticles.ts",
+  "src/lib/therapyArticles.ts",
 ];
 
 function getArticleSlugs(filePath) {
@@ -63,6 +64,7 @@ for (const slug of [
   "personality-types-traits",
   "clinical-personality-disorders",
   "astrology-symbolic-systems",
+  "therapy-treatment-approaches",
 ]) {
   allUrls.add(`${SITE_URL}/articles/${slug}`);
 }
