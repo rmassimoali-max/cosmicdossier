@@ -178,6 +178,11 @@ const therapyPortraits: Record<string, { file: string; caption: string; alt: str
   ],
   "existential-therapy": [
     {
+      file: "Ludwig Binswanger (1911).jpg",
+      caption: "Ludwig Binswanger, Weimar congress, 1911. Franz Vältl; public domain.",
+      alt: "Historical portrait of Ludwig Binswanger",
+    },
+    {
       file: "Viktor Frankl2.jpg",
       caption: "Viktor Frankl, 1965. Prof. Dr. Franz Vesely, CC BY-SA 3.0 Germany.",
       alt: "Portrait of Viktor Frankl",
