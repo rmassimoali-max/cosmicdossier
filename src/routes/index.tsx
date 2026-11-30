@@ -96,7 +96,7 @@ function Landing() {
 
       <section className="relative mx-auto max-w-5xl px-5 pb-12">
         <h2 className="mb-5 text-center font-display text-3xl">Choose your starting point</h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           <article className="panel flex min-w-0 flex-col p-5">
             <h3 className="font-display text-2xl text-gold">Core &amp; Free Assessments</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
@@ -122,7 +122,7 @@ function Landing() {
             </Link>
           </article>
           {available && (
-            <article className="panel flex min-w-0 flex-col p-5">
+            <article className="panel flex min-w-0 flex-col p-5 md:col-span-2">
               <h3 className="font-display text-2xl text-gold">
                 216-Item Comprehensive Inventory ($4.00)
               </h3>
@@ -232,7 +232,7 @@ function Landing() {
           {TOPICS.map((topic) => (
             <a
               key={topic.id}
-              href={`/articles#${topic.id}`}
+              href={`/articles/${topic.id}`}
               className="panel flex min-h-14 items-center justify-between gap-3 p-4 text-primary"
             >
               <span>{topic.label}</span>
