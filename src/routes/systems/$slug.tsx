@@ -86,8 +86,17 @@ function SystemPage() {
               Explore all 12 signs →
             </Link>
           ) : null}
-          <Link to="/" className="text-xs text-muted-foreground hover:text-primary">
-            See all five systems →
+          {system.slug === "astrology" ? (
+            <Link
+              to="/systems/$slug"
+              params={{ slug: "synastry" }}
+              className="inline-flex min-h-11 items-center text-sm text-primary hover:text-gold"
+            >
+              Explore Synastry →
+            </Link>
+          ) : null}
+          <Link to="/articles" className="text-xs text-muted-foreground hover:text-primary">
+            Explore the article library →
           </Link>
         </div>
       </article>
