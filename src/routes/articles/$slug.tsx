@@ -534,7 +534,10 @@ function ArticlePage() {
         )}
 
         {therapyPhotos && (
-          <section aria-label="Therapy pioneer photographs" className="mt-8 grid gap-4 sm:grid-cols-2">
+          <section
+            aria-label="Therapy pioneer photographs"
+            className="mt-8 grid gap-4 sm:grid-cols-2"
+          >
             {therapyPhotos.map((photo) => (
               <figure key={photo.file} className="panel min-w-0 p-4">
                 <img
