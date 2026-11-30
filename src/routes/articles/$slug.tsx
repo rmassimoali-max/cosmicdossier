@@ -128,6 +128,13 @@ const therapyPortraits: Record<string, { file: string; caption: string; alt: str
     portraits["sigmund-freud-theories-explained"],
   ],
   "jungian-therapy": [portraits["carl-jung-theories-explained"]],
+  "interpersonal-therapy-ipt": [
+    {
+      file: "Adolf Meyer LCCN2010650136.jpg",
+      caption: "Adolf Meyer, 1922. Doris Ulmann; Library of Congress, public domain.",
+      alt: "Historical portrait of Adolf Meyer",
+    },
+  ],
   "cognitive-behavioral-therapy-cbt": [
     {
       file: "Ivan Pavlov LIFE.jpg",
