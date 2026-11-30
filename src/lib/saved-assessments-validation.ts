@@ -25,6 +25,7 @@ export const saveAssessmentSchema = z
     // rather than the display dimensions used by the other tests.
     const expectedKeys = test.dimensions.map((dimension) => dimension.key).sort();
     const matchesDimensions =
+      expectedKeys.length > 0 &&
       actualKeys.length === expectedKeys.length &&
       actualKeys
         .slice()
@@ -32,7 +33,7 @@ export const saveAssessmentSchema = z
         .every((key, index) => key === expectedKeys[index]);
     const matchesMbti =
       data.assessmentSlug === "mbti" &&
-      actualKeys.length === 16 &&
+      (actualKeys.length === 3 || actualKeys.length === 16) &&
       actualKeys.every((key) => /^[EI][SN][TF][JP]$/.test(key));
     const matchesEnneagram =
       data.assessmentSlug === "enneagram" &&
