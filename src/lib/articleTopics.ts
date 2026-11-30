@@ -64,4 +64,3 @@ export const searchIndex = allArticles.map((article, index) => ({
     .join(" ")
     .toLowerCase(),
 }));
-
