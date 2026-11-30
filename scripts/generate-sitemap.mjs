@@ -58,6 +58,14 @@ allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
 
 allUrls.add(`${SITE_URL}/articles`);
+for (const slug of [
+  "attachment-relationships",
+  "personality-types-traits",
+  "clinical-personality-disorders",
+  "astrology-symbolic-systems"
+]) {
+  allUrls.add(`${SITE_URL}/articles/${slug}`);
+}
 
 for (const slug of articleSlugs) {
   allUrls.add(`${SITE_URL}/articles/${slug}`);
