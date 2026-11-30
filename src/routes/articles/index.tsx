@@ -83,7 +83,9 @@ function ArticlesIndex() {
         {terms.length === 0 ? (
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {topics.map((topic) => {
-              const count = searchIndex.filter((entry) => entry.topic === topic.id).length + (topic.guide ? 1 : 0);
+              const count =
+                searchIndex.filter((entry) => entry.topic === topic.id).length +
+                (topic.guide ? 1 : 0);
               return (
                 <a
                   key={topic.id}
@@ -95,7 +97,9 @@ function ArticlesIndex() {
                     {topic.description}
                   </p>
                   <p className="mt-4 text-sm text-muted-foreground">
-                    {count === 1 ? "1 guide" : count + (topic.guide ? " guides & case files" : " guides")}
+                    {count === 1
+                      ? "1 guide"
+                      : count + (topic.guide ? " guides & case files" : " guides")}
                   </p>
                   <span className="mt-4 text-primary">Explore topic →</span>
                 </a>
@@ -107,13 +111,15 @@ function ArticlesIndex() {
             <h2 className="font-display text-2xl">Search results</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {topics
-                .filter((topic) =>
-                  topic.guide && terms.every((term) =>
-                    [topic.label, topic.guide, topic.description]
-                      .join(" ")
-                      .toLowerCase()
-                      .includes(term),
-                  ),
+                .filter(
+                  (topic) =>
+                    topic.guide &&
+                    terms.every((term) =>
+                      [topic.label, topic.guide, topic.description]
+                        .join(" ")
+                        .toLowerCase()
+                        .includes(term),
+                    ),
                 )
                 .map((topic) => (
                   <GuideCard key={topic.id} topic={topic} />
@@ -123,13 +129,15 @@ function ArticlesIndex() {
               ))}
             </div>
             {matches.length === 0 &&
-              !topics.some((topic) =>
-                topic.guide && terms.every((term) =>
-                  [topic.label, topic.guide, topic.description]
-                    .join(" ")
-                    .toLowerCase()
-                    .includes(term),
-                ),
+              !topics.some(
+                (topic) =>
+                  topic.guide &&
+                  terms.every((term) =>
+                    [topic.label, topic.guide, topic.description]
+                      .join(" ")
+                      .toLowerCase()
+                      .includes(term),
+                  ),
               ) && <p className="mt-4 text-muted-foreground">No matching guides or case files.</p>}
           </section>
         )}
