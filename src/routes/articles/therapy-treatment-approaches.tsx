@@ -5,9 +5,28 @@ import { searchIndex, topics } from "@/lib/articleTopics";
 
 const topic = topics[4];
 const groups = [
-  { title: "Systemic & Relational", slugs: ["family-systems-therapy", "internal-family-systems-ifs-therapy", "emotionally-focused-therapy-eft", "interpersonal-therapy-ipt"] },
-  { title: "Humanistic & Experiential", slugs: ["gestalt-therapy", "person-centered-therapy-rogerian", "existential-therapy"] },
-  { title: "Cognitive & Behavioral", slugs: ["cognitive-behavioral-therapy-cbt", "dialectical-behavior-therapy-dbt", "acceptance-and-commitment-therapy-act", "exposure-therapy"] },
+  {
+    title: "Systemic & Relational",
+    slugs: [
+      "family-systems-therapy",
+      "internal-family-systems-ifs-therapy",
+      "emotionally-focused-therapy-eft",
+      "interpersonal-therapy-ipt",
+    ],
+  },
+  {
+    title: "Humanistic & Experiential",
+    slugs: ["gestalt-therapy", "person-centered-therapy-rogerian", "existential-therapy"],
+  },
+  {
+    title: "Cognitive & Behavioral",
+    slugs: [
+      "cognitive-behavioral-therapy-cbt",
+      "dialectical-behavior-therapy-dbt",
+      "acceptance-and-commitment-therapy-act",
+      "exposure-therapy",
+    ],
+  },
   { title: "Psychodynamic & Depth", slugs: ["psychodynamic-therapy", "jungian-therapy"] },
   { title: "Trauma-Focused & Somatic", slugs: ["emdr-therapy", "somatic-experiencing-therapy"] },
 ];
@@ -38,9 +57,11 @@ function TherapyTopic() {
           <section key={group.title} className="mt-8">
             <h2 className="font-display text-2xl">{group.title}</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {entries.filter((entry) => group.slugs.includes(entry.article.slug)).map((entry) => (
-                <CaseCard key={entry.article.slug} {...entry} />
-              ))}
+              {entries
+                .filter((entry) => group.slugs.includes(entry.article.slug))
+                .map((entry) => (
+                  <CaseCard key={entry.article.slug} {...entry} />
+                ))}
             </div>
           </section>
         ))}
