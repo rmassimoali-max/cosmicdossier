@@ -80,14 +80,16 @@ function Landing() {
 
       <section className="relative mx-auto max-w-5xl px-5 pb-12">
         <div className="panel rounded-2xl border border-primary/60 p-6 sm:p-9">
-          <h2 className="font-display text-3xl text-gold">Why one report beats a dozen test results</h2>
+          <h2 className="font-display text-3xl text-gold">
+            Why one report beats a dozen test results
+          </h2>
           <p className="mt-4 leading-relaxed text-foreground">
-            Most personality sites leave you with disconnected labels—an MBTI type here, an attachment
-            style there, and no clue how they actually interact. Our synthesis engine reads your
-            completed assessments together, spotting the underlying patterns, blind spots, and
-            contradictions that single tests miss. Start with what you already know, add more
-            assessments whenever you're ready, and watch your dossier evolve into a complete map of
-            how you operate.
+            Most personality sites leave you with disconnected labels—an MBTI type here, an
+            attachment style there, and no clue how they actually interact. Our synthesis engine
+            reads your completed assessments together, spotting the underlying patterns, blind
+            spots, and contradictions that single tests miss. Start with what you already know, add
+            more assessments whenever you're ready, and watch your dossier evolve into a complete
+            map of how you operate.
           </p>
         </div>
       </section>
@@ -105,22 +107,36 @@ function Landing() {
             </Link>
           </article>
           <article className="panel flex min-w-0 flex-col p-5">
-            <h3 className="font-display text-2xl text-gold">Astrology &amp; Synastry (Optional Layer)</h3>
+            <h3 className="font-display text-2xl text-gold">
+              Astrology &amp; Synastry (Optional Layer)
+            </h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
               Add your natal chart or compare two charts as symbolic context for your report.
             </p>
-            <Link to="/systems/$slug" params={{ slug: "astrology" }} className="mt-5 flex min-h-11 items-center text-primary">
+            <Link
+              to="/systems/$slug"
+              params={{ slug: "astrology" }}
+              className="mt-5 flex min-h-11 items-center text-primary"
+            >
               Explore Astrology →
             </Link>
           </article>
           {available && (
             <article className="panel flex min-w-0 flex-col p-5">
-              <h3 className="font-display text-2xl text-gold">216-Item Comprehensive Inventory ($4.00)</h3>
+              <h3 className="font-display text-2xl text-gold">
+                216-Item Comprehensive Inventory ($4.00)
+              </h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                Want a standalone clinical deep-dive? Take our 33-scale PSY-5 psychological trait profile.
+                Want a standalone clinical deep-dive? Take our 33-scale PSY-5 psychological trait
+                profile.
               </p>
-              <p className="mt-2 text-xs text-muted-foreground">Educational, not a clinical diagnosis.</p>
-              <a href="/assessments/comprehensive-psy5-personality-inventory" className="mt-5 flex min-h-11 items-center text-primary">
+              <p className="mt-2 text-xs text-muted-foreground">
+                Educational, not a clinical diagnosis.
+              </p>
+              <a
+                href="/assessments/comprehensive-psy5-personality-inventory"
+                className="mt-5 flex min-h-11 items-center text-primary"
+              >
                 Unlock Full Assessment →
               </a>
             </article>
@@ -139,12 +155,15 @@ function Landing() {
             const second = el.children.item(1);
             if (!first || !second) return;
             const width = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-            if (width > 0) setActive(Math.min(SAMPLE_EXCERPTS.length - 1, Math.round(el.scrollLeft / width)));
+            if (width > 0)
+              setActive(Math.min(SAMPLE_EXCERPTS.length - 1, Math.round(el.scrollLeft / width)));
           }}
         >
           {SAMPLE_EXCERPTS.map((e) => (
             <figure key={e.source} className="panel min-w-0 shrink-0 basis-full snap-start p-6">
-              <blockquote className="text-sm leading-relaxed text-foreground/90">“{e.quote}”</blockquote>
+              <blockquote className="text-sm leading-relaxed text-foreground/90">
+                “{e.quote}”
+              </blockquote>
               <figcaption className="mt-4 text-xs text-muted-foreground">{e.source}</figcaption>
             </figure>
           ))}
@@ -160,10 +179,18 @@ function Landing() {
               onClick={() => {
                 const el = track.current;
                 const child = el?.children[i];
-                if (el && child) el.scrollTo({ left: child.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft });
+                if (el && child)
+                  el.scrollTo({
+                    left:
+                      child.getBoundingClientRect().left -
+                      el.getBoundingClientRect().left +
+                      el.scrollLeft,
+                  });
               }}
             >
-              <span className={`h-2.5 w-2.5 rounded-full ${active === i ? "bg-primary" : "bg-muted-foreground/40"}`} />
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${active === i ? "bg-primary" : "bg-muted-foreground/40"}`}
+              />
             </button>
           ))}
         </div>
@@ -203,7 +230,11 @@ function Landing() {
         <h2 className="mb-5 text-center font-display text-3xl">The Dossier Library</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {TOPICS.map((topic) => (
-            <a key={topic.id} href={`/articles#${topic.id}`} className="panel flex min-h-14 items-center justify-between gap-3 p-4 text-primary">
+            <a
+              key={topic.id}
+              href={`/articles#${topic.id}`}
+              className="panel flex min-h-14 items-center justify-between gap-3 p-4 text-primary"
+            >
               <span>{topic.label}</span>
               <span aria-hidden="true">→</span>
             </a>
