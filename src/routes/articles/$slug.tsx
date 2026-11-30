@@ -299,7 +299,7 @@ export const Route = createFileRoute("/articles/$slug")({
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
           ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
-          : { title: `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier` },
+          : { title: loaderData.category === therapyCategory ? (loaderData.seoTitle ?? loaderData.title) : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier` },
         {
           name: "description",
           content:
@@ -312,7 +312,7 @@ export const Route = createFileRoute("/articles/$slug")({
           content:
             loaderData.slug === "understanding-the-dark-triad"
               ? "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier"
-              : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
+              : loaderData.category === therapyCategory ? (loaderData.seoTitle ?? loaderData.title) : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
         },
         {
           property: "og:description",
