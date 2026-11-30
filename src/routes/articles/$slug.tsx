@@ -118,7 +118,42 @@ const portraits = {
   },
 } satisfies Record<string, { file: string; caption: string; alt: string }>;
 
-const therapyPortraits: Record<string, { file: string; caption: string; alt: string }[]> = {
+type TherapyPortrait = {
+  file: string;
+  caption: string;
+  alt: string;
+  source?: string;
+  note?: string;
+};
+
+const therapyPortraits: Record<string, TherapyPortrait[]> = {
+  "internal-family-systems-ifs-therapy": [
+    {
+      file: "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.png",
+      caption:
+        "Richard C. Schwartz, PhD, Creator of the Internal Family Systems model and Founder of the Internal Family Systems Institute. Official media kit; photo credit: Meagan Shuptar.",
+      alt: "Portrait of Richard Schwartz",
+      source: "https://richardschwartzphd.com/photo-guidelines/",
+      note: "Images of Dr. Richard Schwartz are used with permission to represent the history and development of the Internal Family Systems model. His appearance does not imply endorsement of specific programs or organizations beyond the IFS Institute.",
+    },
+  ],
+  "emdr-therapy": [
+    {
+      file: "46b1186e-bc4e-40f5-8f72-54697962931b.png",
+      caption: "Francine Shapiro, Bali, July 9, 2010. Video still by Ghylaine Manet; CC0 1.0.",
+      alt: "Conference photograph of Francine Shapiro",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Conference-Francine-Shapiro-Bali-09-July-2010-1.webm",
+    },
+  ],
+  "acceptance-and-commitment-therapy-act": [
+    {
+      file: "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg",
+      caption: "Steven C. Hayes, 2024. Photo by Seannie Cameras; approved media photograph.",
+      alt: "Portrait of Steven Hayes",
+      source: "https://stevenchayes.com/about/",
+    },
+  ],
   "exposure-therapy": [
     {
       file: "Edna Foa David Shankbone 2010.jpg",
@@ -499,11 +534,15 @@ function ArticlePage() {
         )}
 
         {therapyPhotos && (
-          <section aria-label="Historical photographs" className="mt-8 grid gap-4 sm:grid-cols-2">
+          <section aria-label="Therapy pioneer photographs" className="mt-8 grid gap-4 sm:grid-cols-2">
             {therapyPhotos.map((photo) => (
               <figure key={photo.file} className="panel min-w-0 p-4">
                 <img
-                  src={`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`}
+                  src={
+                    photo.source
+                      ? `/${photo.file}`
+                      : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`
+                  }
                   alt={photo.alt}
                   className="mx-auto max-h-80 w-full rounded object-contain"
                   loading="lazy"
@@ -511,13 +550,17 @@ function ArticlePage() {
                 />
                 <figcaption className="mt-3 text-center text-xs text-muted-foreground">
                   <a
-                    href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}`}
+                    href={
+                      photo.source ??
+                      `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}`
+                    }
                     target="_blank"
                     rel="noreferrer"
                     className="underline"
                   >
                     {photo.caption}
                   </a>
+                  {photo.note && <p className="mt-2">{photo.note}</p>}
                   {photo.file === "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg" && (
                     <>
                       {" "}
