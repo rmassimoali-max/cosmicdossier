@@ -163,6 +163,11 @@ const therapyPortraits: Record<string, { file: string; caption: string; alt: str
       caption: "Fritz Perls, 1923. Unknown photographer; public domain.",
       alt: "Historical portrait of Fritz Perls",
     },
+    {
+      file: "Paul Goodman, 1959.jpg",
+      caption: "Paul Goodman, 1959. Len Gittleman; US public domain.",
+      alt: "Portrait of Paul Goodman",
+    },
   ],
   "existential-therapy": [
     {
