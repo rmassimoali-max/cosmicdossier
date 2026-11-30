@@ -34,6 +34,14 @@ export const topics = [
     description:
       "Explore zodiac signs, natal charts and synastry as symbolic frameworks for reflection. Learn how astrology can provide optional context rather than scientific diagnosis.",
   },
+  {
+    id: "therapy-treatment-approaches",
+    label: "Therapy & Treatment Approaches",
+    guide: "",
+    href: "/articles/therapy-treatment-approaches",
+    description:
+      "Explore evidence-based and depth-oriented therapy modalities—from CBT and DBT to IFS, EMDR, and psychodynamic therapy—and how they apply to personality patterns.",
+  },
 ] as const;
 
 const allArticles = Array.from(
@@ -43,6 +51,7 @@ const allArticles = Array.from(
 );
 
 function topicFor(article: (typeof allArticles)[number]) {
+  if (article.category === "Therapy & Treatment Approaches") return topics[4].id;
   if (
     [
       "personality-traits-vs-personality-disorders",
