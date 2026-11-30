@@ -105,7 +105,7 @@ const readingReferences: Record<string, string[]> = {
   ],
 };
 
-const portraits: Record<string, { file: string; caption: string; alt: string }> = {
+const portraits = {
   "sigmund-freud-theories-explained": {
     file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
     caption: "Max Halberstadt, 1921. Wikimedia Commons, public domain.",
@@ -116,7 +116,7 @@ const portraits: Record<string, { file: string; caption: string; alt: string }> 
     caption: "Historical photograph, circa 1910. Wikimedia Commons.",
     alt: "Historical portrait of Carl Gustav Jung",
   },
-};
+} satisfies Record<string, { file: string; caption: string; alt: string }>;
 
 const therapyPortraits: Record<string, { file: string; caption: string; alt: string }[]> = {
   "psychodynamic-therapy": [
@@ -424,7 +424,10 @@ export const Route = createFileRoute("/articles/$slug")({
 
 function ArticlePage() {
   const article = Route.useLoaderData();
-  const portrait = portraits[article.slug];
+  const portrait = (portraits as Record<string, { file: string; caption: string; alt: string }>)[
+    article.slug
+  ];
+  const therapyPhotos = therapyPortraits[article.slug];
   const isTherapy = article.category === therapyCategory;
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
@@ -476,9 +479,9 @@ function ArticlePage() {
           </aside>
         )}
 
-        {therapyPortraits[article.slug] && (
+        {therapyPhotos && (
           <section aria-label="Historical photographs" className="mt-8 grid gap-4 sm:grid-cols-2">
-            {therapyPortraits[article.slug].map((photo) => (
+            {therapyPhotos.map((photo) => (
               <figure key={photo.file} className="panel min-w-0 p-4">
                 <img
                   src={`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`}
