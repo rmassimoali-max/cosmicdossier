@@ -118,6 +118,39 @@ const portraits: Record<string, { file: string; caption: string; alt: string }> 
   },
 };
 
+const therapyPortraits: Record<string, { file: string; caption: string; alt: string }[]> = {
+  "psychodynamic-therapy": [
+    {
+      file: "Josef Breuer, 1905.jpg",
+      caption: "Josef Breuer, 1905. Unknown photographer; Wikimedia Commons, public domain.",
+      alt: "Historical portrait of Josef Breuer",
+    },
+    portraits["sigmund-freud-theories-explained"],
+  ],
+  "jungian-therapy": [portraits["carl-jung-theories-explained"]],
+  "cognitive-behavioral-therapy-cbt": [
+    {
+      file: "Ivan Pavlov LIFE.jpg",
+      caption: "Ivan Pavlov, 1920. Unknown photographer; LIFE archive, public domain in the US.",
+      alt: "Historical portrait of Ivan Pavlov",
+    },
+  ],
+  "existential-therapy": [
+    {
+      file: "Viktor Frankl2.jpg",
+      caption: "Viktor Frankl, 1965. Prof. Dr. Franz Vesely, CC BY-SA 3.0 Germany.",
+      alt: "Portrait of Viktor Frankl",
+    },
+  ],
+  "person-centered-therapy-rogerian": [
+    {
+      file: "Carl Rogers, 1947 president of the APA.jpg",
+      caption: "Carl Rogers, 1947. Wikimedia Commons, CC0 1.0.",
+      alt: "Historical portrait of Carl Rogers",
+    },
+  ],
+};
+
 const relatedSlugs: Record<string, string[]> = {
   "why-two-people-with-the-same-mbti-type-can-be-completely-different": [
     "mbti-vs-big-five-whats-the-difference",
@@ -397,6 +430,42 @@ function ArticlePage() {
           </aside>
         )}
 
+        {therapyPortraits[article.slug] && (
+          <section aria-label="Historical photographs" className="mt-8 grid gap-4 sm:grid-cols-2">
+            {therapyPortraits[article.slug].map((photo) => (
+              <figure key={photo.file} className="panel min-w-0 p-4">
+                <img
+                  src={`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`}
+                  alt={photo.alt}
+                  className="mx-auto max-h-80 w-full rounded object-contain"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+                <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+                  <a
+                    href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline"
+                  >
+                    {photo.caption}
+                  </a>
+                  {photo.file === "Viktor Frankl2.jpg" && (
+                    <>
+                      {" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-sa/3.0/de/"
+                        className="underline"
+                      >
+                        License
+                      </a>
+                    </>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </section>
+        )}
         {portrait && (
           <figure className="panel mx-auto mt-8 max-w-sm p-4">
             <img
