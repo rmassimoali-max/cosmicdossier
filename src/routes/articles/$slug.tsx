@@ -273,7 +273,13 @@ export const Route = createFileRoute("/articles/$slug")({
       mainEntityOfPage: canonical,
       author: { "@type": "Organization", name: "Cosmic Dossier" },
       publisher: { "@type": "Organization", name: "Cosmic Dossier" },
-      ...(loaderData.category === therapyCategory ? { datePublished: therapyDate, dateModified: therapyDate, author: { "@type": "Organization", name: "Cosmic Dossier Editorial Team" } } : {}),
+      ...(loaderData.category === therapyCategory
+        ? {
+            datePublished: therapyDate,
+            dateModified: therapyDate,
+            author: { "@type": "Organization", name: "Cosmic Dossier Editorial Team" },
+          }
+        : {}),
     };
     const faq = articleFaq(loaderData.content);
     return {
@@ -299,7 +305,12 @@ export const Route = createFileRoute("/articles/$slug")({
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
           ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
-          : { title: loaderData.category === therapyCategory ? (loaderData.seoTitle ?? loaderData.title) : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier` },
+          : {
+              title:
+                loaderData.category === therapyCategory
+                  ? (loaderData.seoTitle ?? loaderData.title)
+                  : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
+            },
         {
           name: "description",
           content:
@@ -312,7 +323,9 @@ export const Route = createFileRoute("/articles/$slug")({
           content:
             loaderData.slug === "understanding-the-dark-triad"
               ? "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier"
-              : loaderData.category === therapyCategory ? (loaderData.seoTitle ?? loaderData.title) : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
+              : loaderData.category === therapyCategory
+                ? (loaderData.seoTitle ?? loaderData.title)
+                : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
         },
         {
           property: "og:description",
@@ -355,16 +368,27 @@ function ArticlePage() {
           <SectionTitle>{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
           <p className="mt-4 text-xs text-muted-foreground">
-            {article.readTime} · {isTherapy ? "Cosmic Dossier Editorial Team" : "Cosmic Dossier Editorial"}
+            {article.readTime} ·{" "}
+            {isTherapy ? "Cosmic Dossier Editorial Team" : "Cosmic Dossier Editorial"}
             {isTherapy && <> · Updated <time dateTime={therapyDate}>November 30, 2026</time></>}
           </p>
         </header>
 
         {isTherapy && (
           <aside className="panel mt-6 p-4 text-sm leading-relaxed text-muted-foreground">
-            <p>This article is educational and is not a diagnosis or a substitute for care from a licensed mental health professional. If you are in crisis in the US, call or text 988.</p>
-            <p className="mt-2">Sample sessions are fictional composites for teaching, not real clients.</p>
-            <a className="mt-3 inline-block text-primary" href="/articles/therapy-treatment-approaches">← All therapy guides</a>
+            <p>
+              This article is educational and is not a diagnosis or a substitute for care from a
+              licensed mental health professional. If you are in crisis in the US, call or text 988.
+            </p>
+            <p className="mt-2">
+              Sample sessions are fictional composites for teaching, not real clients.
+            </p>
+            <a
+              className="mt-3 inline-block text-primary"
+              href="/articles/therapy-treatment-approaches"
+            >
+              ← All therapy guides
+            </a>
           </aside>
         )}
 
@@ -442,9 +466,23 @@ function ArticlePage() {
         {isTherapy && (
           <section className="panel mt-8 p-5">
             <h2 className="font-display text-xl text-gold">Explore related guides</h2>
-            <p className="mt-3"><Link to="/personality-disorders" className="text-primary underline">Personality disorders</Link></p>
-            {article.slug === "jungian-therapy" && <p className="mt-3"><Link to="/mbti" className="text-primary underline">MBTI and psychological types</Link></p>}
-            <p className="mt-3"><a href="/articles/therapy-treatment-approaches" className="text-primary underline">All therapy and treatment approaches</a></p>
+            <p className="mt-3">
+              <Link to="/personality-disorders" className="text-primary underline">
+                Personality disorders
+              </Link>
+            </p>
+            {article.slug === "jungian-therapy" && (
+              <p className="mt-3">
+                <Link to="/mbti" className="text-primary underline">
+                  MBTI and psychological types
+                </Link>
+              </p>
+            )}
+            <p className="mt-3">
+              <a href="/articles/therapy-treatment-approaches" className="text-primary underline">
+                All therapy and treatment approaches
+              </a>
+            </p>
           </section>
         )}
 
