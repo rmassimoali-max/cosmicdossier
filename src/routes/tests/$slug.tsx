@@ -320,7 +320,7 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
             <span className="text-primary/80">Time:</span> {test.minutes}
           </span>
           <span>
-            <span className="text-primary/80">Privacy:</span> scored in your browser, never sent
+            <span className="text-primary/80">Privacy:</span> scored in your browser; results are sent only if you choose to save them
           </span>
         </div>
         {test.disclaimer ? (
