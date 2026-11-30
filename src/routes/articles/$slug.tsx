@@ -370,7 +370,12 @@ function ArticlePage() {
           <p className="mt-4 text-xs text-muted-foreground">
             {article.readTime} ·{" "}
             {isTherapy ? "Cosmic Dossier Editorial Team" : "Cosmic Dossier Editorial"}
-            {isTherapy && <> · Updated <time dateTime={therapyDate}>November 30, 2026</time></>}
+            {isTherapy && (
+              <>
+                {" "}
+                · Updated <time dateTime={therapyDate}>November 30, 2026</time>
+              </>
+            )}
           </p>
         </header>
 
