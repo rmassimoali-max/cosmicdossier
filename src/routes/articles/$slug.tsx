@@ -108,12 +108,13 @@ const readingReferences: Record<string, string[]> = {
 const portraits = {
   "sigmund-freud-theories-explained": {
     file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
-    caption: "Max Halberstadt, 1921. Wikimedia Commons, public domain.",
+    caption:
+      "Sigmund Freud (1921). Photograph by Max Halberstadt. Wikimedia Commons, public domain.",
     alt: "Historical portrait of Sigmund Freud",
   },
   "carl-jung-theories-explained": {
     file: "Jung_1910-crop.jpg",
-    caption: "Historical photograph, circa 1910. Wikimedia Commons.",
+    caption: "Carl Gustav Jung (circa 1910). Historical photograph, Wikimedia Commons.",
     alt: "Historical portrait of Carl Gustav Jung",
   },
 } satisfies Record<string, { file: string; caption: string; alt: string }>;
