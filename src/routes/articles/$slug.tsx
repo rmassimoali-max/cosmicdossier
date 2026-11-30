@@ -750,8 +750,8 @@ function ArticlePage() {
           <h2 className="mt-2 font-display text-2xl text-gold">See the pattern in context.</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Personality is best understood through multiple lenses. Cosmic Dossier combines
-            attachment style with personality assessments and symbolic astrology to create a broader,
-            personalized picture.
+            attachment style with personality assessments and symbolic astrology to create a
+            broader, personalized picture.
           </p>
           <GoldLink to="/input" className="mt-5 inline-flex">
             Build My Dossier →
