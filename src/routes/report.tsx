@@ -207,7 +207,11 @@ function DossierView({
     <div className="mt-8 space-y-6">
       <div className="panel p-6 sm:p-8">
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">Synthesis</p>
-        <h3 className="mt-2 text-3xl text-gold">{dossier.headline}</h3>
+        <h3 className="mt-2 text-3xl text-gold">
+          {person && !["Your Natal Chart", "Your Dossier Preview"].includes(dossier.headline)
+            ? "Personality Synthesis"
+            : dossier.headline}
+        </h3>
         <p className="mt-5 whitespace-pre-line text-[0.95rem] leading-relaxed text-foreground/90">
           {locked ? `${preview}…` : dossier.synthesis}
         </p>
