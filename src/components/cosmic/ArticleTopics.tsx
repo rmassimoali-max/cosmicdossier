@@ -20,9 +20,7 @@ export function CaseCard({ article, index }: Entry) {
       <h3 className="mt-3 font-display text-2xl leading-tight group-hover:text-gold">
         {article.title}
       </h3>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        {article.excerpt}
-      </p>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
       <span className="mt-4 inline-block text-xs text-primary">Open case file →</span>
     </Link>
   );
