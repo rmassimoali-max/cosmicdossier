@@ -131,7 +131,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
       const sourceName =
         test.slug === "big-five"
           ? "Mini-IPIP · 20 items"
-          : test.slug === "resilience"
+          : test.slug === "resilience" && test.items.length === 12
             ? "Exploratory Resilience Reflection · v2 (12 original items)"
             : test.slug === "attachment-style"
               ? "Library Attachment · two dimensions"
@@ -276,6 +276,9 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             saveStatus={saveStatus}
             onSave={() => void saveToAccount()}
             onRetake={() => {
+              setSaveStatus("idle");
+              setCopied(false);
+              setAdded(false);
               setAnswers({});
               setPhase("quiz");
               void navigate({
