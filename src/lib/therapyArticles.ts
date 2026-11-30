@@ -3,7 +3,7 @@ import type { Article } from "./articles";
 export const THERAPY_ARTICLES: Article[] = [
   {
     "slug": "family-systems-therapy",
-    "seoTitle": "Family Systems Therapy",
+    "seoTitle": "Family Systems Therapy: History, Techniques & Sessions",
     "title": "Family Systems Therapy",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Learn how Family Systems Therapy works, where it came from, what happens in sessions, and how it applies to personality disorders like BPD and dependent PD.",
@@ -36,7 +36,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "internal-family-systems-ifs-therapy",
-    "seoTitle": "Internal Family Systems (IFS)",
+    "seoTitle": "Internal Family Systems (IFS): Parts, Self & Sessions",
     "title": "Internal Family Systems (IFS) Therapy",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "IFS therapy explained in plain language: the history, the \"parts\" model, what sessions look like, and how it relates to BPD, NPD and other personality disorders.",
@@ -63,14 +63,13 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "emotionally-focused-therapy-eft",
-    "seoTitle": "Emotionally Focused Therapy (EFT)",
+    "seoTitle": "Emotionally Focused Therapy (EFT): Guide & Cycle",
     "title": "Emotionally Focused Therapy (EFT) for Couples",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "What is Emotionally Focused Therapy? Learn its history, the pursue-withdraw cycle, what sessions look like, and how it relates to attachment and personality disorders.",
     "readTime": "4 min read",
     "content": [
-      "Naming note for SEO: \"EFT\" also refers to Emotion-Focused Therapy (Greenberg) and to \"tapping.\" Use the full name in headings so Google and readers know which one this is.",
-      "## What is Emotionally Focused Therapy?",
+      "## What is Emotionally Focused Therapy (EFT)?",
       "EFT is a short-term couples therapy built on one idea: when couples fight, the fight is usually not about the dishes or the money. It's about a silent question: \"Are you there for me? Do I matter to you?\" EFT helps partners hear that question underneath the anger or silence.",
       "## History and development",
       "Sue Johnson and Les Greenberg developed EFT in the early 1980s (Greenberg & Johnson, 1988). Johnson later anchored it in adult attachment theory, drawing on John Bowlby's work on infant-caregiver bonds and on Hazan and Shaver's (1987) research showing that romantic love works like an attachment bond. Johnson (2004) laid out the full model. A meta-analysis of early outcome studies found large effects for couples distress (Johnson et al., 1999). Her book Hold Me Tight (2008) brought it to the public.",
@@ -96,7 +95,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "interpersonal-therapy-ipt",
-    "seoTitle": "Interpersonal Therapy (IPT)",
+    "seoTitle": "Interpersonal Therapy (IPT): History, Uses & Sessions",
     "title": "Interpersonal Therapy (IPT)",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Interpersonal Therapy (IPT) is a short-term, evidence-based treatment for depression. Learn its history, the four problem areas, session examples and use with BPD.",
@@ -127,7 +126,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "gestalt-therapy",
-    "seoTitle": "Gestalt Therapy",
+    "seoTitle": "Gestalt Therapy: Empty Chair, History & Techniques",
     "title": "Gestalt Therapy",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Gestalt therapy explained: its history, the empty chair technique, what sessions look like, and how it relates to personality disorders such as OCPD and avoidant PD.",
@@ -158,7 +157,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "person-centered-therapy-rogerian",
-    "seoTitle": "Person-Centered Therapy",
+    "seoTitle": "Person-Centered (Rogerian) Therapy: Core Conditions",
     "title": "Person-Centered (Rogerian) Therapy",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Person-centered therapy explained: Carl Rogers' history, unconditional positive regard, what sessions look like, and how it connects to personality disorders.",
@@ -186,7 +185,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "existential-therapy",
-    "seoTitle": "Existential Therapy",
+    "seoTitle": "Existential Therapy: Meaning, Freedom & Death Anxiety",
     "title": "Existential Therapy",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Existential therapy explained: its history, the four givens of existence, session examples, and how it applies to personality disorders like schizoid and narcissistic PD.",
@@ -219,7 +218,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "cognitive-behavioral-therapy-cbt",
-    "seoTitle": "Cognitive Behavioral Therapy (CBT)",
+    "seoTitle": "Cognitive Behavioral Therapy (CBT): How It Works",
     "title": "Cognitive Behavioral Therapy (CBT)",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "CBT explained simply: where it came from, how thought records and behavioral experiments work, what it treats, and how it is used for each personality disorder.",
@@ -251,7 +250,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "dialectical-behavior-therapy-dbt",
-    "seoTitle": "Dialectical Behavior Therapy (DBT)",
+    "seoTitle": "Dialectical Behavior Therapy (DBT): Skills & Sessions",
     "title": "Dialectical Behavior Therapy (DBT)",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "DBT explained in plain language: Marsha Linehan's history, the four skill modules, session examples, and how DBT treats borderline and other personality disorders.",
@@ -280,7 +279,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "acceptance-and-commitment-therapy-act",
-    "seoTitle": "Acceptance and Commitment Therapy",
+    "seoTitle": "Acceptance and Commitment Therapy (ACT): Guide & Uses",
     "title": "Acceptance and Commitment Therapy (ACT)",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "ACT explained: history, the six core processes, defusion and values exercises, what it treats, and how it applies to personality disorders like avoidant and OCPD.",
@@ -310,7 +309,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "exposure-therapy",
-    "seoTitle": "Exposure Therapy",
+    "seoTitle": "Exposure Therapy: Types, Techniques & Sessions",
     "title": "Exposure Therapy",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Exposure therapy explained: history, types (in vivo, imaginal, ERP), session examples, what it treats, and how it fits with personality disorders like avoidant PD.",
@@ -341,7 +340,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "psychodynamic-therapy",
-    "seoTitle": "Psychodynamic Therapy",
+    "seoTitle": "Psychodynamic Therapy: History, Techniques & Examples",
     "title": "Psychodynamic Therapy",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Psychodynamic therapy explained in plain language: its history from Freud to self psychology, session examples, and how it treats borderline, narcissistic and other personality disorders.",
@@ -373,7 +372,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "jungian-therapy",
-    "seoTitle": "Jungian Therapy",
+    "seoTitle": "Jungian Therapy: Archetypes, Shadow & Individuation",
     "title": "Jungian Therapy (Analytical Psychology)",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Jungian therapy explained: Carl Jung's history, archetypes, the shadow, dream work, session examples, and how it applies to personality disorders.",
@@ -402,7 +401,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "emdr-therapy",
-    "seoTitle": "EMDR Therapy",
+    "seoTitle": "EMDR Therapy: How It Works, History & Eight Phases",
     "title": "EMDR (Eye Movement Desensitization and Reprocessing)",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "EMDR therapy explained: Francine Shapiro's history, the eight phases, session examples, what it treats, and how it is used with personality disorders and trauma.",
@@ -429,7 +428,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     "slug": "somatic-experiencing-therapy",
-    "seoTitle": "Somatic Experiencing",
+    "seoTitle": "Somatic Experiencing (SE): Body-Based Trauma Therapy",
     "title": "Somatic Experiencing (SE)",
     "category": "Therapy & Treatment Approaches",
     "excerpt": "Somatic Experiencing explained: Peter Levine's history, how it works with the nervous system, session examples, evidence, and use with personality disorders.",
@@ -438,7 +437,7 @@ export const THERAPY_ARTICLES: Article[] = [
       "## What is Somatic Experiencing?",
       "Somatic Experiencing (SE) is a body-oriented trauma therapy. Instead of focusing on the story of what happened, the therapist helps you notice physical sensations, such as tightness, warmth, trembling or numbness, and slowly complete the body's stalled survival responses. The idea is that trauma is not just a memory but a nervous system that got stuck on \"danger.\"",
       "## History and development",
-      "Peter Levine, who has doctorates in biophysics and psychology, developed SE beginning in the 1970s. He was influenced by observations that wild animals escape life-threatening encounters and then shake or tremble, seeming to discharge the energy of the event, while humans often don't complete these responses (Levine, 1997). He described the approach in Waking the Tiger (1997) and In an Unspoken Voice (2010). SE draws loosely on Stephen Porges' polyvagal theory, though that theory is contested in neuroscience (Porges, 2011). Research is early. A randomized trial in PTSD found large improvements compared with a waitlist (Brom et al., 2017), and a small trial found promise for chronic pain with PTSD symptoms (Andersen et al., 2017). A systematic review concluded the evidence is promising but limited by small, low-quality studies (Kuhfuss et al., 2021).",
+      "Peter Levine, who has doctorates in biophysics and psychology, developed SE beginning in the 1970s. He was influenced by observations that wild animals escape life-threatening encounters and then shake or tremble, seeming to discharge the energy of the event, while humans often don't complete these responses (Levine, 1997). He described the approach in Waking the Tiger (1997) and In an Unspoken Voice (2010). SE draws loosely on Stephen Porges' polyvagal theory, though that theory is contested in neuroscience (Porges, 2011). Research is early. A randomized trial in PTSD found large improvements compared with a waitlist (Brom et al., 2017), and a small trial found promise for chronic pain with PTSD symptoms (Andersen et al., 2017). A scoping review concluded the evidence is promising but limited by small, low-quality studies (Kuhfuss et al., 2021).",
       "## The theory in plain language",
       "Fight, flight, freeze. When threatened, the body mobilizes. If neither fighting nor fleeing is possible, it freezes. SE says the leftover energy can stay trapped. Window of tolerance. The zone in which you can feel emotions without being overwhelmed (hyper-aroused) or shut down (hypo-aroused). Titration. Touching trauma in small, tolerable doses rather than diving in. Pendulation. Gently moving attention between a distressing sensation and a calm or neutral one, so the body learns it can move through discomfort. Completion. Letting a thwarted defensive impulse, such as pushing away or running, finish in a safe way.",
       "## What happens in a session: three examples",
