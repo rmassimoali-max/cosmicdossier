@@ -64,5 +64,8 @@ test("promotion-code preview retains sandbox restrictions", () => {
   assert.equal(isAssessmentPreviewEnabled(env), true);
   assert.equal(isAssessmentEnabled(env), false);
   assert.equal(isAssessmentPreviewEnabled({ ...env, STRIPE_SECRET_KEY: "sk_live_fixture" }), false);
-  assert.equal(isAssessmentPreviewEnabled({ ...env, SUPABASE_URL: "https://invalid.example" }), false);
+  assert.equal(
+    isAssessmentPreviewEnabled({ ...env, SUPABASE_URL: "https://invalid.example" }),
+    false,
+  );
 });
