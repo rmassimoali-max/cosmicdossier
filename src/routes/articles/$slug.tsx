@@ -134,6 +134,35 @@ const therapyPortraits: Record<string, { file: string; caption: string; alt: str
       caption: "Ivan Pavlov, 1920. Unknown photographer; LIFE archive, public domain in the US.",
       alt: "Historical portrait of Ivan Pavlov",
     },
+    {
+      file: "John Broadus Watson.JPG",
+      caption: "John B. Watson at Johns Hopkins, circa 1908–1921. US public domain.",
+      alt: "Historical portrait of John B. Watson",
+    },
+    {
+      file: "Skinnerphoto2.jpg",
+      caption: "B. F. Skinner in the 1970s. Javier Virués Ortega, CC BY-SA 4.0.",
+      alt: "Portrait of B. F. Skinner",
+    },
+    {
+      file: "Aaron T. Beck, 1939.jpg",
+      caption: "Aaron Beck, Blue and White yearbook, 1939. US public domain.",
+      alt: "Yearbook portrait of Aaron Beck",
+    },
+  ],
+  "dialectical-behavioral-therapy-dbt": [
+    {
+      file: "Marsha M. Linehan (The Loyolan, 1968).jpg",
+      caption: "Marsha Linehan, The Loyolan, 1968. Unknown photographer; US public domain.",
+      alt: "Yearbook portrait of Marsha Linehan",
+    },
+  ],
+  "gestalt-therapy": [
+    {
+      file: "Fritz Perls.jpg",
+      caption: "Fritz Perls, 1923. Unknown photographer; public domain.",
+      alt: "Historical portrait of Fritz Perls",
+    },
   ],
   "existential-therapy": [
     {
@@ -450,6 +479,17 @@ function ArticlePage() {
                   >
                     {photo.caption}
                   </a>
+                  {photo.file === "Skinnerphoto2.jpg" && (
+                    <>
+                      {" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-sa/4.0/"
+                        className="underline"
+                      >
+                        License
+                      </a>
+                    </>
+                  )}
                   {photo.file === "Viktor Frankl2.jpg" && (
                     <>
                       {" "}
