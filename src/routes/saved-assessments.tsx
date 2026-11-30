@@ -107,8 +107,9 @@ function SavedAssessmentsPage() {
       </Link>
       <h1 className="mt-5 font-display text-4xl text-gold">Saved Assessments</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Your account's saved results, available across devices. Adding a result applies the assessment to
-        Person 1 in your current local dossier; it doesn't overwrite your other assessments.
+        Your account's saved results, available across devices. Adding a result applies the
+        assessment to Person 1 in your current local dossier; it doesn't overwrite your other
+        assessments.
       </p>
       {error ? (
         <p role="alert" className="mt-5 text-sm text-destructive">
