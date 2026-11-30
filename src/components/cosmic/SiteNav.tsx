@@ -3,8 +3,6 @@ import { useServerFn } from "@tanstack/react-start";
 import { getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
 import { useEffect, useId, useRef, useState } from "react";
 import { CButton } from "@/components/cosmic/ui";
-import { ARCHETYPES } from "@/lib/archetypes";
-import { SYSTEMS } from "@/lib/systems";
 
 type NavLink = {
   label: string;
@@ -12,41 +10,17 @@ type NavLink = {
   params?: { slug: string };
   prominent?: boolean;
 };
-type NavSection = NavLink | { label: string; links: NavLink[] };
-
-// All menu content: add new sections here, for example a /tests hub later.
-const SECTIONS: NavSection[] = [
-  { label: "Start My Report", to: "/input", prominent: true },
+const SECTIONS: NavLink[] = [
   { label: "Home", to: "/" },
-  { label: "Test Library", to: "/tests" },
+  { label: "Assessments", to: "/tests" },
+  { label: "Astrology & Synastry", to: "/systems/$slug", params: { slug: "astrology" } },
+  { label: "Articles", to: "/articles" },
   { label: "My Dashboard", to: "/dashboard" },
-  { label: "My Account", to: "/account" },
-  { label: "MBTI Types", to: "/mbti" },
-  { label: "Zodiac Signs", to: "/zodiac" },
-  { label: "Attachment Theory", to: "/attachment" },
-  { label: "Personality Disorders", to: "/personality-disorders" },
-  { label: "The Dossier Files", to: "/articles" },
-  {
-    label: "Archetypes",
-    links: ARCHETYPES.map(({ name, slug }) => ({
-      label: name,
-      to: "/archetype/$slug",
-      params: { slug },
-    })),
-  },
-  {
-    label: "The Systems",
-    links: SYSTEMS.map(({ name, slug }) => ({
-      label: name,
-      to: "/systems/$slug",
-      params: { slug },
-    })),
-  },
+  { label: "Start My Report", to: "/input", prominent: true },
 ];
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [checkoutActive, setCheckoutActive] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
@@ -162,11 +136,7 @@ export function SiteNav() {
         </svg>
       </CButton>
       <div className="fixed top-3 right-3 z-40 max-w-[calc(100vw-5rem)] text-right">
-        {accountStatus === "loading" ? (
-          <span className="inline-flex min-h-11 items-center rounded-full border border-border bg-background/80 px-4 text-xs text-muted-foreground backdrop-blur">
-            Checking account…
-          </span>
-        ) : accountStatus === "error" ? (
+        {accountStatus === "error" ? (
           <Link
             to="/account"
             className="inline-flex min-h-11 items-center rounded-full border border-border bg-background/80 px-4 text-xs text-primary backdrop-blur"
@@ -178,7 +148,7 @@ export function SiteNav() {
             to="/sign-in"
             className="inline-flex min-h-11 items-center rounded-full border border-border bg-background/80 px-4 text-sm text-primary backdrop-blur"
           >
-            Sign in
+            Sign In
           </Link>
         ) : (
           <>
@@ -190,8 +160,7 @@ export function SiteNav() {
               className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-border bg-background/90 px-4 py-2 text-left text-xs text-foreground backdrop-blur hover:border-primary/60"
             >
               <span className="min-w-0">
-                <span className="block text-[10px] text-primary">Your cosmic space</span>
-                <span className="block truncate">{accountEmail}</span>
+                <span className="block truncate">My Account</span>
               </span>
               <span aria-hidden="true">⌄</span>
             </button>
@@ -236,43 +205,7 @@ export function SiteNav() {
         hidden={!open}
         className="panel fixed top-16 left-3 z-40 max-h-[calc(100dvh-5rem)] w-[min(20rem,calc(100vw-1.5rem))] overflow-x-hidden overflow-y-auto overscroll-contain p-4"
       >
-        {SECTIONS.map((section) => {
-          if (!("links" in section)) return renderLink(section);
-          const groupOpen = Boolean(expanded[section.label]);
-          const groupId = `${panelId}-${section.label.replaceAll(" ", "-")}`;
-          return (
-            <div key={section.label}>
-              <CButton
-                variant="ghost"
-                aria-expanded={groupOpen}
-                aria-controls={groupId}
-                onClick={() =>
-                  setExpanded((current) => ({
-                    ...current,
-                    [section.label]: !current[section.label],
-                  }))
-                }
-                className="min-h-11 w-full justify-between rounded-md px-3 py-2 font-sans text-sm text-foreground motion-reduce:transition-none"
-              >
-                {section.label}
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  aria-hidden="true"
-                >
-                  <path d={groupOpen ? "m6 15 6-6 6 6" : "m6 9 6 6 6-6"} />
-                </svg>
-              </CButton>
-              <div id={groupId} hidden={!groupOpen} className="ml-3 border-l border-border pl-2">
-                {section.links.map(renderLink)}
-              </div>
-            </div>
-          );
-        })}
+        {SECTIONS.filter((item) => item.to !== "/dashboard" || accountEmail).map(renderLink)}
       </nav>
     </div>
   );
