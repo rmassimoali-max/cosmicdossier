@@ -8,8 +8,13 @@ import { scoreTest } from "./types";
 const all = (t, v) => Object.fromEntries(t.items.map((i) => [i.id, v]));
 describe("new tests", () => {
   test("registry has 12 tests", () => expect(TESTS).toHaveLength(12));
-  test("resilience reverse items: all-agree lands mid", () =>
-    expect(scoreTest(RESILIENCE_TEST, all(RESILIENCE_TEST, 5)).resilience).toBe(60));
+  test("resilience v2 has eight direct and four reverse items", () => {
+    expect(RESILIENCE_TEST.items).toHaveLength(12);
+    expect(RESILIENCE_TEST.items.filter((item) => item.reverse)).toHaveLength(4);
+    expect(scoreTest(RESILIENCE_TEST, all(RESILIENCE_TEST, 5)).resilience).toBe(67);
+    expect(scoreTest(RESILIENCE_TEST, all(RESILIENCE_TEST, 1)).resilience).toBe(33);
+    expect(scoreTest(RESILIENCE_TEST, all(RESILIENCE_TEST, 3)).resilience).toBe(50);
+  });
   test("AQ overall averages areas", () =>
     expect(scoreTest(AQ_TEST, all(AQ_TEST, 3)).overall).toBe(50));
   test("HEXACO yields six factors", () =>
