@@ -48,6 +48,7 @@ const TOPICS = [
   { id: "personality-types-traits", label: "Personality Types & Traits" },
   { id: "clinical-personality-disorders", label: "Clinical Guides & Personality Disorders" },
   { id: "astrology-symbolic-systems", label: "Astrology & Zodiac" },
+  { id: "therapy-treatment-approaches", label: "Therapy & Treatment Approaches" },
 ];
 
 function Landing() {
