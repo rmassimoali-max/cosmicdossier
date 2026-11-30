@@ -203,8 +203,8 @@ function DashboardPage() {
           Continue your exploration
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Saved assessments can sync across devices. Dossiers and reports remain on this device
-          for now.
+          Saved assessments can sync across devices. Dossiers and reports remain on this device for
+          now.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {destinations.map((item) => (
