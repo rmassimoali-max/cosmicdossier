@@ -5,6 +5,8 @@ import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { articleBySlug, articles, type Article } from "@/lib/articles";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
+const therapyCategory = "Therapy & Treatment Approaches";
+const therapyDate = "2026-11-30";
 const allArticles = Array.from(
   new Map(
     [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
@@ -103,17 +105,151 @@ const readingReferences: Record<string, string[]> = {
   ],
 };
 
-const portraits: Record<string, { file: string; caption: string; alt: string }> = {
+const portraits = {
   "sigmund-freud-theories-explained": {
     file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
-    caption: "Max Halberstadt, 1921. Wikimedia Commons, public domain.",
+    caption:
+      "Sigmund Freud (1921). Photograph by Max Halberstadt. Wikimedia Commons, public domain.",
     alt: "Historical portrait of Sigmund Freud",
   },
   "carl-jung-theories-explained": {
     file: "Jung_1910-crop.jpg",
-    caption: "Historical photograph, circa 1910. Wikimedia Commons.",
+    caption: "Carl Gustav Jung (circa 1910). Historical photograph, Wikimedia Commons.",
     alt: "Historical portrait of Carl Gustav Jung",
   },
+} satisfies Record<string, { file: string; caption: string; alt: string }>;
+
+type TherapyPortrait = {
+  file: string;
+  caption: string;
+  alt: string;
+  source?: string;
+  note?: string;
+};
+
+const therapyPortraits: Record<string, TherapyPortrait[]> = {
+  "internal-family-systems-ifs-therapy": [
+    {
+      file: "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.png",
+      caption:
+        "Richard C. Schwartz, PhD, Creator of the Internal Family Systems model and Founder of the Internal Family Systems Institute. Official media kit; photo credit: Meagan Shuptar.",
+      alt: "Portrait of Richard Schwartz",
+      source: "https://richardschwartzphd.com/photo-guidelines/",
+      note: "Images of Dr. Richard Schwartz are used with permission to represent the history and development of the Internal Family Systems model. His appearance does not imply endorsement of specific programs or organizations beyond the IFS Institute.",
+    },
+  ],
+  "emdr-therapy": [
+    {
+      file: "46b1186e-bc4e-40f5-8f72-54697962931b.png",
+      caption: "Francine Shapiro, Bali, July 9, 2010. Video still by Ghylaine Manet; CC0 1.0.",
+      alt: "Conference photograph of Francine Shapiro",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Conference-Francine-Shapiro-Bali-09-July-2010-1.webm",
+    },
+  ],
+  "acceptance-and-commitment-therapy-act": [
+    {
+      file: "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg",
+      caption: "Steven C. Hayes, 2024. Photo by Seannie Cameras; approved media photograph.",
+      alt: "Portrait of Steven Hayes",
+      source: "https://stevenchayes.com/about/",
+    },
+  ],
+  "exposure-therapy": [
+    {
+      file: "Edna Foa David Shankbone 2010.jpg",
+      caption: "Edna Foa at the 2010 Time 100 gala. David Shankbone, CC BY 3.0.",
+      alt: "Portrait of Edna Foa",
+    },
+  ],
+  "family-systems-therapy": [
+    {
+      file: "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg",
+      caption: "Braulio Montalvo, Salvador Minuchin, and Jay Haley. James Keim, CC BY-SA 3.0.",
+      alt: "Group photograph of three family therapy pioneers",
+    },
+    {
+      file: "VirginiaSatir.jpg",
+      caption: "Virginia Satir. William Meyer, released into the public domain.",
+      alt: "Portrait of Virginia Satir",
+    },
+  ],
+  "psychodynamic-therapy": [
+    {
+      file: "Josef Breuer, 1905.jpg",
+      caption: "Josef Breuer, 1905. Unknown photographer; Wikimedia Commons, public domain.",
+      alt: "Historical portrait of Josef Breuer",
+    },
+    portraits["sigmund-freud-theories-explained"],
+  ],
+  "jungian-therapy": [portraits["carl-jung-theories-explained"]],
+  "interpersonal-therapy-ipt": [
+    {
+      file: "Adolf Meyer LCCN2010650136.jpg",
+      caption: "Adolf Meyer, 1922. Doris Ulmann; Library of Congress, public domain.",
+      alt: "Historical portrait of Adolf Meyer",
+    },
+  ],
+  "cognitive-behavioral-therapy-cbt": [
+    {
+      file: "Ivan Pavlov LIFE.jpg",
+      caption: "Ivan Pavlov, 1920. Unknown photographer; LIFE archive, public domain in the US.",
+      alt: "Historical portrait of Ivan Pavlov",
+    },
+    {
+      file: "John Broadus Watson.JPG",
+      caption: "John B. Watson at Johns Hopkins, circa 1908–1921. US public domain.",
+      alt: "Historical portrait of John B. Watson",
+    },
+    {
+      file: "Skinnerphoto2.jpg",
+      caption: "B. F. Skinner in the 1970s. Javier Virués Ortega, CC BY-SA 4.0.",
+      alt: "Portrait of B. F. Skinner",
+    },
+    {
+      file: "Aaron T. Beck, 1939.jpg",
+      caption: "Aaron Beck, Blue and White yearbook, 1939. US public domain.",
+      alt: "Yearbook portrait of Aaron Beck",
+    },
+  ],
+  "dialectical-behavioral-therapy-dbt": [
+    {
+      file: "Marsha M. Linehan (The Loyolan, 1968).jpg",
+      caption: "Marsha Linehan, The Loyolan, 1968. Unknown photographer; US public domain.",
+      alt: "Yearbook portrait of Marsha Linehan",
+    },
+  ],
+  "gestalt-therapy": [
+    {
+      file: "Fritz Perls.jpg",
+      caption: "Fritz Perls, 1923. Unknown photographer; public domain.",
+      alt: "Historical portrait of Fritz Perls",
+    },
+    {
+      file: "Paul Goodman, 1959.jpg",
+      caption: "Paul Goodman, 1959. Len Gittleman; US public domain.",
+      alt: "Portrait of Paul Goodman",
+    },
+  ],
+  "existential-therapy": [
+    {
+      file: "Ludwig Binswanger (1911).jpg",
+      caption: "Ludwig Binswanger, Weimar congress, 1911. Franz Vältl; public domain.",
+      alt: "Historical portrait of Ludwig Binswanger",
+    },
+    {
+      file: "Viktor Frankl2.jpg",
+      caption: "Viktor Frankl, 1965. Prof. Dr. Franz Vesely, CC BY-SA 3.0 Germany.",
+      alt: "Portrait of Viktor Frankl",
+    },
+  ],
+  "person-centered-therapy-rogerian": [
+    {
+      file: "Carl Rogers, 1947 president of the APA.jpg",
+      caption: "Carl Rogers, 1947. Wikimedia Commons, CC0 1.0.",
+      alt: "Historical portrait of Carl Rogers",
+    },
+  ],
 };
 
 const relatedSlugs: Record<string, string[]> = {
@@ -271,6 +407,13 @@ export const Route = createFileRoute("/articles/$slug")({
       mainEntityOfPage: canonical,
       author: { "@type": "Organization", name: "Cosmic Dossier" },
       publisher: { "@type": "Organization", name: "Cosmic Dossier" },
+      ...(loaderData.category === therapyCategory
+        ? {
+            datePublished: therapyDate,
+            dateModified: therapyDate,
+            author: { "@type": "Organization", name: "Cosmic Dossier Editorial Team" },
+          }
+        : {}),
     };
     const faq = articleFaq(loaderData.content);
     return {
@@ -296,7 +439,12 @@ export const Route = createFileRoute("/articles/$slug")({
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
           ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
-          : { title: `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier` },
+          : {
+              title:
+                loaderData.category === therapyCategory
+                  ? (loaderData.seoTitle ?? loaderData.title)
+                  : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
+            },
         {
           name: "description",
           content:
@@ -309,7 +457,9 @@ export const Route = createFileRoute("/articles/$slug")({
           content:
             loaderData.slug === "understanding-the-dark-triad"
               ? "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier"
-              : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
+              : loaderData.category === therapyCategory
+                ? (loaderData.seoTitle ?? loaderData.title)
+                : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
         },
         {
           property: "og:description",
@@ -329,7 +479,11 @@ export const Route = createFileRoute("/articles/$slug")({
 
 function ArticlePage() {
   const article = Route.useLoaderData();
-  const portrait = portraits[article.slug];
+  const portrait = (portraits as Record<string, { file: string; caption: string; alt: string }>)[
+    article.slug
+  ];
+  const therapyPhotos = therapyPortraits[article.slug];
+  const isTherapy = article.category === therapyCategory;
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
   const contextualRelated = (relatedSlugs[article.slug] ?? [])
@@ -351,10 +505,112 @@ function ArticlePage() {
           <SectionTitle>{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
           <p className="mt-4 text-xs text-muted-foreground">
-            {article.readTime} · Cosmic Dossier Editorial
+            {article.readTime} ·{" "}
+            {isTherapy ? "Cosmic Dossier Editorial Team" : "Cosmic Dossier Editorial"}
+            {isTherapy && (
+              <>
+                {" "}
+                · Updated <time dateTime={therapyDate}>November 30, 2026</time>
+              </>
+            )}
           </p>
         </header>
 
+        {isTherapy && (
+          <aside className="panel mt-6 p-4 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              This article is educational and is not a diagnosis or a substitute for care from a
+              licensed mental health professional. If you are in crisis in the US, call or text 988.
+            </p>
+            <p className="mt-2">
+              Sample sessions are fictional composites for teaching, not real clients.
+            </p>
+            <a
+              className="mt-3 inline-block text-primary"
+              href="/articles/therapy-treatment-approaches"
+            >
+              ← All therapy guides
+            </a>
+          </aside>
+        )}
+
+        {therapyPhotos && (
+          <section
+            aria-label="Therapy pioneer photographs"
+            className="mt-8 grid gap-4 sm:grid-cols-2"
+          >
+            {therapyPhotos.map((photo) => (
+              <figure key={photo.file} className="panel min-w-0 p-4">
+                <img
+                  src={
+                    photo.source
+                      ? `/${photo.file}`
+                      : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`
+                  }
+                  alt={photo.alt}
+                  className="mx-auto max-h-80 w-full rounded object-contain"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+                <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+                  <a
+                    href={
+                      photo.source ??
+                      `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}`
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline"
+                  >
+                    {photo.caption}
+                  </a>
+                  {photo.note && <p className="mt-2">{photo.note}</p>}
+                  {photo.file === "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg" && (
+                    <>
+                      {" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-sa/3.0/"
+                        className="underline"
+                      >
+                        License
+                      </a>
+                    </>
+                  )}
+                  {photo.file === "Edna Foa David Shankbone 2010.jpg" && (
+                    <>
+                      {" "}
+                      <a href="https://creativecommons.org/licenses/by/3.0/" className="underline">
+                        License
+                      </a>
+                    </>
+                  )}
+                  {photo.file === "Skinnerphoto2.jpg" && (
+                    <>
+                      {" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-sa/4.0/"
+                        className="underline"
+                      >
+                        License
+                      </a>
+                    </>
+                  )}
+                  {photo.file === "Viktor Frankl2.jpg" && (
+                    <>
+                      {" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-sa/3.0/de/"
+                        className="underline"
+                      >
+                        License
+                      </a>
+                    </>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </section>
+        )}
         {portrait && (
           <figure className="panel mx-auto mt-8 max-w-sm p-4">
             <img
@@ -425,6 +681,29 @@ function ArticlePage() {
             })}
           </div>
         </div>
+
+        {isTherapy && (
+          <section className="panel mt-8 p-5">
+            <h2 className="font-display text-xl text-gold">Explore related guides</h2>
+            <p className="mt-3">
+              <Link to="/personality-disorders" className="text-primary underline">
+                Personality disorders
+              </Link>
+            </p>
+            {article.slug === "jungian-therapy" && (
+              <p className="mt-3">
+                <Link to="/mbti" className="text-primary underline">
+                  MBTI and psychological types
+                </Link>
+              </p>
+            )}
+            <p className="mt-3">
+              <a href="/articles/therapy-treatment-approaches" className="text-primary underline">
+                All therapy and treatment approaches
+              </a>
+            </p>
+          </section>
+        )}
 
         {readingReferences[article.slug] && (
           <section className="panel mt-8 p-6 sm:p-8">
