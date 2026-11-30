@@ -145,7 +145,9 @@ export async function verifyAssessmentPayment(userId: string, sessionId: string)
     return false;
   if (total === 0) {
     return (
-      session["payment_status"] === "no_payment_required" && session["payment_intent"] === null
+      (session["payment_status"] === "no_payment_required" ||
+        session["payment_status"] === "paid") &&
+      session["payment_intent"] === null
     );
   }
   if (
