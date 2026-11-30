@@ -119,6 +119,13 @@ const portraits = {
 } satisfies Record<string, { file: string; caption: string; alt: string }>;
 
 const therapyPortraits: Record<string, { file: string; caption: string; alt: string }[]> = {
+  "exposure-therapy": [
+    {
+      file: "Edna Foa David Shankbone 2010.jpg",
+      caption: "Edna Foa at the 2010 Time 100 gala. David Shankbone, CC BY 3.0.",
+      alt: "Portrait of Edna Foa",
+    },
+  ],
   "family-systems-therapy": [
     {
       file: "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg",
@@ -518,6 +525,14 @@ function ArticlePage() {
                         href="https://creativecommons.org/licenses/by-sa/3.0/"
                         className="underline"
                       >
+                        License
+                      </a>
+                    </>
+                  )}
+                  {photo.file === "Edna Foa David Shankbone 2010.jpg" && (
+                    <>
+                      {" "}
+                      <a href="https://creativecommons.org/licenses/by/3.0/" className="underline">
                         License
                       </a>
                     </>
