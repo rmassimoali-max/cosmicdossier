@@ -1,0 +1,67 @@
+import { articles } from "@/lib/articles";
+import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
+
+export const topics = [
+  {
+    id: "attachment-relationships",
+    label: "Attachment & Relationships",
+    guide: "Attachment Theory",
+    href: "/attachment",
+    description:
+      "Explore attachment styles, emotional intimacy and recurring relationship patterns. Learn how connection, avoidance and insecurity shape the way we relate.",
+  },
+  {
+    id: "personality-types-traits",
+    label: "Personality Types & Traits",
+    guide: "MBTI Types",
+    href: "/mbti",
+    description:
+      "Explore personality models, psychological traits and the theories behind individual differences. Learn how temperament, cognition and behavior intersect.",
+  },
+  {
+    id: "clinical-personality-disorders",
+    label: "Clinical & Personality Disorders",
+    guide: "Personality Disorders",
+    href: "/personality-disorders",
+    description:
+      "Explore personality disorders and the distinction between everyday traits and clinical patterns. Learn about diagnostic concepts without using them to label yourself or others.",
+  },
+  {
+    id: "astrology-symbolic-systems",
+    label: "Astrology & Symbolic Systems",
+    guide: "Zodiac Signs",
+    href: "/zodiac",
+    description:
+      "Explore zodiac signs, natal charts and synastry as symbolic frameworks for reflection. Learn how astrology can provide optional context rather than scientific diagnosis.",
+  },
+] as const;
+
+const allArticles = Array.from(
+  new Map(
+    [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
+  ).values(),
+);
+
+function topicFor(article: (typeof allArticles)[number]) {
+  if (
+    [
+      "personality-traits-vs-personality-disorders",
+      "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+      "understanding-the-dark-triad",
+    ].includes(article.slug)
+  )
+    return topics[2].id;
+  if (/attachment|relationships/i.test(article.category)) return topics[0].id;
+  if (/astrology|zodiac/i.test(article.category)) return topics[3].id;
+  return topics[1].id;
+}
+
+export const searchIndex = allArticles.map((article, index) => ({
+  article,
+  index,
+  topic: topicFor(article),
+  text: [article.title, article.category, article.excerpt, ...article.content]
+    .join(" ")
+    .toLowerCase(),
+}));
+
