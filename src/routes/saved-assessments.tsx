@@ -5,6 +5,7 @@ import { deleteSavedAssessment, listSavedAssessments } from "@/lib/saved-assessm
 import { getCurrentAccount } from "@/lib/auth.functions";
 import { setSession } from "@/lib/session";
 import { testBySlug } from "@/lib/tests";
+import { saveAssessmentSchema } from "@/lib/saved-assessments-validation";
 
 export const Route = createFileRoute("/saved-assessments")({
   head: () => ({
@@ -59,7 +60,15 @@ function SavedAssessmentsPage() {
       return;
     }
     // Re-derive from the scores, rather than trusting a stored arbitrary patch.
-    const patch = test.dossierPatch(item.scores);
+    const validated = saveAssessmentSchema.safeParse({
+      assessmentSlug: item.assessment_slug,
+      scores: item.scores,
+    });
+    if (!validated.success) {
+      setError("This saved result contains incompatible scores.");
+      return;
+    }
+    const patch = test.dossierPatch(validated.data.scores);
     setSession((session) => ({
       ...session,
       p1: {
