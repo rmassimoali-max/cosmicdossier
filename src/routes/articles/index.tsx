@@ -6,10 +6,30 @@ import { articles } from "@/lib/articles";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 const topics = [
-  { id: "attachment-relationships", label: "Attachment & Relationships", guide: "Attachment Theory", href: "/attachment" },
-  { id: "personality-types-traits", label: "Personality Types & Traits", guide: "MBTI Types", href: "/mbti" },
-  { id: "clinical-personality-disorders", label: "Clinical & Personality Disorders", guide: "Personality Disorders", href: "/personality-disorders" },
-  { id: "astrology-symbolic-systems", label: "Astrology & Symbolic Systems", guide: "Zodiac Signs", href: "/zodiac" },
+  {
+    id: "attachment-relationships",
+    label: "Attachment & Relationships",
+    guide: "Attachment Theory",
+    href: "/attachment",
+  },
+  {
+    id: "personality-types-traits",
+    label: "Personality Types & Traits",
+    guide: "MBTI Types",
+    href: "/mbti",
+  },
+  {
+    id: "clinical-personality-disorders",
+    label: "Clinical & Personality Disorders",
+    guide: "Personality Disorders",
+    href: "/personality-disorders",
+  },
+  {
+    id: "astrology-symbolic-systems",
+    label: "Astrology & Symbolic Systems",
+    guide: "Zodiac Signs",
+    href: "/zodiac",
+  },
 ] as const;
 
 const allArticles = Array.from(
@@ -19,7 +39,14 @@ const allArticles = Array.from(
 );
 
 function topicFor(article: (typeof allArticles)[number]) {
-  if (["personality-traits-vs-personality-disorders", "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder", "understanding-the-dark-triad"].includes(article.slug)) return topics[2].id;
+  if (
+    [
+      "personality-traits-vs-personality-disorders",
+      "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+      "understanding-the-dark-triad",
+    ].includes(article.slug)
+  )
+    return topics[2].id;
   if (/attachment|relationships/i.test(article.category)) return topics[0].id;
   if (/astrology|zodiac/i.test(article.category)) return topics[3].id;
   return topics[1].id;
@@ -29,11 +56,14 @@ const searchIndex = allArticles.map((article, index) => ({
   article,
   index,
   topic: topicFor(article),
-  text: [article.title, article.category, article.excerpt, ...article.content].join(" ").toLowerCase(),
+  text: [article.title, article.category, article.excerpt, ...article.content]
+    .join(" ")
+    .toLowerCase(),
 }));
 
 const title = "Psychology Articles & Guides | Cosmic Dossier";
-const description = "Explore psychology articles and core guides on attachment, relationships, personality traits, personality disorders and astrology in one organized library.";
+const description =
+  "Explore psychology articles and core guides on attachment, relationships, personality traits, personality disorders and astrology in one organized library.";
 const url = "https://www.cosmicdossier.com/articles";
 const schema = {
   "@context": "https://schema.org",
@@ -72,12 +102,18 @@ function ArticlesIndex() {
 
   return (
     <main className="relative min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <StarField count={45} />
       <div id="all" className="relative mx-auto max-w-5xl px-5 pt-24 pb-16">
-        <h1 className="font-display text-4xl text-gold sm:text-5xl">Psychology articles &amp; guides</h1>
+        <h1 className="font-display text-4xl text-gold sm:text-5xl">
+          Psychology articles &amp; guides
+        </h1>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          Explore the patterns beneath personality, relationships and human behavior in the Dossier Library.
+          Explore the patterns beneath personality, relationships and human behavior in the Dossier
+          Library.
         </p>
         <div className="panel mt-6 p-4">
           <label className="grid gap-2 text-sm text-foreground">
@@ -91,15 +127,28 @@ function ArticlesIndex() {
             />
           </label>
           {query && (
-            <button type="button" onClick={() => setQuery("")} className="min-h-11 text-sm text-primary">
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="min-h-11 text-sm text-primary"
+            >
               Clear search
             </button>
           )}
         </div>
         <nav aria-label="Article topics" className="mt-5 flex flex-wrap gap-2">
-          <a href="#all" className="panel inline-flex min-h-11 items-center px-4 text-sm text-primary">All</a>
+          <a
+            href="#all"
+            className="panel inline-flex min-h-11 items-center px-4 text-sm text-primary"
+          >
+            All
+          </a>
           {topics.map((topic) => (
-            <a key={topic.id} href={"#" + topic.id} className="panel inline-flex min-h-11 items-center px-4 text-sm text-primary">
+            <a
+              key={topic.id}
+              href={"#" + topic.id}
+              className="panel inline-flex min-h-11 items-center px-4 text-sm text-primary"
+            >
               {topic.label}
             </a>
           ))}
@@ -117,38 +166,83 @@ function ArticlesIndex() {
             </a>
             {topic.id === "astrology-symbolic-systems" && (
               <div className="mt-3 flex flex-wrap gap-4">
-                <Link to="/systems/$slug" params={{ slug: "astrology" }} className="inline-flex min-h-11 items-center text-primary">Natal charts →</Link>
-                <Link to="/systems/$slug" params={{ slug: "synastry" }} className="inline-flex min-h-11 items-center text-primary">Synastry →</Link>
+                <Link
+                  to="/systems/$slug"
+                  params={{ slug: "astrology" }}
+                  className="inline-flex min-h-11 items-center text-primary"
+                >
+                  Natal charts →
+                </Link>
+                <Link
+                  to="/systems/$slug"
+                  params={{ slug: "synastry" }}
+                  className="inline-flex min-h-11 items-center text-primary"
+                >
+                  Synastry →
+                </Link>
               </div>
             )}
             {topic.id === "personality-types-traits" && (
               <div className="mt-3 flex flex-wrap gap-4">
                 {["mbti", "enneagram", "big-five", "ai-analysis"].map((slug) => (
-                  <Link key={slug} to="/systems/$slug" params={{ slug }} className="inline-flex min-h-11 items-center text-primary">
-                    {{ mbti: "MBTI", enneagram: "Enneagram", "big-five": "Big Five", "ai-analysis": "Synthesis" }[slug]} →
+                  <Link
+                    key={slug}
+                    to="/systems/$slug"
+                    params={{ slug }}
+                    className="inline-flex min-h-11 items-center text-primary"
+                  >
+                    {
+                      {
+                        mbti: "MBTI",
+                        enneagram: "Enneagram",
+                        "big-five": "Big Five",
+                        "ai-analysis": "Synthesis",
+                      }[slug]
+                    }{" "}
+                    →
                   </Link>
                 ))}
               </div>
             )}
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {matches.filter((entry) => entry.topic === topic.id).map(({ article, index }) => (
-                <Link key={article.slug} to="/articles/$slug" params={{ slug: article.slug }} className="panel group block min-w-0 p-5">
-                  <div className="flex flex-wrap justify-between gap-2 text-xs uppercase tracking-widest text-primary/70">
-                    <span>Dossier #{String(index + 1).padStart(2, "0")}</span>
-                    <span>{article.readTime}</span>
-                  </div>
-                  <h3 className="mt-3 font-display text-2xl leading-tight group-hover:text-gold">{article.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
-                  <span className="mt-4 inline-block text-xs text-primary">Open case file →</span>
-                </Link>
-              ))}
+              {matches
+                .filter((entry) => entry.topic === topic.id)
+                .map(({ article, index }) => (
+                  <Link
+                    key={article.slug}
+                    to="/articles/$slug"
+                    params={{ slug: article.slug }}
+                    className="panel group block min-w-0 p-5"
+                  >
+                    <div className="flex flex-wrap justify-between gap-2 text-xs uppercase tracking-widest text-primary/70">
+                      <span>Dossier #{String(index + 1).padStart(2, "0")}</span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl leading-tight group-hover:text-gold">
+                      {article.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {article.excerpt}
+                    </p>
+                    <span className="mt-4 inline-block text-xs text-primary">Open case file →</span>
+                  </Link>
+                ))}
             </div>
           </section>
         ))}
-        {matches.length === 0 && <p className="mt-6 text-muted-foreground">No matching case files. Try another search term.</p>}
+        {matches.length === 0 && (
+          <p className="mt-6 text-muted-foreground">
+            No matching case files. Try another search term.
+          </p>
+        )}
         <div className="panel mt-10 p-6 text-center">
           <h2 className="font-display text-2xl">Curious how these patterns show up in you?</h2>
-          <Link to="/input" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-primary/50 px-5 text-primary">Start My Report →</Link>
+          <Link
+            to="/input"
+            className="mt-4 inline-flex min-h-11 items-center rounded-full border border-primary/50 px-5 text-primary"
+          >
+            Start My Report →
+          </Link>
         </div>
       </div>
     </main>
