@@ -119,6 +119,18 @@ const portraits = {
 } satisfies Record<string, { file: string; caption: string; alt: string }>;
 
 const therapyPortraits: Record<string, { file: string; caption: string; alt: string }[]> = {
+  "family-systems-therapy": [
+    {
+      file: "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg",
+      caption: "Braulio Montalvo, Salvador Minuchin, and Jay Haley. James Keim, CC BY-SA 3.0.",
+      alt: "Group photograph of three family therapy pioneers",
+    },
+    {
+      file: "VirginiaSatir.jpg",
+      caption: "Virginia Satir. William Meyer, released into the public domain.",
+      alt: "Portrait of Virginia Satir",
+    },
+  ],
   "psychodynamic-therapy": [
     {
       file: "Josef Breuer, 1905.jpg",
@@ -499,6 +511,17 @@ function ArticlePage() {
                   >
                     {photo.caption}
                   </a>
+                  {photo.file === "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg" && (
+                    <>
+                      {" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-sa/3.0/"
+                        className="underline"
+                      >
+                        License
+                      </a>
+                    </>
+                  )}
                   {photo.file === "Skinnerphoto2.jpg" && (
                     <>
                       {" "}
