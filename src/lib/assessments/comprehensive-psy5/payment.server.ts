@@ -78,7 +78,8 @@ export async function createAssessmentCheckout(userId: string, previousSession: 
       mode: "payment",
       ui_mode: "embedded_page",
       redirect_on_completion: "never",
-      allow_promotion_codes: "false",
+      allow_promotion_codes: "true",
+      "payment_method_types[0]": "card",
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "usd",
       "line_items[0][price_data][unit_amount]": String(price),
@@ -111,7 +112,7 @@ export async function resumeAssessmentCheckout(userId: string, sessionId: string
     session["status"] !== "open" ||
     session["payment_status"] !== "unpaid" ||
     session["currency"] !== "usd" ||
-    session["amount_total"] !== price ||
+    session["amount_subtotal"] !== price ||
     typeof session["client_secret"] !== "string"
   )
     return null;
@@ -124,6 +125,8 @@ export async function verifyAssessmentPayment(userId: string, sessionId: string)
   const session = await stripe("/checkout/sessions/" + encodeURIComponent(sessionId));
   const metadata = session["metadata"] as Record<string, unknown> | undefined;
   const live = secret().startsWith("sk_live_");
+  const total = session["amount_total"];
+  const details = session["total_details"] as Record<string, unknown> | undefined;
   if (
     session["livemode"] !== live ||
     session["client_reference_id"] !== userId ||
@@ -131,10 +134,20 @@ export async function verifyAssessmentPayment(userId: string, sessionId: string)
     metadata?.["product"] !== product ||
     session["mode"] !== "payment" ||
     session["status"] !== "complete" ||
-    session["payment_status"] !== "paid" ||
     session["currency"] !== "usd" ||
-    session["amount_total"] !== price ||
     session["amount_subtotal"] !== price ||
+    typeof total !== "number" ||
+    !Number.isInteger(total) ||
+    total < 0 ||
+    total > price ||
+    details?.["amount_discount"] !== price - total
+  )
+    return false;
+  if (total === 0) {
+    return session["payment_status"] === "no_payment_required" && session["payment_intent"] === null;
+  }
+  if (
+    session["payment_status"] !== "paid" ||
     typeof session["payment_intent"] !== "string" ||
     !/^pi_[A-Za-z0-9]+$/.test(session["payment_intent"])
   )
@@ -143,7 +156,7 @@ export async function verifyAssessmentPayment(userId: string, sessionId: string)
   const intentMetadata = intent["metadata"] as Record<string, unknown> | undefined;
   if (
     intent["status"] !== "succeeded" ||
-    intent["amount_received"] !== price ||
+    intent["amount_received"] !== total ||
     intent["currency"] !== "usd" ||
     intent["livemode"] !== live ||
     intentMetadata?.["user_id"] !== userId ||
@@ -159,7 +172,7 @@ export async function verifyAssessmentPayment(userId: string, sessionId: string)
     charge["refunded"] === false &&
     charge["amount_refunded"] === 0 &&
     charge["disputed"] === false &&
-    charge["amount"] === price &&
+    charge["amount"] === total &&
     charge["currency"] === "usd" &&
     charge["livemode"] === live &&
     charge["payment_intent"] === session["payment_intent"]
