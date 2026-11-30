@@ -115,18 +115,22 @@ function ArticlesIndex() {
                       .includes(term),
                   ),
                 )
-                .map((topic) => <GuideCard key={topic.id} topic={topic} />)}
+                .map((topic) => (
+                  <GuideCard key={topic.id} topic={topic} />
+                ))}
               {matches.map((entry) => (
                 <CaseCard key={entry.article.slug} {...entry} />
               ))}
             </div>
-            {matches.length === 0 && !topics.some((topic) =>
-              terms.every((term) =>
-                [topic.label, topic.guide, topic.description].join(" ").toLowerCase().includes(term),
-              ),
-            ) && (
-              <p className="mt-4 text-muted-foreground">No matching guides or case files.</p>
-            )}
+            {matches.length === 0 &&
+              !topics.some((topic) =>
+                terms.every((term) =>
+                  [topic.label, topic.guide, topic.description]
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(term),
+                ),
+              ) && <p className="mt-4 text-muted-foreground">No matching guides or case files.</p>}
           </section>
         )}
       </div>
