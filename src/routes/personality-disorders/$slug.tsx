@@ -4,6 +4,9 @@ import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { PDArt } from "@/components/cosmic/PDArt";
 import { CLUSTER_INFO, pdBySlug, PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
 
+import { THERAPY_ARTICLES } from "@/lib/therapyArticles";
+import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
+
 export const Route = createFileRoute("/personality-disorders/$slug")({
   loader: ({ params }) => {
     const pd = pdBySlug(params.slug);
@@ -30,6 +33,9 @@ export const Route = createFileRoute("/personality-disorders/$slug")({
 
 function PDPage() {
   const pd = Route.useLoaderData();
+  const therapies = THERAPY_ARTICLES.filter((article) =>
+    (therapyDisorderLinks[pd.slug] ?? []).includes(article.slug),
+  );
   const related = PERSONALITY_DISORDERS.filter(
     (item) => item.cluster === pd.cluster && item.slug !== pd.slug,
   ).slice(0, 3);
@@ -92,6 +98,35 @@ function PDPage() {
             </p>
           </div>
         </div>
+
+        {therapies.length > 0 && (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">Related Therapy Approaches</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Explore approaches discussed in relation to these patterns. Evidence varies by
+              disorder and modality; these links are educational, not treatment recommendations.
+            </p>
+            <ul className="mt-4 space-y-3">
+              {therapies.map((article) => (
+                <li key={article.slug}>
+                  <Link
+                    to="/articles/$slug"
+                    params={{ slug: article.slug }}
+                    className="text-primary underline"
+                  >
+                    {article.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/articles/therapy-treatment-approaches"
+              className="mt-4 inline-block text-primary underline"
+            >
+              Explore all therapy guides
+            </Link>
+          </section>
+        )}
 
         <div className="panel mt-8 p-6 sm:p-8">
           <p className="text-xs leading-relaxed text-muted-foreground">

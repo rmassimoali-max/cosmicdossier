@@ -3,6 +3,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { articleBySlug, articles, type Article } from "@/lib/articles";
+import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
+import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 const therapyCategory = "Therapy & Treatment Approaches";
@@ -484,6 +486,9 @@ function ArticlePage() {
   ];
   const therapyPhotos = therapyPortraits[article.slug];
   const isTherapy = article.category === therapyCategory;
+  const relatedDisorders = PERSONALITY_DISORDERS.filter((pd) =>
+    (therapyDisorderLinks[pd.slug] ?? []).includes(article.slug),
+  );
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
   const contextualRelated = (relatedSlugs[article.slug] ?? [])
@@ -690,6 +695,27 @@ function ArticlePage() {
                 Personality disorders
               </Link>
             </p>
+            {relatedDisorders.length > 0 && (
+              <>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Related personality disorder guides. These educational links do not imply that
+                  this therapy is an established treatment for every disorder listed.
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {relatedDisorders.map((pd) => (
+                    <li key={pd.slug}>
+                      <Link
+                        to="/personality-disorders/$slug"
+                        params={{ slug: pd.slug }}
+                        className="text-primary underline"
+                      >
+                        {pd.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             {article.slug === "jungian-therapy" && (
               <p className="mt-3">
                 <Link to="/mbti" className="text-primary underline">

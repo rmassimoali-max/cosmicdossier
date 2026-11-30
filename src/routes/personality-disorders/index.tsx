@@ -69,6 +69,20 @@ function PDLanding() {
           </p>
         </div>
 
+        <section className="panel mt-8 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">Therapy &amp; Treatment Approaches</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Learn how different therapies work, what sessions may involve, and where the evidence
+            for personality disorders is strong or limited.
+          </p>
+          <Link
+            to="/articles/therapy-treatment-approaches"
+            className="mt-4 inline-block text-primary underline"
+          >
+            Explore therapy guides →
+          </Link>
+        </section>
+
         {CLUSTERS.map((cluster) => (
           <section key={cluster} className="mt-12">
             <div className="flex items-center gap-3 text-xs text-primary/80">
