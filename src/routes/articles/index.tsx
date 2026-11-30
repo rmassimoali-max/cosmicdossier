@@ -1,65 +1,9 @@
 // Copyright (c) Lovable. All rights reserved.
 import { useState } from "react";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
-import { articles } from "@/lib/articles";
-import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
-
-const topics = [
-  {
-    id: "attachment-relationships",
-    label: "Attachment & Relationships",
-    guide: "Attachment Theory",
-    href: "/attachment",
-  },
-  {
-    id: "personality-types-traits",
-    label: "Personality Types & Traits",
-    guide: "MBTI Types",
-    href: "/mbti",
-  },
-  {
-    id: "clinical-personality-disorders",
-    label: "Clinical & Personality Disorders",
-    guide: "Personality Disorders",
-    href: "/personality-disorders",
-  },
-  {
-    id: "astrology-symbolic-systems",
-    label: "Astrology & Symbolic Systems",
-    guide: "Zodiac Signs",
-    href: "/zodiac",
-  },
-] as const;
-
-const allArticles = Array.from(
-  new Map(
-    [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
-  ).values(),
-);
-
-function topicFor(article: (typeof allArticles)[number]) {
-  if (
-    [
-      "personality-traits-vs-personality-disorders",
-      "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
-      "understanding-the-dark-triad",
-    ].includes(article.slug)
-  )
-    return topics[2].id;
-  if (/attachment|relationships/i.test(article.category)) return topics[0].id;
-  if (/astrology|zodiac/i.test(article.category)) return topics[3].id;
-  return topics[1].id;
-}
-
-const searchIndex = allArticles.map((article, index) => ({
-  article,
-  index,
-  topic: topicFor(article),
-  text: [article.title, article.category, article.excerpt, ...article.content]
-    .join(" ")
-    .toLowerCase(),
-}));
+import { searchIndex, topics } from "@/lib/articleTopics";
+import { CaseCard, GuideCard } from "@/components/cosmic/ArticleTopics";
 
 const title = "Psychology Articles & Guides | Cosmic Dossier";
 const description =
@@ -77,7 +21,7 @@ const schema = {
       "@type": "ListItem",
       position: index + 1,
       name: topic.label,
-      url: url + "#" + topic.id,
+      url: url + "/" + topic.id,
     })),
   },
 };
@@ -117,7 +61,7 @@ function ArticlesIndex() {
         </p>
         <div className="panel mt-6 p-4">
           <label className="grid gap-2 text-sm text-foreground">
-            Search case files
+            Search guides and case files
             <input
               type="search"
               value={query}
@@ -136,114 +80,55 @@ function ArticlesIndex() {
             </button>
           )}
         </div>
-        <nav aria-label="Article topics" className="mt-5 flex flex-wrap gap-2">
-          <a
-            href="#all"
-            className="panel inline-flex min-h-11 items-center px-4 text-sm text-primary"
-          >
-            All
-          </a>
-          {topics.map((topic) => (
-            <a
-              key={topic.id}
-              href={"#" + topic.id}
-              className="panel inline-flex min-h-11 items-center px-4 text-sm text-primary"
-            >
-              {topic.label}
-            </a>
-          ))}
-        </nav>
-        <p role="status" className="mt-5 text-sm text-muted-foreground">
-          {matches.length} of {allArticles.length} case files
-        </p>
-        {topics.map((topic) => (
-          <section key={topic.id} id={topic.id} className="mt-10 scroll-mt-20">
-            <h2 className="font-display text-3xl text-gold">{topic.label}</h2>
-            <a href={topic.href} className="panel mt-4 block border border-primary/50 p-5">
-              <p className="text-xs uppercase tracking-widest text-primary">Core Guide</p>
-              <h3 className="mt-2 font-display text-2xl">{topic.guide}</h3>
-              <span className="mt-3 inline-block text-sm text-primary">Explore guide →</span>
-            </a>
-            {topic.id === "astrology-symbolic-systems" && (
-              <div className="mt-3 flex flex-wrap gap-4">
-                <Link
-                  to="/systems/$slug"
-                  params={{ slug: "astrology" }}
-                  className="inline-flex min-h-11 items-center text-primary"
+        {terms.length === 0 ? (
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {topics.map((topic) => {
+              const count = searchIndex.filter((entry) => entry.topic === topic.id).length + 1;
+              return (
+                <a
+                  key={topic.id}
+                  href={"/articles/" + topic.id}
+                  className="panel group flex min-w-0 flex-col p-6"
                 >
-                  Natal charts →
-                </Link>
-                <Link
-                  to="/systems/$slug"
-                  params={{ slug: "synastry" }}
-                  className="inline-flex min-h-11 items-center text-primary"
-                >
-                  Synastry →
-                </Link>
-              </div>
-            )}
-            {topic.id === "personality-types-traits" && (
-              <div className="mt-3 flex flex-wrap gap-4">
-                {["mbti", "enneagram", "big-five", "ai-analysis"].map((slug) => (
-                  <Link
-                    key={slug}
-                    to="/systems/$slug"
-                    params={{ slug }}
-                    className="inline-flex min-h-11 items-center text-primary"
-                  >
-                    {
-                      {
-                        mbti: "MBTI",
-                        enneagram: "Enneagram",
-                        "big-five": "Big Five",
-                        "ai-analysis": "Synthesis",
-                      }[slug]
-                    }{" "}
-                    →
-                  </Link>
-                ))}
-              </div>
-            )}
+                  <h2 className="font-display text-2xl text-gold">{topic.label}</h2>
+                  <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">
+                    {topic.description}
+                  </p>
+                  <p className="mt-4 text-sm text-muted-foreground">
+                    {count === 1 ? "1 guide" : count + " guides & case files"}
+                  </p>
+                  <span className="mt-4 text-primary">Explore topic →</span>
+                </a>
+              );
+            })}
+          </div>
+        ) : (
+          <section className="mt-6">
+            <h2 className="font-display text-2xl">Search results</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {matches
-                .filter((entry) => entry.topic === topic.id)
-                .map(({ article, index }) => (
-                  <Link
-                    key={article.slug}
-                    to="/articles/$slug"
-                    params={{ slug: article.slug }}
-                    className="panel group block min-w-0 p-5"
-                  >
-                    <div className="flex flex-wrap justify-between gap-2 text-xs uppercase tracking-widest text-primary/70">
-                      <span>Dossier #{String(index + 1).padStart(2, "0")}</span>
-                      <span>{article.readTime}</span>
-                    </div>
-                    <h3 className="mt-3 font-display text-2xl leading-tight group-hover:text-gold">
-                      {article.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {article.excerpt}
-                    </p>
-                    <span className="mt-4 inline-block text-xs text-primary">Open case file →</span>
-                  </Link>
-                ))}
+              {topics
+                .filter((topic) =>
+                  terms.every((term) =>
+                    [topic.label, topic.guide, topic.description]
+                      .join(" ")
+                      .toLowerCase()
+                      .includes(term),
+                  ),
+                )
+                .map((topic) => <GuideCard key={topic.id} topic={topic} />)}
+              {matches.map((entry) => (
+                <CaseCard key={entry.article.slug} {...entry} />
+              ))}
             </div>
+            {matches.length === 0 && !topics.some((topic) =>
+              terms.every((term) =>
+                [topic.label, topic.guide, topic.description].join(" ").toLowerCase().includes(term),
+              ),
+            ) && (
+              <p className="mt-4 text-muted-foreground">No matching guides or case files.</p>
+            )}
           </section>
-        ))}
-        {matches.length === 0 && (
-          <p className="mt-6 text-muted-foreground">
-            No matching case files. Try another search term.
-          </p>
         )}
-        <div className="panel mt-10 p-6 text-center">
-          <h2 className="font-display text-2xl">Curious how these patterns show up in you?</h2>
-          <Link
-            to="/input"
-            className="mt-4 inline-flex min-h-11 items-center rounded-full border border-primary/50 px-5 text-primary"
-          >
-            Start My Report →
-          </Link>
-        </div>
       </div>
     </main>
   );
