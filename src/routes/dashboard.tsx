@@ -21,9 +21,9 @@ export const Route = createFileRoute("/dashboard")({
 const destinations = [
   {
     title: "My Assessments",
-    description: "Explore the test library and continue discovering your personality.",
-    to: "/tests",
-    action: "Browse assessments",
+    description: "View saved assessment results, add them to your dossier, or delete them.",
+    to: "/saved-assessments",
+    action: "View saved assessments",
   },
   {
     title: "My Dossiers",
@@ -203,8 +203,8 @@ function DashboardPage() {
           Continue your exploration
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Your existing free assessments and dossiers remain on this device. The comprehensive
-          inventory saves to your account when available.
+          Saved assessments can sync across devices. Dossiers and reports remain on this device for
+          now.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {destinations.map((item) => (

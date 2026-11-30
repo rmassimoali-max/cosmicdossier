@@ -4,7 +4,9 @@ import { ARCHETYPES } from "../archetypes";
 import type { TestDef } from "./types";
 
 const estimates = (scores: Record<string, number>) =>
-  Object.entries(scores).map(([label, percent]) => ({ label, percent }));
+  Object.entries(scores)
+    .map(([label, percent]) => ({ label, percent }))
+    .sort((a, b) => b.percent - a.percent);
 const topType = (scores: Record<string, number>) => estimates(scores)[0]?.label ?? "";
 
 export const MBTI_TEST: TestDef = {
