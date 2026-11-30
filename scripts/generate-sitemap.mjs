@@ -62,7 +62,7 @@ for (const slug of [
   "attachment-relationships",
   "personality-types-traits",
   "clinical-personality-disorders",
-  "astrology-symbolic-systems"
+  "astrology-symbolic-systems",
 ]) {
   allUrls.add(`${SITE_URL}/articles/${slug}`);
 }
