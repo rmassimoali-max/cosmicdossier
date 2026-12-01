@@ -224,6 +224,129 @@ export const MBTI_QUESTIONS: Question[] = [
   },
 ];
 
+export const LEGACY_MBTI_QUESTIONS: Question[] = [
+  {
+    id: "m1",
+    prompt: "Which sounds more like you?",
+    a: { text: "I recharge alone.", value: "I" },
+    b: { text: "I recharge around people.", value: "E" },
+  },
+  {
+    id: "m2",
+    prompt: "At a gathering where you know few people, you usually…",
+    a: { text: "Wait for someone to approach and go deep with one person.", value: "I" },
+    b: { text: "Circulate, introduce yourself, keep it light and lively.", value: "E" },
+  },
+  {
+    id: "m3",
+    prompt: "After an intense week, the ideal reset is…",
+    a: { text: "A quiet room, no plans, no notifications.", value: "I" },
+    b: { text: "Friends, movement, somewhere with a bit of noise.", value: "E" },
+  },
+  {
+    id: "m4",
+    prompt: "You think best…",
+    a: { text: "By writing or turning it over silently first.", value: "I" },
+    b: { text: "Out loud, in conversation, as you speak.", value: "E" },
+  },
+  {
+    id: "m5",
+    prompt: "Your attention naturally goes to…",
+    a: { text: "Patterns, meanings, and what something could become.", value: "N" },
+    b: { text: "Details, facts, and what is concretely here.", value: "S" },
+  },
+  {
+    id: "m6",
+    prompt: "When learning something new you prefer…",
+    a: { text: "The underlying theory and how it all connects.", value: "N" },
+    b: { text: "A clear, practical, step-by-step method.", value: "S" },
+  },
+  {
+    id: "m7",
+    prompt: "People have described your mind as…",
+    a: { text: "Imaginative, abstract, sometimes hard to follow.", value: "N" },
+    b: { text: "Grounded, observant, reliably precise.", value: "S" },
+  },
+  {
+    id: "m8",
+    prompt: "You trust…",
+    a: { text: "A hunch that arrives whole, before you can explain it.", value: "N" },
+    b: { text: "What you have personally seen work before.", value: "S" },
+  },
+  {
+    id: "m9",
+    prompt: "Making a hard decision, you weigh most heavily…",
+    a: { text: "What is logically sound and consistent.", value: "T" },
+    b: { text: "Who is affected and how it will land for them.", value: "F" },
+  },
+  {
+    id: "m10",
+    prompt: "Someone criticizes your work. Your first reaction is to…",
+    a: { text: "Assess whether the critique is accurate.", value: "T" },
+    b: { text: "Feel the tone of it before the content.", value: "F" },
+  },
+  {
+    id: "m11",
+    prompt: "You would rather be seen as…",
+    a: { text: "Competent and fair.", value: "T" },
+    b: { text: "Warm and understanding.", value: "F" },
+  },
+  {
+    id: "m12",
+    prompt: "In conflict you tend to…",
+    a: { text: "Separate the problem from the feelings and solve it.", value: "T" },
+    b: { text: "Restore the relationship first, then solve it.", value: "F" },
+  },
+  {
+    id: "m13",
+    prompt: "Your ideal week…",
+    a: { text: "Is planned in advance, with things settled.", value: "J" },
+    b: { text: "Stays open so you can follow what emerges.", value: "P" },
+  },
+  {
+    id: "m14",
+    prompt: "Deadlines are…",
+    a: { text: "Something you like to beat comfortably early.", value: "J" },
+    b: { text: "A useful spike of pressure near the end.", value: "P" },
+  },
+  {
+    id: "m15",
+    prompt: "An unexpected change of plan feels…",
+    a: { text: "Disruptive — you had already arranged your day.", value: "J" },
+    b: { text: "Kind of exciting — new options just opened.", value: "P" },
+  },
+  {
+    id: "m16",
+    prompt: "Your physical and digital spaces are…",
+    a: { text: "Ordered by a system you maintain.", value: "J" },
+    b: { text: "Organized chaos that somehow works.", value: "P" },
+  },
+  {
+    id: "m17",
+    prompt: "In a group project you gravitate toward…",
+    a: { text: "Quietly doing the deep work yourself.", value: "I" },
+    b: { text: "Coordinating people and keeping energy up.", value: "E" },
+  },
+  {
+    id: "m18",
+    prompt: "Conversation you find more satisfying…",
+    a: { text: "Speculating about ideas and possibilities.", value: "N" },
+    b: { text: "Sharing real experiences in vivid detail.", value: "S" },
+  },
+  {
+    id: "m19",
+    prompt: "You give advice by…",
+    a: { text: "Naming the honest truth even if it stings.", value: "T" },
+    b: { text: "Making sure they feel supported first.", value: "F" },
+  },
+  {
+    id: "m20",
+    prompt: "You feel most at ease when…",
+    a: { text: "A decision is finally made and locked in.", value: "J" },
+    b: { text: "Nothing is locked in yet.", value: "P" },
+  },
+];
+
 export const MBTI_TYPES = [
   "INTJ",
   "INTP",
@@ -245,7 +368,10 @@ export const MBTI_TYPES = [
 
 export type Estimate = { label: string; percent: number };
 
-export function scoreMbti(answers: Record<string, string>): Estimate[] {
+export function scoreMbti(
+  answers: Record<string, string>,
+  questions = MBTI_QUESTIONS,
+): Estimate[] {
   const axes: [string, string][] = [
     ["I", "E"],
     ["N", "S"],
@@ -253,7 +379,7 @@ export function scoreMbti(answers: Record<string, string>): Estimate[] {
     ["J", "P"],
   ];
   const counts: Record<string, number> = {};
-  for (const q of MBTI_QUESTIONS) {
+  for (const q of questions) {
     const v = answers[q.id];
     if (v === q.a.value || v === q.b.value) counts[v] = (counts[v] ?? 0) + 1;
   }
