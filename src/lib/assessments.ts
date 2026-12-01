@@ -368,10 +368,7 @@ export const MBTI_TYPES = [
 
 export type Estimate = { label: string; percent: number };
 
-export function scoreMbti(
-  answers: Record<string, string>,
-  questions = MBTI_QUESTIONS,
-): Estimate[] {
+export function scoreMbti(answers: Record<string, string>, questions = MBTI_QUESTIONS): Estimate[] {
   const axes: [string, string][] = [
     ["I", "E"],
     ["N", "S"],
