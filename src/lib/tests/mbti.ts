@@ -1,4 +1,4 @@
-import { MBTI_QUESTIONS, scoreMbti } from "../assessments";
+import { LEGACY_MBTI_QUESTIONS, MBTI_QUESTIONS, scoreMbti } from "../assessments";
 import { MBTI_LIBRARY } from "../interpret/mbti";
 import { ARCHETYPES } from "../archetypes";
 import type { TestDef } from "./types";
@@ -63,4 +63,25 @@ export const MBTI_TEST: TestDef = {
     "cognitive-function-stacks",
   ],
   dossierPatch: (scores) => ({ mbti: topType(scores), mbtiEstimates: estimates(scores) }),
+};
+
+export const LEGACY_MBTI_TEST: TestDef = {
+  ...MBTI_TEST,
+  minutes: "~4 minutes",
+  items: LEGACY_MBTI_QUESTIONS.map((q) => ({
+    id: q.id,
+    text: q.prompt,
+    dimension: "preferences",
+    choices: [q.a, q.b],
+  })),
+  scoreAnswers: (answers) => {
+    const choices: Record<string, string> = {};
+    for (const q of LEGACY_MBTI_QUESTIONS) {
+      const answer = answers[q.id];
+      if (answer === 1 || answer === 2) choices[q.id] = answer === 1 ? q.a.value : q.b.value;
+    }
+    return Object.fromEntries(
+      scoreMbti(choices, LEGACY_MBTI_QUESTIONS).map((e) => [e.label, e.percent]),
+    );
+  },
 };
