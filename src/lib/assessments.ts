@@ -14,9 +14,9 @@ export const MBTI_QUESTIONS: Question[] = [
   },
   {
     id: "m2",
-    prompt: "At a gathering where you know few people, you usually…",
-    a: { text: "Wait for someone to approach and go deep with one person.", value: "I" },
-    b: { text: "Circulate, introduce yourself, keep it light and lively.", value: "E" },
+    prompt: "At an informal gathering where you feel comfortable, what do you prefer?",
+    a: { text: "A few sustained conversations", value: "I" },
+    b: { text: "A wider variety of conversations", value: "E" },
   },
   {
     id: "m3",
@@ -62,15 +62,15 @@ export const MBTI_QUESTIONS: Question[] = [
   },
   {
     id: "m10",
-    prompt: "Someone criticizes your work. Your first reaction is to…",
-    a: { text: "Assess whether the critique is accurate.", value: "T" },
-    b: { text: "Feel the tone of it before the content.", value: "F" },
+    prompt: "When evaluating feedback on your work, what do you consider first?",
+    a: { text: "Whether the reasoning supports the criticism", value: "T" },
+    b: { text: "How the feedback relates to the people and priorities involved", value: "F" },
   },
   {
     id: "m11",
-    prompt: "You would rather be seen as…",
-    a: { text: "Competent and fair.", value: "T" },
-    b: { text: "Warm and understanding.", value: "F" },
+    prompt: "When weighing a difficult choice, which question comes more naturally?",
+    a: { text: "What principle would apply consistently across cases?", value: "T" },
+    b: { text: "What values are most important in this particular case?", value: "F" },
   },
   {
     id: "m12",
@@ -86,9 +86,9 @@ export const MBTI_QUESTIONS: Question[] = [
   },
   {
     id: "m14",
-    prompt: "Deadlines are…",
-    a: { text: "Something you like to beat comfortably early.", value: "J" },
-    b: { text: "A useful spike of pressure near the end.", value: "P" },
+    prompt: "When a task has a flexible deadline, what feels more natural?",
+    a: { text: "Choosing a schedule in advance", value: "J" },
+    b: { text: "Adjusting the schedule as the work develops", value: "P" },
   },
   {
     id: "m15",
@@ -98,9 +98,9 @@ export const MBTI_QUESTIONS: Question[] = [
   },
   {
     id: "m16",
-    prompt: "Your physical and digital spaces are…",
-    a: { text: "Ordered by a system you maintain.", value: "J" },
-    b: { text: "Organized chaos that somehow works.", value: "P" },
+    prompt: "When several tasks are equally important, what feels more natural?",
+    a: { text: "Deciding their order before beginning", value: "J" },
+    b: { text: "Choosing the next task as circumstances unfold", value: "P" },
   },
   {
     id: "m17",
@@ -116,15 +116,111 @@ export const MBTI_QUESTIONS: Question[] = [
   },
   {
     id: "m19",
-    prompt: "You give advice by…",
-    a: { text: "Naming the honest truth even if it stings.", value: "T" },
-    b: { text: "Making sure they feel supported first.", value: "F" },
+    prompt: "When a friend asks for advice, what do you explore first?",
+    a: { text: "The reasoning behind the available options", value: "T" },
+    b: { text: "The priorities and values that matter to them", value: "F" },
   },
   {
     id: "m20",
     prompt: "You feel most at ease when…",
     a: { text: "A decision is finally made and locked in.", value: "J" },
     b: { text: "Nothing is locked in yet.", value: "P" },
+  },
+  {
+    id: "m21",
+    prompt: "When an idea is still taking shape, what helps you develop it?",
+    a: { text: "Reflecting privately before sharing", value: "I" },
+    b: { text: "Exchanging ideas with someone as I develop it", value: "E" },
+  },
+  {
+    id: "m22",
+    prompt: "During an enjoyable day with others, what do you naturally seek next?",
+    a: { text: "More opportunities to interact", value: "E" },
+    b: { text: "Some time to process the experience privately", value: "I" },
+  },
+  {
+    id: "m23",
+    prompt: "When making sense of an unfamiliar situation, where do you begin?",
+    a: { text: "Observing and forming my own impression first", value: "I" },
+    b: { text: "Engaging with others to develop an impression", value: "E" },
+  },
+  {
+    id: "m24",
+    prompt: "When choosing a leisure activity with no obligations, what appeals more often?",
+    a: { text: "An activity involving interaction with others", value: "E" },
+    b: { text: "An activity I can immerse myself in independently", value: "I" },
+  },
+  {
+    id: "m25",
+    prompt: "When reading an account of an event, what catches your attention first?",
+    a: { text: "Specific observations and the sequence of events", value: "S" },
+    b: { text: "Broader implications and possible interpretations", value: "N" },
+  },
+  {
+    id: "m26",
+    prompt: "When improving a familiar process, what do you explore first?",
+    a: { text: "Alternative approaches that might transform it", value: "N" },
+    b: { text: "Concrete adjustments to the existing approach", value: "S" },
+  },
+  {
+    id: "m27",
+    prompt: "When explaining an unfamiliar idea, what comes more naturally?",
+    a: { text: "Using a specific example from experience", value: "S" },
+    b: { text: "Drawing connections to a broader concept", value: "N" },
+  },
+  {
+    id: "m28",
+    prompt: "When exploring a new place, what tends to occupy your attention?",
+    a: { text: "The associations and possibilities it evokes", value: "N" },
+    b: { text: "The distinctive features I can observe directly", value: "S" },
+  },
+  {
+    id: "m29",
+    prompt: "When two reasonable solutions exist, what tends to settle the decision?",
+    a: { text: "The solution that best reflects the values at stake", value: "F" },
+    b: { text: "The solution that follows the most consistent reasoning", value: "T" },
+  },
+  {
+    id: "m30",
+    prompt: "When evaluating a policy with competing benefits, what do you prioritize?",
+    a: { text: "Whether its criteria are coherent and consistently applied", value: "T" },
+    b: { text: "Whether its priorities reflect the needs and values involved", value: "F" },
+  },
+  {
+    id: "m31",
+    prompt: "When discussing a disagreement, what do you naturally clarify first?",
+    a: { text: "The personal priorities underlying each position", value: "F" },
+    b: { text: "The assumptions and reasoning underlying each position", value: "T" },
+  },
+  {
+    id: "m32",
+    prompt: "When choosing between equally practical options, which consideration comes first?",
+    a: { text: "How well the choice follows my decision criteria", value: "T" },
+    b: { text: "How well the choice reflects what matters to those involved", value: "F" },
+  },
+  {
+    id: "m33",
+    prompt: "When beginning an independent project, what feels more natural?",
+    a: { text: "Exploring several directions before committing", value: "P" },
+    b: { text: "Establishing a direction early and refining it", value: "J" },
+  },
+  {
+    id: "m34",
+    prompt: "When arranging a day off, what do you prefer?",
+    a: { text: "Settling the main activities beforehand", value: "J" },
+    b: { text: "Choosing activities as the day unfolds", value: "P" },
+  },
+  {
+    id: "m35",
+    prompt: "When enough information is available for a reversible decision, what feels better?",
+    a: { text: "Keeping options open a little longer", value: "P" },
+    b: { text: "Choosing a direction and moving forward", value: "J" },
+  },
+  {
+    id: "m36",
+    prompt: "When working on an open-ended task, what approach feels more comfortable?",
+    a: { text: "Setting milestones before starting", value: "J" },
+    b: { text: "Letting the next steps emerge as I work", value: "P" },
   },
 ];
 
@@ -159,7 +255,7 @@ export function scoreMbti(answers: Record<string, string>): Estimate[] {
   const counts: Record<string, number> = {};
   for (const q of MBTI_QUESTIONS) {
     const v = answers[q.id];
-    if (v) counts[v] = (counts[v] ?? 0) + 1;
+    if (v === q.a.value || v === q.b.value) counts[v] = (counts[v] ?? 0) + 1;
   }
   const probs: Record<string, number> = {};
   for (const [x, y] of axes) {
