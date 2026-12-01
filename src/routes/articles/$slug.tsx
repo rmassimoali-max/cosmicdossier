@@ -304,7 +304,14 @@ const relatedSlugs: Record<string, string[]> = {
     "intj-vs-infj",
     "enfp-vs-infp",
   ],
+  "cognitive-function-stacks": [
+    "is-mbti-scientifically-valid",
+    "common-mbti-typing-mistakes",
+    "typology-for-beginners",
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+  ],
   "can-your-mbti-type-change": [
+    "cognitive-function-stacks",
     "is-mbti-scientifically-valid",
     "common-mbti-typing-mistakes",
     "typology-for-beginners",
@@ -1006,6 +1013,22 @@ function ArticlePage() {
                         );
                       }
                       return part;
+                    })}
+                  </p>
+                );
+              }
+              if (article.slug === "typology-for-beginners" && paragraph.includes("](/")) {
+                return (
+                  <p key={index}>
+                    {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, partIndex) => {
+                      const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                      return match ? (
+                        <a key={partIndex} href={match[2]} className="text-primary underline">
+                          {match[1]}
+                        </a>
+                      ) : (
+                        part
+                      );
                     })}
                   </p>
                 );
