@@ -223,6 +223,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
       "## How to Use the Functions Wisely",
       "Treat them as metaphors for tendencies, not as separate brain modules. Focus on the everyday behaviors each function describes, such as how you gather information and decide, rather than on the labels alone. Be careful about typing yourself from function descriptions alone, since it is easy to identify with whichever sounds most flattering. See common MBTI typing mistakes. The model proposes eight functions, but their existence as distinct measurable psychological processes is not established.",
       "People with the same proposed stack can differ substantially in habits, emotional responses and interpersonal behavior. Our guide to [why two people with the same MBTI type can be completely different](/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different) explores these differences.",
+      "For a step-by-step guide to decoding any four-letter type, see [Cognitive Function Stacks Explained](/articles/cognitive-function-stacks).",
       "## Frequently Asked Questions",
       "### What are the 8 cognitive functions?",
       "Introverted and extraverted versions of Sensing, Intuition, Thinking and Feeling: Si, Se, Ni, Ne, Ti, Te, Fi and Fe.",
