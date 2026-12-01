@@ -682,6 +682,44 @@ function ArticlePage() {
                   </ol>
                 );
               }
+              if (
+                article.slug ===
+                "why-two-people-with-the-same-mbti-type-can-be-completely-different"
+              ) {
+                const parts = paragraph.split(
+                  /(\[Big Five\]\(\/articles\/mbti-vs-big-five-whats-the-difference\)|\[attachment style\]\(\/tests\/attachment-style\))/g,
+                );
+                return (
+                  <p key={index}>
+                    {parts.map((part, partIndex) => {
+                      if (part === "[Big Five](/articles/mbti-vs-big-five-whats-the-difference)") {
+                        return (
+                          <Link
+                            key={partIndex}
+                            to="/articles/$slug"
+                            params={{ slug: "mbti-vs-big-five-whats-the-difference" }}
+                            className="text-primary underline"
+                          >
+                            Big Five
+                          </Link>
+                        );
+                      }
+                      if (part === "[attachment style](/tests/attachment-style)") {
+                        return (
+                          <a
+                            key={partIndex}
+                            href="/tests/attachment-style"
+                            className="text-primary underline"
+                          >
+                            attachment style
+                          </a>
+                        );
+                      }
+                      return part;
+                    })}
+                  </p>
+                );
+              }
               return <p key={index}>{paragraph}</p>;
             })}
           </div>
