@@ -644,6 +644,65 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (article.slug === "cognitive-function-stacks" && paragraph.startsWith("|")) {
+                const rows = paragraph
+                  .split("\n")
+                  .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()))
+                  .filter((row) => !row.every((cell) => /^[-:]+$/.test(cell)));
+                const [headers, ...body] = rows;
+                return (
+                  <div key={index} className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-primary/20">
+                          {headers?.map((cell) => (
+                            <th key={cell} scope="col" className="px-2 py-2 text-gold">
+                              {cell}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {body.map(([first, ...cells]) => (
+                          <tr key={first} className="border-b border-primary/10">
+                            <th scope="row" className="px-2 py-2 font-medium">
+                              {first?.replace(/\*\*/g, "")}
+                            </th>
+                            {cells.map((cell, cellIndex) => (
+                              <td key={cellIndex} className="px-2 py-2">
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+              if (article.slug === "cognitive-function-stacks" && !paragraph.startsWith("#")) {
+                return (
+                  <p key={index} className="whitespace-pre-line">
+                    {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, partIndex) => {
+                      const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                      if (match) {
+                        return (
+                          <a key={partIndex} href={match[2]} className="text-primary underline">
+                            {match[1]}
+                          </a>
+                        );
+                      }
+                      if (part.startsWith("**")) {
+                        return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
+                      }
+                      if (part.startsWith("*")) {
+                        return <em key={partIndex}>{part.slice(1, -1)}</em>;
+                      }
+                      return part;
+                    })}
+                  </p>
+                );
+              }
               if (article.slug === "can-your-mbti-type-change") {
                 if (paragraph === "[[mbti-type-change-comparison]]") {
                   const rows = [
