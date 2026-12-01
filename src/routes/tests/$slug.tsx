@@ -10,6 +10,7 @@ import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
 import { setSession } from "@/lib/session";
 import { TESTS, testBySlug } from "@/lib/tests";
+import { LEGACY_MBTI_TEST } from "@/lib/tests/mbti";
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
 export const Route = createFileRoute("/tests/$slug")({
@@ -57,8 +58,17 @@ function TestPage() {
   const test = testBySlug(slug);
   if (!test) throw notFound();
   const { r, person } = Route.useSearch();
+  const activeTest =
+    slug === "mbti" && r && decodeAnswers(LEGACY_MBTI_TEST.items, r, LEGACY_MBTI_TEST.scale)
+      ? LEGACY_MBTI_TEST
+      : test;
   return (
-    <TestFlow key={`${slug}:${r ?? ""}:${person ?? 1}`} test={test} r={r} person={person ?? 1} />
+    <TestFlow
+      key={`${slug}:${r ?? ""}:${person ?? 1}`}
+      test={activeTest}
+      r={r}
+      person={person ?? 1}
+    />
   );
 }
 
