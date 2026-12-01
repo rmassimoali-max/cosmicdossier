@@ -381,7 +381,10 @@ function articleFaq(content: string[]) {
       questions.push({
         "@type": "Question",
         name: heading.slice(4),
-        acceptedAnswer: { "@type": "Answer", text: answers.join(" ") },
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answers.join(" ").replace(/\[([^\]]+)\]\(\/[^)]+\)/g, "$1"),
+        },
       });
     }
   }
@@ -641,6 +644,92 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (article.slug === "cognitive-functions-explained") {
+                if (paragraph === "[[cognitive-function-stack-table]]") {
+                  const stacks = [
+                    ["ISTJ", "Si", "Te", "Fi", "Ne"],
+                    ["ISFJ", "Si", "Fe", "Ti", "Ne"],
+                    ["INFJ", "Ni", "Fe", "Ti", "Se"],
+                    ["INTJ", "Ni", "Te", "Fi", "Se"],
+                    ["ISTP", "Ti", "Se", "Ni", "Fe"],
+                    ["ISFP", "Fi", "Se", "Ni", "Te"],
+                    ["INFP", "Fi", "Ne", "Si", "Te"],
+                    ["INTP", "Ti", "Ne", "Si", "Fe"],
+                    ["ESTP", "Se", "Ti", "Fe", "Ni"],
+                    ["ESFP", "Se", "Fi", "Te", "Ni"],
+                    ["ENFP", "Ne", "Fi", "Te", "Si"],
+                    ["ENTP", "Ne", "Ti", "Fe", "Si"],
+                    ["ESTJ", "Te", "Si", "Ne", "Fi"],
+                    ["ESFJ", "Fe", "Si", "Ne", "Ti"],
+                    ["ENFJ", "Fe", "Ni", "Se", "Ti"],
+                    ["ENTJ", "Te", "Ni", "Se", "Fi"],
+                  ];
+                  return (
+                    <div key={index} className="overflow-x-auto">
+                      <table className="w-full border-collapse text-left text-sm">
+                        <caption className="pb-3 text-left text-muted-foreground">
+                          Cognitive function stacks for all 16 MBTI types
+                        </caption>
+                        <thead>
+                          <tr className="border-b border-primary/20">
+                            {["Type", "Dominant", "Auxiliary", "Tertiary", "Inferior"].map(
+                              (label) => (
+                                <th key={label} scope="col" className="px-2 py-2 text-gold">
+                                  {label}
+                                </th>
+                              ),
+                            )}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {stacks.map(([type, ...functions]) => (
+                            <tr key={type} className="border-b border-primary/10">
+                              <th scope="row" className="px-2 py-2 font-medium">
+                                {type}
+                              </th>
+                              {functions.map((fn) => (
+                                <td key={fn} className="px-2 py-2">
+                                  {fn}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+                if (paragraph === "[[cognitive-function-assessment-cta]]") {
+                  return (
+                    <aside key={index} className="panel p-4 text-sm leading-relaxed">
+                      <p className="font-medium text-gold">Find your own function stack</p>
+                      <p className="mt-2 text-muted-foreground">
+                        Take the free MBTI assessment to explore your four-letter type, then use the
+                        table above to find its proposed function stack.
+                      </p>
+                      <a href="/tests/mbti" className="mt-3 inline-block text-primary underline">
+                        Take the free MBTI assessment →
+                      </a>
+                    </aside>
+                  );
+                }
+                if (!paragraph.startsWith("#") && paragraph.includes("](/")) {
+                  return (
+                    <p key={index}>
+                      {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, partIndex) => {
+                        const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                        return match ? (
+                          <a key={partIndex} href={match[2]} className="text-primary underline">
+                            {match[1]}
+                          </a>
+                        ) : (
+                          part
+                        );
+                      })}
+                    </p>
+                  );
+                }
+              }
               if (paragraph.startsWith("## ")) {
                 return (
                   <h2 key={index} className="pt-4 font-display text-2xl text-gold">
