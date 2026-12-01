@@ -644,6 +644,86 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (article.slug === "can-your-mbti-type-change") {
+                if (paragraph === "[[mbti-type-change-comparison]]") {
+                  const rows = [
+                    [
+                      "Time course",
+                      "Often gradual across years",
+                      "May occur between short retests",
+                    ],
+                    [
+                      "Context",
+                      "Persists across multiple settings",
+                      "Often tied to a role or situation",
+                    ],
+                    [
+                      "Scores",
+                      "Repeated shifts on comparable trait measures",
+                      "Near-cutoff letter flips",
+                    ],
+                    [
+                      "Influences",
+                      "Sustained habits and life experiences",
+                      "Stress, mood or masking at work",
+                    ],
+                    [
+                      "Example",
+                      "Increasing conscientiousness over adulthood",
+                      "Testing as J during a deadline",
+                    ],
+                  ];
+                  return (
+                    <div key={index} className="overflow-x-auto">
+                      <table className="w-full border-collapse text-left text-sm">
+                        <caption className="pb-3 text-left text-muted-foreground">
+                          Lasting trait change compared with temporary test drift
+                        </caption>
+                        <thead>
+                          <tr className="border-b border-primary/20">
+                            <th scope="col" className="px-2 py-2 text-gold">
+                              Feature
+                            </th>
+                            <th scope="col" className="px-2 py-2 text-gold">
+                              True personality shift
+                            </th>
+                            <th scope="col" className="px-2 py-2 text-gold">
+                              Temporary test drift
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {rows.map(([feature, lasting, temporary]) => (
+                            <tr key={feature} className="border-b border-primary/10">
+                              <th scope="row" className="px-2 py-2 font-medium">
+                                {feature}
+                              </th>
+                              <td className="px-2 py-2">{lasting}</td>
+                              <td className="px-2 py-2">{temporary}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+                if (!paragraph.startsWith("#") && paragraph.includes("](/")) {
+                  return (
+                    <p key={index}>
+                      {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, partIndex) => {
+                        const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                        return match ? (
+                          <a key={partIndex} href={match[2]} className="text-primary underline">
+                            {match[1]}
+                          </a>
+                        ) : (
+                          part
+                        );
+                      })}
+                    </p>
+                  );
+                }
+              }
               if (article.slug === "what-high-sensitivity-actually-is") {
                 if (paragraph === "[[high-sensitivity-assessment-cta]]") {
                   return (
