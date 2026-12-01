@@ -10,6 +10,7 @@ import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
 import { setSession } from "@/lib/session";
 import { TESTS, testBySlug } from "@/lib/tests";
+import { LEGACY_MBTI_TEST } from "@/lib/tests/mbti";
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
 export const Route = createFileRoute("/tests/$slug")({
@@ -57,8 +58,17 @@ function TestPage() {
   const test = testBySlug(slug);
   if (!test) throw notFound();
   const { r, person } = Route.useSearch();
+  const activeTest =
+    slug === "mbti" && r && decodeAnswers(LEGACY_MBTI_TEST.items, r, LEGACY_MBTI_TEST.scale)
+      ? LEGACY_MBTI_TEST
+      : test;
   return (
-    <TestFlow key={`${slug}:${r ?? ""}:${person ?? 1}`} test={test} r={r} person={person ?? 1} />
+    <TestFlow
+      key={`${slug}:${r ?? ""}:${person ?? 1}`}
+      test={activeTest}
+      r={r}
+      person={person ?? 1}
+    />
   );
 }
 
@@ -268,6 +278,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
           <Results
             test={test}
             scores={scores}
+            answers={answers}
             person={person}
             copied={copied}
             added={added}
@@ -344,6 +355,7 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
 function Results({
   test,
   scores,
+  answers,
   person,
   copied,
   added,
@@ -355,6 +367,7 @@ function Results({
 }: {
   test: TestDef;
   scores: Record<string, number>;
+  answers: Record<string, number>;
   person: 1 | 2;
   copied: boolean;
   added: boolean;
@@ -424,6 +437,10 @@ function Results({
           })}
         </div>
       </div>
+
+      {test.slug === "mbti" && profileType ? (
+        <MbtiPreferences test={test} answers={answers} type={profileType} />
+      ) : null}
 
       {profileType ? (
         <div className="flex flex-wrap items-center gap-4">
@@ -580,6 +597,95 @@ function Results({
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+function MbtiPreferences({
+  test,
+  answers,
+  type,
+}: {
+  test: TestDef;
+  answers: Record<string, number>;
+  type: string;
+}) {
+  const axes: [string, string, string, string][] = [
+    ["I", "E", "Introversion", "Extraversion"],
+    ["N", "S", "Intuition", "Sensing"],
+    ["T", "F", "Thinking", "Feeling"],
+    ["J", "P", "Judging", "Perceiving"],
+  ];
+  const preferences = axes.map(([left, right, leftName, rightName]) => {
+    const items = test.items.filter((item) => item.choices?.some((c) => c.value === left));
+    const selected = items.map((item) => item.choices?.[(answers[item.id] ?? 0) - 1]?.value);
+    const a = selected.filter((value) => value === left).length;
+    const b = selected.filter((value) => value === right).length;
+    return { left, right, leftName, rightName, a, b };
+  });
+  const stacks: Record<string, string[]> = {
+    INTJ: ["Ni", "Te", "Fi", "Se"],
+    INTP: ["Ti", "Ne", "Si", "Fe"],
+    ENTJ: ["Te", "Ni", "Se", "Fi"],
+    ENTP: ["Ne", "Ti", "Fe", "Si"],
+    INFJ: ["Ni", "Fe", "Ti", "Se"],
+    INFP: ["Fi", "Ne", "Si", "Te"],
+    ENFJ: ["Fe", "Ni", "Se", "Ti"],
+    ENFP: ["Ne", "Fi", "Te", "Si"],
+    ISTJ: ["Si", "Te", "Fi", "Ne"],
+    ISFJ: ["Si", "Fe", "Ti", "Ne"],
+    ESTJ: ["Te", "Si", "Ne", "Fi"],
+    ESFJ: ["Fe", "Si", "Ne", "Ti"],
+    ISTP: ["Ti", "Se", "Ni", "Fe"],
+    ISFP: ["Fi", "Se", "Ni", "Te"],
+    ESTP: ["Se", "Ti", "Fe", "Ni"],
+    ESFP: ["Se", "Fi", "Te", "Ni"],
+  };
+  const roles = ["Dominant", "Auxiliary", "Tertiary", "Inferior"];
+  return (
+    <div className="panel space-y-6 p-6 sm:p-8">
+      <h3 className="font-display text-2xl text-gold">Your preference profile</h3>
+      <p className="text-sm text-muted-foreground">
+        These percentages describe your selected answers, not validated confidence or ability.
+        Type-match scores above are relative scores among the three leading types.
+      </p>
+      {preferences.map(({ left, right, leftName, rightName, a, b }) => {
+        const percent = Math.round((a / (a + b || 1)) * 100);
+        const alternative = type.replace(
+          type.includes(left) ? left : right,
+          type.includes(left) ? right : left,
+        );
+        return (
+          <div key={left}>
+            <Bar
+              label={leftName + " / " + rightName}
+              value={percent}
+              max={100}
+              caption={percent + "% / " + (100 - percent) + "%"}
+            />
+            {Math.abs(a - b) <= 1 ? (
+              <p className="mt-2 text-xs text-muted-foreground">
+                Closely balanced answers. Consider exploring {alternative} as well.
+              </p>
+            ) : null}
+          </div>
+        );
+      })}
+      <h3 className="font-display text-2xl text-gold">Your theoretical function stack</h3>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {stacks[type]?.map((fn, index) => (
+          <div key={fn} className="rounded-lg border border-border p-3 text-center">
+            <p className="font-display text-2xl text-gold">{fn}</p>
+            <p className="text-xs text-muted-foreground">{roles[index]}</p>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground">
+        This proposed order is inferred from your type, not independently measured by this test.
+      </p>
+      <a href="/articles/cognitive-function-stacks" className="text-sm text-primary underline">
+        Explore cognitive function stacks
+      </a>
     </div>
   );
 }

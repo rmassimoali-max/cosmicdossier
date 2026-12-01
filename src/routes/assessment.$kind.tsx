@@ -22,7 +22,7 @@ type Kind = "mbti" | "enneagram" | "attachment" | "bigfive";
 const META: Record<Kind, { title: string; kicker: string; blurb: string }> = {
   mbti: {
     title: "MBTI Estimate",
-    kicker: "20 forced choices · ~4 minutes",
+    kicker: "36 forced choices · ~7 minutes",
     blurb: "Pick whichever is closer, even if neither is perfect.",
   },
   enneagram: {
@@ -129,7 +129,7 @@ function AssessmentPage() {
   const save = () => {
     if (!result) return;
     const sourceName = {
-      mbti: "Legacy MBTI · 20 choices",
+      mbti: "MBTI-style estimate · 36 choices",
       enneagram: "Legacy Enneagram · 18 statements",
       attachment: "Legacy Attachment · 12 statements",
       bigfive: "Legacy Big Five · 15 statements",
@@ -205,7 +205,7 @@ function AssessmentPage() {
               ))}
             </div>
             <p className="mt-6 text-xs text-muted-foreground">
-              An estimate, not a verdict — your dossier treats it as a probability distribution.
+              An estimate, not a verdict. MBTI percentages are relative type-match scores.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <CButton onClick={save}>Save & continue</CButton>

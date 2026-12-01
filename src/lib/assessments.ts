@@ -14,6 +14,225 @@ export const MBTI_QUESTIONS: Question[] = [
   },
   {
     id: "m2",
+    prompt: "At an informal gathering where you feel comfortable, what do you prefer?",
+    a: { text: "A few sustained conversations", value: "I" },
+    b: { text: "A wider variety of conversations", value: "E" },
+  },
+  {
+    id: "m3",
+    prompt: "After an intense week, the ideal reset is…",
+    a: { text: "A quiet room, no plans, no notifications.", value: "I" },
+    b: { text: "Friends, movement, somewhere with a bit of noise.", value: "E" },
+  },
+  {
+    id: "m4",
+    prompt: "You think best…",
+    a: { text: "By writing or turning it over silently first.", value: "I" },
+    b: { text: "Out loud, in conversation, as you speak.", value: "E" },
+  },
+  {
+    id: "m5",
+    prompt: "Your attention naturally goes to…",
+    a: { text: "Patterns, meanings, and what something could become.", value: "N" },
+    b: { text: "Details, facts, and what is concretely here.", value: "S" },
+  },
+  {
+    id: "m6",
+    prompt: "When learning something new you prefer…",
+    a: { text: "The underlying theory and how it all connects.", value: "N" },
+    b: { text: "A clear, practical, step-by-step method.", value: "S" },
+  },
+  {
+    id: "m7",
+    prompt: "People have described your mind as…",
+    a: { text: "Imaginative, abstract, sometimes hard to follow.", value: "N" },
+    b: { text: "Grounded, observant, reliably precise.", value: "S" },
+  },
+  {
+    id: "m8",
+    prompt: "You trust…",
+    a: { text: "A hunch that arrives whole, before you can explain it.", value: "N" },
+    b: { text: "What you have personally seen work before.", value: "S" },
+  },
+  {
+    id: "m9",
+    prompt: "Making a hard decision, you weigh most heavily…",
+    a: { text: "What is logically sound and consistent.", value: "T" },
+    b: { text: "Who is affected and how it will land for them.", value: "F" },
+  },
+  {
+    id: "m10",
+    prompt: "When evaluating feedback on your work, what do you consider first?",
+    a: { text: "Whether the reasoning supports the criticism", value: "T" },
+    b: { text: "How the feedback relates to the people and priorities involved", value: "F" },
+  },
+  {
+    id: "m11",
+    prompt: "When weighing a difficult choice, which question comes more naturally?",
+    a: { text: "What principle would apply consistently across cases?", value: "T" },
+    b: { text: "What values are most important in this particular case?", value: "F" },
+  },
+  {
+    id: "m12",
+    prompt: "In conflict you tend to…",
+    a: { text: "Separate the problem from the feelings and solve it.", value: "T" },
+    b: { text: "Restore the relationship first, then solve it.", value: "F" },
+  },
+  {
+    id: "m13",
+    prompt: "Your ideal week…",
+    a: { text: "Is planned in advance, with things settled.", value: "J" },
+    b: { text: "Stays open so you can follow what emerges.", value: "P" },
+  },
+  {
+    id: "m14",
+    prompt: "When a task has a flexible deadline, what feels more natural?",
+    a: { text: "Choosing a schedule in advance", value: "J" },
+    b: { text: "Adjusting the schedule as the work develops", value: "P" },
+  },
+  {
+    id: "m15",
+    prompt: "An unexpected change of plan feels…",
+    a: { text: "Disruptive — you had already arranged your day.", value: "J" },
+    b: { text: "Kind of exciting — new options just opened.", value: "P" },
+  },
+  {
+    id: "m16",
+    prompt: "When several tasks are equally important, what feels more natural?",
+    a: { text: "Deciding their order before beginning", value: "J" },
+    b: { text: "Choosing the next task as circumstances unfold", value: "P" },
+  },
+  {
+    id: "m17",
+    prompt: "In a group project you gravitate toward…",
+    a: { text: "Quietly doing the deep work yourself.", value: "I" },
+    b: { text: "Coordinating people and keeping energy up.", value: "E" },
+  },
+  {
+    id: "m18",
+    prompt: "Conversation you find more satisfying…",
+    a: { text: "Speculating about ideas and possibilities.", value: "N" },
+    b: { text: "Sharing real experiences in vivid detail.", value: "S" },
+  },
+  {
+    id: "m19",
+    prompt: "When a friend asks for advice, what do you explore first?",
+    a: { text: "The reasoning behind the available options", value: "T" },
+    b: { text: "The priorities and values that matter to them", value: "F" },
+  },
+  {
+    id: "m20",
+    prompt: "You feel most at ease when…",
+    a: { text: "A decision is finally made and locked in.", value: "J" },
+    b: { text: "Nothing is locked in yet.", value: "P" },
+  },
+  {
+    id: "m21",
+    prompt: "When an idea is still taking shape, what helps you develop it?",
+    a: { text: "Reflecting privately before sharing", value: "I" },
+    b: { text: "Exchanging ideas with someone as I develop it", value: "E" },
+  },
+  {
+    id: "m22",
+    prompt: "During an enjoyable day with others, what do you naturally seek next?",
+    a: { text: "More opportunities to interact", value: "E" },
+    b: { text: "Some time to process the experience privately", value: "I" },
+  },
+  {
+    id: "m23",
+    prompt: "When making sense of an unfamiliar situation, where do you begin?",
+    a: { text: "Observing and forming my own impression first", value: "I" },
+    b: { text: "Engaging with others to develop an impression", value: "E" },
+  },
+  {
+    id: "m24",
+    prompt: "When choosing a leisure activity with no obligations, what appeals more often?",
+    a: { text: "An activity involving interaction with others", value: "E" },
+    b: { text: "An activity I can immerse myself in independently", value: "I" },
+  },
+  {
+    id: "m25",
+    prompt: "When reading an account of an event, what catches your attention first?",
+    a: { text: "Specific observations and the sequence of events", value: "S" },
+    b: { text: "Broader implications and possible interpretations", value: "N" },
+  },
+  {
+    id: "m26",
+    prompt: "When improving a familiar process, what do you explore first?",
+    a: { text: "Alternative approaches that might transform it", value: "N" },
+    b: { text: "Concrete adjustments to the existing approach", value: "S" },
+  },
+  {
+    id: "m27",
+    prompt: "When explaining an unfamiliar idea, what comes more naturally?",
+    a: { text: "Using a specific example from experience", value: "S" },
+    b: { text: "Drawing connections to a broader concept", value: "N" },
+  },
+  {
+    id: "m28",
+    prompt: "When exploring a new place, what tends to occupy your attention?",
+    a: { text: "The associations and possibilities it evokes", value: "N" },
+    b: { text: "The distinctive features I can observe directly", value: "S" },
+  },
+  {
+    id: "m29",
+    prompt: "When two reasonable solutions exist, what tends to settle the decision?",
+    a: { text: "The solution that best reflects the values at stake", value: "F" },
+    b: { text: "The solution that follows the most consistent reasoning", value: "T" },
+  },
+  {
+    id: "m30",
+    prompt: "When evaluating a policy with competing benefits, what do you prioritize?",
+    a: { text: "Whether its criteria are coherent and consistently applied", value: "T" },
+    b: { text: "Whether its priorities reflect the needs and values involved", value: "F" },
+  },
+  {
+    id: "m31",
+    prompt: "When discussing a disagreement, what do you naturally clarify first?",
+    a: { text: "The personal priorities underlying each position", value: "F" },
+    b: { text: "The assumptions and reasoning underlying each position", value: "T" },
+  },
+  {
+    id: "m32",
+    prompt: "When choosing between equally practical options, which consideration comes first?",
+    a: { text: "How well the choice follows my decision criteria", value: "T" },
+    b: { text: "How well the choice reflects what matters to those involved", value: "F" },
+  },
+  {
+    id: "m33",
+    prompt: "When beginning an independent project, what feels more natural?",
+    a: { text: "Exploring several directions before committing", value: "P" },
+    b: { text: "Establishing a direction early and refining it", value: "J" },
+  },
+  {
+    id: "m34",
+    prompt: "When arranging a day off, what do you prefer?",
+    a: { text: "Settling the main activities beforehand", value: "J" },
+    b: { text: "Choosing activities as the day unfolds", value: "P" },
+  },
+  {
+    id: "m35",
+    prompt: "When enough information is available for a reversible decision, what feels better?",
+    a: { text: "Keeping options open a little longer", value: "P" },
+    b: { text: "Choosing a direction and moving forward", value: "J" },
+  },
+  {
+    id: "m36",
+    prompt: "When working on an open-ended task, what approach feels more comfortable?",
+    a: { text: "Setting milestones before starting", value: "J" },
+    b: { text: "Letting the next steps emerge as I work", value: "P" },
+  },
+];
+
+export const LEGACY_MBTI_QUESTIONS: Question[] = [
+  {
+    id: "m1",
+    prompt: "Which sounds more like you?",
+    a: { text: "I recharge alone.", value: "I" },
+    b: { text: "I recharge around people.", value: "E" },
+  },
+  {
+    id: "m2",
     prompt: "At a gathering where you know few people, you usually…",
     a: { text: "Wait for someone to approach and go deep with one person.", value: "I" },
     b: { text: "Circulate, introduce yourself, keep it light and lively.", value: "E" },
@@ -149,7 +368,7 @@ export const MBTI_TYPES = [
 
 export type Estimate = { label: string; percent: number };
 
-export function scoreMbti(answers: Record<string, string>): Estimate[] {
+export function scoreMbti(answers: Record<string, string>, questions = MBTI_QUESTIONS): Estimate[] {
   const axes: [string, string][] = [
     ["I", "E"],
     ["N", "S"],
@@ -157,9 +376,9 @@ export function scoreMbti(answers: Record<string, string>): Estimate[] {
     ["J", "P"],
   ];
   const counts: Record<string, number> = {};
-  for (const q of MBTI_QUESTIONS) {
+  for (const q of questions) {
     const v = answers[q.id];
-    if (v) counts[v] = (counts[v] ?? 0) + 1;
+    if (v === q.a.value || v === q.b.value) counts[v] = (counts[v] ?? 0) + 1;
   }
   const probs: Record<string, number> = {};
   for (const [x, y] of axes) {

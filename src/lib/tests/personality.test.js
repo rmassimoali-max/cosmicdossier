@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { MBTI_QUESTIONS, ENNEAGRAM_QUESTIONS, scoreMbti, scoreEnneagram } from "../assessments";
 import { ARCHETYPES } from "../archetypes";
-import { MBTI_TEST } from "./mbti";
+import { LEGACY_MBTI_TEST, MBTI_TEST } from "./mbti";
 import { ENNEAGRAM_TEST } from "./enneagram";
 import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
@@ -10,8 +10,8 @@ import { HSP_TEST } from "./highly-sensitive-person";
 import { decodeAnswers, encodeAnswers, scoreDimensions, scoreTest } from "./types";
 
 describe("legacy personality adapters", () => {
-  test("20 MBTI choices reuse original objects, scoring and Person 1 patch", () => {
-    expect(MBTI_TEST.items).toHaveLength(20);
+  test("36 MBTI choices reuse question objects, scoring and Person 1 patch", () => {
+    expect(MBTI_TEST.items).toHaveLength(36);
     const answers = Object.fromEntries(MBTI_QUESTIONS.map((q) => [q.id, 1]));
     const original = scoreMbti(Object.fromEntries(MBTI_QUESTIONS.map((q) => [q.id, q.a.value])));
     expect(original[0]?.label).toBe("INTJ");
@@ -20,6 +20,31 @@ describe("legacy personality adapters", () => {
       mbti: "INTJ",
       mbtiEstimates: original,
     });
+  });
+  test("MBTI has nine items per axis and correctly identifies all 16 unanimous profiles", () => {
+    for (const pair of ["IE", "NS", "TF", "JP"]) {
+      expect(MBTI_QUESTIONS.filter((q) => pair.includes(q.a.value))).toHaveLength(9);
+    }
+    for (const i of "IE") {
+      for (const n of "NS") {
+        for (const t of "TF") {
+          for (const j of "JP") {
+            const type = i + n + t + j;
+            const answers = Object.fromEntries(
+              MBTI_QUESTIONS.map((q) => [q.id, type.includes(q.a.value) ? 1 : 2]),
+            );
+            expect(MBTI_TEST.resultProfileType(scoreTest(MBTI_TEST, answers))).toBe(type);
+          }
+        }
+      }
+    }
+  });
+  test("historical MBTI links retain their original question count and scoring", () => {
+    const encoded = "v1" + "1".repeat(20);
+    const answers = decodeAnswers(LEGACY_MBTI_TEST.items, encoded, LEGACY_MBTI_TEST.scale);
+    expect(answers).not.toBeNull();
+    expect(LEGACY_MBTI_TEST.resultProfileType(scoreTest(LEGACY_MBTI_TEST, answers))).toBe("INTJ");
+    expect(decodeAnswers(MBTI_TEST.items, encoded, MBTI_TEST.scale)).toBeNull();
   });
   test("18 Enneagram responses preserve numeric core and wing as saved strings", () => {
     expect(ENNEAGRAM_TEST.items).toHaveLength(18);
