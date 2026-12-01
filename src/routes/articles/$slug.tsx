@@ -720,6 +720,26 @@ function ArticlePage() {
                   </p>
                 );
               }
+              if (article.slug === "secure-attachment-vs-emotional-detachment") {
+                const parts = paragraph.split(
+                  /(\[healthy independence\]\(\/articles\/avoidance-vs-healthy-independence\)|\[attachment style\]\(\/tests\/attachment-style\)|\[dismissive-avoidant\]\(\/attachment\/dismissive-avoidant\))/g,
+                );
+                return (
+                  <p key={index}>
+                    {parts.map((part, partIndex) => {
+                      const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                      if (match) {
+                        return (
+                          <a key={partIndex} href={match[2]} className="text-primary underline">
+                            {match[1]}
+                          </a>
+                        );
+                      }
+                      return part;
+                    })}
+                  </p>
+                );
+              }
               return <p key={index}>{paragraph}</p>;
             })}
           </div>
