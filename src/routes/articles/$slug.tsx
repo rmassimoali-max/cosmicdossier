@@ -644,6 +644,41 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (article.slug === "what-high-sensitivity-actually-is") {
+                if (paragraph === "[[high-sensitivity-assessment-cta]]") {
+                  return (
+                    <aside key={index} className="panel p-4 text-sm leading-relaxed">
+                      <p className="font-medium text-gold">Explore your sensitivity</p>
+                      <p className="mt-2 text-muted-foreground">
+                        Take the free Highly Sensitive Person assessment to reflect on your
+                        responsiveness to sensory and emotional input. It is not a diagnostic test.
+                      </p>
+                      <a
+                        href="/tests/highly-sensitive-person"
+                        className="mt-3 inline-block text-primary underline"
+                      >
+                        Take the free HSP assessment →
+                      </a>
+                    </aside>
+                  );
+                }
+                if (!paragraph.startsWith("#") && paragraph.includes("](/")) {
+                  return (
+                    <p key={index}>
+                      {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, partIndex) => {
+                        const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                        return match ? (
+                          <a key={partIndex} href={match[2]} className="text-primary underline">
+                            {match[1]}
+                          </a>
+                        ) : (
+                          part
+                        );
+                      })}
+                    </p>
+                  );
+                }
+              }
               if (article.slug === "cognitive-functions-explained") {
                 if (paragraph === "[[cognitive-function-stack-table]]") {
                   const stacks = [
