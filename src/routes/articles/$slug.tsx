@@ -381,7 +381,10 @@ function articleFaq(content: string[]) {
       questions.push({
         "@type": "Question",
         name: heading.slice(4),
-        acceptedAnswer: { "@type": "Answer", text: answers.join(" ").replace(/\[([^\]]+)\]\(\/[^)]+\)/g, "$1") },
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answers.join(" ").replace(/\[([^\]]+)\]\(\/[^)]+\)/g, "$1"),
+        },
       });
     }
   }
@@ -669,11 +672,13 @@ function ArticlePage() {
                         </caption>
                         <thead>
                           <tr className="border-b border-primary/20">
-                            {["Type", "Dominant", "Auxiliary", "Tertiary", "Inferior"].map((label) => (
-                              <th key={label} scope="col" className="px-2 py-2 text-gold">
-                                {label}
-                              </th>
-                            ))}
+                            {["Type", "Dominant", "Auxiliary", "Tertiary", "Inferior"].map(
+                              (label) => (
+                                <th key={label} scope="col" className="px-2 py-2 text-gold">
+                                  {label}
+                                </th>
+                              ),
+                            )}
                           </tr>
                         </thead>
                         <tbody>
