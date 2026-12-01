@@ -610,7 +610,7 @@ function MbtiPreferences({
   answers: Record<string, number>;
   type: string;
 }) {
-  const axes = [
+  const axes: [string, string, string, string][] = [
     ["I", "E", "Introversion", "Extraversion"],
     ["N", "S", "Intuition", "Sensing"],
     ["T", "F", "Thinking", "Feeling"],
