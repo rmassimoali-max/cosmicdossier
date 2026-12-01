@@ -647,11 +647,31 @@ function ArticlePage() {
               if (article.slug === "can-your-mbti-type-change") {
                 if (paragraph === "[[mbti-type-change-comparison]]") {
                   const rows = [
-                    ["Time course", "Often gradual across years", "May occur between short retests"],
-                    ["Context", "Persists across multiple settings", "Often tied to a role or situation"],
-                    ["Scores", "Repeated shifts on comparable trait measures", "Near-cutoff letter flips"],
-                    ["Influences", "Sustained habits and life experiences", "Stress, mood or masking at work"],
-                    ["Example", "Increasing conscientiousness over adulthood", "Testing as J during a deadline"],
+                    [
+                      "Time course",
+                      "Often gradual across years",
+                      "May occur between short retests",
+                    ],
+                    [
+                      "Context",
+                      "Persists across multiple settings",
+                      "Often tied to a role or situation",
+                    ],
+                    [
+                      "Scores",
+                      "Repeated shifts on comparable trait measures",
+                      "Near-cutoff letter flips",
+                    ],
+                    [
+                      "Influences",
+                      "Sustained habits and life experiences",
+                      "Stress, mood or masking at work",
+                    ],
+                    [
+                      "Example",
+                      "Increasing conscientiousness over adulthood",
+                      "Testing as J during a deadline",
+                    ],
                   ];
                   return (
                     <div key={index} className="overflow-x-auto">
