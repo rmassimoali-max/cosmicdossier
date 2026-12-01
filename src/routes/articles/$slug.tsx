@@ -682,7 +682,10 @@ function ArticlePage() {
                   </ol>
                 );
               }
-              if (article.slug === "why-two-people-with-the-same-mbti-type-can-be-completely-different") {
+              if (
+                article.slug ===
+                "why-two-people-with-the-same-mbti-type-can-be-completely-different"
+              ) {
                 const parts = paragraph.split(
                   /(\[Big Five\]\(\/articles\/mbti-vs-big-five-whats-the-difference\)|\[attachment style\]\(\/tests\/attachment-style\))/g,
                 );
