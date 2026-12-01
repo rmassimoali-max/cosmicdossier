@@ -647,7 +647,12 @@ function ArticlePage() {
               if (article.slug === "cognitive-function-stacks" && paragraph.startsWith("|")) {
                 const rows = paragraph
                   .split("\n")
-                  .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()))
+                  .map((line) =>
+                    line
+                      .split("|")
+                      .slice(1, -1)
+                      .map((cell) => cell.trim()),
+                  )
                   .filter((row) => !row.every((cell) => /^[-:]+$/.test(cell)));
                 const [headers, ...body] = rows;
                 return (
@@ -683,23 +688,25 @@ function ArticlePage() {
               if (article.slug === "cognitive-function-stacks" && !paragraph.startsWith("#")) {
                 return (
                   <p key={index} className="whitespace-pre-line">
-                    {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, partIndex) => {
-                      const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
-                      if (match) {
-                        return (
-                          <a key={partIndex} href={match[2]} className="text-primary underline">
-                            {match[1]}
-                          </a>
-                        );
-                      }
-                      if (part.startsWith("**")) {
-                        return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
-                      }
-                      if (part.startsWith("*")) {
-                        return <em key={partIndex}>{part.slice(1, -1)}</em>;
-                      }
-                      return part;
-                    })}
+                    {paragraph
+                      .split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g)
+                      .map((part, partIndex) => {
+                        const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                        if (match) {
+                          return (
+                            <a key={partIndex} href={match[2]} className="text-primary underline">
+                              {match[1]}
+                            </a>
+                          );
+                        }
+                        if (part.startsWith("**")) {
+                          return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
+                        }
+                        if (part.startsWith("*")) {
+                          return <em key={partIndex}>{part.slice(1, -1)}</em>;
+                        }
+                        return part;
+                      })}
                   </p>
                 );
               }
