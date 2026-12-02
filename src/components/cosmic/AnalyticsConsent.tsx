@@ -1,0 +1,80 @@
+import { useEffect, useState } from "react";
+import {
+  ANALYTICS_CONSENT_KEY,
+  ANALYTICS_ORIGIN,
+  type AnalyticsConsent,
+} from "@/lib/analytics-policy";
+
+export function AnalyticsConsentControls({
+  onConsentChange,
+}: {
+  onConsentChange: (consent: AnalyticsConsent | null) => void;
+}) {
+  const [ready, setReady] = useState(false);
+  const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
+  const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    if (!import.meta.env.PROD || window.location.origin !== ANALYTICS_ORIGIN) return;
+    let saved: AnalyticsConsent | null = null;
+    try {
+      const value = localStorage.getItem(ANALYTICS_CONSENT_KEY);
+      if (value === "granted" || value === "denied") saved = value;
+    } catch {
+      // Storage unavailable: remain opted out until an explicit choice.
+    }
+    setConsent(saved);
+    onConsentChange(saved);
+    setReady(true);
+  }, [onConsentChange]);
+
+  function choose(value: AnalyticsConsent) {
+    try {
+      localStorage.setItem(ANALYTICS_CONSENT_KEY, value);
+    } catch {
+      // The choice remains effective for this page session.
+    }
+    setConsent(value);
+    onConsentChange(value);
+    setEditing(false);
+  }
+
+  if (!ready) return null;
+
+  return (
+    <aside
+      aria-label="Analytics privacy preferences"
+      className="mx-auto max-w-3xl px-4 py-4 text-sm text-muted-foreground"
+    >
+      {consent === null || editing ? (
+        <div className="rounded-lg border border-border bg-background p-4">
+          <p className="font-semibold text-foreground">Optional analytics</p>
+          <p className="mt-2">
+            With your permission, we use Google Analytics to understand visits to selected public
+            pages. Analytics is optional and is not required to use Cosmic Dossier.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="rounded-md border border-border px-4 py-2 text-foreground"
+              onClick={() => choose("granted")}
+            >
+              Accept analytics
+            </button>
+            <button
+              type="button"
+              className="rounded-md border border-border px-4 py-2 text-foreground"
+              onClick={() => choose("denied")}
+            >
+              Decline analytics
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button type="button" className="underline" onClick={() => setEditing(true)}>
+          Analytics preferences
+        </button>
+      )}
+    </aside>
+  );
+}
