@@ -681,7 +681,7 @@ function ArticlePage() {
             {isTherapy ? "Cosmic Dossier Editorial Team" : "Cosmic Dossier Editorial"}
             {clinicalContrasts[article.slug] && (
           <div className="panel mt-8 space-y-3 p-5 text-sm leading-relaxed text-muted-foreground">
-            {clinicalContrasts[article.slug].map(([slug, before, after]) => {
+            {(clinicalContrasts[article.slug] ?? []).map(([slug, before, after]) => {
               const pd = PERSONALITY_DISORDERS.find((item) => item.slug === slug);
               return pd ? <p key={slug}>{before}{" "}<Link to="/personality-disorders/$slug" params={{ slug }} className="text-primary underline">{pd.name}</Link>, {after}</p> : null;
             })}
