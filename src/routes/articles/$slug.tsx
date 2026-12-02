@@ -1122,6 +1122,25 @@ function ArticlePage() {
           </section>
         ) : null}
 
+        {[
+          "typology-for-beginners",
+          "cognitive-functions-explained",
+          "cognitive-function-stacks",
+          "is-mbti-scientifically-valid",
+          "can-your-mbti-type-change",
+          "common-mbti-typing-mistakes",
+          "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+          "mbti-vs-big-five-whats-the-difference",
+        ].includes(article.slug) && (
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            Explore the complete framework in our{" "}
+            <Link to="/mbti" className="text-primary underline">
+              guide to all 16 MBTI personality types
+            </Link>
+            , including a function-stack comparison and further reading.
+          </p>
+        )}
+
         <div className="panel mt-8 p-6 sm:p-8">
           <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
           <h2 className="mt-2 font-display text-2xl text-gold">See the pattern in context.</h2>
