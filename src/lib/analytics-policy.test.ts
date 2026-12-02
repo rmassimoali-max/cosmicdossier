@@ -1,15 +1,18 @@
-import { describe, expect, test } from "bun:test";
+import { describe, test } from "node:test";
+import assert from "node:assert/strict";
 import { ANALYTICS_ORIGIN, analyticsPage } from "./analytics-policy";
 
 describe("analytics eligibility", () => {
   test("approved public routes require consent and production origin", () => {
-    expect(analyticsPage(ANALYTICS_ORIGIN, "/mbti/infj", "granted", true))
-      .toBe(ANALYTICS_ORIGIN + "/mbti/infj");
+    assert.equal(
+      analyticsPage(ANALYTICS_ORIGIN, "/mbti/infj", "granted", true),
+      ANALYTICS_ORIGIN + "/mbti/infj",
+    );
     for (const consent of [null, "denied"] as const) {
-      expect(analyticsPage(ANALYTICS_ORIGIN, "/", consent, true)).toBeNull();
+      assert.equal(analyticsPage(ANALYTICS_ORIGIN, "/", consent, true), null);
     }
-    expect(analyticsPage(ANALYTICS_ORIGIN, "/", "granted", false)).toBeNull();
-    expect(analyticsPage("https://preview.vercel.app", "/", "granted", true)).toBeNull();
+    assert.equal(analyticsPage(ANALYTICS_ORIGIN, "/", "granted", false), null);
+    assert.equal(analyticsPage("https://preview.vercel.app", "/", "granted", true), null);
   });
 
   test("private, clinical and arbitrary paths are excluded", () => {
@@ -19,7 +22,7 @@ describe("analytics eligibility", () => {
       "/personality-disorders/narcissistic", "/articles/unknown",
       "/mbti/unknown", "/?email=example@example.com", "/mbti/infj#result",
     ]) {
-      expect(analyticsPage(ANALYTICS_ORIGIN, path, "granted", true)).toBeNull();
+      assert.equal(analyticsPage(ANALYTICS_ORIGIN, path, "granted", true), null);
     }
   });
 });
