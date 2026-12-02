@@ -14,6 +14,152 @@ const allArticles = Array.from(
     [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
   ).values(),
 );
+const attachmentComparisons: Record<string, string[][]> = {
+  "what-actually-happens-during-an-attachment-trigger": [
+    [
+      "Pattern",
+      "Possible interpretation",
+      "Emotion",
+      "Behavior",
+      "Regulation"
+    ],
+    [
+      "Secure",
+      "Uncertainty is tolerable",
+      "Concern",
+      "Clarify and reconnect",
+      "Check evidence; ask directly"
+    ],
+    [
+      "Anxious",
+      "Connection may be threatened",
+      "Fear or urgency",
+      "Seek repeated contact",
+      "Pause; distinguish facts from predictions"
+    ],
+    [
+      "Avoidant",
+      "Closeness may threaten autonomy",
+      "Discomfort or overwhelm",
+      "Minimize needs or withdraw",
+      "Name the need; communicate a return time"
+    ]
+  ],
+  "avoidance-vs-healthy-independence": [
+    [
+      "Feature",
+      "Defensive distancing",
+      "Healthy independence"
+    ],
+    [
+      "Communication",
+      "Avoids discussing needs",
+      "Expresses preferences directly"
+    ],
+    [
+      "Conflict",
+      "Repeatedly leaves issues unresolved",
+      "Takes breaks and returns"
+    ],
+    [
+      "Vulnerability",
+      "Habitually minimizes distress",
+      "Shares selectively when appropriate"
+    ],
+    [
+      "Boundaries",
+      "Rigid disengagement",
+      "Flexible, clear limits"
+    ],
+    [
+      "Interdependence",
+      "Resists relying on others",
+      "Can give and receive support"
+    ]
+  ],
+  "why-some-people-need-reassurance-constantly": [
+    [
+      "Feature",
+      "Healthy reassurance",
+      "Repetitive reassurance loop"
+    ],
+    [
+      "Driver",
+      "Connection or missing information",
+      "Urgent need for certainty"
+    ],
+    [
+      "Duration",
+      "Answer often resolves the question",
+      "Relief fades and checking resumes"
+    ],
+    [
+      "Partner response",
+      "Warmth and useful information",
+      "Warmth with limits on repetition"
+    ],
+    [
+      "Next step",
+      "Return to ordinary activity",
+      "Practice tolerating uncertainty"
+    ]
+  ],
+  "the-psychology-of-people-pleasing": [
+    [
+      "Feature",
+      "Freely chosen kindness",
+      "Fear-driven accommodation"
+    ],
+    [
+      "Motivation",
+      "Care and personal values",
+      "Avoid anticipated disapproval"
+    ],
+    [
+      "Resentment",
+      "Usually manageable",
+      "May accumulate after unwanted commitments"
+    ],
+    [
+      "Boundaries",
+      "Can decline or negotiate",
+      "Feels unable to refuse"
+    ],
+    [
+      "Consequences",
+      "Mutual support",
+      "Exhaustion or self-silencing"
+    ]
+  ],
+  "the-pursuer-distancer-cycle-explained": [
+    [
+      "Feature",
+      "Pursuer tendency",
+      "Distancer tendency"
+    ],
+    [
+      "Possible fear",
+      "Loss of connection",
+      "Loss of autonomy or overwhelm"
+    ],
+    [
+      "Behavior",
+      "Presses for discussion",
+      "Reduces engagement"
+    ],
+    [
+      "Need",
+      "Reliable responsiveness",
+      "Manageable space"
+    ],
+    [
+      "De-escalation",
+      "Respect a timed break",
+      "Communicate and return"
+    ]
+  ]
+};
+
 const readingReferences: Record<string, string[]> = {
   "is-mbti-scientifically-valid": [
     "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
@@ -651,6 +797,22 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (attachmentComparisons[article.slug] && !paragraph.startsWith("#") && paragraph.includes("](/")) {
+                return (
+                  <p key={index}>
+                    {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, partIndex) => {
+                      const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                      return match ? (
+                        <a key={partIndex} href={match[2]} className="text-primary underline">
+                          {match[1]}
+                        </a>
+                      ) : (
+                        part
+                      );
+                    })}
+                  </p>
+                );
+              }
               if (article.slug === "cognitive-function-stacks" && paragraph.startsWith("|")) {
                 const rows = paragraph
                   .split("\n")
@@ -1079,6 +1241,36 @@ function ArticlePage() {
                 All therapy and treatment approaches
               </a>
             </p>
+          </section>
+        )}
+
+        {attachmentComparisons[article.slug] && (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">Comparison at a glance</h2>
+            <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable comparison table">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="pb-3 text-left text-muted-foreground">
+                  Common tendencies, not diagnostic criteria.
+                </caption>
+                <thead>
+                  <tr className="border-b border-primary/20">
+                    {attachmentComparisons[article.slug]?.[0]?.map((cell) => (
+                      <th key={cell} scope="col" className="px-3 py-2 text-gold">{cell}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {attachmentComparisons[article.slug]?.slice(1).map(([first, ...cells]) => (
+                    <tr key={first} className="border-b border-primary/10">
+                      <th scope="row" className="px-3 py-2 font-medium">{first}</th>
+                      {cells.map((cell, index) => (
+                        <td key={index} className="px-3 py-2">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         )}
 
