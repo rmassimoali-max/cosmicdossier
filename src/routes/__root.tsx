@@ -9,12 +9,15 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/cosmic/SiteNav";
 import { canonicalUrl } from "@/lib/site";
+import { AnalyticsConsentControls } from "@/components/cosmic/AnalyticsConsent";
+import { syncAnalytics } from "@/lib/analytics-runtime";
+import type { AnalyticsConsent } from "@/lib/analytics-policy";
 
 function NotFoundComponent() {
   return (
@@ -150,6 +153,26 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function SiteAnalytics() {
+  const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
+  const router = useRouter();
+  const href = useRouterState({ select: (s) => s.location.href });
+
+  useEffect(() => {
+    return router.subscribe("onBeforeNavigate", () => syncAnalytics("", null));
+  }, [router]);
+
+  useEffect(() => {
+    syncAnalytics(href, consent);
+  }, [href, consent]);
+
+  useEffect(() => {
+    return () => syncAnalytics("", null);
+  }, []);
+
+  return <AnalyticsConsentControls onConsentChange={setConsent} />;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -158,6 +181,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteNav />
       <Outlet />
+      <SiteAnalytics />
     </QueryClientProvider>
   );
 }

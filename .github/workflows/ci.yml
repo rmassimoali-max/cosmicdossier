@@ -13,7 +13,7 @@ permissions:
 jobs:
   verify:
     name: TypeScript, lint, tests, build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
@@ -34,3 +34,18 @@ jobs:
         run: bunx eslint .
       - name: Unit tests
         run: bun test
+      - name: Analytics browser smoke test
+        run: |
+          npm install --prefix "$RUNNER_TEMP/analytics-browser" --no-save playwright@1.56.1
+          "$RUNNER_TEMP/analytics-browser/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/analytics-browser/scripts"
+          cp scripts/analytics-browser-check.mjs "$RUNNER_TEMP/analytics-browser/scripts/"
+          NITRO_PRESET=node-server bun run build
+          HOST=127.0.0.1 PORT=8080 node .output/server/index.mjs > "$RUNNER_TEMP/analytics-preview.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8080/ > /dev/null || { cat "$RUNNER_TEMP/analytics-preview.log"; exit 1; }
+          ANALYTICS_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/analytics-browser-check.mjs"
+          ANALYTICS_REAL_TAG=1 ANALYTICS_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/analytics-browser-check.mjs"
