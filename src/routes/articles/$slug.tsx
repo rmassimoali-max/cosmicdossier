@@ -14,7 +14,89 @@ const allArticles = Array.from(
     [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
   ).values(),
 );
+const attachmentComparisons: Record<string, string[][]> = {
+  "what-actually-happens-during-an-attachment-trigger": [
+    ["Pattern", "Possible interpretation", "Emotion", "Behavior", "Regulation"],
+    [
+      "Secure",
+      "Uncertainty is tolerable",
+      "Concern",
+      "Clarify and reconnect",
+      "Check evidence; ask directly",
+    ],
+    [
+      "Anxious",
+      "Connection may be threatened",
+      "Fear or urgency",
+      "Seek repeated contact",
+      "Pause; distinguish facts from predictions",
+    ],
+    [
+      "Avoidant",
+      "Closeness may threaten autonomy",
+      "Discomfort or overwhelm",
+      "Minimize needs or withdraw",
+      "Name the need; communicate a return time",
+    ],
+  ],
+  "avoidance-vs-healthy-independence": [
+    ["Feature", "Defensive distancing", "Healthy independence"],
+    ["Communication", "Avoids discussing needs", "Expresses preferences directly"],
+    ["Conflict", "Repeatedly leaves issues unresolved", "Takes breaks and returns"],
+    ["Vulnerability", "Habitually minimizes distress", "Shares selectively when appropriate"],
+    ["Boundaries", "Rigid disengagement", "Flexible, clear limits"],
+    ["Interdependence", "Resists relying on others", "Can give and receive support"],
+  ],
+  "why-some-people-need-reassurance-constantly": [
+    ["Feature", "Healthy reassurance", "Repetitive reassurance loop"],
+    ["Driver", "Connection or missing information", "Urgent need for certainty"],
+    ["Duration", "Answer often resolves the question", "Relief fades and checking resumes"],
+    ["Partner response", "Warmth and useful information", "Warmth with limits on repetition"],
+    ["Next step", "Return to ordinary activity", "Practice tolerating uncertainty"],
+  ],
+  "the-psychology-of-people-pleasing": [
+    ["Feature", "Freely chosen kindness", "Fear-driven accommodation"],
+    ["Motivation", "Care and personal values", "Avoid anticipated disapproval"],
+    ["Resentment", "Usually manageable", "May accumulate after unwanted commitments"],
+    ["Boundaries", "Can decline or negotiate", "Feels unable to refuse"],
+    ["Consequences", "Mutual support", "Exhaustion or self-silencing"],
+  ],
+  "the-pursuer-distancer-cycle-explained": [
+    ["Feature", "Pursuer tendency", "Distancer tendency"],
+    ["Possible fear", "Loss of connection", "Loss of autonomy or overwhelm"],
+    ["Behavior", "Presses for discussion", "Reduces engagement"],
+    ["Need", "Reliable responsiveness", "Manageable space"],
+    ["De-escalation", "Respect a timed break", "Communicate and return"],
+  ],
+};
+
 const readingReferences: Record<string, string[]> = {
+  "what-actually-happens-during-an-attachment-trigger": [
+    "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. DOI: 10.1037/0022-3514.52.3.511.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. DOI: 10.1037/0022-3514.61.2.226.",
+  ],
+  "avoidance-vs-healthy-independence": [
+    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. DOI: 10.1037/0022-3514.61.2.226.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. DOI: 10.1037/0022-3514.52.3.511.",
+  ],
+  "why-some-people-need-reassurance-constantly": [
+    "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. DOI: 10.1037/0022-3514.52.3.511.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Joiner, T. E., Metalsky, G. I., Katz, J., & Beach, S. R. H. (1999). Depression and excessive reassurance-seeking. Psychological Inquiry, 10, 269–278. DOI: 10.1207/S15327965PLI1004_1.",
+    "Starr, L. R., & Davila, J. (2008). Excessive reassurance seeking, depression, and interpersonal rejection: A meta-analytic review. Journal of Abnormal Psychology, 117(4), 762–775. DOI: 10.1037/a0013866.",
+  ],
+  "the-psychology-of-people-pleasing": [
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Assor, A., Roth, G., & Deci, E. L. (2004). The emotional costs of parents’ conditional regard: A self-determination theory analysis. Journal of Personality, 72(1), 47–88. DOI: 10.1111/j.0022-3506.2004.00256.x.",
+    "Jack, D. C., & Dill, D. (1992). The Silencing the Self Scale: Schemas of intimacy associated with depression in women. Psychology of Women Quarterly, 16(1), 97–106. DOI: 10.1111/j.1471-6402.1992.tb00242.x.",
+  ],
+  "the-pursuer-distancer-cycle-explained": [
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. Journal of Personality and Social Psychology, 59(1), 73–81. DOI: 10.1037/0022-3514.59.1.73.",
+    "Schrodt, P., Witt, P. L., & Shimkowski, J. R. (2014). A meta-analytical review of the demand/withdraw pattern of interaction and its associations with individual, relational, and communicative outcomes. Communication Monographs, 81(1), 28–58. DOI: 10.1080/03637751.2013.813632.",
+  ],
   "is-mbti-scientifically-valid": [
     "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
     "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
@@ -651,6 +733,26 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (
+                attachmentComparisons[article.slug] &&
+                !paragraph.startsWith("#") &&
+                paragraph.includes("](/")
+              ) {
+                return (
+                  <p key={index}>
+                    {paragraph.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, partIndex) => {
+                      const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                      return match ? (
+                        <a key={partIndex} href={match[2]} className="text-primary underline">
+                          {match[1]}
+                        </a>
+                      ) : (
+                        part
+                      );
+                    })}
+                  </p>
+                );
+              }
               if (article.slug === "cognitive-function-stacks" && paragraph.startsWith("|")) {
                 const rows = paragraph
                   .split("\n")
@@ -1079,6 +1181,47 @@ function ArticlePage() {
                 All therapy and treatment approaches
               </a>
             </p>
+          </section>
+        )}
+
+        {attachmentComparisons[article.slug] && (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">Comparison at a glance</h2>
+            <div
+              className="mt-4 overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label="Scrollable comparison table"
+            >
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="pb-3 text-left text-muted-foreground">
+                  Common tendencies, not diagnostic criteria.
+                </caption>
+                <thead>
+                  <tr className="border-b border-primary/20">
+                    {attachmentComparisons[article.slug]?.[0]?.map((cell) => (
+                      <th key={cell} scope="col" className="px-3 py-2 text-gold">
+                        {cell}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {attachmentComparisons[article.slug]?.slice(1).map(([first, ...cells]) => (
+                    <tr key={first} className="border-b border-primary/10">
+                      <th scope="row" className="px-3 py-2 font-medium">
+                        {first}
+                      </th>
+                      {cells.map((cell, index) => (
+                        <td key={index} className="px-3 py-2">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         )}
 

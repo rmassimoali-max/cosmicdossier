@@ -129,6 +129,61 @@ function AttachmentStylePage() {
           </GoldLink>
         </div>
 
+        <section className="panel mt-8 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">Attachment in everyday relationships</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Explore how attachment patterns interact with emotional regulation, boundaries and
+            communication in these practical psychology guides.
+          </p>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li>
+              <Link
+                to="/articles/$slug"
+                params={{ slug: "what-actually-happens-during-an-attachment-trigger" }}
+                className="text-primary underline"
+              >
+                What happens during an attachment trigger
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
+                params={{ slug: "avoidance-vs-healthy-independence" }}
+                className="text-primary underline"
+              >
+                Avoidance versus healthy independence
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
+                params={{ slug: "why-some-people-need-reassurance-constantly" }}
+                className="text-primary underline"
+              >
+                Why some people need reassurance constantly
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
+                params={{ slug: "the-psychology-of-people-pleasing" }}
+                className="text-primary underline"
+              >
+                The psychology of people-pleasing
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
+                params={{ slug: "the-pursuer-distancer-cycle-explained" }}
+                className="text-primary underline"
+              >
+                The pursuer-distancer cycle explained
+              </Link>
+            </li>
+          </ul>
+        </section>
+
         <section className="mt-12">
           <div className="flex items-center gap-3 text-xs text-primary/80">
             <span className="tracking-cosmic">THE OTHER STYLES</span>
