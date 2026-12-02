@@ -1,5 +1,5 @@
 import { reliability } from "@/lib/assessments/comprehensive-psy5/reliabilityData";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AssessmentPage } from "@/components/cosmic/psy5/AssessmentPage";
 import { ResultsPage } from "@/components/cosmic/psy5/ResultsPage";
@@ -53,6 +53,7 @@ function InventoryRoute() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(structured)}</script>
+      <p className="mx-auto max-w-3xl px-6 pt-6 text-sm leading-relaxed text-muted-foreground">Dimensional trait models describe patterns along continua. The <Link to="/personality-disorders/$slug" params={{ slug: "trait-specified" }} className="text-primary underline">DSM-5 Alternative Model for personality disorders</Link> additionally requires clinical assessment of personality functioning and maladaptive traits. This educational inventory is non-diagnostic; its scores do not establish those criteria.</p>
       {result ? (
         <ResultsPage result={result} reliability={reliability} />
       ) : (
