@@ -844,7 +844,8 @@ function ArticlePage() {
               if (
                 (attachmentComparisons[article.slug] ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
-                  article.slug === "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
+                  article.slug ===
+                    "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
                 !paragraph.startsWith("#") &&
                 paragraph.includes("](/")
               ) {
