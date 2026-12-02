@@ -33,16 +33,46 @@ export const NT_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Two people identifying as INTJ can differ substantially in anxiety, attachment security, habits, and tolerance of uncertainty. Upbringing and professional experience can also make one comfortable explaining decisions publicly while another prefers written communication.",
     ],
     faqs: [
-      { question: "What do INTJs need in relationships?", answer: "Some prefer direct communication, autonomy, and dependable agreements. Actual relationship needs depend more on the individual, attachment history, and mutual expectations than on INTJ status." },
-      { question: "Which careers suit INTJs?", answer: "Research, systems design, and strategic roles may appeal, particularly when they offer autonomy. Skills, working conditions, and interests are better selection criteria than type alone." },
-      { question: "What is the INTJ cognitive function stack?", answer: "The Grant model assigns Ni, Te, Fi, and Se to INTJ in dominant through inferior order. This is a theoretical stack, not a validated cognitive mechanism." },
-      { question: "Can an INTJ become another MBTI type?", answer: "Assessment results can change with context, development, and measurement variability, especially near preference boundaries. A different result need not imply a fundamental personality transformation." },
+      {
+        question: "What do INTJs need in relationships?",
+        answer:
+          "Some prefer direct communication, autonomy, and dependable agreements. Actual relationship needs depend more on the individual, attachment history, and mutual expectations than on INTJ status.",
+      },
+      {
+        question: "Which careers suit INTJs?",
+        answer:
+          "Research, systems design, and strategic roles may appeal, particularly when they offer autonomy. Skills, working conditions, and interests are better selection criteria than type alone.",
+      },
+      {
+        question: "What is the INTJ cognitive function stack?",
+        answer:
+          "The Grant model assigns Ni, Te, Fi, and Se to INTJ in dominant through inferior order. This is a theoretical stack, not a validated cognitive mechanism.",
+      },
+      {
+        question: "Can an INTJ become another MBTI type?",
+        answer:
+          "Assessment results can change with context, development, and measurement variability, especially near preference boundaries. A different result need not imply a fundamental personality transformation.",
+      },
     ],
     related: [
-      { type: "INTP", description: "Compare internal logical analysis with long-range interpretation and external organization." },
-      { type: "ENTJ", description: "Explore the reversed order of intuition and external thinking." },
-      { type: "INFJ", description: "Compare shared dominant intuition with different auxiliary judgment preferences." },
-      { type: "ISTJ", description: "Contrast anticipated patterns with reliance on accumulated experience." },
+      {
+        type: "INTP",
+        description:
+          "Compare internal logical analysis with long-range interpretation and external organization.",
+      },
+      {
+        type: "ENTJ",
+        description: "Explore the reversed order of intuition and external thinking.",
+      },
+      {
+        type: "INFJ",
+        description:
+          "Compare shared dominant intuition with different auxiliary judgment preferences.",
+      },
+      {
+        type: "ISTJ",
+        description: "Contrast anticipated patterns with reliance on accumulated experience.",
+      },
     ],
   },
   INTP: {
@@ -77,16 +107,38 @@ export const NT_PROFILES = {
       "Neuroticism is not directly represented by MBTI. Emotional regulation, attachment, education, and habits can explain why two people with this result respond very differently to criticism or deadlines. A preference for analysis cannot establish intelligence or intellectual competence. Upbringing and lived experience also influence which subjects a person finds worth investigating. Someone trained in literature may express curiosity through textual interpretation, while another person with the same type result may concentrate on experimental methods.",
     ],
     faqs: [
-      { question: "How do INTPs approach relationships?", answer: "Some enjoy shared curiosity and independent time. Explicit emotional communication and reliable agreements matter regardless of type." },
-      { question: "What careers fit INTPs?", answer: "Analytical and investigative work may appeal, but actual skills, interests, and workplace conditions should guide career choices." },
-      { question: "What is the INTP function stack?", answer: "The theoretical Grant stack is Ti, Ne, Si, Fe, in dominant through inferior order. This proposed sequence is not an empirically established account of cognition." },
-      { question: "Why did my INTP result change?", answer: "Context, development, and scores near preference boundaries can change assessment results without implying a wholesale personality change." },
+      {
+        question: "How do INTPs approach relationships?",
+        answer:
+          "Some enjoy shared curiosity and independent time. Explicit emotional communication and reliable agreements matter regardless of type.",
+      },
+      {
+        question: "What careers fit INTPs?",
+        answer:
+          "Analytical and investigative work may appeal, but actual skills, interests, and workplace conditions should guide career choices.",
+      },
+      {
+        question: "What is the INTP function stack?",
+        answer:
+          "The theoretical Grant stack is Ti, Ne, Si, Fe, in dominant through inferior order. This proposed sequence is not an empirically established account of cognition.",
+      },
+      {
+        question: "Why did my INTP result change?",
+        answer:
+          "Context, development, and scores near preference boundaries can change assessment results without implying a wholesale personality change.",
+      },
     ],
     related: [
       { type: "INTJ", description: "Compare internal consistency with strategic synthesis." },
-      { type: "ENTP", description: "Explore the reversed order of thinking and possibility generation." },
+      {
+        type: "ENTP",
+        description: "Explore the reversed order of thinking and possibility generation.",
+      },
       { type: "INFP", description: "Compare logical and personal-value evaluation." },
-      { type: "ISTP", description: "Contrast conceptual exploration with immediate practical investigation." },
+      {
+        type: "ISTP",
+        description: "Contrast conceptual exploration with immediate practical investigation.",
+      },
     ],
   },
 } satisfies Record<"INTJ" | "INTP", EditorialProfile>;
