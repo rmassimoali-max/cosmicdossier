@@ -2,7 +2,13 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { MBTI_LIBRARY, mbtiDimensionText } from "@/lib/interpret/mbti";
-import { MBTI_STACKS, FUNCTION_STACK_NOTICE, MBTI_RESEARCH, RELATED_MBTI_ARTICLES, type EditorialType } from "@/lib/mbti-editorial";
+import {
+  MBTI_STACKS,
+  FUNCTION_STACK_NOTICE,
+  MBTI_RESEARCH,
+  RELATED_MBTI_ARTICLES,
+  type EditorialType,
+} from "@/lib/mbti-editorial";
 import { MBTI_EDITORIAL } from "@/lib/mbti-editorial-library";
 
 const SITE = "https://www.cosmicdossier.com";
@@ -25,8 +31,30 @@ export const Route = createFileRoute("/mbti/$type")({
     const url = `${SITE}/mbti/${loaderData.type.toLowerCase()}`;
     return {
       scripts: [
-        { type: "application/ld+json", children: jsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: editorial.faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }) },
-        { type: "application/ld+json", children: jsonLd({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "MBTI", item: `${SITE}/mbti` }, { "@type": "ListItem", position: 3, name: loaderData.type, item: url }] }) },
+        {
+          type: "application/ld+json",
+          children: jsonLd({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: editorial.faqs.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: jsonLd({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+              { "@type": "ListItem", position: 2, name: "MBTI", item: `${SITE}/mbti` },
+              { "@type": "ListItem", position: 3, name: loaderData.type, item: url },
+            ],
+          }),
+        },
       ],
       meta: [
         { title },
@@ -74,9 +102,17 @@ function MbtiTypePage() {
       <article className="relative mx-auto max-w-3xl px-5 py-16 sm:py-20">
         <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-2">
-            <li><Link to="/" className="hover:text-primary">Home</Link></li>
+            <li>
+              <Link to="/" className="hover:text-primary">
+                Home
+              </Link>
+            </li>
             <li aria-hidden="true">/</li>
-            <li><Link to="/mbti" className="hover:text-primary">MBTI</Link></li>
+            <li>
+              <Link to="/mbti" className="hover:text-primary">
+                MBTI
+              </Link>
+            </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">{profile.type}</li>
           </ol>
@@ -97,13 +133,29 @@ function MbtiTypePage() {
         </div>
 
         <section className="panel mt-6 p-6 sm:p-8">
-          <h2 className="font-display text-xl text-gold">{profile.type} cognitive function stack</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{FUNCTION_STACK_NOTICE} Read more about <Link to="/articles/$slug" params={{ slug: "cognitive-function-stacks" }} className="text-primary hover:text-gold">cognitive function stacks</Link>.</p>
+          <h2 className="font-display text-xl text-gold">
+            {profile.type} cognitive function stack
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            {FUNCTION_STACK_NOTICE} Read more about{" "}
+            <Link
+              to="/articles/$slug"
+              params={{ slug: "cognitive-function-stacks" }}
+              className="text-primary hover:text-gold"
+            >
+              cognitive function stacks
+            </Link>
+            .
+          </p>
           <div className="mt-4 space-y-4">
             {MBTI_STACKS[type].map((code, index) => (
               <div key={code}>
-                <h3 className="font-display text-lg text-foreground">{POSITIONS[index]}: {code}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{editorial.functions[index]}</p>
+                <h3 className="font-display text-lg text-foreground">
+                  {POSITIONS[index]}: {code}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {editorial.functions[index]}
+                </p>
               </div>
             ))}
           </div>
@@ -132,18 +184,49 @@ function MbtiTypePage() {
           {sections.map(([heading, paragraphs]) => (
             <section key={heading} className="panel p-6">
               <h2 className="font-display text-xl text-gold">{heading}</h2>
-              {paragraphs.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-relaxed text-muted-foreground">{paragraph}</p>)}
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph} className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {paragraph}
+                </p>
+              ))}
             </section>
           ))}
         </div>
 
         <section className="panel mt-6 p-6">
-          <h2 className="font-display text-xl text-gold">Big Five research and individual variation</h2>
-          {editorial.individualVariation.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-relaxed text-muted-foreground">{paragraph}</p>)}
-          <p className="mt-3 text-sm text-muted-foreground">Explore <Link to="/articles/$slug" params={{ slug: "why-two-people-with-the-same-mbti-type-can-be-completely-different" }} className="text-primary hover:text-gold">why two people with the same MBTI type can be completely different</Link>.</p>
-          <h3 className="mt-5 font-display text-lg text-foreground">References and further reading</h3>
+          <h2 className="font-display text-xl text-gold">
+            Big Five research and individual variation
+          </h2>
+          {editorial.individualVariation.map((paragraph) => (
+            <p key={paragraph} className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+          <p className="mt-3 text-sm text-muted-foreground">
+            Explore{" "}
+            <Link
+              to="/articles/$slug"
+              params={{
+                slug: "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+              }}
+              className="text-primary hover:text-gold"
+            >
+              why two people with the same MBTI type can be completely different
+            </Link>
+            .
+          </p>
+          <h3 className="mt-5 font-display text-lg text-foreground">
+            References and further reading
+          </h3>
           <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
-            {MBTI_RESEARCH.map(({ label, url }) => <li key={url}>{label}: <a href={url} className="break-all text-primary hover:text-gold">{url}</a></li>)}
+            {MBTI_RESEARCH.map(({ label, url }) => (
+              <li key={url}>
+                {label}:{" "}
+                <a href={url} className="break-all text-primary hover:text-gold">
+                  {url}
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
 
@@ -161,8 +244,15 @@ function MbtiTypePage() {
           <h2 className="font-display text-xl text-gold">Compare related MBTI types</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {editorial.related.map(({ type: relatedType, description }) => (
-              <Link key={relatedType} to="/mbti/$type" params={{ type: relatedType.toLowerCase() }} className="panel group p-5">
-                <h3 className="font-display text-lg text-foreground group-hover:text-gold">{relatedType} · {MBTI_LIBRARY[relatedType]?.nickname ?? relatedType}</h3>
+              <Link
+                key={relatedType}
+                to="/mbti/$type"
+                params={{ type: relatedType.toLowerCase() }}
+                className="panel group p-5"
+              >
+                <h3 className="font-display text-lg text-foreground group-hover:text-gold">
+                  {relatedType} · {MBTI_LIBRARY[relatedType]?.nickname ?? relatedType}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
               </Link>
             ))}
@@ -173,7 +263,14 @@ function MbtiTypePage() {
           <h2 className="font-display text-xl text-gold">Related Files</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {RELATED_MBTI_ARTICLES.map(({ slug, title }) => (
-              <Link key={slug} to="/articles/$slug" params={{ slug }} className="panel p-5 font-display text-primary hover:text-gold">{title}</Link>
+              <Link
+                key={slug}
+                to="/articles/$slug"
+                params={{ slug }}
+                className="panel p-5 font-display text-primary hover:text-gold"
+              >
+                {title}
+              </Link>
             ))}
           </div>
         </section>
