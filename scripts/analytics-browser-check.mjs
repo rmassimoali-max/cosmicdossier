@@ -51,6 +51,17 @@ try {
   await page.goto(origin + "/mbti/infj?email=synthetic@example.invalid");
   await page.getByRole("button", { name: "Analytics preferences" }).waitFor();
   assert.equal(requests.length, 2, "Query-bearing page does not load analytics");
+  await page.goto(origin + "/");
+  await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === false);
+  await page.evaluate(() => {
+    const link = Array.from(document.querySelectorAll("a")).find(
+      (anchor) => anchor.getAttribute("href") === "/input",
+    );
+    if (!link) throw new Error("Missing dossier input navigation link");
+    link.click();
+  });
+  await page.waitForURL("**/input");
+  await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === true);
   console.log("Consent smoke test passed (stubbed Google tag).");
 } finally {
   await browser.close();
