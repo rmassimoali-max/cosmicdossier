@@ -88,7 +88,7 @@ const GUIDES: [string, string, string][] = [
   ],
 ];
 
-const FAQ = [
+const FAQ: [string, string][] = [
   [
     "What are the 16 MBTI personality types?",
     "They are ISTJ, ISFJ, INFJ, INTJ, ISTP, ISFP, INFP, INTP, ESTP, ESFP, ENFP, ENTP, ESTJ, ESFJ, ENFJ and ENTJ. Each combines one preference from four pairs. The labels summarize tendencies rather than defining everything about a person.",
@@ -117,6 +117,23 @@ const FAQ = [
 
 export const Route = createFileRoute("/mbti/")({
   head: () => ({
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: answer,
+            },
+          })),
+        }).replace(/</g, "\\u003c"),
+      },
+    ],
     meta: [
       { title: "16 MBTI Personality Types Explained | Cosmic Dossier" },
       {
@@ -398,7 +415,7 @@ function MbtiLanding() {
                 href="https://doi.org/10.1111/j.1467-6494.1989.tb00759.x"
                 className="text-primary underline"
               >
-                DOI
+                DOI: 10.1111/j.1467-6494.1989.tb00759.x
               </a>
               .
             </li>
@@ -409,7 +426,7 @@ function MbtiLanding() {
                 href="https://doi.org/10.1037/1065-9293.57.3.210"
                 className="text-primary underline"
               >
-                DOI
+                DOI: 10.1037/1065-9293.57.3.210
               </a>
               .
             </li>
