@@ -24,6 +24,7 @@ export const therapyDisorderLinks: Record<string, string[]> = {
   "obsessive-compulsive": [
     "cognitive-behavioral-therapy-cbt",
     "acceptance-and-commitment-therapy-act",
+    "exposure-therapy",
     "psychodynamic-therapy",
   ],
 };
