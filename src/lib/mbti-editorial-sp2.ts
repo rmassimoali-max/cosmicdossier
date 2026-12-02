@@ -33,16 +33,48 @@ export const SP_REMAINING_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Upbringing, attachment history, emotional regulation, habits, and lived experience influence responses to uncertainty and interpersonal conflict. Two ESTPs may differ substantially in their financial habits, appetite for physical activity, and willingness to discuss emotions. Training and circumstances also influence practical judgment. Impulsivity and sensation-seeking should be evaluated independently rather than assumed from a type label.",
     ],
     faqs: [
-      { question: "What do ESTPs value in relationships?", answer: "Some value shared activities, independence, and direct communication. Compatibility depends on consistent behavior, negotiated expectations, and mutual responsiveness rather than type." },
-      { question: "Which careers suit ESTPs?", answer: "Field operations, technical investigation, sales, and logistics may appeal. Qualifications, safety requirements, interests, and actual working conditions should guide career choices." },
-      { question: "What is the ESTP cognitive function stack?", answer: "The theoretical Grant stack assigns Se, Ti, Fe, and Ni in dominant through inferior order. It is not an empirically established cognitive mechanism." },
-      { question: "Can ESTPs develop stronger long-term planning habits?", answer: "Yes. Planning, risk evaluation, and follow-through are learnable skills. Assessment results may also vary with experience, context, and measurement variability." },
+      {
+        question: "What do ESTPs value in relationships?",
+        answer:
+          "Some value shared activities, independence, and direct communication. Compatibility depends on consistent behavior, negotiated expectations, and mutual responsiveness rather than type.",
+      },
+      {
+        question: "Which careers suit ESTPs?",
+        answer:
+          "Field operations, technical investigation, sales, and logistics may appeal. Qualifications, safety requirements, interests, and actual working conditions should guide career choices.",
+      },
+      {
+        question: "What is the ESTP cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Se, Ti, Fe, and Ni in dominant through inferior order. It is not an empirically established cognitive mechanism.",
+      },
+      {
+        question: "Can ESTPs develop stronger long-term planning habits?",
+        answer:
+          "Yes. Planning, risk evaluation, and follow-through are learnable skills. Assessment results may also vary with experience, context, and measurement variability.",
+      },
     ],
     related: [
-      { type: "ISTP", description: "Compare immediate experience and logical evaluation in reversed theoretical order." },
-      { type: "ESFP", description: "Explore shared dominant sensing with different auxiliary evaluation preferences." },
-      { type: "ENTP", description: "Contrast practical experimentation with exploration of conceptual alternatives." },
-      { type: "ESTJ", description: "Compare immediate investigation with organization around established procedures." },
+      {
+        type: "ISTP",
+        description:
+          "Compare immediate experience and logical evaluation in reversed theoretical order.",
+      },
+      {
+        type: "ESFP",
+        description:
+          "Explore shared dominant sensing with different auxiliary evaluation preferences.",
+      },
+      {
+        type: "ENTP",
+        description:
+          "Contrast practical experimentation with exploration of conceptual alternatives.",
+      },
+      {
+        type: "ESTJ",
+        description:
+          "Compare immediate investigation with organization around established procedures.",
+      },
     ],
   },
   ESFP: {
@@ -77,16 +109,47 @@ export const SP_REMAINING_PROFILES = {
       "MBTI does not directly capture Neuroticism or emotional stability. Attachment history, upbringing, emotional regulation, habits, and lived experience influence how someone responds to uncertainty, criticism, and interpersonal obligations. Two ESFPs may differ considerably in their spending habits, social confidence, occupational interests, and willingness to plan ahead. Cultural expectations also shape expressions of affection and individuality. Neither impulsivity nor dependence on attention is an inevitable consequence of this type result.",
     ],
     faqs: [
-      { question: "What do ESFPs need in relationships?", answer: "Some value shared experiences, visible affection, and personal autonomy. Reliable agreements, emotional responsiveness, and mutual respect matter independently of type." },
-      { question: "Which careers suit ESFPs?", answer: "Practical service, production, education, and event coordination may appeal. Performance-oriented work is not required, and actual qualifications and working conditions should guide career choices." },
-      { question: "What is the ESFP cognitive function stack?", answer: "The theoretical Grant stack assigns Se, Fi, Te, and Ni in dominant through inferior order. It is not a validated sequence of cognitive mechanisms." },
-      { question: "Can ESFPs become more disciplined or future-oriented?", answer: "Yes. Budgeting, planning, and consistent follow-through are learnable behaviors. Assessment results may also vary with development, context, and measurement variability." },
+      {
+        question: "What do ESFPs need in relationships?",
+        answer:
+          "Some value shared experiences, visible affection, and personal autonomy. Reliable agreements, emotional responsiveness, and mutual respect matter independently of type.",
+      },
+      {
+        question: "Which careers suit ESFPs?",
+        answer:
+          "Practical service, production, education, and event coordination may appeal. Performance-oriented work is not required, and actual qualifications and working conditions should guide career choices.",
+      },
+      {
+        question: "What is the ESFP cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Se, Fi, Te, and Ni in dominant through inferior order. It is not a validated sequence of cognitive mechanisms.",
+      },
+      {
+        question: "Can ESFPs become more disciplined or future-oriented?",
+        answer:
+          "Yes. Budgeting, planning, and consistent follow-through are learnable behaviors. Assessment results may also vary with development, context, and measurement variability.",
+      },
     ],
     related: [
-      { type: "ISFP", description: "Compare immediate experience and personal-value evaluation in reversed theoretical order." },
-      { type: "ESTP", description: "Explore shared dominant sensing with different auxiliary evaluation preferences." },
-      { type: "ENFP", description: "Contrast immediate experience with exploration of conceptual possibilities." },
-      { type: "ESFJ", description: "Compare personal values and immediate experience with shared expectations and familiar experience." },
+      {
+        type: "ISFP",
+        description:
+          "Compare immediate experience and personal-value evaluation in reversed theoretical order.",
+      },
+      {
+        type: "ESTP",
+        description:
+          "Explore shared dominant sensing with different auxiliary evaluation preferences.",
+      },
+      {
+        type: "ENFP",
+        description: "Contrast immediate experience with exploration of conceptual possibilities.",
+      },
+      {
+        type: "ESFJ",
+        description:
+          "Compare personal values and immediate experience with shared expectations and familiar experience.",
+      },
     ],
   },
 } satisfies Record<"ESTP" | "ESFP", EditorialProfile>;
