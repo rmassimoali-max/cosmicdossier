@@ -842,7 +842,8 @@ function ArticlePage() {
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
               if (
-                attachmentComparisons[article.slug] &&
+                (attachmentComparisons[article.slug] ||
+                  article.slug === "why-avoidant-people-pull-away-when-they-care") &&
                 !paragraph.startsWith("#") &&
                 paragraph.includes("](/")
               ) {
@@ -861,7 +862,11 @@ function ArticlePage() {
                   </p>
                 );
               }
-              if (article.slug === "cognitive-function-stacks" && paragraph.startsWith("|")) {
+              if (
+                (article.slug === "cognitive-function-stacks" ||
+                  article.slug === "why-avoidant-people-pull-away-when-they-care") &&
+                paragraph.startsWith("|")
+              ) {
                 const rows = paragraph
                   .split("\n")
                   .map((line) =>
