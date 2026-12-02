@@ -33,16 +33,47 @@ export const SJ_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Upbringing, attachment history, emotional regulation, habits, and occupational experience can influence how a person responds to uncertainty and disagreement. Two ISTJs may differ substantially in artistic interests, punctuality, social confidence, and willingness to experiment. Familiarity with a procedure can reflect training rather than personality preference, while reliability remains a behavior that people of any type can develop.",
     ],
     faqs: [
-      { question: "What do ISTJs value in relationships?", answer: "Some value dependable agreements, practical cooperation, and clear expectations. Emotional responsiveness and willingness to renegotiate responsibilities matter independently of type." },
-      { question: "Which careers suit ISTJs?", answer: "Quality assurance, logistics, accounting, and technical work may appeal to some ISTJs. Actual skills, interests, and working conditions should guide career selection." },
-      { question: "What is the ISTJ cognitive function stack?", answer: "The theoretical Grant stack assigns Si, Te, Fi, and Ne in dominant through inferior order. It is not an empirically established cognitive mechanism." },
-      { question: "Can ISTJs become more adaptable?", answer: "Yes. Experimentation and flexible planning are learnable behaviors. Assessment results may also change with experience, context, and measurement variability." },
+      {
+        question: "What do ISTJs value in relationships?",
+        answer:
+          "Some value dependable agreements, practical cooperation, and clear expectations. Emotional responsiveness and willingness to renegotiate responsibilities matter independently of type.",
+      },
+      {
+        question: "Which careers suit ISTJs?",
+        answer:
+          "Quality assurance, logistics, accounting, and technical work may appeal to some ISTJs. Actual skills, interests, and working conditions should guide career selection.",
+      },
+      {
+        question: "What is the ISTJ cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Si, Te, Fi, and Ne in dominant through inferior order. It is not an empirically established cognitive mechanism.",
+      },
+      {
+        question: "Can ISTJs become more adaptable?",
+        answer:
+          "Yes. Experimentation and flexible planning are learnable behaviors. Assessment results may also change with experience, context, and measurement variability.",
+      },
     ],
     related: [
-      { type: "ESTJ", description: "Compare accumulated experience and external organization in reversed theoretical order." },
-      { type: "ISFJ", description: "Explore shared dominant sensing with different auxiliary evaluation preferences." },
-      { type: "INTJ", description: "Contrast reference to previous experience with anticipated underlying patterns." },
-      { type: "ISTP", description: "Compare established procedures with immediate practical investigation." },
+      {
+        type: "ESTJ",
+        description:
+          "Compare accumulated experience and external organization in reversed theoretical order.",
+      },
+      {
+        type: "ISFJ",
+        description:
+          "Explore shared dominant sensing with different auxiliary evaluation preferences.",
+      },
+      {
+        type: "INTJ",
+        description:
+          "Contrast reference to previous experience with anticipated underlying patterns.",
+      },
+      {
+        type: "ISTP",
+        description: "Compare established procedures with immediate practical investigation.",
+      },
     ],
   },
   ISFJ: {
@@ -77,16 +108,46 @@ export const SJ_PROFILES = {
       "MBTI does not directly capture Neuroticism or emotional stability. Attachment history, emotional regulation, upbringing, habits, and lived experience can influence how a person handles interpersonal obligations and unexpected changes. One ISFJ may confidently negotiate workplace boundaries while another accepts excessive responsibilities. Cultural expectations can also shape expressions of care and duty. Neither self-sacrifice nor emotional sensitivity is an inevitable consequence of this type result.",
     ],
     faqs: [
-      { question: "What do ISFJs need in relationships?", answer: "Some value dependable affection, practical cooperation, and mutual consideration. Explicit communication and reciprocal support are more informative than personality compatibility charts." },
-      { question: "Which careers suit ISFJs?", answer: "Service coordination, administration, education, and technical support may appeal. Qualifications, interests, workload, and working conditions should guide career choices." },
-      { question: "What is the ISFJ cognitive function stack?", answer: "The theoretical Grant stack is Si, Fe, Ti, and Ne, ordered from dominant to inferior. It is not a validated account of cognitive mechanisms." },
-      { question: "Can ISFJs become more assertive or adventurous?", answer: "Yes. Assertiveness and exploration are learnable behaviors. Assessment results may also vary with development, context, and measurement variability." },
+      {
+        question: "What do ISFJs need in relationships?",
+        answer:
+          "Some value dependable affection, practical cooperation, and mutual consideration. Explicit communication and reciprocal support are more informative than personality compatibility charts.",
+      },
+      {
+        question: "Which careers suit ISFJs?",
+        answer:
+          "Service coordination, administration, education, and technical support may appeal. Qualifications, interests, workload, and working conditions should guide career choices.",
+      },
+      {
+        question: "What is the ISFJ cognitive function stack?",
+        answer:
+          "The theoretical Grant stack is Si, Fe, Ti, and Ne, ordered from dominant to inferior. It is not a validated account of cognitive mechanisms.",
+      },
+      {
+        question: "Can ISFJs become more assertive or adventurous?",
+        answer:
+          "Yes. Assertiveness and exploration are learnable behaviors. Assessment results may also vary with development, context, and measurement variability.",
+      },
     ],
     related: [
-      { type: "ISTJ", description: "Compare shared dominant sensing with different auxiliary evaluation preferences." },
-      { type: "ESFJ", description: "Explore familiar experience and interpersonal evaluation in reversed order." },
-      { type: "INFJ", description: "Contrast accumulated experience with anticipated underlying patterns." },
-      { type: "ISFP", description: "Compare familiar experience and shared expectations with personal values and immediate experience." },
+      {
+        type: "ISTJ",
+        description:
+          "Compare shared dominant sensing with different auxiliary evaluation preferences.",
+      },
+      {
+        type: "ESFJ",
+        description: "Explore familiar experience and interpersonal evaluation in reversed order.",
+      },
+      {
+        type: "INFJ",
+        description: "Contrast accumulated experience with anticipated underlying patterns.",
+      },
+      {
+        type: "ISFP",
+        description:
+          "Compare familiar experience and shared expectations with personal values and immediate experience.",
+      },
     ],
   },
 } satisfies Record<"ISTJ" | "ISFJ", EditorialProfile>;
