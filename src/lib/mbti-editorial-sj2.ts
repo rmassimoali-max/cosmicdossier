@@ -33,16 +33,47 @@ export const SJ_REMAINING_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Attachment history, upbringing, emotional regulation, habits, and lived experience influence responses to uncertainty and criticism. Two ESTJs may differ considerably in their willingness to delegate, their political or ethical commitments, and their tolerance for ambiguous instructions. Organizational skill is also shaped by training and opportunity; it cannot be inferred reliably from a personality label.",
     ],
     faqs: [
-      { question: "What do ESTJs value in relationships?", answer: "Some value dependable agreements, direct communication, and practical cooperation. Mutual respect and shared decision-making matter more than matching personality types." },
-      { question: "Which careers suit ESTJs?", answer: "Operations, logistics, compliance, and project coordination may appeal to interests in organizing work. Qualifications and actual workplace conditions should guide career selection." },
-      { question: "What is the ESTJ cognitive function stack?", answer: "The theoretical Grant stack is Te, Si, Ne, and Fi, from dominant to inferior. It is not an empirically established cognitive mechanism." },
-      { question: "Can ESTJs become more flexible over time?", answer: "Yes. Flexible planning, delegation, and openness to feedback are learnable behaviors. Assessment results may also change with context and measurement variability." },
+      {
+        question: "What do ESTJs value in relationships?",
+        answer:
+          "Some value dependable agreements, direct communication, and practical cooperation. Mutual respect and shared decision-making matter more than matching personality types.",
+      },
+      {
+        question: "Which careers suit ESTJs?",
+        answer:
+          "Operations, logistics, compliance, and project coordination may appeal to interests in organizing work. Qualifications and actual workplace conditions should guide career selection.",
+      },
+      {
+        question: "What is the ESTJ cognitive function stack?",
+        answer:
+          "The theoretical Grant stack is Te, Si, Ne, and Fi, from dominant to inferior. It is not an empirically established cognitive mechanism.",
+      },
+      {
+        question: "Can ESTJs become more flexible over time?",
+        answer:
+          "Yes. Flexible planning, delegation, and openness to feedback are learnable behaviors. Assessment results may also change with context and measurement variability.",
+      },
     ],
     related: [
-      { type: "ISTJ", description: "Compare external organization and accumulated experience in reversed theoretical order." },
-      { type: "ENTJ", description: "Contrast reliance on established experience with longer-range interpretation." },
-      { type: "ESFJ", description: "Compare explicit organizational criteria with shared interpersonal evaluation." },
-      { type: "ESTP", description: "Contrast structured implementation with immediate practical experimentation." },
+      {
+        type: "ISTJ",
+        description:
+          "Compare external organization and accumulated experience in reversed theoretical order.",
+      },
+      {
+        type: "ENTJ",
+        description:
+          "Contrast reliance on established experience with longer-range interpretation.",
+      },
+      {
+        type: "ESFJ",
+        description:
+          "Compare explicit organizational criteria with shared interpersonal evaluation.",
+      },
+      {
+        type: "ESTP",
+        description: "Contrast structured implementation with immediate practical experimentation.",
+      },
     ],
   },
   ESFJ: {
@@ -77,16 +108,48 @@ export const SJ_REMAINING_PROFILES = {
       "MBTI does not directly capture Neuroticism or emotional stability. Upbringing, attachment history, emotional regulation, habits, and lived experience influence how a person responds to disagreement and interpersonal obligations. Two ESFJs may differ substantially in assertiveness, tolerance for solitude, and attitudes toward tradition. Cultural expectations also influence expressions of hospitality and care. Neither social confidence nor dependence on approval can be inferred reliably from this label.",
     ],
     faqs: [
-      { question: "What do ESFJs need in relationships?", answer: "Some value visible affection, reciprocal support, and dependable shared routines. Negotiated expectations and respect for independence matter regardless of type." },
-      { question: "Which careers suit ESFJs?", answer: "Service coordination, education, administration, and team support may appeal. Actual interests, qualifications, workload, and working conditions should guide career choices." },
-      { question: "What is the ESFJ cognitive function stack?", answer: "The theoretical Grant stack assigns Fe, Si, Ne, and Ti in dominant through inferior order. It is not a validated account of cognitive mechanisms." },
-      { question: "Can ESFJs become more comfortable with disagreement?", answer: "Yes. Assertiveness and tolerance for disagreement can develop through practice. Assessment results may also vary with experience, context, and measurement variability." },
+      {
+        question: "What do ESFJs need in relationships?",
+        answer:
+          "Some value visible affection, reciprocal support, and dependable shared routines. Negotiated expectations and respect for independence matter regardless of type.",
+      },
+      {
+        question: "Which careers suit ESFJs?",
+        answer:
+          "Service coordination, education, administration, and team support may appeal. Actual interests, qualifications, workload, and working conditions should guide career choices.",
+      },
+      {
+        question: "What is the ESFJ cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Fe, Si, Ne, and Ti in dominant through inferior order. It is not a validated account of cognitive mechanisms.",
+      },
+      {
+        question: "Can ESFJs become more comfortable with disagreement?",
+        answer:
+          "Yes. Assertiveness and tolerance for disagreement can develop through practice. Assessment results may also vary with experience, context, and measurement variability.",
+      },
     ],
     related: [
-      { type: "ISFJ", description: "Compare interpersonal evaluation and familiar experience in reversed theoretical order." },
-      { type: "ENFJ", description: "Contrast reference to established experience with anticipated underlying patterns." },
-      { type: "ESTJ", description: "Compare shared interpersonal expectations with explicit organizational criteria." },
-      { type: "ESFP", description: "Contrast coordination around shared expectations with immediate experience and personal values." },
+      {
+        type: "ISFJ",
+        description:
+          "Compare interpersonal evaluation and familiar experience in reversed theoretical order.",
+      },
+      {
+        type: "ENFJ",
+        description:
+          "Contrast reference to established experience with anticipated underlying patterns.",
+      },
+      {
+        type: "ESTJ",
+        description:
+          "Compare shared interpersonal expectations with explicit organizational criteria.",
+      },
+      {
+        type: "ESFP",
+        description:
+          "Contrast coordination around shared expectations with immediate experience and personal values.",
+      },
     ],
   },
 } satisfies Record<"ESTJ" | "ESFJ", EditorialProfile>;
