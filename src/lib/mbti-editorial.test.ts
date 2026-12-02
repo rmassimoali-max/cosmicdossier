@@ -1,3 +1,4 @@
+// @ts-expect-error Bun provides this module at test runtime.
 import { describe, expect, test } from "bun:test";
 import { MBTI_STACKS, RELATED_MBTI_ARTICLES, type EditorialType } from "./mbti-editorial";
 import { MBTI_EDITORIAL } from "./mbti-editorial-library";
@@ -32,6 +33,7 @@ describe("MBTI editorial profiles", () => {
   for (const type of Object.keys(expected) as EditorialType[]) {
     test(type + " preserves identity, stack, content length and related types", () => {
       const profile = MBTI_LIBRARY[type];
+      if (!profile) throw new Error('Missing MBTI profile: ' + type);
       const editorial = MBTI_EDITORIAL[type];
       expect(profile.type).toBe(type);
       expect(profile.nickname).toBe(expected[type][0]);
