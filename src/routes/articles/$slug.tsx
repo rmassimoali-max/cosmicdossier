@@ -845,6 +845,7 @@ function ArticlePage() {
                 (attachmentComparisons[article.slug] ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
+                  article.slug === "why-intermittent-reinforcement-makes-relationships-feel-addictive" ||
                   article.slug ===
                     "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
                 !paragraph.startsWith("#") &&
@@ -869,6 +870,7 @@ function ArticlePage() {
                 (article.slug === "cognitive-function-stacks" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
+                  article.slug === "why-intermittent-reinforcement-makes-relationships-feel-addictive" ||
                   article.slug ===
                     "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
                 paragraph.startsWith("|")
@@ -915,6 +917,7 @@ function ArticlePage() {
               }
               if (
                 (article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
+                  article.slug === "why-intermittent-reinforcement-makes-relationships-feel-addictive" ||
                   article.slug ===
                     "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
                 paragraph.startsWith("- ")
