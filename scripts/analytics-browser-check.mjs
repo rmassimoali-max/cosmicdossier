@@ -9,6 +9,8 @@ try {
   const origin = "https://www.cosmicdossier.com";
   const base = process.env.ANALYTICS_TEST_BASE || "http://localhost:8080";
   const requests = [];
+  const realTag = process.env.ANALYTICS_REAL_TAG === "1";
+  const collection = [];
   let defaultGranted = false;
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
@@ -24,7 +26,16 @@ try {
     }
     if (url.hostname === "www.googletagmanager.com") {
       requests.push(url.href);
+      if (realTag && url.pathname === "/gtag/js") {
+        const response = await fetch(url.href, { redirect: "error" });
+        assert.ok(response.ok, "Google tag download succeeded");
+        return route.fulfill({ contentType: "application/javascript", body: await response.text() });
+      }
       return route.fulfill({ contentType: "application/javascript", body: "" });
+    }
+    if (url.hostname.endsWith(".google-analytics.com") || url.hostname === "google-analytics.com") {
+      collection.push({ url: url.href, body: route.request().postData() || "" });
+      return route.fulfill({ status: 204, body: "" });
     }
     return route.abort();
   });
@@ -82,7 +93,15 @@ try {
   await gpcPage.getByRole("button", { name: "Analytics preferences" }).waitFor();
   assert.equal(await gpcPage.evaluate(() => typeof window.gtag), "undefined");
   await gpcPage.close();
-  console.log("Consent smoke test passed (stubbed Google tag).");
+  if (realTag) {
+    assert.ok(collection.length > 0, "Real tag attempted collection");
+    for (const hit of collection) {
+      const payload = decodeURIComponent(hit.url + " " + hit.body);
+      assert.ok(!payload.includes("synthetic@example.invalid"));
+      assert.ok(!payload.includes(origin + "/input"));
+    }
+  }
+  console.log("Consent smoke test passed.");
 } finally {
   await browser.close();
 }
