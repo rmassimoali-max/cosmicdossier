@@ -43,7 +43,9 @@ export function AnalyticsConsentControls({
       setReady(true);
     }
     void initialize();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [onConsentChange]);
 
   function choose(value: AnalyticsConsent) {
@@ -69,17 +71,22 @@ export function AnalyticsConsentControls({
           <p className="font-semibold text-foreground">Optional analytics</p>
           <p className="mt-2">
             We use Google Analytics to measure visits to selected public pages. In the United
-            States, analytics is enabled by default unless you decline. Elsewhere, we ask
-            for permission first. Analytics is optional and is not required to use Cosmic Dossier.
+            States, analytics is enabled by default unless you decline. Elsewhere, we ask for
+            permission first. Analytics is optional and is not required to use Cosmic Dossier.
           </p>
           <p className="mt-2">
-            Google may receive device, browser, approximate location and public page information
-            and use analytics cookies. We do not intentionally send assessment answers, dossier
-            results or account identifiers. Advertising consent is disabled. You can change your
-            preference here at any time.
+            Google may receive device, browser, approximate location and public page information and
+            use analytics cookies. We do not intentionally send assessment answers, dossier results
+            or account identifiers. Advertising consent is disabled. You can change your preference
+            here at any time.
           </p>
           <p className="mt-2">
-            <a className="underline" href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+            <a
+              className="underline"
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noreferrer"
+            >
               Google privacy policy
             </a>
           </p>
