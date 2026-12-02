@@ -867,7 +867,8 @@ function ArticlePage() {
               if (
                 (article.slug === "cognitive-function-stacks" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
-                  article.slug === "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
+                  article.slug ===
+                    "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
                 paragraph.startsWith("|")
               ) {
                 const rows = paragraph
