@@ -155,12 +155,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function SiteAnalytics() {
   const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const router = useRouter();
+  const href = useRouterState({ select: (s) => s.location.href });
 
   useEffect(() => {
-    syncAnalytics(pathname, consent);
+    return router.subscribe("onBeforeNavigate", () => syncAnalytics("", null));
+  }, [router]);
+
+  useEffect(() => {
+    syncAnalytics(href, consent);
+  }, [href, consent]);
+
+  useEffect(() => {
     return () => syncAnalytics("", null);
-  }, [pathname, consent]);
+  }, []);
 
   return <AnalyticsConsentControls onConsentChange={setConsent} />;
 }
