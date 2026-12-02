@@ -89,5 +89,97 @@ export const ATTACHMENT_EXPANSIONS: Partial<Record<AttachmentSlug, AttachmentExp
       "Mikulincer, Mario, & Shaver, Phillip R. (2016). Attachment in Adulthood: Structure, Dynamics, and Change (2nd ed.). Guilford Press.",
       "Roisman, Glenn I., Padron, Elena, Sroufe, L. Alan, & Egeland, Byron. (2002). Earned-secure attachment status in retrospect and prospect. Child Development, 73(4), 1204–1219. doi:10.1111/1467-8624.00467"
     ]
-  }
+  },
+  "anxious": {
+  "triggers": [
+    "Anxious attachment often involves hyperactivating strategies: when availability feels uncertain, attention narrows toward signs of separation and efforts to restore contact intensify. Mikulincer and Shaver describe these strategies as attempts to maintain proximity when ordinary bids for support do not feel sufficient. A delayed reply may therefore occupy attention long after the practical significance of the delay has passed.",
+    "Small changes in punctuation, facial expression, or routine can become emotionally salient. Hypervigilance is not necessarily accurate perception: noticing a change and knowing what it means are different things. Physical agitation, stomach tension, or difficulty concentrating may accompany the urge to obtain an answer immediately.",
+    "Protest behaviors can include repeated texting, keeping score of who initiated contact, threatening to leave in hopes of being pursued, or escalating a disagreement to force reassurance. These responses may bring temporary relief while making future conversations more difficult. Their function does not excuse their impact, and not everyone with anxious attachment uses them.",
+    "A useful distinction is between an unmet need and an unverified prediction. A partner who repeatedly breaks agreements presents a different problem from a partner who is unavailable during a scheduled meeting. Regulation makes it easier to recognize the difference and decide whether to request connection, negotiate expectations, or reconsider the relationship."
+  ],
+  "scripts": [
+    [
+      "Delayed text",
+      "Why are you ignoring me?",
+      "I'm feeling unsettled. Could you let me know when you're free to talk?"
+    ],
+    [
+      "Partner needs space",
+      "If you cared, you wouldn't leave.",
+      "I can give you space. Can we agree on when we'll reconnect?"
+    ],
+    [
+      "Feeling neglected",
+      "I always make more effort than you.",
+      "I've been missing our time together. Could we plan an evening this week?"
+    ]
+  ],
+  "differential": [
+    "Anxious attachment concerns expectations about availability and rejection in close relationships. Dependent personality disorder involves a broader, enduring pattern of excessive need for care, submissiveness, and difficulty acting independently. Someone may be anxious about a romantic bond while remaining confident and autonomous in practical decisions.",
+    "Borderline personality disorder can include intense abandonment fears, but its diagnostic features extend beyond attachment anxiety to patterns involving identity, affect, relationships, and other symptoms. Neither repeated reassurance seeking nor emotional intensity establishes the diagnosis. Clinical assessment considers duration, impairment, developmental history, and alternative explanations.",
+    "Relationship OCD is a presentation of obsessive-compulsive disorder in which intrusive doubts about a relationship or partner may prompt compulsive checking, mental reviewing, comparison, or reassurance seeking. The repeated search for certainty can resemble attachment anxiety, but the obsession-compulsion cycle is particularly important for understanding appropriate treatment. Both patterns can coexist.",
+    "Codependency is a loosely defined term rather than a formal psychiatric diagnosis. It may describe self-neglect or excessive responsibility for another person's functioning, which is not inevitable in anxious attachment. Equally, distress about a genuinely unreliable partner should not be dismissed as insecurity. The relevant question is whether the response reflects current evidence, learned expectations, compulsive processes, or some combination."
+  ],
+  "clinicalLinks": [
+    [
+      "dependent",
+      "Dependent Personality Disorder"
+    ],
+    [
+      "borderline",
+      "Borderline Personality Disorder"
+    ]
+  ],
+  "growth": [
+    "Begin by identifying the earliest sign of urgency rather than waiting until you have sent several messages. Put your feet on the floor, release unnecessary muscle tension, and breathe at a comfortable pace. If focusing on breathing increases distress, try walking or orienting to familiar objects instead. The aim is to create enough room to choose your next action.",
+    "Write down what happened, what you fear it means, and what information you actually have. Delay a repetitive reassurance request briefly when doing so is safe, then decide whether a direct question would provide useful information. This is not a rule against asking for support; it is practice distinguishing connection from the pursuit of absolute certainty.",
+    "Negotiate realistic contact expectations during calm moments. A boundary might involve declining relationships where agreed plans are repeatedly ignored, rather than monitoring someone to prevent disappointment. Maintain friendships, interests, and commitments that do not depend on a partner's immediate availability.",
+    "When protest behavior has hurt someone, acknowledge the specific action and its impact without apologizing for having emotional needs. Replace accusations with a concrete request and allow the other person to respond. Over time, notice whether reassurance becomes easier to absorb and whether you can tolerate ordinary separations without abandoning your own priorities."
+  ],
+  "therapies": [
+    [
+      "cognitive-behavioral-therapy-cbt",
+      "Cognitive Behavioral Therapy",
+      "Can help examine catastrophic interpretations and develop more flexible responses to uncertainty."
+    ],
+    [
+      "emotionally-focused-therapy-eft",
+      "Emotionally Focused Therapy",
+      "Helps couples identify pursuit and withdrawal cycles and express underlying needs."
+    ],
+    [
+      "dialectical-behavior-therapy-dbt",
+      "Dialectical Behavior Therapy",
+      "Offers distress tolerance and interpersonal effectiveness skills when emotional urgency disrupts communication."
+    ]
+  ],
+  "faq": [
+    [
+      "Why do anxious and avoidant partners attract each other?",
+      "They do not inevitably attract each other, but pursuit and withdrawal can reinforce one another once a relationship forms. Intermittent responsiveness may intensify pursuit, while increasing pressure may encourage withdrawal, creating a cycle that feels compelling without necessarily being compatible or healthy."
+    ],
+    [
+      "How can I self-soothe during an anxious attachment trigger?",
+      "Notice the physical urge to act, orient to your surroundings, and separate observable facts from feared interpretations. Try a brief period of ordinary activity before deciding whether to make one clear request; self-soothing should not mean ignoring genuine mistreatment or refusing all support."
+    ],
+    [
+      "Is anxious attachment the same as codependency or dependent personality disorder?",
+      "No. Anxious attachment describes insecurity about relational availability, whereas codependency is a loosely defined interpersonal concept and dependent personality disorder has specific clinical criteria. An individual can seek reassurance frequently while functioning independently in other areas of life."
+    ],
+    [
+      "Can anxious attachment become secure?",
+      "Attachment expectations can change through repeated responsive experiences, reflection, and sometimes psychotherapy. Progress may look like recovering more quickly from uncertainty, asking directly for support, and choosing partners based on consistent behavior rather than the intensity of initial connection."
+    ],
+    [
+      "What do anxiously attached people need most from a partner?",
+      "Predictability, honest communication, and responsiveness can support security, particularly when agreements are realistic and reciprocal. A partner cannot provide permanent certainty, however, and healthy support leaves room for both people's boundaries, independent activities, and emotional responsibilities."
+    ]
+  ],
+  "references": [
+    "Ainsworth, Mary D. S., Blehar, Mary C., Waters, Everett, & Wall, Sally. (1978). Patterns of Attachment: A Psychological Study of the Strange Situation. Lawrence Erlbaum Associates.",
+    "Hazan, Cindy, & Shaver, Phillip R. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. doi:10.1037/0022-3514.52.3.511",
+    "Mikulincer, Mario, & Shaver, Phillip R. (2016). Attachment in Adulthood: Structure, Dynamics, and Change (2nd ed.). Guilford Press.",
+    "Bartholomew, Kim, & Horowitz, Leonard M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. doi:10.1037/0022-3514.61.2.226"
+  ]
+}
 };
