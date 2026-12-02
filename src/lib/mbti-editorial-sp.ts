@@ -33,16 +33,46 @@ export const SP_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Attachment history, emotional regulation, upbringing, habits, and lived experience can influence how someone handles criticism, uncertainty, and interpersonal obligations. Two ISTPs may differ considerably in their appetite for physical activity, interest in technical subjects, and willingness to discuss emotions. Training and opportunity also shape practical expertise, which should be evaluated independently of personality preferences.",
     ],
     faqs: [
-      { question: "What do ISTPs need in relationships?", answer: "Some value autonomy, shared activities, and straightforward communication. Reliable contact and emotional responsiveness should be negotiated individually rather than assumed from type." },
-      { question: "Which careers suit ISTPs?", answer: "Technical investigation, maintenance, engineering, and troubleshooting may appeal. Actual skills, safety requirements, interests, and working conditions should guide career choices." },
-      { question: "What is the ISTP cognitive function stack?", answer: "The theoretical Grant stack assigns Ti, Se, Ni, and Fe in dominant through inferior order. It is not an empirically established cognitive mechanism." },
-      { question: "Can ISTPs become more emotionally expressive?", answer: "Yes. Emotional communication is learnable regardless of type. Assessment results may also change with experience, context, and measurement variability." },
+      {
+        question: "What do ISTPs need in relationships?",
+        answer:
+          "Some value autonomy, shared activities, and straightforward communication. Reliable contact and emotional responsiveness should be negotiated individually rather than assumed from type.",
+      },
+      {
+        question: "Which careers suit ISTPs?",
+        answer:
+          "Technical investigation, maintenance, engineering, and troubleshooting may appeal. Actual skills, safety requirements, interests, and working conditions should guide career choices.",
+      },
+      {
+        question: "What is the ISTP cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Ti, Se, Ni, and Fe in dominant through inferior order. It is not an empirically established cognitive mechanism.",
+      },
+      {
+        question: "Can ISTPs become more emotionally expressive?",
+        answer:
+          "Yes. Emotional communication is learnable regardless of type. Assessment results may also change with experience, context, and measurement variability.",
+      },
     ],
     related: [
-      { type: "ESTP", description: "Compare logical evaluation and immediate experience in reversed theoretical order." },
-      { type: "INTP", description: "Contrast practical observation with exploration of conceptual alternatives." },
-      { type: "ISFP", description: "Compare internal logical evaluation with personal-value evaluation." },
-      { type: "ISTJ", description: "Contrast immediate investigation with reference to accumulated experience and established procedures." },
+      {
+        type: "ESTP",
+        description:
+          "Compare logical evaluation and immediate experience in reversed theoretical order.",
+      },
+      {
+        type: "INTP",
+        description: "Contrast practical observation with exploration of conceptual alternatives.",
+      },
+      {
+        type: "ISFP",
+        description: "Compare internal logical evaluation with personal-value evaluation.",
+      },
+      {
+        type: "ISTJ",
+        description:
+          "Contrast immediate investigation with reference to accumulated experience and established procedures.",
+      },
     ],
   },
   ISFP: {
@@ -77,16 +107,46 @@ export const SP_PROFILES = {
       "MBTI does not directly capture Neuroticism or emotional stability. Upbringing, attachment history, emotional regulation, habits, and lived experience influence responses to criticism and uncertainty. Two ISFPs may differ substantially in their artistic interests, financial habits, social confidence, and willingness to confront interpersonal problems. Personal values are also shaped by culture and experience; sharing a type result does not imply sharing the same commitments.",
     ],
     faqs: [
-      { question: "What do ISFPs value in relationships?", answer: "Some value personal autonomy, shared experiences, and affection expressed through everyday actions. Clear agreements and mutual responsiveness matter independently of type." },
-      { question: "Which careers suit ISFPs?", answer: "Design, skilled trades, production, and practical service may appeal, but artistic work is not required. Skills, interests, compensation, and workplace conditions should guide career choices." },
-      { question: "What is the ISFP cognitive function stack?", answer: "The theoretical Grant stack assigns Fi, Se, Ni, and Te in dominant through inferior order. It is not a validated sequence of cognitive mechanisms." },
-      { question: "Can ISFPs become more organized or assertive?", answer: "Yes. Planning, boundary-setting, and direct communication are learnable skills. Assessment results may also vary with development, context, and measurement variability." },
+      {
+        question: "What do ISFPs value in relationships?",
+        answer:
+          "Some value personal autonomy, shared experiences, and affection expressed through everyday actions. Clear agreements and mutual responsiveness matter independently of type.",
+      },
+      {
+        question: "Which careers suit ISFPs?",
+        answer:
+          "Design, skilled trades, production, and practical service may appeal, but artistic work is not required. Skills, interests, compensation, and workplace conditions should guide career choices.",
+      },
+      {
+        question: "What is the ISFP cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Fi, Se, Ni, and Te in dominant through inferior order. It is not a validated sequence of cognitive mechanisms.",
+      },
+      {
+        question: "Can ISFPs become more organized or assertive?",
+        answer:
+          "Yes. Planning, boundary-setting, and direct communication are learnable skills. Assessment results may also vary with development, context, and measurement variability.",
+      },
     ],
     related: [
-      { type: "ESFP", description: "Compare personal-value evaluation and immediate experience in reversed theoretical order." },
-      { type: "INFP", description: "Contrast immediate experience with exploration of conceptual possibilities." },
-      { type: "ISTP", description: "Compare personal-value evaluation with internal logical consistency." },
-      { type: "ISFJ", description: "Contrast personal values and immediate experience with familiar experience and shared expectations." },
+      {
+        type: "ESFP",
+        description:
+          "Compare personal-value evaluation and immediate experience in reversed theoretical order.",
+      },
+      {
+        type: "INFP",
+        description: "Contrast immediate experience with exploration of conceptual possibilities.",
+      },
+      {
+        type: "ISTP",
+        description: "Compare personal-value evaluation with internal logical consistency.",
+      },
+      {
+        type: "ISFJ",
+        description:
+          "Contrast personal values and immediate experience with familiar experience and shared expectations.",
+      },
     ],
   },
 } satisfies Record<"ISTP" | "ISFP", EditorialProfile>;
