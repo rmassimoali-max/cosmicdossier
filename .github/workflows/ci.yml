@@ -40,7 +40,8 @@ jobs:
           "$RUNNER_TEMP/analytics-browser/node_modules/.bin/playwright" install --with-deps chromium
           mkdir -p "$RUNNER_TEMP/analytics-browser/scripts"
           cp scripts/analytics-browser-check.mjs "$RUNNER_TEMP/analytics-browser/scripts/"
-          bun run preview --host 127.0.0.1 --port 8080 > "$RUNNER_TEMP/analytics-preview.log" 2>&1 &
+          NITRO_PRESET=node-server bun run build
+          HOST=127.0.0.1 PORT=8080 node .output/server/index.mjs > "$RUNNER_TEMP/analytics-preview.log" 2>&1 &
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:8080/ > /dev/null; then break; fi
             sleep 1
