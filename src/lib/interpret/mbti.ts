@@ -92,7 +92,7 @@ export const MBTI_LIBRARY: Record<string, MbtiProfile> = Object.fromEntries(
     T(
       "ENTJ",
       "The Commander",
-      "You organise reality around objectives and find inefficiency almost physically uncomfortable.",
+      "You organize reality around objectives and find inefficiency almost physically uncomfortable.",
       [
         "Decisiveness under uncertainty",
         "Systems thinking at scale",
@@ -160,9 +160,9 @@ export const MBTI_LIBRARY: Record<string, MbtiProfile> = Object.fromEntries(
     T(
       "ENFJ",
       "The Protagonist",
-      "You organise people toward a shared good and feel responsible for the emotional weather.",
+      "You organize people toward a shared good and feel responsible for the emotional weather.",
       [
-        "Reading and mobilising groups",
+        "Reading and mobilizing groups",
         "Warm, articulate influence",
         "Genuine developmental instinct",
       ],
@@ -227,7 +227,7 @@ export const MBTI_LIBRARY: Record<string, MbtiProfile> = Object.fromEntries(
     ),
     T(
       "ESTJ",
-      "The Organiser",
+      "The Organizer",
       "You bring order and accountability wherever you land, quickly.",
       ["Operational competence", "Clear standards", "Decisive execution"],
       [
