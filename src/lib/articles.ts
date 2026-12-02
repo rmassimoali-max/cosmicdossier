@@ -209,7 +209,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
       "Yes. Attachment tendencies can change, and partners can develop more reliable communication, boundaries and repair. Success depends on mutual willingness and sustained behavior, not simply identifying each person's style. Some relationships remain incompatible despite sincere efforts.",
       "### Why does leaving an anxious-avoidant relationship feel like physical withdrawal?",
       "Separation can disrupt familiar sources of comfort, routines and expectations. Grief and stress may contribute to sleep problems, appetite changes and urges to reconnect. These symptoms can resemble withdrawal without establishing clinical addiction. Persistent or severe symptoms deserve professional attention.",
-      "### Why do secure partners feel \"boring\" after an anxious-avoidant dynamic?",
+      '### Why do secure partners feel "boring" after an anxious-avoidant dynamic?',
       "Predictable affection may generate less urgency than uncertain contact. If anticipation and relief have become familiar markers of attraction, stability can initially seem less intense. Over time, enjoyment and trust may become more noticeable, although genuine attraction and compatibility still matter.",
       "### Who suffers more in an anxious-avoidant breakup?",
       "There is no universal answer. Anxious tendencies may involve visible distress and efforts to reconnect, while avoidant tendencies may involve distancing or less outward expression. Neither behavior reliably measures suffering. Relationship circumstances, support and individual coping resources also matter.",
