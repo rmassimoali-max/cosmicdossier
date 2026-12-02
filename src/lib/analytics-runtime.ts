@@ -20,7 +20,9 @@ export function syncAnalytics(pathname: string, consent: AnalyticsConsent | null
 
   if (!page) {
     previousPage = null;
-    if (initialized) w.gtag?.("consent", "update", { analytics_storage: "denied" });
+    // Basic Consent Mode: do not load tags or emit denied-state cookieless pings.
+    // ga-disable blocks further GA collection after a visitor withdraws consent
+    // or navigates to a route outside the explicit public-page allowlist.
     return;
   }
 
