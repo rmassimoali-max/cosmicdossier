@@ -255,7 +255,7 @@ function AttachmentLanding() {
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-2xl text-gold">Frequently Asked Questions</h2>
           <div className="mt-4 space-y-5">
-            {faq.map(([question, answer], index) => (
+            {faq.map(([question, answer = ""], index) => (
               <div key={question}>
                 <h3 className="font-display text-lg text-foreground">{question}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
