@@ -12,11 +12,8 @@ describe("analytics eligibility", () => {
     for (const consent of [null, "denied"] as const) {
       assert.equal(analyticsPage(ANALYTICS_ORIGIN, "/", consent, true), null);
     }
-    assert.equal(analyticsPage(ANALYTICS_ORIGIN, "/",
-      "granted", false), null);
-    assert.equal(analyticsPage("https://preview.vercel.app",
-      "/",
-      "granted", true), null);
+    assert.equal(analyticsPage(ANALYTICS_ORIGIN, "/", "granted", false), null);
+    assert.equal(analyticsPage("https://preview.vercel.app", "/", "granted", true), null);
   });
 
   test("private, clinical and arbitrary paths are excluded", () => {
