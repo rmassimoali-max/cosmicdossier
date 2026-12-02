@@ -27,7 +27,8 @@ export function AnalyticsConsentControls({
     let active = true;
     async function initialize() {
       let allowed = false;
-      const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+      const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean })
+        .globalPrivacyControl;
       try {
         const response = await fetch("/api/analytics-region", { cache: "no-store" });
         if (response.ok) {
