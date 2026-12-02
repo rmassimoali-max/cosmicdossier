@@ -25,6 +25,7 @@ export function syncAnalytics(pathname: string, consent: AnalyticsConsent | null
     w.dataLayer = w.dataLayer ?? [];
     w.gtag = function () {
       // Google expects the arguments object in its command queue.
+      // eslint-disable-next-line prefer-rest-params -- Preserve Google's documented command queue format.
       w.dataLayer?.push(arguments);
     };
     w.gtag("consent", "default", {
