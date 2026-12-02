@@ -48,3 +48,4 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:8080/ > /dev/null || { cat "$RUNNER_TEMP/analytics-preview.log"; exit 1; }
           ANALYTICS_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/analytics-browser-check.mjs"
+          ANALYTICS_REAL_TAG=1 ANALYTICS_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/analytics-browser-check.mjs"
