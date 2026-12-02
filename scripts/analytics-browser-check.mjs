@@ -36,7 +36,11 @@ try {
       }
       return route.fulfill({ contentType: "application/javascript", body: "" });
     }
-    if (url.hostname.endsWith(".google-analytics.com") || url.hostname === "google-analytics.com") {
+    if (
+      url.pathname.endsWith("/collect") ||
+      url.hostname.endsWith(".google-analytics.com") ||
+      url.hostname === "google-analytics.com"
+    ) {
       collection.push({ url: url.href, body: route.request().postData() || "" });
       return route.fulfill({ status: 204, body: "" });
     }
@@ -49,6 +53,15 @@ try {
   await page.getByRole("button", { name: "Accept analytics" }).click();
   await tagRequested;
   await page.waitForFunction(() => Boolean(window.gtag));
+  if (realTag) {
+    await page
+      .waitForRequest((request) => new URL(request.url()).pathname.endsWith("/collect"), {
+        timeout: 15000,
+      })
+      .catch(() => {
+        assert.ok(collection.length > 0, "Real tag did not collect after consent");
+      });
+  }
   await page.getByRole("button", { name: "Analytics preferences" }).click();
   await page.getByRole("button", { name: "Decline analytics" }).click();
   await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === true);
