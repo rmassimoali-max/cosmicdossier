@@ -29,6 +29,7 @@ describe("analytics eligibility", () => {
       "/articles/unknown",
       "/mbti/unknown",
       "/?email=example@example.com",
+      "/mbti/infj?email=example@example.com",
       "/mbti/infj#result",
     ]) {
       assert.equal(analyticsPage(ANALYTICS_ORIGIN, path, "granted", true), null);
