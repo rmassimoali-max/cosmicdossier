@@ -132,7 +132,7 @@ function PDPage() {
                 {["Core Motivation", "Emotional Experience", "Flexibility Under Stress", "Functional Impact"].map((label, index) => (
                   <tr key={label} className="border-b border-border/60 last:border-0">
                     <th scope="row" className="p-3 text-foreground">{label}</th>
-                    {clinical.rows[index].map((cell, column) => <td key={column} className="p-3 align-top">{cell}</td>)}
+                    {(clinical.rows[index] ?? []).map((cell, column) => <td key={column} className="p-3 align-top">{cell}</td>)}
                   </tr>
                 ))}
               </tbody>
