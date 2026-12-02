@@ -182,7 +182,7 @@ function PDPage() {
           <p className="text-xs leading-relaxed text-muted-foreground">
             This page is educational and destigmatizing in intent, not a diagnostic tool. Personality disorders are diagnosed by qualified clinicians through structured clinical assessment — not self-identification against a list of traits. If anything here resonates strongly, a conversation with a mental health professional is the right next step.
           </p>
-          {pd.slug === "borderline" && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">If you are in immediate emotional crisis or may hurt yourself, call or text 988 in the US or Canada, contact local emergency services, or go to the nearest emergency department. If you are elsewhere, use your local crisis line or emergency number.</p>}
+          {(pd.slug === "borderline" || pd.slug === "antisocial") && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{pd.slug === "borderline" ? "If you are in immediate emotional crisis or may hurt yourself, call or text 988 in the US or Canada, contact local emergency services, or go to the nearest emergency department. If you are elsewhere, use your local crisis line or emergency number." : "If you are concerned that you may seriously harm yourself or someone else, move away from immediate means of harm and contact local emergency services or a crisis service now. In the US or Canada, call or text 988 for mental health crisis support; use emergency services when there is immediate danger."}</p>}
         </section>
 
         <div className="panel mt-8 p-6 sm:p-8">
