@@ -3,6 +3,8 @@ import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { attachmentStyleBySlug, ATTACHMENT_STYLES } from "@/lib/attachment-styles";
 
+import { ATTACHMENT_EXPANSIONS } from "@/lib/attachment-expansions";
+
 export const Route = createFileRoute("/attachment/$slug")({
   loader: ({ params }) => {
     const style = attachmentStyleBySlug(params.slug);
@@ -13,7 +15,52 @@ export const Route = createFileRoute("/attachment/$slug")({
     if (!loaderData) {
       return { meta: [{ title: "Not found — Cosmic Dossier" }] };
     }
+    const expansion = ATTACHMENT_EXPANSIONS[loaderData.slug];
+    const url = `https://www.cosmicdossier.com/attachment/${loaderData.slug}`;
+    const schemas = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: loaderData.name,
+        description: loaderData.overview,
+        url,
+        mainEntityOfPage: url,
+        publisher: { "@type": "Organization", name: "Cosmic Dossier" },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: expansion.faq.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.cosmicdossier.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Attachment",
+            item: "https://www.cosmicdossier.com/attachment",
+          },
+          { "@type": "ListItem", position: 3, name: loaderData.name, item: url },
+        ],
+      },
+    ];
     return {
+      scripts: schemas.map((schema) => ({
+        type: "application/ld+json",
+        children: JSON.stringify(schema),
+      })),
       meta: [
         { title: `${loaderData.name} | Cosmic Dossier` },
         { name: "description", content: loaderData.overview.slice(0, 155) },
@@ -29,6 +76,7 @@ export const Route = createFileRoute("/attachment/$slug")({
 
 function AttachmentStylePage() {
   const style = Route.useLoaderData();
+  const expansion = ATTACHMENT_EXPANSIONS[style.slug];
   const others = ATTACHMENT_STYLES.filter((s) => s.slug !== style.slug);
 
   return (
@@ -66,6 +114,77 @@ function AttachmentStylePage() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{style.development}</p>
         </div>
 
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">
+            Triggers, Nervous System &amp; Coping Strategies
+          </h2>
+          {expansion.triggers.map((paragraph) => (
+            <p key={paragraph} className="mt-3 text-sm leading-7 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">
+            Communication Patterns: Reactive Habit vs. Secure Reframe
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+              <thead>
+                <tr>
+                  {["Situation", "Default Habit", "Secure Reframe"].map((heading) => (
+                    <th
+                      key={heading}
+                      scope="col"
+                      className="border-b border-primary/30 p-3 text-gold"
+                    >
+                      {heading}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {expansion.scripts.map(([situation, habit, reframe]) => (
+                  <tr key={situation} className="border-b border-primary/15">
+                    <th scope="row" className="p-3 align-top font-medium">
+                      {situation}
+                    </th>
+                    <td className="p-3 align-top text-muted-foreground">{habit}</td>
+                    <td className="p-3 align-top">{reframe}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">
+            What It Is vs. What It Isn't (Differential &amp; Clinical Boundaries)
+          </h2>
+          {expansion.differential.map((paragraph) => (
+            <p key={paragraph} className="mt-3 text-sm leading-7 text-muted-foreground">
+              {paragraph}
+            </p>
+          ))}
+          {expansion.clinicalLinks.length > 0 && (
+            <ul className="mt-4 space-y-2 text-sm">
+              {expansion.clinicalLinks.map(([slug, label]) => (
+                <li key={slug}>
+                  <Link
+                    to="/personality-disorders/$slug"
+                    params={{ slug }}
+                    className="text-primary underline"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
         <div className="panel mt-6 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Does this sound familiar?</h2>
           <p className="mt-2 text-xs text-muted-foreground">
@@ -84,30 +203,53 @@ function AttachmentStylePage() {
           </ul>
         </div>
 
-        {style.healing ? (
-          <div className="panel mt-6 p-6 sm:p-8">
-            <h2 className="font-display text-xl text-gold">Beginning to heal this pattern</h2>
-            <div className="mt-4 space-y-4">
-              <div>
-                <p className="text-xs uppercase tracking-widest text-primary/70">Where to start</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {style.healing.whereToStart}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-primary/70">
-                  What the process usually involves
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {style.healing.whatTheProcessInvolves}
-                </p>
-              </div>
-            </div>
-            <p className="mt-5 text-sm leading-relaxed text-foreground/85">
-              {style.healing.encouragement}
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">
+            {style.slug === "secure"
+              ? "Maintaining Security & Earned Security"
+              : "Beginning to heal this pattern"}
+          </h2>
+          {expansion.growth.map((paragraph) => (
+            <p key={paragraph} className="mt-3 text-sm leading-7 text-muted-foreground">
+              {paragraph}
             </p>
+          ))}
+        </section>
+
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">Helpful Therapy Approaches</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-7">
+            {expansion.therapies.map(([slug, label, explanation]) => (
+              <li key={slug}>
+                <Link to="/articles/$slug" params={{ slug }} className="text-primary underline">
+                  {label}
+                </Link>
+                <span className="text-muted-foreground">: {explanation}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">Frequently Asked Questions</h2>
+          <div className="mt-4 space-y-5">
+            {expansion.faq.map(([question, answer]) => (
+              <div key={question}>
+                <h3 className="font-medium text-foreground">{question}</h3>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{answer}</p>
+              </div>
+            ))}
           </div>
-        ) : null}
+        </section>
+
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">References &amp; Academic Sources</h2>
+          <ul className="mt-4 space-y-3 break-words text-sm leading-7 text-muted-foreground">
+            {expansion.references.map((reference) => (
+              <li key={reference}>{reference}</li>
+            ))}
+          </ul>
+        </section>
 
         <div className="panel mt-8 p-6 sm:p-8">
           <p className="text-xs leading-relaxed text-muted-foreground">

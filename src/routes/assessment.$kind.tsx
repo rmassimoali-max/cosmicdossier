@@ -186,7 +186,16 @@ function AssessmentPage() {
         <div className="mt-8">
           <SectionTitle kicker={`Person ${person} · ${meta.kicker}`}>{meta.title}</SectionTitle>
           <p className="-mt-2 mb-8 text-sm text-muted-foreground">{meta.blurb}</p>
-          {k === "bigfive" && <p className="mb-6 text-sm leading-relaxed text-muted-foreground">Normal-range Big Five traits are distinct from the clinical assessment of personality functioning and maladaptive traits described in our <a href="/personality-disorders/trait-specified" className="text-primary underline">guide to the DSM-5 Alternative Model</a>. This educational estimate is non-diagnostic.</p>}
+          {k === "bigfive" && (
+            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+              Normal-range Big Five traits are distinct from the clinical assessment of personality
+              functioning and maladaptive traits described in our{" "}
+              <a href="/personality-disorders/trait-specified" className="text-primary underline">
+                guide to the DSM-5 Alternative Model
+              </a>
+              . This educational estimate is non-diagnostic.
+            </p>
+          )}
         </div>
 
         {result ? (
