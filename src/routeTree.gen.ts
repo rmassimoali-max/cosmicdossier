@@ -16,11 +16,18 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InputRouteImport } from './routes/input'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SavedAssessmentsRouteImport } from './routes/saved-assessments'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as ArchetypeSlugRouteImport } from './routes/archetype/$slug'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
+import { Route as ArticlesAstrologySymbolicSystemsRouteImport } from './routes/articles/astrology-symbolic-systems'
+import { Route as ArticlesAttachmentRelationshipsRouteImport } from './routes/articles/attachment-relationships'
+import { Route as ArticlesClinicalPersonalityDisordersRouteImport } from './routes/articles/clinical-personality-disorders'
+import { Route as ArticlesPersonalityTypesTraitsRouteImport } from './routes/articles/personality-types-traits'
+import { Route as ArticlesTherapyTreatmentApproachesRouteImport } from './routes/articles/therapy-treatment-approaches'
 import { Route as AssessmentKindRouteImport } from './routes/assessment.$kind'
+import { Route as AssessmentsComprehensivePsy5PersonalityInventoryRouteImport } from './routes/assessments.comprehensive-psy5-personality-inventory'
 import { Route as AttachmentIndexRouteImport } from './routes/attachment/index'
 import { Route as AttachmentSlugRouteImport } from './routes/attachment/$slug'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
@@ -70,6 +77,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SavedAssessmentsRoute = SavedAssessmentsRouteImport.update({
+  id: '/saved-assessments',
+  path: '/saved-assessments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -90,11 +102,47 @@ const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
   path: '/articles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticlesAstrologySymbolicSystemsRoute =
+  ArticlesAstrologySymbolicSystemsRouteImport.update({
+    id: '/articles/astrology-symbolic-systems',
+    path: '/articles/astrology-symbolic-systems',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ArticlesAttachmentRelationshipsRoute =
+  ArticlesAttachmentRelationshipsRouteImport.update({
+    id: '/articles/attachment-relationships',
+    path: '/articles/attachment-relationships',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ArticlesClinicalPersonalityDisordersRoute =
+  ArticlesClinicalPersonalityDisordersRouteImport.update({
+    id: '/articles/clinical-personality-disorders',
+    path: '/articles/clinical-personality-disorders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ArticlesPersonalityTypesTraitsRoute =
+  ArticlesPersonalityTypesTraitsRouteImport.update({
+    id: '/articles/personality-types-traits',
+    path: '/articles/personality-types-traits',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ArticlesTherapyTreatmentApproachesRoute =
+  ArticlesTherapyTreatmentApproachesRouteImport.update({
+    id: '/articles/therapy-treatment-approaches',
+    path: '/articles/therapy-treatment-approaches',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AssessmentKindRoute = AssessmentKindRouteImport.update({
   id: '/assessment/$kind',
   path: '/assessment/$kind',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssessmentsComprehensivePsy5PersonalityInventoryRoute =
+  AssessmentsComprehensivePsy5PersonalityInventoryRouteImport.update({
+    id: '/assessments/comprehensive-psy5-personality-inventory',
+    path: '/assessments/comprehensive-psy5-personality-inventory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AttachmentIndexRoute = AttachmentIndexRouteImport.update({
   id: '/attachment/',
   path: '/attachment/',
@@ -171,10 +219,17 @@ export interface FileRoutesByFullPath {
   '/input': typeof InputRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/astrology-symbolic-systems': typeof ArticlesAstrologySymbolicSystemsRoute
+  '/articles/attachment-relationships': typeof ArticlesAttachmentRelationshipsRoute
+  '/articles/clinical-personality-disorders': typeof ArticlesClinicalPersonalityDisordersRoute
+  '/articles/personality-types-traits': typeof ArticlesPersonalityTypesTraitsRoute
+  '/articles/therapy-treatment-approaches': typeof ArticlesTherapyTreatmentApproachesRoute
   '/assessment/$kind': typeof AssessmentKindRoute
+  '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
@@ -198,10 +253,17 @@ export interface FileRoutesByTo {
   '/input': typeof InputRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/astrology-symbolic-systems': typeof ArticlesAstrologySymbolicSystemsRoute
+  '/articles/attachment-relationships': typeof ArticlesAttachmentRelationshipsRoute
+  '/articles/clinical-personality-disorders': typeof ArticlesClinicalPersonalityDisordersRoute
+  '/articles/personality-types-traits': typeof ArticlesPersonalityTypesTraitsRoute
+  '/articles/therapy-treatment-approaches': typeof ArticlesTherapyTreatmentApproachesRoute
   '/assessment/$kind': typeof AssessmentKindRoute
+  '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
@@ -226,10 +288,17 @@ export interface FileRoutesById {
   '/input': typeof InputRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/astrology-symbolic-systems': typeof ArticlesAstrologySymbolicSystemsRoute
+  '/articles/attachment-relationships': typeof ArticlesAttachmentRelationshipsRoute
+  '/articles/clinical-personality-disorders': typeof ArticlesClinicalPersonalityDisordersRoute
+  '/articles/personality-types-traits': typeof ArticlesPersonalityTypesTraitsRoute
+  '/articles/therapy-treatment-approaches': typeof ArticlesTherapyTreatmentApproachesRoute
   '/assessment/$kind': typeof AssessmentKindRoute
+  '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
@@ -255,10 +324,17 @@ export interface FileRouteTypes {
     | '/input'
     | '/report'
     | '/reset-password'
+    | '/saved-assessments'
     | '/sign-in'
     | '/archetype/$slug'
     | '/articles/$slug'
+    | '/articles/astrology-symbolic-systems'
+    | '/articles/attachment-relationships'
+    | '/articles/clinical-personality-disorders'
+    | '/articles/personality-types-traits'
+    | '/articles/therapy-treatment-approaches'
     | '/assessment/$kind'
+    | '/assessments/comprehensive-psy5-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
@@ -282,10 +358,17 @@ export interface FileRouteTypes {
     | '/input'
     | '/report'
     | '/reset-password'
+    | '/saved-assessments'
     | '/sign-in'
     | '/archetype/$slug'
     | '/articles/$slug'
+    | '/articles/astrology-symbolic-systems'
+    | '/articles/attachment-relationships'
+    | '/articles/clinical-personality-disorders'
+    | '/articles/personality-types-traits'
+    | '/articles/therapy-treatment-approaches'
     | '/assessment/$kind'
+    | '/assessments/comprehensive-psy5-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
@@ -309,10 +392,17 @@ export interface FileRouteTypes {
     | '/input'
     | '/report'
     | '/reset-password'
+    | '/saved-assessments'
     | '/sign-in'
     | '/archetype/$slug'
     | '/articles/$slug'
+    | '/articles/astrology-symbolic-systems'
+    | '/articles/attachment-relationships'
+    | '/articles/clinical-personality-disorders'
+    | '/articles/personality-types-traits'
+    | '/articles/therapy-treatment-approaches'
     | '/assessment/$kind'
+    | '/assessments/comprehensive-psy5-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
@@ -337,10 +427,17 @@ export interface RootRouteChildren {
   InputRoute: typeof InputRoute
   ReportRoute: typeof ReportRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SavedAssessmentsRoute: typeof SavedAssessmentsRoute
   SignInRoute: typeof SignInRoute
   ArchetypeSlugRoute: typeof ArchetypeSlugRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
+  ArticlesAstrologySymbolicSystemsRoute: typeof ArticlesAstrologySymbolicSystemsRoute
+  ArticlesAttachmentRelationshipsRoute: typeof ArticlesAttachmentRelationshipsRoute
+  ArticlesClinicalPersonalityDisordersRoute: typeof ArticlesClinicalPersonalityDisordersRoute
+  ArticlesPersonalityTypesTraitsRoute: typeof ArticlesPersonalityTypesTraitsRoute
+  ArticlesTherapyTreatmentApproachesRoute: typeof ArticlesTherapyTreatmentApproachesRoute
   AssessmentKindRoute: typeof AssessmentKindRoute
+  AssessmentsComprehensivePsy5PersonalityInventoryRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   AttachmentSlugRoute: typeof AttachmentSlugRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmedRoute: typeof AuthConfirmedRoute
@@ -408,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/saved-assessments': {
+      id: '/saved-assessments'
+      path: '/saved-assessments'
+      fullPath: '/saved-assessments'
+      preLoaderRoute: typeof SavedAssessmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-in': {
       id: '/sign-in'
       path: '/sign-in'
@@ -436,11 +540,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticlesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/articles/astrology-symbolic-systems': {
+      id: '/articles/astrology-symbolic-systems'
+      path: '/articles/astrology-symbolic-systems'
+      fullPath: '/articles/astrology-symbolic-systems'
+      preLoaderRoute: typeof ArticlesAstrologySymbolicSystemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/attachment-relationships': {
+      id: '/articles/attachment-relationships'
+      path: '/articles/attachment-relationships'
+      fullPath: '/articles/attachment-relationships'
+      preLoaderRoute: typeof ArticlesAttachmentRelationshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/clinical-personality-disorders': {
+      id: '/articles/clinical-personality-disorders'
+      path: '/articles/clinical-personality-disorders'
+      fullPath: '/articles/clinical-personality-disorders'
+      preLoaderRoute: typeof ArticlesClinicalPersonalityDisordersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/personality-types-traits': {
+      id: '/articles/personality-types-traits'
+      path: '/articles/personality-types-traits'
+      fullPath: '/articles/personality-types-traits'
+      preLoaderRoute: typeof ArticlesPersonalityTypesTraitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/therapy-treatment-approaches': {
+      id: '/articles/therapy-treatment-approaches'
+      path: '/articles/therapy-treatment-approaches'
+      fullPath: '/articles/therapy-treatment-approaches'
+      preLoaderRoute: typeof ArticlesTherapyTreatmentApproachesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/assessment/$kind': {
       id: '/assessment/$kind'
       path: '/assessment/$kind'
       fullPath: '/assessment/$kind'
       preLoaderRoute: typeof AssessmentKindRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assessments/comprehensive-psy5-personality-inventory': {
+      id: '/assessments/comprehensive-psy5-personality-inventory'
+      path: '/assessments/comprehensive-psy5-personality-inventory'
+      fullPath: '/assessments/comprehensive-psy5-personality-inventory'
+      preLoaderRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/attachment/': {
@@ -545,10 +691,20 @@ const rootRouteChildren: RootRouteChildren = {
   InputRoute: InputRoute,
   ReportRoute: ReportRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SavedAssessmentsRoute: SavedAssessmentsRoute,
   SignInRoute: SignInRoute,
   ArchetypeSlugRoute: ArchetypeSlugRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
+  ArticlesAstrologySymbolicSystemsRoute: ArticlesAstrologySymbolicSystemsRoute,
+  ArticlesAttachmentRelationshipsRoute: ArticlesAttachmentRelationshipsRoute,
+  ArticlesClinicalPersonalityDisordersRoute:
+    ArticlesClinicalPersonalityDisordersRoute,
+  ArticlesPersonalityTypesTraitsRoute: ArticlesPersonalityTypesTraitsRoute,
+  ArticlesTherapyTreatmentApproachesRoute:
+    ArticlesTherapyTreatmentApproachesRoute,
   AssessmentKindRoute: AssessmentKindRoute,
+  AssessmentsComprehensivePsy5PersonalityInventoryRoute:
+    AssessmentsComprehensivePsy5PersonalityInventoryRoute,
   AttachmentSlugRoute: AttachmentSlugRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmedRoute: AuthConfirmedRoute,
