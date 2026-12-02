@@ -9,11 +9,12 @@ try {
   const origin = "https://www.cosmicdossier.com";
   const base = process.env.ANALYTICS_TEST_BASE || "http://localhost:8080";
   const requests = [];
+  let defaultGranted = false;
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin === origin) {
       if (url.pathname === "/api/analytics-region") {
-        return route.fulfill({ json: { defaultGranted: false } });
+        return route.fulfill({ json: { defaultGranted } });
       }
       const response = await route.fetch({
         url: base + url.pathname + url.search,
@@ -37,6 +38,19 @@ try {
   await page.getByRole("button", { name: "Analytics preferences" }).click();
   await page.getByRole("button", { name: "Decline analytics" }).click();
   await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === true);
+  await page.reload();
+  await page.getByRole("button", { name: "Analytics preferences" }).waitFor();
+  assert.equal(requests.length, 1, "Decline persists across reload");
+  await page.evaluate(() => localStorage.clear());
+  defaultGranted = true;
+  const usTag = page.waitForRequest("https://www.googletagmanager.com/gtag/js?id=*");
+  await page.reload();
+  await usTag;
+  await page.getByRole("button", { name: "Analytics preferences" }).waitFor();
+  assert.equal(await page.getByRole("button", { name: "Accept analytics" }).count(), 0);
+  await page.goto(origin + "/mbti/infj?email=synthetic@example.invalid");
+  await page.getByRole("button", { name: "Analytics preferences" }).waitFor();
+  assert.equal(requests.length, 2, "Query-bearing page does not load analytics");
   console.log("Consent smoke test passed (stubbed Google tag).");
 } finally {
   await browser.close();
