@@ -33,16 +33,46 @@ export const NF_REMAINING_PROFILES = {
       "MBTI does not directly capture Neuroticism or emotional stability. Attachment history, upbringing, emotional regulation, habits, and lived experience influence how a person handles interpersonal responsibility. One ENFJ may confidently decline an unreasonable request while another feels obligated to accept it. Neither warmth nor persuasive communication establishes psychological health, and neither can be inferred reliably from four letters.",
     ],
     faqs: [
-      { question: "What do ENFJs need in relationships?", answer: "Some value shared goals, reciprocal support, and explicit emotional communication. Healthy relationships also require respect for autonomy and boundaries, regardless of type." },
-      { question: "Which careers suit ENFJs?", answer: "Education, training, facilitation, and coordination may appeal to some ENFJs. Qualifications, actual responsibilities, and sustainable working conditions should guide career choices." },
-      { question: "What is the ENFJ cognitive function stack?", answer: "The theoretical Grant stack assigns Fe, Ni, Se, and Ti in dominant through inferior order. It is not an empirically established cognitive mechanism." },
-      { question: "Can ENFJs learn to set stronger boundaries?", answer: "Yes. Assertiveness and boundary-setting are learnable skills. Changes in these behaviors do not require a change in type, although assessment results may vary." },
+      {
+        question: "What do ENFJs need in relationships?",
+        answer:
+          "Some value shared goals, reciprocal support, and explicit emotional communication. Healthy relationships also require respect for autonomy and boundaries, regardless of type.",
+      },
+      {
+        question: "Which careers suit ENFJs?",
+        answer:
+          "Education, training, facilitation, and coordination may appeal to some ENFJs. Qualifications, actual responsibilities, and sustainable working conditions should guide career choices.",
+      },
+      {
+        question: "What is the ENFJ cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Fe, Ni, Se, and Ti in dominant through inferior order. It is not an empirically established cognitive mechanism.",
+      },
+      {
+        question: "Can ENFJs learn to set stronger boundaries?",
+        answer:
+          "Yes. Assertiveness and boundary-setting are learnable skills. Changes in these behaviors do not require a change in type, although assessment results may vary.",
+      },
     ],
     related: [
-      { type: "INFJ", description: "Compare interpersonal evaluation and intuition in reversed theoretical order." },
-      { type: "ENTJ", description: "Contrast interpersonal priorities with explicit organizational criteria." },
-      { type: "ESFJ", description: "Compare anticipated patterns with reference to established experience." },
-      { type: "ENFP", description: "Contrast shared interpersonal evaluation with exploration and personal values." },
+      {
+        type: "INFJ",
+        description:
+          "Compare interpersonal evaluation and intuition in reversed theoretical order.",
+      },
+      {
+        type: "ENTJ",
+        description: "Contrast interpersonal priorities with explicit organizational criteria.",
+      },
+      {
+        type: "ESFJ",
+        description: "Compare anticipated patterns with reference to established experience.",
+      },
+      {
+        type: "ENFP",
+        description:
+          "Contrast shared interpersonal evaluation with exploration and personal values.",
+      },
     ],
   },
   ENFP: {
@@ -77,16 +107,47 @@ export const NF_REMAINING_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Upbringing, attachment history, emotional regulation, habits, and lived experience can influence whether a person experiences uncertainty as exciting or threatening. Two ENFPs may have very different financial habits, relationship expectations, and occupational interests. Neither enthusiasm nor a preference for novelty establishes emotional resilience, creativity, or a particular mental health condition.",
     ],
     faqs: [
-      { question: "What do ENFPs value in relationships?", answer: "Some value shared exploration, emotional honesty, and freedom to pursue individual interests. Compatibility depends on consistent behavior and negotiated expectations rather than type." },
-      { question: "What careers fit ENFPs?", answer: "Creative development, education, communications, and investigative roles may appeal. Actual autonomy, qualifications, compensation, and working conditions are more useful career criteria." },
-      { question: "What is the ENFP cognitive function stack?", answer: "The theoretical Grant stack is Ne, Fi, Te, and Si, from dominant to inferior. It is not a validated sequence of cognitive mechanisms." },
-      { question: "Can ENFPs become more consistent over time?", answer: "Yes. Routines, prioritization, and follow-through are learnable behaviors. Assessment results may also change with context, development, and measurement variability." },
+      {
+        question: "What do ENFPs value in relationships?",
+        answer:
+          "Some value shared exploration, emotional honesty, and freedom to pursue individual interests. Compatibility depends on consistent behavior and negotiated expectations rather than type.",
+      },
+      {
+        question: "What careers fit ENFPs?",
+        answer:
+          "Creative development, education, communications, and investigative roles may appeal. Actual autonomy, qualifications, compensation, and working conditions are more useful career criteria.",
+      },
+      {
+        question: "What is the ENFP cognitive function stack?",
+        answer:
+          "The theoretical Grant stack is Ne, Fi, Te, and Si, from dominant to inferior. It is not a validated sequence of cognitive mechanisms.",
+      },
+      {
+        question: "Can ENFPs become more consistent over time?",
+        answer:
+          "Yes. Routines, prioritization, and follow-through are learnable behaviors. Assessment results may also change with context, development, and measurement variability.",
+      },
     ],
     related: [
-      { type: "INFP", description: "Compare possibility generation and personal-value evaluation in reversed order." },
-      { type: "ENTP", description: "Explore shared dominant intuition with different auxiliary evaluation preferences." },
-      { type: "ESFP", description: "Contrast conceptual possibilities with immediate practical experience." },
-      { type: "ENFJ", description: "Compare open-ended exploration with coordination around shared interpersonal goals." },
+      {
+        type: "INFP",
+        description:
+          "Compare possibility generation and personal-value evaluation in reversed order.",
+      },
+      {
+        type: "ENTP",
+        description:
+          "Explore shared dominant intuition with different auxiliary evaluation preferences.",
+      },
+      {
+        type: "ESFP",
+        description: "Contrast conceptual possibilities with immediate practical experience.",
+      },
+      {
+        type: "ENFJ",
+        description:
+          "Compare open-ended exploration with coordination around shared interpersonal goals.",
+      },
     ],
   },
 } satisfies Record<"ENFJ" | "ENFP", EditorialProfile>;
