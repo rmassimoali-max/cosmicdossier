@@ -33,16 +33,46 @@ export const NF_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Attachment history, upbringing, learned communication habits, and emotional regulation can produce substantial differences between people with the same result. One INFJ may comfortably confront a colleague while another avoids disagreement. Neither rarity nor psychological insight establishes superiority, and the label cannot determine whether a person's interpretation of others is accurate.",
     ],
     faqs: [
-      { question: "What do INFJs need in relationships?", answer: "Some value meaningful conversation, mutual consideration, and time alone. Clear agreements, emotional availability, and attachment security matter more than matching personality labels." },
-      { question: "What careers suit INFJs?", answer: "Writing, education, research, and people-focused work may appeal, but technical roles can also fit. Qualifications, interests, workload, and workplace conditions should guide career decisions." },
-      { question: "What is the INFJ cognitive function stack?", answer: "The theoretical Grant stack is Ni, Fe, Ti, and Se, from dominant to inferior. It does not establish exceptional intuition or an empirically validated cognitive mechanism." },
-      { question: "Can INFJs become more assertive or change type?", answer: "Assertiveness is learnable regardless of type. Assessment results can also change with development, context, and measurement variability, particularly near preference boundaries." },
+      {
+        question: "What do INFJs need in relationships?",
+        answer:
+          "Some value meaningful conversation, mutual consideration, and time alone. Clear agreements, emotional availability, and attachment security matter more than matching personality labels.",
+      },
+      {
+        question: "What careers suit INFJs?",
+        answer:
+          "Writing, education, research, and people-focused work may appeal, but technical roles can also fit. Qualifications, interests, workload, and workplace conditions should guide career decisions.",
+      },
+      {
+        question: "What is the INFJ cognitive function stack?",
+        answer:
+          "The theoretical Grant stack is Ni, Fe, Ti, and Se, from dominant to inferior. It does not establish exceptional intuition or an empirically validated cognitive mechanism.",
+      },
+      {
+        question: "Can INFJs become more assertive or change type?",
+        answer:
+          "Assertiveness is learnable regardless of type. Assessment results can also change with development, context, and measurement variability, particularly near preference boundaries.",
+      },
     ],
     related: [
-      { type: "INTJ", description: "Compare shared dominant intuition with different auxiliary evaluation preferences." },
-      { type: "INFP", description: "Contrast interpersonal evaluation with personal-value evaluation." },
-      { type: "ENFJ", description: "Explore intuition and interpersonal evaluation in reversed theoretical order." },
-      { type: "ISFJ", description: "Compare anticipated patterns with reference to familiar experience." },
+      {
+        type: "INTJ",
+        description:
+          "Compare shared dominant intuition with different auxiliary evaluation preferences.",
+      },
+      {
+        type: "INFP",
+        description: "Contrast interpersonal evaluation with personal-value evaluation.",
+      },
+      {
+        type: "ENFJ",
+        description:
+          "Explore intuition and interpersonal evaluation in reversed theoretical order.",
+      },
+      {
+        type: "ISFJ",
+        description: "Compare anticipated patterns with reference to familiar experience.",
+      },
     ],
   },
   INFP: {
@@ -77,16 +107,44 @@ export const NF_PROFILES = {
       "MBTI does not directly capture Neuroticism or emotional stability. Upbringing, attachment history, emotional regulation, habits, and lived experience influence how a person responds to criticism and uncertainty. Two INFPs may differ greatly in resilience, occupational interests, and interpersonal boundaries. Personal values are also shaped by culture and experience; the same type result does not imply the same ethical commitments.",
     ],
     faqs: [
-      { question: "What do INFPs value in relationships?", answer: "Some prioritize emotional honesty, personal autonomy, and shared values. Compatibility depends on actual behavior, mutual respect, and negotiated expectations rather than type alone." },
-      { question: "What careers fit INFPs?", answer: "Creative, educational, and research roles may appeal to some INFPs. Meaningful work can occur in any field, and practical conditions and qualifications should guide career selection." },
-      { question: "What is the INFP cognitive function stack?", answer: "The theoretical Grant stack assigns Fi, Ne, Si, and Te in dominant through inferior order. These functions are not established cognitive mechanisms." },
-      { question: "Can INFPs become more organized?", answer: "Yes. Scheduling, prioritization, and follow-through are learnable skills. Developing these habits does not require changing type, although assessment results may vary over time." },
+      {
+        question: "What do INFPs value in relationships?",
+        answer:
+          "Some prioritize emotional honesty, personal autonomy, and shared values. Compatibility depends on actual behavior, mutual respect, and negotiated expectations rather than type alone.",
+      },
+      {
+        question: "What careers fit INFPs?",
+        answer:
+          "Creative, educational, and research roles may appeal to some INFPs. Meaningful work can occur in any field, and practical conditions and qualifications should guide career selection.",
+      },
+      {
+        question: "What is the INFP cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Fi, Ne, Si, and Te in dominant through inferior order. These functions are not established cognitive mechanisms.",
+      },
+      {
+        question: "Can INFPs become more organized?",
+        answer:
+          "Yes. Scheduling, prioritization, and follow-through are learnable skills. Developing these habits does not require changing type, although assessment results may vary over time.",
+      },
     ],
     related: [
-      { type: "INFJ", description: "Compare personal-value evaluation with interpersonal interpretation." },
-      { type: "ENFP", description: "Explore the reversed theoretical order of values and possibility generation." },
-      { type: "INTP", description: "Contrast personal-value evaluation with internal logical consistency." },
-      { type: "ISFP", description: "Compare conceptual possibilities with attention to immediate experience." },
+      {
+        type: "INFJ",
+        description: "Compare personal-value evaluation with interpersonal interpretation.",
+      },
+      {
+        type: "ENFP",
+        description: "Explore the reversed theoretical order of values and possibility generation.",
+      },
+      {
+        type: "INTP",
+        description: "Contrast personal-value evaluation with internal logical consistency.",
+      },
+      {
+        type: "ISFP",
+        description: "Compare conceptual possibilities with attention to immediate experience.",
+      },
     ],
   },
 } satisfies Record<"INFJ" | "INFP", EditorialProfile>;
