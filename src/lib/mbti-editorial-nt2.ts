@@ -33,16 +33,45 @@ export const NT_REMAINING_PROFILES = {
       "MBTI does not directly measure Neuroticism or emotional stability. Upbringing, attachment experiences, emotional regulation, and learned habits influence whether a person approaches disagreement with curiosity or defensiveness. Two people sharing an ENTJ result may differ substantially in their willingness to delegate, their tolerance of criticism, and their interest in occupational advancement.",
     ],
     faqs: [
-      { question: "What helps ENTJs build healthy relationships?", answer: "Direct agreements and practical support may appeal to ENTJs, but asking before solving problems and sharing decision-making are important. Relationship health depends on individual behavior rather than type." },
-      { question: "What careers are suitable for ENTJs?", answer: "Operations, strategy, and project coordination may suit interests in organizing complex work. Actual qualifications, autonomy, and working conditions should guide career selection." },
-      { question: "What is the ENTJ cognitive function stack?", answer: "The theoretical Grant stack is Te, Ni, Se, Fi, ordered from dominant to inferior. It is not an empirically established cognitive mechanism." },
-      { question: "Can ENTJs become less directive over time?", answer: "Yes. Communication habits can change through experience and deliberate practice. Assessment results can also shift without indicating a complete personality transformation." },
+      {
+        question: "What helps ENTJs build healthy relationships?",
+        answer:
+          "Direct agreements and practical support may appeal to ENTJs, but asking before solving problems and sharing decision-making are important. Relationship health depends on individual behavior rather than type.",
+      },
+      {
+        question: "What careers are suitable for ENTJs?",
+        answer:
+          "Operations, strategy, and project coordination may suit interests in organizing complex work. Actual qualifications, autonomy, and working conditions should guide career selection.",
+      },
+      {
+        question: "What is the ENTJ cognitive function stack?",
+        answer:
+          "The theoretical Grant stack is Te, Ni, Se, Fi, ordered from dominant to inferior. It is not an empirically established cognitive mechanism.",
+      },
+      {
+        question: "Can ENTJs become less directive over time?",
+        answer:
+          "Yes. Communication habits can change through experience and deliberate practice. Assessment results can also shift without indicating a complete personality transformation.",
+      },
     ],
     related: [
-      { type: "INTJ", description: "Compare shared thinking and intuition in reversed theoretical order." },
-      { type: "ESTJ", description: "Contrast long-range interpretation with accumulated practical experience." },
-      { type: "ENFJ", description: "Compare objective coordination with attention to interpersonal priorities." },
-      { type: "ENTP", description: "Contrast implementation-oriented organization with exploration of alternatives." },
+      {
+        type: "INTJ",
+        description: "Compare shared thinking and intuition in reversed theoretical order.",
+      },
+      {
+        type: "ESTJ",
+        description: "Contrast long-range interpretation with accumulated practical experience.",
+      },
+      {
+        type: "ENFJ",
+        description: "Compare objective coordination with attention to interpersonal priorities.",
+      },
+      {
+        type: "ENTP",
+        description:
+          "Contrast implementation-oriented organization with exploration of alternatives.",
+      },
     ],
   },
   ENTP: {
@@ -77,16 +106,46 @@ export const NT_REMAINING_PROFILES = {
       "Neuroticism and emotional stability are not directly measured by MBTI. Attachment history, emotional regulation, upbringing, and occupational experience can shape whether questioning feels collaborative or combative. One ENTP may enjoy public debate while another prefers private experimentation. Neither intellectual ability nor emotional maturity follows from the four-letter result.",
     ],
     faqs: [
-      { question: "What do ENTPs value in relationships?", answer: "Some enjoy intellectual exchange, flexibility, and shared exploration. Reliable commitments and emotional responsiveness remain important, regardless of type." },
-      { question: "Which careers fit ENTPs?", answer: "Investigative, design, and product discovery roles may appeal to interests in exploring alternatives. Skills, interests, and working conditions matter more than the type label." },
-      { question: "What is the ENTP cognitive function stack?", answer: "The theoretical Grant stack assigns Ne, Ti, Fe, and Si in dominant through inferior order. It is not a validated account of cognitive mechanisms." },
-      { question: "Can ENTPs develop stronger routines?", answer: "Yes. Planning and follow-through are learnable behaviors. Changes in habits or assessment results do not require a fundamental change in personality." },
+      {
+        question: "What do ENTPs value in relationships?",
+        answer:
+          "Some enjoy intellectual exchange, flexibility, and shared exploration. Reliable commitments and emotional responsiveness remain important, regardless of type.",
+      },
+      {
+        question: "Which careers fit ENTPs?",
+        answer:
+          "Investigative, design, and product discovery roles may appeal to interests in exploring alternatives. Skills, interests, and working conditions matter more than the type label.",
+      },
+      {
+        question: "What is the ENTP cognitive function stack?",
+        answer:
+          "The theoretical Grant stack assigns Ne, Ti, Fe, and Si in dominant through inferior order. It is not a validated account of cognitive mechanisms.",
+      },
+      {
+        question: "Can ENTPs develop stronger routines?",
+        answer:
+          "Yes. Planning and follow-through are learnable behaviors. Changes in habits or assessment results do not require a fundamental change in personality.",
+      },
     ],
     related: [
-      { type: "INTP", description: "Compare possibility generation with internal logical evaluation in reversed order." },
-      { type: "ENFP", description: "Explore shared dominant intuition with different auxiliary evaluation preferences." },
-      { type: "ESTP", description: "Contrast conceptual possibilities with immediate practical opportunities." },
-      { type: "ENTJ", description: "Compare open-ended exploration with goal-directed organization." },
+      {
+        type: "INTP",
+        description:
+          "Compare possibility generation with internal logical evaluation in reversed order.",
+      },
+      {
+        type: "ENFP",
+        description:
+          "Explore shared dominant intuition with different auxiliary evaluation preferences.",
+      },
+      {
+        type: "ESTP",
+        description: "Contrast conceptual possibilities with immediate practical opportunities.",
+      },
+      {
+        type: "ENTJ",
+        description: "Compare open-ended exploration with goal-directed organization.",
+      },
     ],
   },
 } satisfies Record<"ENTJ" | "ENTP", EditorialProfile>;
