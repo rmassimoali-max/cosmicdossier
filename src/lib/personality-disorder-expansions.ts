@@ -1,7 +1,7 @@
 import type { PersonalityDisorder } from "@/lib/personality-disorders";
 
 export type ClinicalFAQ = { question: string; answer: string };
-export type ClinicalExpansion = {
+type ClinicalBase = {
   criteria: string[];
   development: string;
   differential: string;
@@ -13,7 +13,7 @@ export type ClinicalExpansion = {
 
 const commonFAQ = (name: string, lookalike: string): ClinicalFAQ[] => [
   { question: `Can ${name} improve or go into remission over time?`, answer: "Yes. Personality patterns are enduring tendencies, not immutable identities. Symptoms and impairment can change with development, supportive relationships, treatment, and changes in stress. Longitudinal research shows that categorical diagnoses can remit even when some traits remain. Improvement is individual and should not be framed as a guaranteed timetable." },
-  { question: `What is the main difference between ${name} and ${lookalike}?`, answer: "The distinction depends on the pattern's central features, developmental course, context, and functional impact, not one behavior in isolation. The differential section below describes the overlap. A clinician considers whether another condition, substance, medical issue, trauma response, or cultural context better explains the presentation." },
+  { question: `What is the main difference between ${name} and ${lookalike}?`, answer: "The distinction depends on the pattern's central features, developmental course, context, and functional impact, not one behavior in isolation. A clinician considers whether another condition, substance, medical issue, trauma response, or cultural context better explains the presentation." },
   { question: `How do clinicians diagnose ${name}?`, answer: "Diagnosis involves a comprehensive clinical interview, developmental and relationship history, assessment of functioning across settings, and consideration of alternative explanations. Clinicians may use structured interviews or validated measures as aids, but no online quiz or single questionnaire establishes a diagnosis." },
   { question: `Can someone have traits of ${name} without meeting full diagnostic criteria?`, answer: "Absolutely. Many people experience one or more related traits without the persistent, inflexible pattern and clinically significant distress or impairment required for a disorder. Traits exist on continua; a diagnosis is not a synonym for a personality description." },
   { question: "What should you do if you recognize these patterns in yourself or someone close to you?", answer: "Treat recognition as a reason for curiosity, not a verdict. If the pattern causes distress or repeatedly disrupts work or relationships, consider discussing it with a licensed mental health professional. Focus conversations on specific behaviors, needs, boundaries, and impact rather than assigning a label to another person." },
@@ -25,7 +25,7 @@ const sharedRefs = [
   { title: "Widiger, T. A., & Trull, T. J. (2007). Plate tectonics in the classification of personality disorder: Shifting to a dimensional model. American Psychologist, 62(2), 71–83. https://doi.org/10.1037/0003-066X.62.2.71", href: "https://doi.org/10.1037/0003-066X.62.2.71" },
 ];
 
-export const PD_EXPANSIONS: Record<string, ClinicalExpansion> = {
+export const PD_EXPANSIONS: Record<string, ClinicalBase> = {
   paranoid: {
     criteria: [
       "Suspects, without sufficient basis, that others exploit, harm, or deceive them; ordinary ambiguity is repeatedly resolved toward threat.",
@@ -224,6 +224,366 @@ export const PD_EXPANSIONS: Record<string, ClinicalExpansion> = {
   }
 };
 
+
+type ClinicalPolish = { overview: string; closing: string; rows: [string, string, string][]; faq: [string, string, string, string] };
+const POLISH: Record<string, ClinicalPolish> = {
+  "paranoid": {
+    "overview": "For someone who repeatedly anticipates betrayal, even ordinary ambiguity can demand considerable mental effort. Caution becomes clinically concerning when distrust is inflexible across relationships and settings, begins by early adulthood, and substantially impairs functioning. Assessment must distinguish this pattern from actual danger, discrimination, trauma-related reactions, psychosis, and substance or medical effects.",
+    "closing": "Progress might mean checking an interpretation before confronting a colleague, sharing information selectively without assuming exploitation, or repairing a disagreement without abandoning reasonable boundaries. Trust is not an obligation; the goal is greater freedom to judge each situation on its evidence.",
+    "rows": [
+      [
+        "Protect privacy and assess credibility.",
+        "Seek reassurance or scan for betrayal after a breach of trust.",
+        "Pervasively anticipate exploitation or deception without adequate evidence."
+      ],
+      [
+        "Caution alongside capacity for trust.",
+        "Heightened fear or anger after reminders of betrayal.",
+        "Persistent suspicion and sensitivity to perceived slights."
+      ],
+      [
+        "Revise judgments as evidence changes.",
+        "Temporarily struggle to accept reassurance.",
+        "Repeatedly interpret benign events as threatening despite contrary evidence."
+      ],
+      [
+        "Maintain boundaries and reciprocal relationships.",
+        "Conflict or withdrawal during periods of insecurity.",
+        "Enduring distrust disrupts collaboration, intimacy, or support."
+      ]
+    ],
+    "faq": [
+      "Suspiciousness can become less rigid, and relationships may become more workable with sustained support. Research on disorder-specific remission is limited, so improvement is better evaluated through reduced conflict, distress, and greater ability to consider alternatives.",
+      "PTSD hypervigilance occurs in the context of trauma and accompanying PTSD symptoms such as intrusive memories and avoidance. Paranoid personality disorder involves longstanding, pervasive distrust that is not necessarily organized around trauma reminders; both can coexist.",
+      "Being private, skeptical, or cautious after betrayal does not establish paranoid personality disorder. The clinical threshold involves enduring, disproportionate distrust and significant impairment, interpreted in light of actual safety and cultural context.",
+      "Notice when suspicion repeatedly damages relationships or consumes attention. A clinician can help assess threat interpretations without dismissing genuine danger; with someone close, communicate clearly and maintain boundaries rather than debating a diagnosis."
+    ]
+  },
+  "schizoid": {
+    "overview": "A preference for solitude is not itself a clinical problem. Schizoid personality disorder concerns a longstanding pattern of interpersonal detachment and restricted emotional expression that is pervasive, inflexible, and associated with significant impairment or distress. Assessment considers early developmental history, autism, depression, cultural expectations, and other explanations rather than assuming that every reserved person experiences closeness in the same way.",
+    "closing": "Meaningful progress may involve communicating a need for space, finding a manageable form of connection, or addressing practical isolation without increasing social demands unnecessarily. The person's own priorities, rather than an ideal of extraversion, should guide treatment.",
+    "rows": [
+      [
+        "Enjoy solitude and choose meaningful contact.",
+        "Withdraw to recover from relational overload.",
+        "Show pervasive detachment and limited desire for close relationships."
+      ],
+      [
+        "Experience pleasure and emotion with or without company.",
+        "Feel temporarily numb or depleted after stress.",
+        "May show persistently restricted affect or limited pleasure."
+      ],
+      [
+        "Engage socially when desired or necessary.",
+        "Need time alone before reconnecting.",
+        "Detachment remains inflexible across situations."
+      ],
+      [
+        "Maintain chosen relationships and daily responsibilities.",
+        "Temporarily reduce contact during overload.",
+        "Limited engagement contributes to significant interpersonal or occupational impairment."
+      ]
+    ],
+    "faq": [
+      "Functioning can improve, particularly when treatment addresses unwanted isolation, depression, or practical interpersonal difficulties. Evidence on schizoid-specific remission is sparse, and improvement does not require becoming outgoing.",
+      "Autism involves early developmental social-communication differences and restricted or repetitive behaviors or interests, which are not required for schizoid personality disorder. Schizoid presentations center on interpersonal detachment and restricted emotional expression; social motivation varies in autism.",
+      "Introversion, enjoying solitary hobbies, and limited social energy are normal variations. Autism-related social differences are also not evidence of schizoid personality disorder by themselves; a clinician considers the complete pattern and its impact.",
+      "Ask whether solitude is freely chosen or whether the pattern interferes with goals or causes distress. Seek an assessment if functioning suffers, and respect another person's preferences rather than pressuring them into conventional sociability."
+    ]
+  },
+  "schizotypal": {
+    "overview": "Unusual associations, imaginative interests, and eccentric expression can coexist with healthy functioning. Schizotypal personality disorder involves a pervasive, longstanding combination of interpersonal difficulties and cognitive-perceptual or behavioral differences that causes significant impairment or distress. Clinicians consider early adult onset, cultural and spiritual context, reality testing, developmental conditions, mood, and substance or medical effects.",
+    "closing": "Progress can include less distress around unusual experiences, improved communication, and a clearer plan for recognizing changes in reality testing. Treatment should protect individuality while helping the person navigate daily life and seek timely support when symptoms intensify.",
+    "rows": [
+      [
+        "Explore unconventional ideas with curiosity.",
+        "Seek meaning in coincidences during uncertainty.",
+        "Experience pervasive unusual beliefs or perceptions alongside interpersonal difficulties."
+      ],
+      [
+        "Enjoy imagination without losing perspective.",
+        "Feel anxious or suspicious under pressure.",
+        "May experience persistent social anxiety, suspiciousness, or unusual perceptions."
+      ],
+      [
+        "Consider multiple explanations.",
+        "Temporarily attach greater significance to ambiguous events.",
+        "Cognitive-perceptual and interpersonal patterns remain inflexible."
+      ],
+      [
+        "Maintain functioning despite eccentric interests.",
+        "Experience temporary distraction or withdrawal.",
+        "Enduring difficulties interfere with relationships or daily functioning."
+      ]
+    ],
+    "faq": [
+      "Symptoms and functioning can improve with individualized support, although evidence for disorder-specific remission is limited. Changes in unusual perceptions or reality testing warrant clinical attention rather than assumptions about progression to schizophrenia.",
+      "Schizophrenia is characterized by a psychotic syndrome with specific symptom, duration, and functional requirements. Schizotypal personality disorder involves enduring interpersonal and cognitive-perceptual differences without requiring sustained psychosis.",
+      "Eccentricity, imaginative thinking, and culturally shared spiritual beliefs do not establish schizotypal personality disorder. Assessment considers distress, impairment, reality testing, and the broader pattern.",
+      "If unusual experiences become frightening or interfere with daily life, consult a mental health professional. Respond to another person's distress respectfully, and seek urgent assessment for a marked change in reality testing or safety."
+    ]
+  },
+  "antisocial": {
+    "overview": "The clinical focus is a persistent pattern of disregarding others' rights, not a person's social popularity or criminal record. DSM-5-TR requires adulthood and evidence of conduct disorder beginning before age 15, alongside the relevant enduring adult features. Assessment considers impairment, developmental context, substance effects, and whether behavior occurs exclusively during schizophrenia or bipolar disorder.",
+    "closing": "Useful outcomes include fewer harmful actions, more reliable commitments, improved impulse control, and greater accountability for consequences. Treatment goals should be concrete and measurable, with safety and the rights of others remaining central.",
+    "rows": [
+      [
+        "Assert interests while respecting others' rights.",
+        "Become defensive or impulsive during conflict.",
+        "Repeatedly disregard others' rights across settings."
+      ],
+      [
+        "Experience frustration with capacity for remorse.",
+        "Feel anger or urgency under perceived threat.",
+        "May show recurrent irritability or limited remorse for harm."
+      ],
+      [
+        "Adjust behavior after feedback.",
+        "Temporarily prioritize immediate relief or gain.",
+        "Persist in harmful or irresponsible behavior despite consequences."
+      ],
+      [
+        "Pursue goals within reciprocal obligations.",
+        "Experience isolated conflict or poor judgment.",
+        "Enduring rights violations and irresponsibility disrupt functioning and safety."
+      ]
+    ],
+    "faq": [
+      "Antisocial behavior may decline over adulthood, and treatment can address specific difficulties such as impulsivity, substance use, or aggression. Reduced harmful behavior is meaningful even when other traits persist; evidence for a single effective disorder-specific treatment remains limited.",
+      "Narcissistic personality disorder centers on grandiosity, admiration, entitlement, and empathy difficulties. Antisocial personality disorder requires a broader pattern of rights violations and evidence of conduct disorder before age 15, with diagnosis restricted to adults.",
+      "An isolated lie, impulsive act, or criminal conviction does not establish antisocial personality disorder. The developmental history and persistent pattern of rights violations are essential.",
+      "If harmful behavior is recurring, seek professional support focused on accountability, impulse control, and any substance use. If someone else's conduct threatens your safety, prioritize boundaries and practical protection rather than attempting to diagnose them."
+    ]
+  },
+  "borderline": {
+    "overview": "Emotional and interpersonal instability can make a change in closeness feel disproportionately urgent. Borderline personality disorder is diagnosed when the relevant pattern is enduring, pervasive, inflexible, traceable to adolescence or early adulthood, and significantly impairing. Clinicians assess identity, relationships, affect, impulsivity, trauma, mood episodes, and other explanations; intense feelings alone do not establish the diagnosis.",
+    "closing": "Progress may be visible in a longer pause before acting on an urge, a safer response to perceived rejection, or a repaired relationship after conflict. Recovery involves building a life that feels worth living as well as reducing symptoms; setbacks do not erase gains.",
+    "rows": [
+      [
+        "Value closeness while retaining a stable sense of self.",
+        "Seek urgent reassurance after perceived separation.",
+        "May experience pervasive instability in relationships and self-image."
+      ],
+      [
+        "Feel strong emotions that can be regulated.",
+        "Experience temporary abandonment fear or emotional flooding.",
+        "Marked affective reactivity, emptiness, or intense anger may recur."
+      ],
+      [
+        "Use coping skills and tolerate disagreement.",
+        "Struggle to regulate during an attachment trigger.",
+        "Recurrent dysregulation or impulsivity can persist across contexts."
+      ],
+      [
+        "Maintain relationships despite ordinary conflict.",
+        "Experience temporary disruption after relational stress.",
+        "Significant impairment may include unstable relationships or self-harm."
+      ]
+    ],
+    "faq": [
+      "Yes. Longitudinal studies of borderline personality disorder show that many people eventually no longer meet full diagnostic criteria, although social and occupational recovery may take longer. Structured psychotherapy can help reduce symptoms and improve functioning.",
+      "Bipolar II disorder involves distinct hypomanic and major depressive episodes, with sustained changes in mood and energy. Borderline personality disorder involves enduring instability in identity, relationships, and affect, often with shorter interpersonal-triggered mood shifts; the two can coexist.",
+      "Abandonment fears, emotional sensitivity, and occasional impulsivity can occur without borderline personality disorder. Diagnosis requires the broader enduring pattern and significant impairment, not a single intense relationship or emotional episode.",
+      "Consider a clinician familiar with BPD and structured therapies such as DBT if these patterns repeatedly cause distress. With a loved one, validate feelings while maintaining boundaries; seek immediate crisis support if there is a risk of self-harm."
+    ]
+  },
+  "histrionic": {
+    "overview": "Expressiveness and enjoyment of attention are not inherently problematic. Histrionic personality disorder describes a pervasive, inflexible pattern of excessive emotional expression and attention seeking beginning by early adulthood and associated with significant impairment or distress. Clinicians consider cultural norms, gender bias, mood episodes, and the difference between outward expression and subjective emotional depth.",
+    "closing": "Growth can mean expressing a need directly, tolerating a conversation in which someone else receives attention, or maintaining a relationship without escalating emotional intensity. The aim is greater choice and reciprocity, not less warmth or creativity.",
+    "rows": [
+      [
+        "Enjoy visibility and expressive connection.",
+        "Seek extra attention when feeling overlooked.",
+        "Pervasively rely on attention-seeking and expressive behavior."
+      ],
+      [
+        "Express feelings with contextual flexibility.",
+        "Feel temporarily distressed when validation is absent.",
+        "May show rapidly shifting or exaggerated emotional expression."
+      ],
+      [
+        "Share attention and adapt to the setting.",
+        "Amplify expression during insecurity.",
+        "Repeatedly struggle to adjust attention-seeking behavior to context."
+      ],
+      [
+        "Maintain reciprocal relationships and responsibilities.",
+        "Experience temporary misunderstandings or conflict.",
+        "Enduring patterns impair relationships or functioning."
+      ]
+    ],
+    "faq": [
+      "Greater emotional awareness, reciprocal communication, and flexibility around attention are possible treatment goals. Disorder-specific remission research is limited, so progress should be assessed through functioning rather than promises of a particular outcome.",
+      "Borderline personality disorder involves broader instability in identity, affect, relationships, and impulsivity. Histrionic personality disorder is defined more specifically by pervasive excessive emotional expression and attention seeking, although overlapping features can occur.",
+      "Enjoying performance, dressing expressively, or being highly extraverted does not establish histrionic personality disorder. Clinical concern arises when the broader pattern is inflexible and significantly impairing.",
+      "Notice whether attention needs or expressive behavior repeatedly create distress or misunderstandings. A clinician can help explore these patterns; with another person, discuss concrete interactions rather than criticizing their personality or emotional style."
+    ]
+  },
+  "narcissistic": {
+    "overview": "Confidence, ambition, and the desire for recognition exist throughout the normal personality range. Narcissistic personality disorder concerns an enduring, pervasive pattern of grandiosity, admiration needs, and empathy difficulties that is inflexible and significantly impairing. Presentations vary, and assessment must consider developmental history, mood episodes, cultural context, and actual interpersonal functioning rather than presuming hidden insecurity in every case.",
+    "closing": "Progress can include tolerating feedback without retaliating, recognizing another person's needs during disagreement, and repairing harm without treating accountability as humiliation. Healthy ambition need not disappear for relationships to become more reciprocal.",
+    "rows": [
+      [
+        "Pursue achievement and appreciate recognition.",
+        "Seek extra validation after criticism or failure.",
+        "Pervasive grandiosity, admiration needs, or entitlement shape relationships."
+      ],
+      [
+        "Feel pride and disappointment without losing perspective.",
+        "Experience temporary shame or defensiveness.",
+        "May experience recurring anger, envy, or self-esteem dysregulation."
+      ],
+      [
+        "Accept feedback and acknowledge limitations.",
+        "Become temporarily defensive under threat.",
+        "Repeatedly resist accountability or perspective-taking."
+      ],
+      [
+        "Balance achievement with mutual respect.",
+        "Experience conflict during status or self-worth threats.",
+        "Enduring entitlement or empathy difficulties impair reciprocity."
+      ]
+    ],
+    "faq": [
+      "Narcissistic traits and interpersonal functioning can change, although treatment-outcome research specific to NPD is limited. Progress may involve more stable self-esteem, greater empathy, and less damaging responses to criticism rather than a complete personality transformation.",
+      "Healthy ambition permits mutual respect, realistic self-appraisal, and flexibility when recognition is absent. Narcissistic personality disorder involves a pervasive, impairing pattern of grandiosity, admiration needs, and empathy difficulties, not simply confidence or achievement.",
+      "Pride, competitiveness, and sensitivity to criticism can occur without NPD. A diagnosis requires a broader enduring pattern and significant impairment; neither success nor an isolated selfish action is diagnostic.",
+      "If criticism or relationship conflict repeatedly triggers damaging responses, consider a clinician experienced in personality difficulties. If someone else's behavior is harmful, focus on boundaries and accountability rather than proving a diagnosis."
+    ]
+  },
+  "avoidant": {
+    "overview": "Wanting connection while expecting rejection can turn ordinary social decisions into repeated calculations of risk. Avoidant personality disorder involves enduring, pervasive social inhibition, feelings of inadequacy, and sensitivity to negative evaluation that significantly restrict functioning. Clinicians consider early adult onset, social anxiety, depression, neurodevelopmental differences, actual exclusion, and cultural context.",
+    "closing": "Progress might involve attending a valued activity despite uncertainty, expressing an opinion without rehearsing it endlessly, or accepting kindness without immediately discounting it. The goal is a wider range of choices, not compulsory extraversion.",
+    "rows": [
+      [
+        "Prefer selective social contact.",
+        "Withdraw after criticism or anticipated rejection.",
+        "Pervasively avoid desired contact because of inadequacy and rejection fears."
+      ],
+      [
+        "Feel ordinary shyness or social uncertainty.",
+        "Experience heightened shame or anticipatory anxiety.",
+        "Persistent feelings of inferiority and sensitivity to negative evaluation."
+      ],
+      [
+        "Participate when personally meaningful.",
+        "Need reassurance or time before reengaging.",
+        "Avoidance remains rigid despite a wish for connection."
+      ],
+      [
+        "Maintain chosen relationships and opportunities.",
+        "Temporarily miss social opportunities.",
+        "Enduring inhibition restricts intimacy, work, and participation."
+      ]
+    ],
+    "faq": [
+      "Avoidance and self-critical beliefs can become less restrictive through treatment and repeated corrective experiences. Evidence supports addressing social anxiety and avoidance, though the course of avoidant personality disorder varies and improvement may be gradual.",
+      "Social anxiety disorder centers on fear of scrutiny or negative evaluation in social situations. Avoidant personality disorder involves a pervasive pattern extending into self-concept and intimacy; overlap is substantial and both diagnoses may apply.",
+      "Shyness, introversion, and fear of rejection are common and do not establish avoidant personality disorder. The clinical threshold concerns enduring inhibition, inadequacy, and impairment, not how much someone enjoys socializing.",
+      "If fear repeatedly blocks relationships or opportunities you value, consider professional assessment and gradual, supported practice. With someone close, offer predictable invitations without pressure or treating withdrawal as a personal rejection."
+    ]
+  },
+  "dependent": {
+    "overview": "Relying on trusted people is a normal part of human life. Dependent personality disorder concerns a pervasive, inflexible need for care accompanied by submissiveness and separation fears that significantly impair functioning, beginning by early adulthood. Assessment distinguishes the pattern from disability-related support, cultural interdependence, coercion, and temporary responses to loss or illness.",
+    "closing": "Growth may mean making a small decision independently, disagreeing without immediately seeking reassurance, or remaining connected while spending time apart. Support and autonomy can coexist; treatment should expand agency without withdrawing necessary care.",
+    "rows": [
+      [
+        "Seek advice while retaining personal agency.",
+        "Request repeated reassurance during uncertainty.",
+        "Pervasively rely on others to assume responsibility or provide care."
+      ],
+      [
+        "Feel secure in mutual support.",
+        "Experience temporary separation anxiety or helplessness.",
+        "Persistent fears of being unable to manage independently."
+      ],
+      [
+        "Make decisions alone when necessary.",
+        "Struggle temporarily to disagree or act independently.",
+        "Submissiveness and reassurance seeking remain inflexible."
+      ],
+      [
+        "Maintain reciprocal, freely chosen support.",
+        "Experience temporary difficulty with decisions or separation.",
+        "Enduring dependency restricts autonomy and may undermine boundaries."
+      ]
+    ],
+    "faq": [
+      "Confidence and independent decision-making can improve through gradual practice and supportive treatment. Disorder-specific remission research is limited, but increased agency and safer relationships are meaningful indicators of progress.",
+      "Borderline personality disorder involves instability in identity, affect, relationships, and impulsivity, sometimes with intense abandonment fears. Dependent personality disorder centers on excessive need for care, submissiveness, and difficulty functioning independently.",
+      "Seeking advice, valuing family obligations, or needing disability-related support is not evidence of dependent personality disorder. The clinical pattern involves excessive fear and inflexibility that impair functioning in context.",
+      "Consider professional support if fear of losing care repeatedly prevents you from making decisions or setting boundaries. With someone close, encourage their choices without abruptly removing necessary support; prioritize safety if coercion is present."
+    ]
+  },
+  "obsessive-compulsive": {
+    "overview": "Precision and conscientiousness can be valuable until standards repeatedly defeat the goals they were meant to serve. OCPD involves a pervasive, inflexible preoccupation with order, perfectionism, and control that impairs functioning and begins by early adulthood. Assessment distinguishes it from OCD symptoms, autism-related routines, cultural values, economic necessity, and healthy diligence.",
+    "closing": "Progress can mean completing a task at a workable standard, delegating without excessive monitoring, or protecting leisure and relationships despite unfinished work. The goal is to retain useful conscientiousness while making room for uncertainty and other people's methods.",
+    "rows": [
+      [
+        "Value accuracy and reliability.",
+        "Increase planning or checking when uncertainty rises.",
+        "Pervasively prioritize perfectionism, order, and control over flexibility."
+      ],
+      [
+        "Feel satisfaction from good work.",
+        "Experience temporary anxiety about mistakes.",
+        "May experience recurring tension or frustration when standards are not met."
+      ],
+      [
+        "Adjust standards to priorities and deadlines.",
+        "Temporarily become more controlling under pressure.",
+        "Rigid standards persist even when they prevent completion or cooperation."
+      ],
+      [
+        "Finish tasks and preserve time for relationships.",
+        "Experience temporary overwork or conflict.",
+        "Enduring perfectionism and rigidity impair productivity or relationships."
+      ]
+    ],
+    "faq": [
+      "Perfectionism and rigidity can become more flexible with treatment and repeated practice tolerating uncertainty. OCPD-specific treatment research is limited, so improvement is best assessed through task completion, relationships, and quality of life.",
+      "OCD involves obsessions, compulsions, or both, often experienced as intrusive or unwanted. OCPD involves enduring perfectionism, order, and control that may feel justified; the two conditions can coexist.",
+      "Being organized, hardworking, or careful does not establish OCPD. The clinical threshold involves inflexibility and impairment, such as standards repeatedly preventing completion or damaging relationships.",
+      "If perfectionism repeatedly blocks completion, rest, or collaboration, consider a clinical assessment that distinguishes OCPD from OCD and other explanations. With someone close, negotiate practical standards and boundaries rather than labeling their diligence."
+    ]
+  },
+  "trait-specified": {
+    "overview": "Some clinically significant personality difficulties span several trait domains without matching a single named category. The DSM-5-TR Alternative Model requires impairment in personality functioning and a specified maladaptive trait profile, with enduring, pervasive, inflexible features not better explained by other conditions or developmental and cultural context. A dimensional description is not a diagnosis based solely on elevated questionnaire scores.",
+    "closing": "Progress should be measured against the individual's formulation: stronger identity, more reciprocal relationships, improved impulse control, or greater tolerance of emotion may matter more than changes in any single trait score. Goals should be revised as functioning changes.",
+    "rows": [
+      [
+        "Show a varied, flexible personality trait profile.",
+        "Experience temporary shifts in traits during stress.",
+        "Show specified maladaptive traits alongside significant personality dysfunction."
+      ],
+      [
+        "Experience a broad range of emotions and perspectives.",
+        "Become more reactive, withdrawn, or impulsive under strain.",
+        "May show enduring difficulties across one or more pathological trait domains."
+      ],
+      [
+        "Adapt behavior to context and goals.",
+        "Temporarily rely on a narrower coping repertoire.",
+        "Maladaptive traits remain pervasive and inflexible."
+      ],
+      [
+        "Maintain workable identity, goals, and relationships.",
+        "Experience context-dependent disruption.",
+        "Significant impairment in self or interpersonal functioning accompanies trait elevations."
+      ]
+    ],
+    "faq": [
+      "Personality functioning and maladaptive trait expression can change over time. Because PD-TS encompasses diverse profiles, there is no single expected remission trajectory; progress depends on the specific impairments and treatment goals.",
+      "Traditional categorical personality disorders use named diagnostic patterns and thresholds. PD-TS in the DSM-5-TR Alternative Model describes significant personality dysfunction with specified maladaptive traits when a named alternative-model type does not fit; it is not simply a high trait score.",
+      "Yes. Negative affectivity, detachment, antagonism, disinhibition, or unusual experiences can vary without establishing personality disorder. Clinical assessment must establish significant personality dysfunction and the other diagnostic requirements.",
+      "If several enduring patterns interfere with identity, goals, or relationships, seek a clinician who can assess personality functioning and trait dimensions. Use questionnaire results as conversation starters rather than diagnostic verdicts."
+    ]
+  }
+};
+export type ClinicalExpansion = ClinicalBase & { overview: string; closing: string; rows: ClinicalPolish["rows"] };
 export function getClinicalExpansion(pd: PersonalityDisorder): ClinicalExpansion {
-  return PD_EXPANSIONS[pd.slug];
+  const base = PD_EXPANSIONS[pd.slug];
+  const polish = POLISH[pd.slug];
+  const answers = { 0: polish.faq[0], 1: polish.faq[1], 3: polish.faq[2], 4: polish.faq[3] } as Record<number, string>;
+  return { ...base, overview: polish.overview, closing: polish.closing, rows: polish.rows, faq: base.faq.map((item, index) => ({ ...item, answer: answers[index] ?? item.answer })) };
 }
