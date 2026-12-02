@@ -27,19 +27,20 @@ export function AnalyticsConsentControls({
     let active = true;
     async function initialize() {
       let allowed = false;
+      const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
       try {
         const response = await fetch("/api/analytics-region", { cache: "no-store" });
         if (response.ok) {
           const region = await response.json();
-          allowed = region.defaultGranted === true;
+          allowed = region.defaultGranted === true && gpc !== true;
         }
       } catch {
         // Unknown region: require consent.
       }
       if (!active) return;
       setDefaultGranted(allowed);
-      setConsent(saved);
-      onConsentChange(saved ?? (allowed ? "granted" : null));
+      setConsent(gpc === true ? "denied" : saved);
+      onConsentChange(gpc === true ? "denied" : (saved ?? (allowed ? "granted" : null)));
       setReady(true);
     }
     void initialize();
@@ -49,6 +50,9 @@ export function AnalyticsConsentControls({
   }, [onConsentChange]);
 
   function choose(value: AnalyticsConsent) {
+    if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) {
+      value = "denied";
+    }
     try {
       localStorage.setItem(ANALYTICS_CONSENT_KEY, value);
     } catch {
