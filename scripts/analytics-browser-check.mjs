@@ -30,11 +30,10 @@ try {
   await page.goto(origin);
   await page.getByRole("button", { name: "Accept analytics" }).waitFor();
   assert.equal(requests.length, 0, "No tag before explicit consent");
+  const tagRequested = page.waitForRequest("https://www.googletagmanager.com/gtag/js?id=*");
   await page.getByRole("button", { name: "Accept analytics" }).click();
+  await tagRequested;
   await page.waitForFunction(() => Boolean(window.gtag));
-  await page.waitForRequest((request) => request.url().includes("googletagmanager.com")).catch(() => {
-    assert.ok(requests.length > 0, "Tag requested after consent");
-  });
   await page.getByRole("button", { name: "Analytics preferences" }).click();
   await page.getByRole("button", { name: "Decline analytics" }).click();
   await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === true);
