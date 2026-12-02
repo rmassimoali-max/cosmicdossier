@@ -13,6 +13,7 @@ export function AnalyticsConsentControls({
   const [ready, setReady] = useState(false);
   const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
   const [editing, setEditing] = useState(false);
+  const [defaultGranted, setDefaultGranted] = useState(false);
 
   useEffect(() => {
     if (!import.meta.env.PROD || window.location.origin !== ANALYTICS_ORIGIN) return;
@@ -23,9 +24,26 @@ export function AnalyticsConsentControls({
     } catch {
       // Storage unavailable: remain opted out until an explicit choice.
     }
-    setConsent(saved);
-    onConsentChange(saved);
-    setReady(true);
+    let active = true;
+    async function initialize() {
+      let allowed = false;
+      try {
+        const response = await fetch("/api/analytics-region", { cache: "no-store" });
+        if (response.ok) {
+          const region = await response.json();
+          allowed = region.defaultGranted === true;
+        }
+      } catch {
+        // Unknown region: require consent.
+      }
+      if (!active) return;
+      setDefaultGranted(allowed);
+      setConsent(saved);
+      onConsentChange(saved ?? (allowed ? "granted" : null));
+      setReady(true);
+    }
+    void initialize();
+    return () => { active = false; };
   }, [onConsentChange]);
 
   function choose(value: AnalyticsConsent) {
@@ -46,7 +64,7 @@ export function AnalyticsConsentControls({
       aria-label="Analytics privacy preferences"
       className="mx-auto max-w-3xl px-4 py-4 text-sm text-muted-foreground"
     >
-      {consent === null || editing ? (
+      {(consent === null && !defaultGranted) || editing ? (
         <div className="rounded-lg border border-border bg-background p-4">
           <p className="font-semibold text-foreground">Optional analytics</p>
           <p className="mt-2">
