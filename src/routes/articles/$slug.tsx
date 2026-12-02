@@ -19,74 +19,83 @@ const clinicalContrasts: Record<string, [string, string, string][]> = {
     [
       "borderline",
       "An acute attachment trigger does not establish",
-      "which involves broader, enduring instability in identity, relationships and affect."
+      "which involves broader, enduring instability in identity, relationships and affect.",
     ],
     [
       "paranoid",
       "Situational distrust during a trigger differs from",
-      "which involves pervasive, disproportionate suspicion across contexts."
-    ]
+      "which involves pervasive, disproportionate suspicion across contexts.",
+    ],
   ],
   "avoidance-vs-healthy-independence": [
     [
       "avoidant",
       "Attachment-based withdrawal is distinct from",
-      "which involves pervasive social inhibition, inadequacy and fear of rejection."
+      "which involves pervasive social inhibition, inadequacy and fear of rejection.",
     ],
     [
       "schizoid",
       "Fear-driven distancing differs from",
-      "where limited desire for close relationships and restricted emotional expression are central features."
-    ]
+      "where limited desire for close relationships and restricted emotional expression are central features.",
+    ],
   ],
   "why-some-people-need-reassurance-constantly": [
     [
       "dependent",
       "Reassurance seeking alone is not",
-      "which involves an enduring excessive need for care, submissiveness and difficulty making independent decisions."
+      "which involves an enduring excessive need for care, submissiveness and difficulty making independent decisions.",
     ],
     [
       "borderline",
       "An anxious reassurance loop is distinct from",
-      "where abandonment fears may occur within broader identity, emotional and interpersonal instability."
-    ]
+      "where abandonment fears may occur within broader identity, emotional and interpersonal instability.",
+    ],
   ],
   "the-psychology-of-people-pleasing": [
     [
       "dependent",
       "Relational appeasement alone does not establish",
-      "which involves pervasive dependency and difficulty acting independently."
+      "which involves pervasive dependency and difficulty acting independently.",
     ],
     [
       "histrionic",
       "Seeking approval is not equivalent to",
-      "which involves pervasive excessive emotional expression and attention seeking with significant impairment."
-    ]
+      "which involves pervasive excessive emotional expression and attention seeking with significant impairment.",
+    ],
   ],
   "the-pursuer-distancer-cycle-explained": [
     [
       "borderline",
       "Even intense pursuit during conflict does not establish",
-      "which requires a broader enduring pattern of identity, affective and interpersonal instability."
+      "which requires a broader enduring pattern of identity, affective and interpersonal instability.",
     ],
     [
       "avoidant",
       "Withdrawal during relationship conflict is not equivalent to",
-      "which involves pervasive inadequacy, social inhibition and fear of negative evaluation."
-    ]
-  ]
+      "which involves pervasive inadequacy, social inhibition and fear of negative evaluation.",
+    ],
+  ],
 };
 const clinicalBoundaries: Record<string, string> = {
-  "paranoid": "Ordinary caution or trauma-related vigilance is not pervasive, impairing distrust.",
-  "schizoid": "Introversion and chosen solitude are not pervasive interpersonal detachment with impairment.",
-  "schizotypal": "Unconventional interests or isolated unusual experiences do not establish this broader clinical pattern.",
-  "antisocial": "Occasional impulsivity or rule-breaking is distinct from enduring rights violations with specific developmental requirements.",
-  "borderline": "Emotional distress or attachment insecurity alone does not establish broader identity, affective and interpersonal instability.",
-  "histrionic": "Expressiveness and wanting approval are distinct from pervasive, impairing attention-seeking patterns.",
-  "narcissistic": "Confidence and ambition are not equivalent to pervasive grandiosity, entitlement and empathy difficulties.",
-  "avoidant": "Shyness or situational avoidance alone is distinct from pervasive social inhibition and inadequacy.",
-  "dependent": "Seeking support is not equivalent to enduring, impairing dependency and submissiveness.",
-  "obsessive-compulsive": "Conscientiousness or occasional perfectionism is distinct from pervasive, impairing rigidity and control."
+  paranoid: "Ordinary caution or trauma-related vigilance is not pervasive, impairing distrust.",
+  schizoid:
+    "Introversion and chosen solitude are not pervasive interpersonal detachment with impairment.",
+  schizotypal:
+    "Unconventional interests or isolated unusual experiences do not establish this broader clinical pattern.",
+  antisocial:
+    "Occasional impulsivity or rule-breaking is distinct from enduring rights violations with specific developmental requirements.",
+  borderline:
+    "Emotional distress or attachment insecurity alone does not establish broader identity, affective and interpersonal instability.",
+  histrionic:
+    "Expressiveness and wanting approval are distinct from pervasive, impairing attention-seeking patterns.",
+  narcissistic:
+    "Confidence and ambition are not equivalent to pervasive grandiosity, entitlement and empathy difficulties.",
+  avoidant:
+    "Shyness or situational avoidance alone is distinct from pervasive social inhibition and inadequacy.",
+  dependent:
+    "Seeking support is not equivalent to enduring, impairing dependency and submissiveness.",
+  "obsessive-compulsive":
+    "Conscientiousness or occasional perfectionism is distinct from pervasive, impairing rigidity and control.",
 };
 
 const attachmentComparisons: Record<string, string[][]> = {
@@ -680,16 +689,30 @@ function ArticlePage() {
             {article.readTime} ·{" "}
             {isTherapy ? "Cosmic Dossier Editorial Team" : "Cosmic Dossier Editorial"}
             {clinicalContrasts[article.slug] && (
-          <div className="panel mt-8 space-y-3 p-5 text-sm leading-relaxed text-muted-foreground">
-            {(clinicalContrasts[article.slug] ?? []).map(([slug, before, after]) => {
-              const pd = PERSONALITY_DISORDERS.find((item) => item.slug === slug);
-              return pd ? <p key={slug}>{before}{" "}<Link to="/personality-disorders/$slug" params={{ slug }} className="text-primary underline">{pd.name}</Link>, {after}</p> : null;
-            })}
-            <p>These distinctions are educational, not a basis for diagnosing yourself or another person.</p>
-          </div>
-        )}
-
-        {isTherapy && (
+              <div className="panel mt-8 space-y-3 p-5 text-sm leading-relaxed text-muted-foreground">
+                {(clinicalContrasts[article.slug] ?? []).map(([slug, before, after]) => {
+                  const pd = PERSONALITY_DISORDERS.find((item) => item.slug === slug);
+                  return pd ? (
+                    <p key={slug}>
+                      {before}{" "}
+                      <Link
+                        to="/personality-disorders/$slug"
+                        params={{ slug }}
+                        className="text-primary underline"
+                      >
+                        {pd.name}
+                      </Link>
+                      , {after}
+                    </p>
+                  ) : null;
+                })}
+                <p>
+                  These distinctions are educational, not a basis for diagnosing yourself or another
+                  person.
+                </p>
+              </div>
+            )}
+            {isTherapy && (
               <>
                 {" "}
                 · Updated <time dateTime={therapyDate}>November 30, 2026</time>
@@ -1249,7 +1272,9 @@ function ArticlePage() {
                       >
                         {pd.name}
                       </Link>
-                      <p className="mt-1 text-sm text-muted-foreground">{clinicalBoundaries[pd.slug]}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {clinicalBoundaries[pd.slug]}
+                      </p>
                     </li>
                   ))}
                 </ul>

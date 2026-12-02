@@ -316,7 +316,20 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
         <div>
           <p className="tracking-cosmic text-[0.65rem] text-primary/80">WHAT IT MEASURES</p>
           <p className="mt-2 text-sm leading-relaxed text-foreground/85">{test.whatItMeasures}</p>
-          {test.slug === "big-five" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">The Big Five describes normal-range traits. In contrast, the <Link to="/personality-disorders/$slug" params={{ slug: "trait-specified" }} className="text-primary underline">DSM-5 Alternative Model for personality disorders</Link> considers maladaptive traits alongside clinically significant personality dysfunction. This educational assessment is non-diagnostic.</p>}
+          {test.slug === "big-five" && (
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              The Big Five describes normal-range traits. In contrast, the{" "}
+              <Link
+                to="/personality-disorders/$slug"
+                params={{ slug: "trait-specified" }}
+                className="text-primary underline"
+              >
+                DSM-5 Alternative Model for personality disorders
+              </Link>{" "}
+              considers maladaptive traits alongside clinically significant personality dysfunction.
+              This educational assessment is non-diagnostic.
+            </p>
+          )}
         </div>
         <div>
           <p className="tracking-cosmic text-[0.65rem] text-primary/80">THE SCIENCE</p>
