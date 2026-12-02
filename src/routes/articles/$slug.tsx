@@ -161,6 +161,32 @@ const attachmentComparisons: Record<string, string[][]> = {
 };
 
 const readingReferences: Record<string, string[]> = {
+  "what-actually-happens-during-an-attachment-trigger": [
+    "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. DOI: 10.1037/0022-3514.52.3.511.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. DOI: 10.1037/0022-3514.61.2.226.",
+  ],
+  "avoidance-vs-healthy-independence": [
+    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. DOI: 10.1037/0022-3514.61.2.226.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. DOI: 10.1037/0022-3514.52.3.511.",
+  ],
+  "why-some-people-need-reassurance-constantly": [
+    "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. DOI: 10.1037/0022-3514.52.3.511.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Joiner, T. E., Metalsky, G. I., Katz, J., & Beach, S. R. H. (1999). Depression and excessive reassurance-seeking. Psychological Inquiry, 10, 269–278. DOI: 10.1207/S15327965PLI1004_1.",
+    "Starr, L. R., & Davila, J. (2008). Excessive reassurance seeking, depression, and interpersonal rejection: A meta-analytic review. Journal of Abnormal Psychology, 117(4), 762–775. DOI: 10.1037/a0013866.",
+  ],
+  "the-psychology-of-people-pleasing": [
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Assor, A., Roth, G., & Deci, E. L. (2004). The emotional costs of parents’ conditional regard: A self-determination theory analysis. Journal of Personality, 72(1), 47–88. DOI: 10.1111/j.0022-3506.2004.00256.x.",
+    "Jack, D. C., & Dill, D. (1992). The Silencing the Self Scale: Schemas of intimacy associated with depression in women. Psychology of Women Quarterly, 16(1), 97–106. DOI: 10.1111/j.1471-6402.1992.tb00242.x.",
+  ],
+  "the-pursuer-distancer-cycle-explained": [
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. Journal of Personality and Social Psychology, 59(1), 73–81. DOI: 10.1037/0022-3514.59.1.73.",
+    "Schrodt, P., Witt, P. L., & Shimkowski, J. R. (2014). A meta-analytical review of the demand/withdraw pattern of interaction and its associations with individual, relational, and communicative outcomes. Communication Monographs, 81(1), 28–58. DOI: 10.1080/03637751.2013.813632.",
+  ],
   "is-mbti-scientifically-valid": [
     "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
     "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
