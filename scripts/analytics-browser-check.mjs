@@ -62,6 +62,26 @@ try {
   });
   await page.waitForURL("**/input");
   await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === true);
+  const gpcPage = await browser.newPage();
+  await gpcPage.addInitScript(() => {
+    Object.defineProperty(navigator, "globalPrivacyControl", { get: () => true });
+  });
+  await gpcPage.route("**/*", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === "/api/analytics-region") {
+      return route.fulfill({ json: { defaultGranted: true } });
+    }
+    const response = await route.fetch({
+      url: base + url.pathname + url.search,
+      maxRedirects: 0,
+    });
+    return route.fulfill({ response });
+  });
+  await gpcPage.goto(origin);
+  await gpcPage.getByRole("button", { name: "Analytics preferences" }).waitFor();
+  assert.equal(await gpcPage.evaluate(() => typeof window.gtag), "undefined");
+  await gpcPage.close();
   console.log("Consent smoke test passed (stubbed Google tag).");
 } finally {
   await browser.close();
