@@ -45,7 +45,7 @@ const STACKS: Record<string, string> = {
   "ESFP": "Se Fi Te Ni"
 };
 
-const GUIDES = [
+const GUIDES: [string, string, string][] = [
   [
     "typology-for-beginners",
     "Typology for beginners",
@@ -247,7 +247,7 @@ function MbtiLanding() {
             <table className="w-full min-w-[420px] text-left text-sm">
               <caption className="pb-3 text-left text-muted-foreground">Conventional four-function order for each MBTI type</caption>
               <thead><tr className="border-b border-primary/20">{["Type", "Dominant", "Auxiliary", "Tertiary", "Inferior"].map((label) => <th key={label} scope="col" className="px-2 py-2 text-gold">{label}</th>)}</tr></thead>
-              <tbody>{GROUPS.flatMap((group) => group.types).map((code) => <tr key={code} className="border-b border-primary/10"><th scope="row" className="px-2 py-2"><Link to="/mbti/$type" params={{ type: code.toLowerCase() }} className="text-primary underline">{code}</Link></th>{STACKS[code].split(" ").map((fn) => <td key={fn} className="px-2 py-2">{fn}</td>)}</tr>)}</tbody>
+              <tbody>{GROUPS.flatMap((group) => group.types).map((code) => <tr key={code} className="border-b border-primary/10"><th scope="row" className="px-2 py-2"><Link to="/mbti/$type" params={{ type: code.toLowerCase() }} className="text-primary underline">{code}</Link></th>{(STACKS[code] ?? "").split(" ").filter(Boolean).map((fn) => <td key={fn} className="px-2 py-2">{fn}</td>)}</tr>)}</tbody>
             </table>
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">N = intuition, S = sensing, T = thinking, F = feeling; i = introverted, e = extraverted.</p>
