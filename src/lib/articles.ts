@@ -30,7 +30,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
     title: "The Pursuer-Distancer Cycle Explained",
     category: "Attachment & Relationships",
     excerpt:
-      "Why one person reaches for connection while the other backs away, and how the cycle can become self-reinforcing.",
+      "Understand the pursuer-distancer cycle, the fears behind pursuit and withdrawal, and practical ways to interrupt escalating relationship conflict.",
     readTime: "5 min read",
     content: [
       "One of the most common and painful dynamics in relationships is the pursuer-distancer cycle. One partner seeks more connection, reassurance, or closeness (the pursuer). The other responds by withdrawing, needing space, or shutting down (the distancer). The more one pursues, the more the other distances—and the cycle intensifies.",
@@ -61,13 +61,13 @@ export const ATTACHMENT_ARTICLES: Article[] = [
     title: "What Actually Happens During an Attachment Trigger",
     category: "Attachment & Relationships",
     excerpt:
-      "A small event can create a huge reaction when the nervous system interprets the present through an older attachment wound.",
+      "Understand attachment triggers, emotional regulation, anxious and avoidant reactions, and practical ways to respond more securely.",
     readTime: "5 min read",
     content: [
-      "An attachment trigger is a moment when something in the present relationship activates an old emotional wound related to safety, belonging, or worth. It is not simply “overreacting.” It is the nervous system responding as if an earlier threat is happening again.",
+      "An attachment trigger is a moment when a relationship event activates concerns about safety, belonging, or worth. Earlier experiences may shape its meaning, but present circumstances also matter.",
       "Triggers often arise from relatively small events: a delayed text, a change in tone, a partner needing space, or even unexpected kindness. For someone with anxious attachment, the trigger may flood the system with fear of abandonment. For someone with avoidant attachment, it may produce a surge of feeling trapped or overwhelmed.",
-      "Physiologically, the amygdala (the brain’s alarm system) can override more rational prefrontal processing. Heart rate increases, thinking becomes narrowed or catastrophic, and the person may shift into protest behavior (pursuit, criticism, clinging) or deactivating strategies (withdrawal, numbness, focusing on flaws). The body is attempting to restore a sense of safety using the strategies that once worked in childhood.",
-      "Importantly, the intensity of the reaction is usually proportional to the original wound, not the present situation. This is why partners can feel confused: “It was only a small thing—why did it become so big?”",
+      "Stress involves interacting brain networks, autonomic responses and hormonal processes. Attention may narrow, heart rate may change, and familiar protective strategies may become more appealing. Neither pursuit nor withdrawal can be explained by a single brain region.",
+      "The intensity of a reaction can reflect earlier experiences, present relationship conditions, current stress, or a combination of these factors. This is why partners can feel confused: “It was only a small thing—why did it become so big?”",
       "Understanding triggers reduces shame. The reaction is a survival response, not a character flaw. With practice, people can learn to notice the early signs of a trigger, pause, regulate their nervous system, and choose a more secure response. This capacity is one of the central skills of moving toward earned secure attachment.",
     ],
   },
@@ -123,7 +123,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
     title: "Why Some People Need Reassurance Constantly",
     category: "Attachment & Relationships",
     excerpt:
-      "Repeated reassurance can be an attempt to regulate an attachment alarm rather than simple neediness.",
+      "Explore why reassurance can become repetitive, how attachment anxiety shapes uncertainty, and how partners can build more lasting security.",
     readTime: "5 min read",
     content: [
       "Constant need for reassurance is one of the hallmark experiences of anxious attachment. It is not simply “neediness.” It is a nervous system that has learned connection is unreliable.",
@@ -139,7 +139,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
     title: "The Difference Between Avoidance and Healthy Independence",
     category: "Attachment & Relationships",
     excerpt:
-      "How can you tell avoidant attachment from healthy independence? Learn how flexibility, emotional availability and boundaries distinguish the two.",
+      "Learn how avoidant distancing differs from healthy independence through emotional availability, flexible boundaries and interdependence.",
     readTime: "5 min read",
     content: [
       "Healthy independence and avoidant distancing are easy to confuse because both involve space and self-reliance. The internal experience and relational impact, however, differ significantly.",
