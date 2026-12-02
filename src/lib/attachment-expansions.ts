@@ -11,7 +11,7 @@ export type AttachmentExpansion = {
   references: string[];
 };
 
-export const ATTACHMENT_EXPANSIONS: Partial<Record<AttachmentSlug, AttachmentExpansion>> = {
+export const ATTACHMENT_EXPANSIONS: Record<AttachmentSlug, AttachmentExpansion> = {
   "secure": {
     "triggers": [
       "Secure attachment does not prevent distress. A disagreement, unexplained absence, or loss can activate the attachment system. Mikulincer and Shaver describe security as supporting flexible proximity seeking and a return to exploration once distress subsides. A secure person can ask for help without interpreting the need itself as failure.",
@@ -272,6 +272,94 @@ export const ATTACHMENT_EXPANSIONS: Partial<Record<AttachmentSlug, AttachmentExp
     "Bartholomew, Kim, & Horowitz, Leonard M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. doi:10.1037/0022-3514.61.2.226",
     "Mikulincer, Mario, & Shaver, Phillip R. (2016). Attachment in Adulthood: Structure, Dynamics, and Change (2nd ed.). Guilford Press.",
     "Fraley, R. Chris, & Shaver, Phillip R. (1997). Adult attachment and the suppression of unwanted thoughts. Journal of Personality and Social Psychology, 73(5), 1080–1091. doi:10.1037/0022-3514.73.5.1080"
+  ]
+},
+  "fearful-avoidant": {
+  "triggers": [
+    "Fearful-avoidant attachment describes elevated anxiety about rejection alongside elevated avoidance of dependence. In the framework developed by Mikulincer and Shaver, hyperactivating strategies intensify efforts to obtain proximity, while deactivating strategies inhibit attachment needs and encourage distance. Both tendencies can be present in one person, although their expression may alternate rather than occur simultaneously in every interaction.",
+    "A partner's warmth may initially relieve uncertainty, then introduce a different concern: what happens if this person becomes important enough to hurt me? A request for commitment can therefore evoke longing and apprehension together. After withdrawing, the resulting distance may reactivate fear of abandonment. This approach-avoidance oscillation can be confusing for both people.",
+    "Under perceived threat, some individuals experience freezing, difficulty speaking, or an urge to appease another person despite their own discomfort. The informal term fawn describes this latter response. These reactions are not defining criteria for fearful attachment, and their presence does not establish a trauma history. Bodily sensations can provide useful information without revealing their cause with certainty.",
+    "Pulling away as intimacy deepens may temporarily reduce exposure to vulnerability, but it can also interrupt opportunities to discover that closeness is manageable. Conversely, approaching someone who repeatedly violates boundaries is not a necessary part of healing. Distinguishing present danger from anticipated danger requires attention to actual behavior, personal limits, and the specific circumstances of the relationship."
+  ],
+  "scripts": [
+    [
+      "Intimacy starts feeling overwhelming",
+      "I don't think I want this anymore.",
+      "I care about this relationship, and I'm feeling overwhelmed by how close we're becoming. Can we slow down?"
+    ],
+    [
+      "A partner seems distant",
+      "Forget it. I don't need you anyway.",
+      "I'm worried we've become disconnected. Could we talk about what's happening?"
+    ],
+    [
+      "Freezing during conflict",
+      "Whatever you want. It doesn't matter.",
+      "I'm having trouble finding my words. I need some time before I can answer honestly."
+    ]
+  ],
+  "differential": [
+    "Fearful-avoidant attachment is an adult relational construct, commonly described through high attachment anxiety and avoidance. Infant disorganized attachment is an observational classification involving contradictory or disrupted behavior in a particular caregiver context. The concepts are related in theoretical discussions but are not interchangeable measurements, and neither establishes a psychiatric diagnosis.",
+    "Complex post-traumatic stress disorder, recognized in ICD-11, involves the core symptoms of PTSD together with persistent difficulties in affect regulation, negative self-concept, and relationships. Fearful attachment alone does not establish the required trauma exposure or symptom pattern. Someone may fear dependence without experiencing trauma-related re-experiencing or other core PTSD symptoms.",
+    "Borderline personality disorder may involve abandonment sensitivity, unstable relationships, and emotional dysregulation. Its diagnostic framework also considers a wider pattern of symptoms, including disturbances in identity, impulsivity, and other features. A push-pull relationship dynamic is not sufficient evidence of BPD, and people with BPD do not all have the same attachment orientation.",
+    "It is also important to consider the relationship itself. Alternating closeness and distance can be an understandable response to someone who behaves unpredictably or coercively. A person may feel safe in one relationship and guarded in another. Clinical assessment can help distinguish trauma symptoms, personality functioning, situational responses, and attachment expectations when difficulties persist across contexts or substantially impair daily life."
+  ],
+  "clinicalLinks": [
+    [
+      "borderline",
+      "Borderline Personality Disorder"
+    ]
+  ],
+  "growth": [
+    "Begin by noticing the transition between wanting contact and wanting distance. Rather than demanding an immediate answer about the relationship, name both experiences: I want to feel close, and I am uncomfortable with how exposed I feel. Orient to the room, notice the support of the chair or floor, and allow time for physical agitation to settle. Choose grounding methods that feel tolerable rather than forcing attention inward.",
+    "Build trust through small, reversible experiences. Share a preference before disclosing a painful memory, decline a request and observe whether the refusal is respected, or make a modest agreement about contact. Consistent behavior over time provides more useful evidence of safety than intense declarations of devotion.",
+    "When the urge to disappear emerges, communicate the need for space and propose a realistic time to reconnect. When the urge to pursue emerges, identify the specific information or comfort you need. Neither strategy requires surrendering the right to leave a harmful relationship.",
+    "Repair can include acknowledging mixed signals, explaining what you can reasonably offer, and listening to the impact on the other person. A therapist may help explore the origins of these responses without assuming every difficulty stems from childhood trauma. Progress may initially mean recognizing the oscillation sooner, then gradually making choices that reflect both the desire for connection and the need for safety."
+  ],
+  "therapies": [
+    [
+      "emotionally-focused-therapy-eft",
+      "Emotionally Focused Therapy",
+      "Can help partners recognize conflicting attachment needs and build more responsive interactions."
+    ],
+    [
+      "dialectical-behavior-therapy-dbt",
+      "Dialectical Behavior Therapy",
+      "Provides skills for managing distress and expressing boundaries during emotionally intense interactions."
+    ],
+    [
+      "emdr-therapy",
+      "EMDR Therapy",
+      "An evidence-based PTSD treatment that may be appropriate when clinically assessed trauma symptoms contribute to relational distress."
+    ]
+  ],
+  "faq": [
+    [
+      "Why is fearful-avoidant attachment also called disorganized attachment?",
+      "Popular adult attachment discussions often use the terms interchangeably because both involve conflicting responses to closeness. However, fearful avoidance is an adult attachment construct, while disorganized attachment originated as an observational infant classification. They are conceptually related but do not measure exactly the same phenomenon."
+    ],
+    [
+      "Why do fearful-avoidants pull away right as intimacy deepens?",
+      "Greater closeness may increase both the value of the relationship and the perceived consequences of being hurt. Withdrawal can temporarily reduce vulnerability, even when affection remains present. It can also reflect ordinary doubts or incompatibility, so attachment labels should not replace direct communication."
+    ],
+    [
+      "What is the difference between fearful-avoidant attachment and Borderline Personality Disorder?",
+      "Fearful avoidance describes insecurity about both abandonment and dependence. BPD is a clinical diagnosis involving a broader enduring pattern of difficulties with identity, emotion, relationships, and other symptoms. Similar relationship behaviors can occur in either context without establishing that someone meets diagnostic criteria."
+    ],
+    [
+      "How can someone with fearful-avoidant attachment build trust safely?",
+      "Start with manageable disclosures and agreements, observing whether the other person respects boundaries and follows through. Gradual exposure to reliable connection can support new expectations, while maintaining independent support and the ability to decline contact helps ensure trust is based on evidence rather than pressure."
+    ],
+    [
+      "Can fearful-avoidant attachment heal in adulthood?",
+      "Attachment expectations can become more flexible through supportive relationships, reflection, and appropriate therapy. Change may involve recognizing conflicting impulses earlier, tolerating uncertainty, and communicating before withdrawing or pursuing. Progress is individual and does not require maintaining a relationship that is unsafe or persistently unresponsive."
+    ]
+  ],
+  "references": [
+    "Main, Mary, & Solomon, Judith. (1990). Procedures for identifying infants as disorganized/disoriented during the Ainsworth Strange Situation. In Mark T. Greenberg, Dante Cicchetti, & E. Mark Cummings (Eds.), Attachment in the Preschool Years: Theory, Research, and Intervention (pp. 121–160). University of Chicago Press.",
+    "Bartholomew, Kim, & Horowitz, Leonard M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. doi:10.1037/0022-3514.61.2.226",
+    "Mikulincer, Mario, & Shaver, Phillip R. (2016). Attachment in Adulthood: Structure, Dynamics, and Change (2nd ed.). Guilford Press.",
+    "Roisman, Glenn I., Padron, Elena, Sroufe, L. Alan, & Egeland, Byron. (2002). Earned-secure attachment status in retrospect and prospect. Child Development, 73(4), 1204–1219. doi:10.1111/1467-8624.00467"
   ]
 }
 };
