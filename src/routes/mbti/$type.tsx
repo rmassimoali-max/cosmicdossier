@@ -162,7 +162,7 @@ function MbtiTypePage() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {editorial.related.map(({ type: relatedType, description }) => (
               <Link key={relatedType} to="/mbti/$type" params={{ type: relatedType.toLowerCase() }} className="panel group p-5">
-                <h3 className="font-display text-lg text-foreground group-hover:text-gold">{relatedType} · {MBTI_LIBRARY[relatedType].nickname}</h3>
+                <h3 className="font-display text-lg text-foreground group-hover:text-gold">{relatedType} · {MBTI_LIBRARY[relatedType]?.nickname ?? relatedType}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
               </Link>
             ))}
