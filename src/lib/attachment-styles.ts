@@ -148,7 +148,7 @@ export const ATTACHMENT_STYLES: AttachmentStyleContent[] = [
     name: "Fearful-Avoidant Attachment",
     tagline: "Wanting closeness and fearing it, at exactly the same time.",
     overview:
-      "Fearful-avoidant attachment (also called disorganized attachment) holds both the anxious style's fear of abandonment and the avoidant style's fear of engulfment at once — producing a genuine push-pull: reaching for closeness, then retreating from it, often right as things start going well.",
+      "Fearful-avoidant attachment (often called disorganized attachment in popular adult attachment discussions, although the research constructs differ) holds both the anxious style's fear of abandonment and the avoidant style's fear of engulfment at once — producing a genuine push-pull: reaching for closeness, then retreating from it, often right as things start going well.",
     howItShowsUp: [
       {
         context: "Romantic relationships",
@@ -172,7 +172,7 @@ export const ATTACHMENT_STYLES: AttachmentStyleContent[] = [
       },
     ],
     development:
-      "Mary Main and Judith Solomon identified this pattern in the mid-1980s, connecting it to caregiving that was itself frightening or frightened — a caregiver who was sometimes a source of comfort and sometimes a source of fear or unpredictability, leaving the child without a consistent strategy for approaching them. That contradiction (the person who could soothe distress was also sometimes the cause of it) is the core of why this style holds two opposing pulls simultaneously rather than settling into one clear strategy.",
+      "Mary Main and Judith Solomon developed an observational classification of disorganized infant attachment, formally described in 1990. Later research associated this classification with several developmental risks, including frightening or frightened caregiving, but no single cause is necessary or sufficient. Bartholomew and Horowitz's 1991 adult four-category model separately described fearful attachment as involving negative expectations of both self and others. These frameworks help explain why closeness may evoke competing expectations of comfort and threat, without implying that an adult self-report identifies an infant attachment classification or proves a particular childhood history.",
     reflectionPrompts: [
       "Have you ever felt deeply betrayed by someone close to you, but hated the idea of being without them even more than the betrayal itself?",
       "Do you notice yourself pulling away right as a relationship starts to feel genuinely good or important, almost as a reflex?",
