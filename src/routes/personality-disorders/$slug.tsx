@@ -95,7 +95,7 @@ function PDPage() {
           <h2 className="font-display text-xl text-gold">Overview</h2>
           <p className="mt-3 text-[0.98rem] leading-8 text-foreground/90">{pd.overview}</p>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">
-            A personality-disorder diagnosis is not made from an isolated behavior, a difficult relationship, or a temporary period of distress. Under the DSM-5-TR general framework, the pattern is enduring, pervasive across a range of personal and social situations, inflexible, associated with clinically significant distress or impairment, relatively stable over time, and traceable to adolescence or early adulthood. It must not be better explained by another mental disorder, a substance, or a medical condition. Clinicians also consider developmental stage and cultural context. The pattern may have once helped a person manage threat, uncertainty, belonging, or self-worth; it becomes clinically significant when that strategy hardens into a lens that repeatedly narrows choices and damages functioning.
+            {clinical.overview}
           </p>
         </section>
 
@@ -126,13 +126,15 @@ function PDPage() {
           <h2 className="font-display text-xl text-gold">Trait Spectrum Comparison Table</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">These are broad contrasts, not diagnostic rules. Stress responses and healthy traits vary across people and cultures.</p>
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[620px] border-collapse text-left text-xs leading-6 text-muted-foreground">
-              <thead><tr className="border-b border-primary/20 text-foreground"><th className="p-3">Healthy Trait / Normal Variation</th><th className="p-3">Attachment / Stress Response</th><th className="p-3">Clinical Personality Disorder</th></tr></thead>
+            <table className="w-full min-w-[760px] border-collapse text-left text-xs leading-6 text-muted-foreground">
+              <thead><tr className="border-b border-primary/20 text-foreground"><th scope="col" className="p-3">Dimension</th><th scope="col" className="p-3">Healthy Trait / Normal Variation</th><th scope="col" className="p-3">Attachment / Stress Response</th><th scope="col" className="p-3">Clinical Personality Disorder</th></tr></thead>
               <tbody>
-                <tr className="border-b border-border/60"><th className="p-3 text-foreground">Core Motivation</th><td className="p-3">A context-sensitive way to meet needs or restore safety.</td><td className="p-3">A rigid, pervasive strategy that repeatedly governs choices and relationships.</td></tr>
-                <tr className="border-b border-border/60"><th className="p-3 text-foreground">Emotional Experience</th><td className="p-3">Feelings rise with stress and generally settle as safety returns.</td><td className="p-3">Emotional patterns are persistent, intense, restricted, or difficult to regulate.</td></tr>
-                <tr className="border-b border-border/60"><th className="p-3 text-foreground">Flexibility Under Stress</th><td className="p-3">Strategies can shift with context, support, and reflection.</td><td className="p-3">Responses remain inflexible even when they cause repeated harm or fail.</td></tr>
-                <tr><th className="p-3 text-foreground">Functional Impact</th><td className="p-3">Usually limited; responsibilities and reciprocal relationships remain workable.</td><td className="p-3">Clinically significant distress or impairment in self or interpersonal functioning.</td></tr>
+                {["Core Motivation", "Emotional Experience", "Flexibility Under Stress", "Functional Impact"].map((label, index) => (
+                  <tr key={label} className="border-b border-border/60 last:border-0">
+                    <th scope="row" className="p-3 text-foreground">{label}</th>
+                    {clinical.rows[index].map((cell, column) => <td key={column} className="p-3 align-top">{cell}</td>)}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -142,7 +144,7 @@ function PDPage() {
           <h2 className="font-display text-xl text-gold">Growth orientation &amp; how therapy works</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{clinical.therapy}</p>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            Effective treatment is collaborative and individualized. Progress is better judged by improved functioning, safer relationships, greater flexibility, and reduced distress than by whether someone appears to fit a preferred personality ideal.
+            {clinical.closing}
           </p>
         </section>
 
