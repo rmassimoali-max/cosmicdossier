@@ -843,7 +843,8 @@ function ArticlePage() {
             {article.content.map((paragraph, index) => {
               if (
                 (attachmentComparisons[article.slug] ||
-                  article.slug === "why-avoidant-people-pull-away-when-they-care") &&
+                  article.slug === "why-avoidant-people-pull-away-when-they-care" ||
+                  article.slug === "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
                 !paragraph.startsWith("#") &&
                 paragraph.includes("](/")
               ) {
@@ -864,7 +865,8 @@ function ArticlePage() {
               }
               if (
                 (article.slug === "cognitive-function-stacks" ||
-                  article.slug === "why-avoidant-people-pull-away-when-they-care") &&
+                  article.slug === "why-avoidant-people-pull-away-when-they-care" ||
+                  article.slug === "why-anxious-and-avoidant-people-become-addicted-to-each-other") &&
                 paragraph.startsWith("|")
               ) {
                 const rows = paragraph
@@ -905,6 +907,18 @@ function ArticlePage() {
                       </tbody>
                     </table>
                   </div>
+                );
+              }
+              if (
+                article.slug === "why-anxious-and-avoidant-people-become-addicted-to-each-other" &&
+                paragraph.startsWith("- ")
+              ) {
+                return (
+                  <ul key={index} className="list-disc space-y-2 pl-6">
+                    {paragraph.split("\n").map((item, itemIndex) => (
+                      <li key={itemIndex}>{item.slice(2)}</li>
+                    ))}
+                  </ul>
                 );
               }
               if (article.slug === "cognitive-function-stacks" && !paragraph.startsWith("#")) {
