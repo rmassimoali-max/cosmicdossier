@@ -29,7 +29,10 @@ try {
       if (realTag && url.pathname === "/gtag/js") {
         const response = await fetch(url.href, { redirect: "error" });
         assert.ok(response.ok, "Google tag download succeeded");
-        return route.fulfill({ contentType: "application/javascript", body: await response.text() });
+        return route.fulfill({
+          contentType: "application/javascript",
+          body: await response.text(),
+        });
       }
       return route.fulfill({ contentType: "application/javascript", body: "" });
     }
