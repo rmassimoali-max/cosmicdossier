@@ -109,7 +109,7 @@ function MbtiTypePage() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link to="/mbti" className="hover:text-primary">
+              <Link to="/mbti" activeOptions={{ exact: true }} className="hover:text-primary">
                 MBTI
               </Link>
             </li>
@@ -119,7 +119,10 @@ function MbtiTypePage() {
         </nav>
 
         <header className="mt-8">
-          <SectionTitle kicker={`MBTI · ${profile.type}`}>{profile.nickname}</SectionTitle>
+          <div className="mb-5">
+            <p className="tracking-cosmic text-[0.65rem] text-primary/80">MBTI · {profile.type}</p>
+            <h1 className="mt-2 text-3xl text-foreground">{profile.nickname}</h1>
+          </div>
           <p className="-mt-2 text-lg italic leading-relaxed text-foreground/80">{profile.core}</p>
         </header>
 
@@ -163,7 +166,7 @@ function MbtiTypePage() {
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="panel p-6">
-            <h3 className="font-display text-xl text-gold">Strengths</h3>
+            <h2 className="font-display text-xl text-gold">Strengths</h2>
             <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
               {profile.strengths.map((s) => (
                 <li key={s}>✦ {s}</li>
@@ -171,7 +174,7 @@ function MbtiTypePage() {
             </ul>
           </div>
           <div className="panel p-6">
-            <h3 className="font-display text-xl text-gold">Blind spots</h3>
+            <h2 className="font-display text-xl text-gold">Blind spots</h2>
             <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
               {profile.blindSpots.map((s) => (
                 <li key={s}>✦ {s}</li>
