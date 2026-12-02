@@ -584,6 +584,7 @@ export type ClinicalExpansion = ClinicalBase & { overview: string; closing: stri
 export function getClinicalExpansion(pd: PersonalityDisorder): ClinicalExpansion {
   const base = PD_EXPANSIONS[pd.slug];
   const polish = POLISH[pd.slug];
+  if (!base || !polish) throw new Error(`Missing clinical expansion for ${pd.slug}`);
   const answers = { 0: polish.faq[0], 1: polish.faq[1], 3: polish.faq[2], 4: polish.faq[3] } as Record<number, string>;
   return { ...base, overview: polish.overview, closing: polish.closing, rows: polish.rows, faq: base.faq.map((item, index) => ({ ...item, answer: answers[index] ?? item.answer })) };
 }
