@@ -5,8 +5,7 @@ import { ANALYTICS_ORIGIN, analyticsPage } from "./analytics-policy";
 describe("analytics eligibility", () => {
   test("approved public routes require consent and production origin", () => {
     assert.equal(
-      analyticsPage(ANALYTICS_ORIGIN, "/mbti/infj",
-      "granted", true),
+      analyticsPage(ANALYTICS_ORIGIN, "/mbti/infj", "granted", true),
       ANALYTICS_ORIGIN + "/mbti/infj",
     );
     for (const consent of [null, "denied"] as const) {
