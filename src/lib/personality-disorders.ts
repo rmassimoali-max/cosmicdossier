@@ -244,7 +244,7 @@ export const PERSONALITY_DISORDERS: PersonalityDisorder[] = [
     overview:
       "A preoccupation with orderliness, perfectionism, and control — at the expense of flexibility, openness, and efficiency. Distinct from OCD (which involves true obsessions and compulsions), this is a pervasive personality style built around rigid standards.",
     coreFeatures: [
-      "Preoccupied with details, rules, lists, and order to the point the point of the project is lost",
+      "Preoccupied with details, rules, lists, and order to the point that the major point of the activity is lost",
       "Perfectionism that interferes with completing tasks",
       "Excessive devotion to work at the expense of leisure and relationships",
       "Rigid and stubborn about morals, ethics, or values",
