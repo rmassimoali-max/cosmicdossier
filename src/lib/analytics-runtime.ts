@@ -10,7 +10,10 @@ let previousPage: string | null = null;
 
 export function syncAnalytics(pathname: string, consent: AnalyticsConsent | null) {
   if (typeof window === "undefined") return;
-  const page = analyticsPage(window.location.origin, pathname, consent, import.meta.env.PROD);
+  const page =
+    window.location.search || window.location.hash
+      ? null
+      : analyticsPage(window.location.origin, pathname, consent, import.meta.env.PROD);
   const w = window as AnalyticsWindow;
   const disableKey = `ga-disable-${ANALYTICS_ID}`;
   Object.assign(w, { [disableKey]: !page });
