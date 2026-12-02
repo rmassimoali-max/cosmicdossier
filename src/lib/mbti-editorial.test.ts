@@ -33,7 +33,7 @@ describe("MBTI editorial profiles", () => {
   for (const type of Object.keys(expected) as EditorialType[]) {
     test(type + " preserves identity, stack, content length and related types", () => {
       const profile = MBTI_LIBRARY[type];
-      if (!profile) throw new Error('Missing MBTI profile: ' + type);
+      if (!profile) throw new Error("Missing MBTI profile: " + type);
       const editorial = MBTI_EDITORIAL[type];
       expect(profile.type).toBe(type);
       expect(profile.nickname).toBe(expected[type][0]);
@@ -69,7 +69,10 @@ describe("MBTI editorial profiles", () => {
         ...sections.flat(),
         ...editorial.faqs.flatMap(({ question, answer }) => [question, answer]),
         ...editorial.related.map(({ description }) => description),
-      ].join(" ").trim().split(/\s+/).length;
+      ]
+        .join(" ")
+        .trim()
+        .split(/\s+/).length;
       expect(words).toBeGreaterThanOrEqual(900);
       expect(words).toBeLessThanOrEqual(1200);
     });
