@@ -181,5 +181,97 @@ export const ATTACHMENT_EXPANSIONS: Partial<Record<AttachmentSlug, AttachmentExp
     "Mikulincer, Mario, & Shaver, Phillip R. (2016). Attachment in Adulthood: Structure, Dynamics, and Change (2nd ed.). Guilford Press.",
     "Bartholomew, Kim, & Horowitz, Leonard M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. doi:10.1037/0022-3514.61.2.226"
   ]
+},
+  "dismissive-avoidant": {
+  "triggers": [
+    "Mikulincer and Shaver describe deactivating strategies as attempts to limit attachment-related distress by inhibiting proximity seeking and directing attention away from vulnerability. A request for greater intimacy may register as pressure rather than an invitation. The person may focus on practical tasks, intellectual explanations, or reasons the relationship is unnecessary. These responses can occur without deliberate intent to reject a partner.",
+    "Emotional suppression can reduce outward expression without eliminating underlying distress. Some people notice tension, fatigue, or irritation before recognizing sadness or fear. Others genuinely experience little conscious urgency. Neither response permits an observer to infer exactly what someone secretly feels.",
+    "Fault-finding may become especially prominent when a relationship requires greater dependence. Previously minor incompatibilities suddenly seem decisive. The popular expression phantom ex describes idealizing a former partner who is no longer available; idealizing unrestricted independence can serve a similar distancing function. Neither is a formal clinical construct or a universal feature of avoidance. Real incompatibilities deserve consideration rather than automatic reinterpretation as defenses.",
+    "Deactivation can preserve autonomy in the short term while limiting opportunities to receive support. A useful question is whether taking distance restores enough capacity to reconnect or becomes a substitute for addressing the issue. A planned break with a reliable return differs from withdrawing indefinitely whenever another person expresses a need."
+  ],
+  "scripts": [
+    [
+      "Partner expresses hurt",
+      "You're making this into a big deal.",
+      "I can see this matters to you. I want to understand what hurt."
+    ],
+    [
+      "Conflict feels intrusive",
+      "I'm done talking about this.",
+      "I need thirty minutes alone to think. I'll come back at seven."
+    ],
+    [
+      "Needing emotional support",
+      "It's fine. I'll handle it myself.",
+      "I'm having a difficult day. Could you sit with me for a while?"
+    ]
+  ],
+  "differential": [
+    "Dismissive-avoidant attachment is not synonymous with schizoid personality disorder. The latter involves a pervasive pattern of detachment from social relationships and restricted emotional expression, assessed in the context of clinical impairment. Attachment avoidance instead describes expectations and strategies around dependence and closeness. A person may enjoy friendships, desire romance, and nevertheless resist relying on others when distressed.",
+    "Avoidant personality disorder involves pervasive social inhibition, feelings of inadequacy, and sensitivity to negative evaluation. Someone with dismissive attachment may be socially confident and comfortable initiating contact while becoming uncomfortable with emotional dependence. These distinctions describe tendencies, not mutually exclusive categories; an individual can experience more than one pattern.",
+    "Healthy introversion concerns preferences for stimulation, social interaction, and solitude. An introverted person may communicate needs clearly, enjoy intimate bonds, and accept help without feeling that autonomy is compromised. The amount of time someone spends alone cannot establish their attachment orientation.",
+    "Boundaries also deserve careful interpretation. Declining unwanted contact, leaving an unsafe relationship, or needing quiet after work can be appropriate regardless of attachment style. The more informative issue is whether emotional distance remains a flexible choice or repeatedly prevents a person from participating in relationships they actually want. A clinical evaluation may be useful when interpersonal difficulties cause persistent distress or impairment."
+  ],
+  "clinicalLinks": [
+    [
+      "schizoid",
+      "Schizoid Personality Disorder"
+    ],
+    [
+      "avoidant",
+      "Avoidant Personality Disorder"
+    ]
+  ],
+  "growth": [
+    "Start with low-intensity moments of connection rather than forcing immediate disclosure of painful experiences. When a conversation begins to feel intrusive, notice whether your shoulders tighten, your attention drifts, or you start searching for reasons to leave. Naming the sensation privately can help distinguish overload from a considered decision about the relationship.",
+    "Practice communicating a boundary before withdrawing. Specify how much time you need and when you expect to return. If you need longer, communicate that change rather than leaving the other person to guess. A boundary protects your capacity to participate; it does not require another person to stop having feelings.",
+    "Build tolerance for receiving support in manageable increments. Ask a trusted person for a small favor, share an ordinary disappointment, or accept comfort without immediately repaying it. Observe whether dependence in that particular interaction actually reduces your autonomy. Choose people who respect a refusal and do not use vulnerability against you.",
+    "Repair after withdrawal by acknowledging the absence and its impact. You do not need to manufacture emotional intensity to demonstrate care. A specific statement about what happened, what you needed, and how you intend to communicate next time may be more useful than a dramatic apology. Progress means having more options than distance, not giving up solitude or becoming constantly available."
+  ],
+  "therapies": [
+    [
+      "psychodynamic-therapy",
+      "Psychodynamic Therapy",
+      "Can explore learned expectations about dependence and the emotional functions of distancing."
+    ],
+    [
+      "emotionally-focused-therapy-eft",
+      "Emotionally Focused Therapy",
+      "Helps partners identify withdrawal cycles and express needs without escalating pressure."
+    ],
+    [
+      "internal-family-systems-ifs-therapy",
+      "Internal Family Systems",
+      "Offers a framework for exploring protective responses with curiosity, although attachment-specific outcome evidence remains limited."
+    ]
+  ],
+  "faq": [
+    [
+      "Do dismissive-avoidant people miss their partners or feel lonely?",
+      "They can, although the timing and expression of longing vary considerably. Deactivating strategies may reduce conscious attention to attachment needs, and solitude may also be genuinely enjoyable. Neither silence nor apparent composure reliably establishes whether someone misses a particular partner."
+    ],
+    [
+      "Why does a dismissive-avoidant person pull away when things go well?",
+      "Increasing intimacy can bring expectations of dependence, disclosure, or commitment that feel uncomfortable even in an otherwise satisfying relationship. Distancing may restore a sense of autonomy, but withdrawal can also reflect genuine incompatibility or changing preferences rather than attachment insecurity alone."
+    ],
+    [
+      "What is the difference between dismissive-avoidant attachment and schizoid or avoidant personality disorder?",
+      "Dismissive attachment concerns strategies for managing closeness and dependence. Schizoid personality disorder involves broader interpersonal detachment and restricted expression, whereas avoidant personality disorder involves pervasive inhibition and fear of negative evaluation. Diagnosis requires a comprehensive assessment rather than interpretation of relationship behavior alone."
+    ],
+    [
+      "How do you communicate with a dismissive-avoidant partner without triggering shutdown?",
+      "Use specific requests, avoid demanding immediate disclosure, and agree on a time to resume difficult discussions when either person needs space. You cannot guarantee another person's response, and accommodating their need for autonomy should not require abandoning your own reasonable expectations for communication."
+    ],
+    [
+      "Can a dismissive-avoidant person develop earned security?",
+      "Yes, attachment-related expectations and behavior can become more flexible over time. Supportive relationships and reflective or therapeutic work may help someone practice receiving care, expressing needs, and returning after conflict while retaining the independence they value. Change requires their participation rather than a partner's persistence alone."
+    ]
+  ],
+  "references": [
+    "Bowlby, John. (1988). A Secure Base: Parent-Child Attachment and Healthy Human Development. Basic Books.",
+    "Bartholomew, Kim, & Horowitz, Leonard M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. doi:10.1037/0022-3514.61.2.226",
+    "Mikulincer, Mario, & Shaver, Phillip R. (2016). Attachment in Adulthood: Structure, Dynamics, and Change (2nd ed.). Guilford Press.",
+    "Fraley, R. Chris, & Shaver, Phillip R. (1997). Adult attachment and the suppression of unwanted thoughts. Journal of Personality and Social Psychology, 73(5), 1080–1091. doi:10.1037/0022-3514.73.5.1080"
+  ]
 }
 };
