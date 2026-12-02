@@ -844,6 +844,7 @@ function ArticlePage() {
               if (
                 (attachmentComparisons[article.slug] ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
+                  article.slug === "the-two-dimensions-of-attachment" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
                   article.slug ===
                     "why-intermittent-reinforcement-makes-relationships-feel-addictive" ||
@@ -870,6 +871,7 @@ function ArticlePage() {
               if (
                 (article.slug === "cognitive-function-stacks" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
+                  article.slug === "the-two-dimensions-of-attachment" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
                   article.slug ===
                     "why-intermittent-reinforcement-makes-relationships-feel-addictive" ||
@@ -918,7 +920,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
+                (article.slug === "the-two-dimensions-of-attachment" ||
+                  article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
                   article.slug ===
                     "why-intermittent-reinforcement-makes-relationships-feel-addictive" ||
                   article.slug ===
