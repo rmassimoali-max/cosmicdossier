@@ -870,7 +870,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "cognitive-function-stacks" ||
+                (article.slug === "codependency-vs-anxious-attachment" ||
+                  article.slug === "cognitive-function-stacks" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
                   article.slug === "the-two-dimensions-of-attachment" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
@@ -921,7 +922,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "disorganized-fearful-avoidant-attachment" ||
+                (article.slug === "codependency-vs-anxious-attachment" ||
+                  article.slug === "disorganized-fearful-avoidant-attachment" ||
                   article.slug === "the-two-dimensions-of-attachment" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
                   article.slug ===
@@ -946,7 +948,12 @@ function ArticlePage() {
                   </ul>
                 );
               }
-              if (article.slug === "cognitive-function-stacks" && !paragraph.startsWith("#")) {
+              if (
+                (article.slug === "cognitive-function-stacks" ||
+                  article.slug === "codependency-vs-anxious-attachment") &&
+                !paragraph.startsWith("#") &&
+                !/^1\. /.test(paragraph)
+              ) {
                 return (
                   <p key={index} className="whitespace-pre-line">
                     {paragraph
