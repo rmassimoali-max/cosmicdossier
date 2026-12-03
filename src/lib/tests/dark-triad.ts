@@ -1,4 +1,4 @@
-// Dark Triad — the Dirty Dozen (Jonason & Webster, 2010), 12 items.
+// Short Dark Triad (Jones & Paulhus, 2014), 27 items.
 import type { TestDef } from "./types";
 import { scoreDimensions } from "./types";
 
@@ -12,44 +12,160 @@ export const DARK_TRIAD_TEST: TestDef = {
   slug: "dark-triad",
   name: "Dark Triad",
   category: "Dark Traits",
-  tagline: "Three socially aversive traits everyone carries in some measure.",
+  tagline: "Measure your subclinical Machiavellianism, Narcissism, and Psychopathy tendencies using the validated 27-item SD3 inventory.",
   metaDescription:
-    "Explore Machiavellianism, Narcissism and Psychopathy as personality tendencies with this 12-item Dark Triad screen, not a clinical diagnosis.",
+    "Take the free 27-item Short Dark Triad (SD3) personality test to measure Machiavellianism, Narcissism, and Psychopathy traits with instant, research-backed scoring.",
   whatItMeasures:
     "The Dark Triad measures three related but distinct tendencies: Machiavellianism (strategic manipulation), Narcissism (grandiosity and entitlement) and Psychopathy (callousness and low remorse). Everyone scores somewhere — these are dimensions, not diagnoses.",
   background:
-    "The Dark Triad construct was named by Paulhus and Williams in 2002 to describe three overlapping but separable socially aversive personality traits. This test uses the Dirty Dozen, a widely used 12-item short form developed by Jonason and Webster for research settings.",
+    "Paulhus and Williams introduced the Dark Triad in 2002. This assessment uses the 27-item Short Dark Triad (SD3) developed by Jones and Paulhus, with nine items per trait and five reverse-scored items.",
   citation:
-    "Jonason, P. K., & Webster, G. D. (2010). The Dirty Dozen: A concise measure of the Dark Triad. Psychological Assessment, 22(2), 420–432.",
-  minutes: "~2 minutes",
+    "Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. Assessment, 21(1), 28–41.",
+  minutes: "~4 minutes",
   scale: SCALE,
   disclaimer:
-    "This is not a diagnosis. Elevated scores describe tendencies, not character verdicts — and brief self-report screens like this one trade precision for speed.",
+    "The SD3 measures subclinical traits on a continuum. It cannot diagnose narcissistic personality disorder (NPD), antisocial personality disorder (ASPD), or any other mental health condition.",
   items: [
     {
-      id: "dt1",
-      text: "I tend to manipulate others to get my way.",
+      id: "sd3-1",
+      text: "It's not wise to tell your secrets.",
       dimension: "machiavellianism",
     },
-    { id: "dt2", text: "I tend to lack remorse.", dimension: "psychopathy" },
-    { id: "dt3", text: "I tend to want others to admire me.", dimension: "narcissism" },
-    { id: "dt4", text: "I have used deceit or lied to get my way.", dimension: "machiavellianism" },
     {
-      id: "dt5",
-      text: "I tend to be unconcerned with the morality of my actions.",
+      id: "sd3-2",
+      text: "I like to use clever manipulation to get my way.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-3",
+      text: "Whatever it takes, you must get the important people on your side.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-4",
+      text: "Avoid direct conflict with others because they may be useful in the future.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-5",
+      text: "It's wise to keep track of information that you can use against people later.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-6",
+      text: "You should wait for the right time to get back at people.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-7",
+      text: "There are things you should hide from other people to preserve your reputation.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-8",
+      text: "Make sure your plans benefit yourself, not others.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-9",
+      text: "Most people can be manipulated.",
+      dimension: "machiavellianism",
+    },
+    {
+      id: "sd3-10",
+      text: "People see me as a natural leader.",
+      dimension: "narcissism",
+    },
+    {
+      id: "sd3-11",
+      text: "I hate being the center of attention.",
+      dimension: "narcissism",
+      reverse: true,
+    },
+    {
+      id: "sd3-12",
+      text: "Many group activities tend to be dull without me.",
+      dimension: "narcissism",
+    },
+    {
+      id: "sd3-13",
+      text: "I know that I am special because everyone keeps telling me so.",
+      dimension: "narcissism",
+    },
+    {
+      id: "sd3-14",
+      text: "I like to get acquainted with important people.",
+      dimension: "narcissism",
+    },
+    {
+      id: "sd3-15",
+      text: "I feel embarrassed if someone compliments me.",
+      dimension: "narcissism",
+      reverse: true,
+    },
+    {
+      id: "sd3-16",
+      text: "I have been compared to famous people.",
+      dimension: "narcissism",
+    },
+    {
+      id: "sd3-17",
+      text: "I am an average person.",
+      dimension: "narcissism",
+      reverse: true,
+    },
+    {
+      id: "sd3-18",
+      text: "I insist on getting the respect I deserve.",
+      dimension: "narcissism",
+    },
+    {
+      id: "sd3-19",
+      text: "I like to get revenge on authorities.",
       dimension: "psychopathy",
     },
-    { id: "dt6", text: "I tend to want others to pay attention to me.", dimension: "narcissism" },
-    { id: "dt7", text: "I have used flattery to get my way.", dimension: "machiavellianism" },
-    { id: "dt8", text: "I tend to be callous or insensitive.", dimension: "psychopathy" },
-    { id: "dt9", text: "I tend to seek prestige or status.", dimension: "narcissism" },
     {
-      id: "dt10",
-      text: "I tend to exploit others towards my own end.",
-      dimension: "machiavellianism",
+      id: "sd3-20",
+      text: "I avoid dangerous situations.",
+      dimension: "psychopathy",
+      reverse: true,
     },
-    { id: "dt11", text: "I tend to be cynical.", dimension: "psychopathy" },
-    { id: "dt12", text: "I tend to expect special favors from others.", dimension: "narcissism" },
+    {
+      id: "sd3-21",
+      text: "Payback needs to be quick and nasty.",
+      dimension: "psychopathy",
+    },
+    {
+      id: "sd3-22",
+      text: "People often say I'm out of control.",
+      dimension: "psychopathy",
+    },
+    {
+      id: "sd3-23",
+      text: "It's true that I can be mean to others.",
+      dimension: "psychopathy",
+    },
+    {
+      id: "sd3-24",
+      text: "People who mess with me always regret it.",
+      dimension: "psychopathy",
+    },
+    {
+      id: "sd3-25",
+      text: "I have never gotten into trouble with the law.",
+      dimension: "psychopathy",
+      reverse: true,
+    },
+    {
+      id: "sd3-26",
+      text: "I enjoy having sex with people I hardly know.",
+      dimension: "psychopathy",
+    },
+    {
+      id: "sd3-27",
+      text: "I'll say anything to get what I want.",
+      dimension: "psychopathy",
+    },
   ],
   dimensions: [
     {
@@ -59,20 +175,20 @@ export const DARK_TRIAD_TEST: TestDef = {
       bands: [
         {
           min: 0,
-          max: 35,
-          label: "Lower range",
+          max: 33,
+          label: "Low",
           text: "Your Machiavellianism score is low. You tend toward straightforward dealing and prefer influence you do not have to engineer.",
         },
         {
-          min: 36,
-          max: 65,
-          label: "Middle range",
+          min: 34,
+          max: 66,
+          label: "Moderate",
           text: "Your Machiavellianism score is moderate. You can be strategic when the stakes call for it without making strategy your default posture.",
         },
         {
-          min: 66,
+          min: 67,
           max: 100,
-          label: "Upper range",
+          label: "High",
           text: "Your Machiavellianism score is high. You read situations in terms of leverage and are willing to shape outcomes rather than wait for them. The same instrumentality that wins games can quietly tax trust.",
         },
       ],
@@ -84,20 +200,20 @@ export const DARK_TRIAD_TEST: TestDef = {
       bands: [
         {
           min: 0,
-          max: 35,
-          label: "Lower range",
+          max: 33,
+          label: "Low",
           text: "Your Narcissism score is low. Recognition is pleasant but not fuel; you do not need the room to orbit you.",
         },
         {
-          min: 36,
-          max: 65,
-          label: "Middle range",
+          min: 34,
+          max: 66,
+          label: "Moderate",
           text: "Your Narcissism score is moderate. You enjoy being seen and valued, within the normal human range of wanting to matter.",
         },
         {
-          min: 66,
+          min: 67,
           max: 100,
-          label: "Upper range",
+          label: "High",
           text: "Your Narcissism score is high. Admiration and status register as needs rather than bonuses. The confidence can be genuinely magnetic; the growth edge is what happens when the spotlight moves.",
         },
       ],
@@ -109,34 +225,27 @@ export const DARK_TRIAD_TEST: TestDef = {
       bands: [
         {
           min: 0,
-          max: 35,
-          label: "Lower range",
+          max: 33,
+          label: "Low",
           text: "Your Psychopathy score is low. Others' feelings register as real claims on you, and your conscience is an active participant in your decisions.",
         },
         {
-          min: 36,
-          max: 65,
-          label: "Middle range",
+          min: 34,
+          max: 66,
+          label: "Moderate",
           text: "Your Psychopathy score is moderate. You can be hard-headed when necessary without losing the thread of empathy.",
         },
         {
-          min: 66,
+          min: 67,
           max: 100,
-          label: "Upper range",
+          label: "High",
           text: "Your Psychopathy score is high. You tend toward detachment — less moved by guilt, sentiment or moral pressure than most. That detachment can be clarity under pressure; it can also cost the relationships that make pressure worth bearing.",
         },
       ],
     },
   ],
-  resultSummary: (scores) => {
-    const vals = Object.values(scores);
-    const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0;
-    if (avg >= 66)
-      return "Your overall Dark Core indication is elevated — these traits are active instruments in how you move through the world, not just occasional tools.";
-    if (avg >= 36)
-      return "Your overall Dark Core indication is moderate — within the normal range of strategic self-interest most people carry.";
-    return "Your overall Dark Core indication is low — you default to straightforward, conscience-led dealing.";
-  },
+  resultSummary: () =>
+    "Your three scores describe separate self-reported tendencies, not a single measure of character or clinical risk.",
   archetypeNote: () => ({
     slugs: ["the-strategist", "the-maverick"],
     text: "In Cosmic Dossier language, pronounced dark-triad traits can resemble a shadow expression of The Strategist or The Maverick — the same independence and long-game thinking, turned inward toward self-interest. The archetype is not the trait; it is what the trait looks like when it is also in service of something larger.",
