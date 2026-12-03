@@ -34,10 +34,10 @@ export const Route = createFileRoute("/tests/$slug")({
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
     return {
-      scripts: test.slug === "attachment-style" ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }] : [],
+      scripts: test.slug === "attachment-style" ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }] : test.slug === "big-five" ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }] : [],
       meta: [
         {
-          title: test.slug === "attachment-style" ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier" : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
+          title: test.slug === "big-five" ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier" : test.slug === "attachment-style" ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier" : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {
@@ -304,6 +304,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
           />
         ) : null}
         {test.slug === "attachment-style" ? <AttachmentEducation /> : null}
+        {test.slug === "big-five" ? <BigFiveEducation /> : null}
       </div>
     </main>
   );
@@ -447,7 +448,7 @@ function Results({
                 label={dim.label}
                 value={score}
                 max={100}
-                caption={`${score}% · ${band.label}`}
+                caption={`${score}${test.slug === "big-five" ? "/100" : "%"} · ${band.label}`}
                 tone="primary"
               />
             );
@@ -456,6 +457,7 @@ function Results({
       </div>
 
       {test.slug === "attachment-style" ? <AttachmentResultDetails scores={scores} /> : null}
+      {test.slug === "big-five" ? <BigFiveInsights scores={scores} /> : null}
 
       {test.slug === "mbti" && profileType ? (
         <MbtiPreferences test={test} answers={answers} type={profileType} />
@@ -565,7 +567,7 @@ function Results({
           </>
         ) : null}
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <CButton onClick={onAdd}>Add this result to my Cosmic Dossier</CButton>
+          <CButton onClick={onAdd}>{test.slug === "big-five" ? "Build My Dossier" : "Add this result to my Cosmic Dossier"}</CButton>
           {added ? (
             <span className="text-xs text-muted-foreground">Saved to your dossier.</span>
           ) : null}
@@ -830,6 +832,108 @@ function AttachmentEducation() {
       <div className="space-y-5">
         <h2 className="font-display text-3xl text-foreground">Frequently Asked Questions</h2>
         {attachmentFaqs.map(({ question, answer }) => <div key={question}><h3 className="font-display text-xl text-foreground">{question}</h3><p className="mt-2">{answer}</p></div>)}
+      </div>
+    </section>
+  );
+}
+
+const bigFiveFaqs = [
+  { question: "Is this Big Five personality test free?", answer: "Yes. You can complete all 20 Mini-IPIP questions and view your five trait scores, behavioral interpretations, and cross-trait insights without paying. No account is required to take the test. You can also add your results to a Cosmic Dossier; optional account saving and other site features are separate from the free assessment." },
+  { question: "How accurate is a 20-question Mini-IPIP Big Five test?", answer: "The Mini-IPIP was developed and evaluated as a brief measure of broad personality traits. Four items per dimension provide a useful estimate, but longer instruments can capture more facets and offer greater precision. Self-report, context, and response habits also influence scores, so interpret small differences cautiously rather than treating them as definitive." },
+  { question: "What is the best Big Five personality score?", answer: "There is no universally best score or ideal combination of Big Five traits. Each dimension describes tendencies that can be helpful in some situations and challenging in others. A middle-range score is not a deficiency, and a high score is not an achievement. Consider how your tendencies fit your goals, relationships, and environment." },
+  { question: "Can your Big Five personality traits change over time?", answer: "Yes. Personality traits show relative stability, but they can also change gradually across adulthood, through experiences, changing roles, and sustained behavioral practice. Short-term changes in questionnaire scores may reflect mood or circumstances rather than lasting trait change. Repeated assessments over longer periods can help you reflect on patterns without overinterpreting individual fluctuations." },
+  { question: "Does a high Neuroticism score mean I have a mental health disorder?", answer: "No. Neuroticism describes a tendency toward negative emotional experiences and sensitivity to stress. A higher score does not establish a psychiatric diagnosis, and people across the trait range can experience mental health difficulties. If distress is persistent or interferes with daily functioning, a qualified mental health professional can assess your circumstances more comprehensively." },
+];
+const bigFiveFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: bigFiveFaqs.map(({ question, answer }) => ({
+    "@type": "Question", name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+function BigFiveInsights({ scores }: { scores: Record<string, number> }) {
+  const traits = [
+    { key: "openness", name: "Openness", low: "favor familiar approaches", mid: "balance novelty and familiarity", high: "explore new possibilities" },
+    { key: "conscientiousness", name: "Conscientiousness", low: "prefer flexible routines", mid: "adapt your level of structure", high: "favor planning and follow-through" },
+    { key: "extraversion", name: "Extraversion", low: "prefer quieter settings", mid: "vary your social engagement", high: "seek social engagement" },
+    { key: "agreeableness", name: "Agreeableness", low: "prioritize direct disagreement", mid: "balance cooperation and assertion", high: "prioritize cooperation" },
+    { key: "neuroticism", name: "Neuroticism", low: "remain relatively steady under stress", mid: "vary in emotional responsiveness", high: "respond sensitively to stress" },
+  ].map(t => ({ ...t, score: scores[t.key] ?? 50 }));
+  const sorted = [...traits].sort((a,b) => b.score - a.score);
+  const highest = sorted[0]!;
+  const lowest = sorted[sorted.length - 1]!;
+  const phrase = (t: typeof highest) => t.score <= 35 ? t.low : t.score >= 66 ? t.high : t.mid;
+  const o = scores.openness ?? 50;
+  const c = scores.conscientiousness ?? 50;
+  const a = scores.agreeableness ?? 50;
+  const n = scores.neuroticism ?? 50;
+  const note = o >= 66 && c <= 35
+    ? "Curiosity paired with flexible organization may make starting projects easier than finishing them. Try giving one promising idea a small, concrete deadline."
+    : o >= 66 && c >= 66
+      ? "Curiosity and planning may support turning ideas into sustained projects. Leave room for experiments that do not need an immediate outcome."
+      : a >= 66 && n >= 66
+        ? "Cooperation and emotional sensitivity may make interpersonal uncertainty especially noticeable. Check your interpretation with others and protect time for your own needs."
+        : a <= 35 && n >= 66
+          ? "Directness and emotional sensitivity may make disagreements feel urgent. Consider taking time to settle before communicating a concern."
+          : "Consider how your tendencies work together in a specific situation, rather than treating any single score as a complete explanation of your behavior.";
+  return (
+    <section className="panel space-y-4 p-6 sm:p-8">
+      <h3 className="font-display text-2xl text-gold">How your traits work together</h3>
+      <p className="text-sm text-muted-foreground">Scores are normalized questionnaire values, not population percentiles. These descriptive bands are not clinical cutoffs.</p>
+      <p className="text-sm leading-relaxed">{highest.score === lowest.score ? "Your five scores are equal, so this questionnaire does not identify a relative high or low trait." : `Your profile ranges from ${lowest.score}/100 (${lowest.name}) to ${highest.score}/100 (${highest.name}). You may ${phrase(highest)} while also tending to ${phrase(lowest)}. Consider when these tendencies complement each other or require different strategies.`}</p>
+      <p className="text-sm leading-relaxed">{note}</p>
+      <h4 className="font-display text-xl">Recommended next reading</h4>
+      <ul className="list-disc space-y-2 pl-5 text-sm">
+        <li><Link to="/articles/$slug" params={{ slug: "personality-traits-vs-personality-disorders" }} className="text-primary underline">Personality traits vs. personality disorders</Link></li>
+        <li><Link to="/mbti" className="text-primary underline">Explore MBTI personality types</Link></li>
+        <li><Link to="/attachment" className="text-primary underline">Explore attachment theory</Link></li>
+      </ul>
+      <p className="text-sm text-muted-foreground">Use Build My Dossier below to combine these scores with other assessments.</p>
+    </section>
+  );
+}
+
+function BigFiveEducation() {
+  const rows = [
+    ["Scoring format", "Continuous trait scores", "Categorical type preferences", "Continuous trait scores"],
+    ["Core dimensions", "5", "4 preference pairs", "6"],
+    ["Emotional stability / Neuroticism?", "Yes", "No direct equivalent", "Emotionality, a related but distinct trait"],
+    ["Honesty-Humility?", "No separate dimension", "No", "Yes"],
+    ["Primary use in psychology", "Trait research and individual differences", "Type-based reflection and development", "Trait research, including honesty and fairness"],
+  ];
+  return (
+    <section className="mt-20 space-y-10 border-t border-border pt-10 text-sm leading-7 text-foreground/85">
+      <div className="space-y-4">
+        <h2 className="font-display text-3xl text-foreground">How the Big Five (OCEAN) Personality Test Works</h2>
+        <p>The Five-Factor Model describes personality using five broad dimensions: Openness to Experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Together they form the acronym OCEAN. Rather than assigning a single personality type, the model describes how strongly you report each tendency. Two people can share a similar level of Extraversion while differing substantially in their approach to planning, novelty, or stress.</p>
+        <p>This free 20-item assessment uses the Mini-IPIP developed and validated by Donnellan and colleagues (2006), derived from Lewis Goldberg's public-domain International Personality Item Pool. Each trait is represented by four statements. Some statements are reverse-scored so that agreement with the opposite tendency contributes appropriately to the final score. Answer according to your typical behavior rather than your ideal self.</p>
+        <p>Continuous scores preserve differences that categorical systems can obscure, particularly near the middle of a scale. The results here range from 0 to 100 and describe your responses, not your ranking against a reference population. The three descriptive bands are educational aids rather than standardized diagnostic thresholds. A short questionnaire offers a starting point for reflection, not an exhaustive account of personality.</p>
+      </div>
+      <div className="space-y-4">
+        <h2 className="font-display text-3xl text-foreground">The Five OCEAN Dimensions Explained</h2>
+        <p><strong>Openness to Experience:</strong> Higher scores may reflect imagination and curiosity about unfamiliar ideas. Lower scores may reflect a preference for concrete information and established approaches. Both can be useful: exploration helps generate alternatives, while familiarity can support consistency.</p>
+        <p><strong>Conscientiousness:</strong> This dimension concerns organization, persistence, and self-regulation. Higher scores may support dependable planning, while lower scores may accompany a more spontaneous approach. Structure can help with commitments, but flexibility matters when circumstances change.</p>
+        <p><strong>Extraversion:</strong> This trait describes sociability, assertiveness, and engagement with stimulating environments. Higher scores may support active participation in groups; lower scores may accompany a preference for quieter settings. Neither pole determines social skill or the capacity for meaningful relationships.</p>
+        <p><strong>Agreeableness:</strong> This dimension describes cooperation, compassion, and interpersonal accommodation. Higher scores may support collaborative relationships, while lower scores may support direct challenges to others' assumptions. Both empathy and assertiveness can be valuable depending on the situation.</p>
+        <p><strong>Neuroticism (Emotional Sensitivity):</strong> Higher scores indicate a greater reported tendency toward distress and negative emotion, while lower scores indicate greater emotional stability. Sensitivity can draw attention to concerns; steadiness can help under pressure. Neither score determines mental health or personal worth.</p>
+      </div>
+      <div className="space-y-4">
+        <h2 className="font-display text-3xl text-foreground">Big Five vs. MBTI vs. HEXACO</h2>
+        <p>These frameworks organize personality differently. The Big Five and HEXACO use continuous traits, while <Link to="/mbti" className="text-primary underline">MBTI</Link> commonly reports a four-letter type. HEXACO also includes Honesty-Humility and reorganizes some emotional and interpersonal traits, so its dimensions are not exact equivalents of OCEAN.</p>
+        <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-xs sm:text-sm"><thead><tr>{["Feature", "Big Five (OCEAN)", "MBTI (16 Types)", "HEXACO"].map(h => <th key={h} scope="col" className="border border-border p-3 text-primary">{h}</th>)}</tr></thead><tbody>{rows.map(([feature,...values]) => <tr key={feature}><th scope="row" className="border border-border p-3 font-medium">{feature}</th>{values.map((v,i) => <td key={i} className="border border-border p-3">{v}</td>)}</tr>)}</tbody></table></div>
+        <p>Trait scores can complement other perspectives, including <Link to="/attachment" className="text-primary underline">attachment theory</Link>, without implying that different frameworks measure the same psychological constructs.</p>
+      </div>
+      <div className="space-y-5">
+        <h2 className="font-display text-3xl text-foreground">Frequently Asked Questions</h2>
+        {bigFiveFaqs.map(({ question, answer }) => <div key={question}><h3 className="font-display text-xl text-foreground">{question}</h3><p className="mt-2">{answer}</p></div>)}
+      </div>
+      <div className="space-y-3">
+        <h2 className="font-display text-3xl text-foreground">Academic References</h2>
+        <p>Donnellan, M. B., Oswald, F. L., Baird, B. M., &amp; Lucas, R. E. (2006). The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality. <em>Psychological Assessment, 18</em>(2), 192–203.</p>
+        <p>Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. <em>Psychological Assessment, 4</em>(1), 26–42.</p>
+        <p>Costa, P. T., &amp; McCrae, R. R. (1992). <em>Revised NEO Personality Inventory (NEO-PI-R) and NEO Five-Factor Inventory (NEO-FFI) professional manual.</em> Psychological Assessment Resources.</p>
       </div>
     </section>
   );
