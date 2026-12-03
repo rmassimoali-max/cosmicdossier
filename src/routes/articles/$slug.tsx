@@ -933,7 +933,15 @@ function ArticlePage() {
                 return (
                   <ul key={index} className="list-disc space-y-2 pl-6">
                     {paragraph.split("\n").map((item, itemIndex) => (
-                      <li key={itemIndex}>{item.slice(2)}</li>
+                      <li key={itemIndex}>
+                        {item.slice(2).split(/(\\*\\*[^*]+\\*\\*)/g).map((part, partIndex) =>
+                          part.startsWith("**") ? (
+                            <strong key={partIndex}>{part.slice(2, -2)}</strong>
+                          ) : (
+                            part
+                          ),
+                        )}
+                      </li>
                     ))}
                   </ul>
                 );
