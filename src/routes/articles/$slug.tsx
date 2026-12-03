@@ -883,7 +883,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
+                (article.slug === "the-five-love-languages" ||
+                  article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "cognitive-function-stacks" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
@@ -936,7 +937,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
+                (article.slug === "the-five-love-languages" ||
+                  article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "disorganized-fearful-avoidant-attachment" ||
                   article.slug === "the-two-dimensions-of-attachment" ||
@@ -969,7 +971,8 @@ function ArticlePage() {
               if (
                 (article.slug === "cognitive-function-stacks" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
-                  article.slug === "love-bombing-trauma-bonding-toxic-relationships") &&
+                  article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
+                  article.slug === "the-five-love-languages") &&
                 !paragraph.startsWith("#") &&
                 !/^1\. /.test(paragraph)
               ) {
