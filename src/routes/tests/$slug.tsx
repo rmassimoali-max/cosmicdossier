@@ -48,10 +48,10 @@ export const Route = createFileRoute("/tests/$slug")({
             test.slug === "dark-triad"
               ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
               : test.slug === "big-five"
-              ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
-              : test.slug === "attachment-style"
-                ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier"
-                : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
+                ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
+                : test.slug === "attachment-style"
+                  ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier"
+                  : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {
@@ -105,7 +105,13 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
         setSaveStatus("sign-in");
         return;
       }
-      await save({ data: { assessmentSlug: test.slug, displayLabel: test.slug === "dark-triad" ? "Dark Triad (SD3 · 27 items)" : test.name, scores } });
+      await save({
+        data: {
+          assessmentSlug: test.slug,
+          displayLabel: test.slug === "dark-triad" ? "Dark Triad (SD3 · 27 items)" : test.name,
+          scores,
+        },
+      });
       setSaveStatus("saved");
     } catch {
       setSaveStatus("error");
@@ -1464,13 +1470,7 @@ const sd3Readings: Record<string, string[][]> = {
   ],
 };
 
-function DarkTriadInsights({
-  test,
-  scores,
-}: {
-  test: TestDef;
-  scores: Record<string, number>;
-}) {
+function DarkTriadInsights({ test, scores }: { test: TestDef; scores: Record<string, number> }) {
   const headings = [
     "Interpersonal & Social Dynamics",
     "Workplace & Strategic Tendencies",
@@ -1509,7 +1509,11 @@ function DarkTriadInsights({
           >
             Psychopathy, sociopathy, and ASPD
           </Link>
-          <Link to="/tests/$slug" params={{ slug: "big-five" }} search={{ r: undefined, person: undefined }}>
+          <Link
+            to="/tests/$slug"
+            params={{ slug: "big-five" }}
+            search={{ r: undefined, person: undefined }}
+          >
             Take the Big Five test
           </Link>
         </div>
@@ -1582,62 +1586,89 @@ const sd3Schema = {
 
 function DarkTriadEducation() {
   const rows = [
-    ["Core Motivation", "Personal advantage and control", "Admiration and status", "Immediate reward or dominance"],
+    [
+      "Core Motivation",
+      "Personal advantage and control",
+      "Admiration and status",
+      "Immediate reward or dominance",
+    ],
     ["Primary Tactics", "Calculated influence", "Self-promotion", "Risk taking or retaliation"],
     ["Impulse Control", "Often more deliberate", "Variable", "Often lower"],
-    ["Emotional Sensitivity", "Strategic attention to others", "Sensitivity to status and criticism", "Reduced concern for harm in some contexts"],
-    ["Clinical Counterpart", "No direct diagnosis", "Related to, but distinct from, NPD", "Overlaps with, but is distinct from, ASPD"],
+    [
+      "Emotional Sensitivity",
+      "Strategic attention to others",
+      "Sensitivity to status and criticism",
+      "Reduced concern for harm in some contexts",
+    ],
+    [
+      "Clinical Counterpart",
+      "No direct diagnosis",
+      "Related to, but distinct from, NPD",
+      "Overlaps with, but is distinct from, ASPD",
+    ],
   ];
   return (
     <section className="mt-20 space-y-10 border-t border-border pt-10 text-sm leading-7 text-foreground/85">
       <div className="space-y-4">
-        <h2 className="font-display text-3xl text-foreground">What Is the Short Dark Triad (SD3) Test?</h2>
+        <h2 className="font-display text-3xl text-foreground">
+          What Is the Short Dark Triad (SD3) Test?
+        </h2>
         <p>
           Paulhus and Williams introduced the Dark Triad framework in 2002 to study three
-          overlapping but distinguishable personality constructs: Machiavellianism, narcissism,
-          and psychopathy. Rather than treating socially aversive behavior as a single category,
-          the framework asks how different motives and patterns of self-interest relate to one
-          another. A person can endorse one set of tendencies without endorsing all three.
+          overlapping but distinguishable personality constructs: Machiavellianism, narcissism, and
+          psychopathy. Rather than treating socially aversive behavior as a single category, the
+          framework asks how different motives and patterns of self-interest relate to one another.
+          A person can endorse one set of tendencies without endorsing all three.
         </p>
         <p>
-          Jones and Paulhus developed the Short Dark Triad in 2014 as a brief research measure
-          with nine statements per trait. Its 27 items offer more coverage than the 12-item
-          Dirty Dozen while remaining practical for short assessments. Five reverse-keyed
-          statements help address habitual agreement, although they cannot remove every source
-          of bias. The questionnaire remains a self-report instrument rather than an observation
-          of behavior or an independent assessment of another person's character.
+          Jones and Paulhus developed the Short Dark Triad in 2014 as a brief research measure with
+          nine statements per trait. Its 27 items offer more coverage than the 12-item Dirty Dozen
+          while remaining practical for short assessments. Five reverse-keyed statements help
+          address habitual agreement, although they cannot remove every source of bias. The
+          questionnaire remains a self-report instrument rather than an observation of behavior or
+          an independent assessment of another person's character.
         </p>
         <p>
-          Answer according to your usual behavior, not a particularly difficult week or an
-          idealized version of yourself. Privacy, ambition, confidence, and assertiveness are
-          not inherently harmful. What matters in everyday life is how motives translate into
-          actions, whether other people's autonomy is respected, and whether patterns cause
-          recurring harm. Individual statements should not be interpreted in isolation.
+          Answer according to your usual behavior, not a particularly difficult week or an idealized
+          version of yourself. Privacy, ambition, confidence, and assertiveness are not inherently
+          harmful. What matters in everyday life is how motives translate into actions, whether
+          other people's autonomy is respected, and whether patterns cause recurring harm.
+          Individual statements should not be interpreted in isolation.
         </p>
       </div>
       <div className="space-y-4">
-        <h2 className="font-display text-3xl text-foreground">Comparing the Three Dark Triad Traits</h2>
+        <h2 className="font-display text-3xl text-foreground">
+          Comparing the Three Dark Triad Traits
+        </h2>
         <p>
-          Machiavellianism emphasizes calculated self-interest and strategic influence.
-          Narcissism in the SD3 primarily concerns grandiosity, recognition, and status.
-          Psychopathy captures aspects of callousness, retaliation, and impulsive risk taking.
-          The following comparisons describe broad theoretical tendencies, not fixed rules
-          about individuals or predictions of their behavior.
+          Machiavellianism emphasizes calculated self-interest and strategic influence. Narcissism
+          in the SD3 primarily concerns grandiosity, recognition, and status. Psychopathy captures
+          aspects of callousness, retaliation, and impulsive risk taking. The following comparisons
+          describe broad theoretical tendencies, not fixed rules about individuals or predictions of
+          their behavior.
         </p>
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full min-w-[560px] text-left text-xs">
             <thead className="bg-primary/10">
               <tr>
                 {["Dimension", "Machiavellianism", "Narcissism", "Psychopathy"].map((heading) => (
-                  <th key={heading} scope="col" className="p-3">{heading}</th>
+                  <th key={heading} scope="col" className="p-3">
+                    {heading}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {rows.map(([label, ...cells]) => (
                 <tr key={label} className="border-t border-border">
-                  <th scope="row" className="p-3 font-medium">{label}</th>
-                  {cells.map((cell, i) => <td key={i} className="p-3 align-top">{cell}</td>)}
+                  <th scope="row" className="p-3 font-medium">
+                    {label}
+                  </th>
+                  {cells.map((cell, i) => (
+                    <td key={i} className="p-3 align-top">
+                      {cell}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -1645,38 +1676,63 @@ function DarkTriadEducation() {
         </div>
         <p>
           These traits can overlap in antagonism and self-interest, yet the distinction between
-          calculated and impulsive behavior matters. A strategic person may plan carefully,
-          whereas someone endorsing impulsive retaliation may act without considering longer-term
+          calculated and impulsive behavior matters. A strategic person may plan carefully, whereas
+          someone endorsing impulsive retaliation may act without considering longer-term
           consequences. Neither pattern can be established from a single questionnaire response.
         </p>
       </div>
       <div className="space-y-4">
-        <h2 className="font-display text-3xl text-foreground">How SD3 Scores Are Calculated &amp; Interpreted</h2>
+        <h2 className="font-display text-3xl text-foreground">
+          How SD3 Scores Are Calculated &amp; Interpreted
+        </h2>
         <p>
-          Each statement uses a five-point agreement scale from 1 (strongly disagree) to 5
-          (strongly agree). Reverse-keyed items are transformed using six minus the original
-          response. The nine adjusted responses for each trait are averaged independently,
-          producing a mean between 1.00 and 5.00. Subtracting one from the mean and dividing
-          by four gives its position on the scale, expressed as a percentage.
+          Each statement uses a five-point agreement scale from 1 (strongly disagree) to 5 (strongly
+          agree). Reverse-keyed items are transformed using six minus the original response. The
+          nine adjusted responses for each trait are averaged independently, producing a mean
+          between 1.00 and 5.00. Subtracting one from the mean and dividing by four gives its
+          position on the scale, expressed as a percentage.
         </p>
         <p>
           For readability, this site groups means rounded to one decimal into low (1.0–2.3),
-          moderate (2.4–3.6), and high (3.7–5.0) ranges. These are descriptive intervals,
-          not published clinical thresholds or population percentiles. A score of 75 percent
-          means three quarters of the possible scale range, not that you score above 75
-          percent of people. Small differences should not be overinterpreted.
+          moderate (2.4–3.6), and high (3.7–5.0) ranges. These are descriptive intervals, not
+          published clinical thresholds or population percentiles. A score of 75 percent means three
+          quarters of the possible scale range, not that you score above 75 percent of people. Small
+          differences should not be overinterpreted.
         </p>
         <p>
-          Subclinical traits exist on a continuum. Narcissistic personality disorder and
-          antisocial personality disorder involve clinical criteria and broader patterns of
-          functioning that the SD3 cannot establish. Psychopathy is also not interchangeable
-          with ASPD. The results are most useful as prompts to examine recurring behavior,
-          seek feedback, and consider whether your choices align with your values.
+          Subclinical traits exist on a continuum. Narcissistic personality disorder and antisocial
+          personality disorder involve clinical criteria and broader patterns of functioning that
+          the SD3 cannot establish. Psychopathy is also not interchangeable with ASPD. The results
+          are most useful as prompts to examine recurring behavior, seek feedback, and consider
+          whether your choices align with your values.
         </p>
         <p>
-          Explore <Link className="text-primary underline" to="/articles/$slug" params={{ slug: "understanding-the-dark-triad" }}>the Dark Triad framework</Link>,
-          read about <Link className="text-primary underline" to="/articles/$slug" params={{ slug: "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" }}>psychopathy, sociopathy, and ASPD</Link>,
-          or take the <Link className="text-primary underline" to="/tests/$slug" params={{ slug: "big-five" }} search={{ r: undefined, person: undefined }}>Big Five personality test</Link> for a broader trait perspective.
+          Explore{" "}
+          <Link
+            className="text-primary underline"
+            to="/articles/$slug"
+            params={{ slug: "understanding-the-dark-triad" }}
+          >
+            the Dark Triad framework
+          </Link>
+          , read about{" "}
+          <Link
+            className="text-primary underline"
+            to="/articles/$slug"
+            params={{ slug: "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" }}
+          >
+            psychopathy, sociopathy, and ASPD
+          </Link>
+          , or take the{" "}
+          <Link
+            className="text-primary underline"
+            to="/tests/$slug"
+            params={{ slug: "big-five" }}
+            search={{ r: undefined, person: undefined }}
+          >
+            Big Five personality test
+          </Link>{" "}
+          for a broader trait perspective.
         </p>
       </div>
       <div className="space-y-5">
@@ -1691,14 +1747,25 @@ function DarkTriadEducation() {
       <div className="space-y-3">
         <h2 className="font-display text-3xl text-foreground">Academic References</h2>
         <p>
-          Paulhus, D. L., &amp; Williams, K. M. (2002). The Dark Triad of personality:
-          Narcissism, Machiavellianism, and psychopathy. <em>Journal of Research in Personality,
-          36</em>(6), 556–563. <a className="break-all text-primary underline" href="https://doi.org/10.1016/S0092-6566(02)00505-6">https://doi.org/10.1016/S0092-6566(02)00505-6</a>
+          Paulhus, D. L., &amp; Williams, K. M. (2002). The Dark Triad of personality: Narcissism,
+          Machiavellianism, and psychopathy. <em>Journal of Research in Personality, 36</em>(6),
+          556–563.{" "}
+          <a
+            className="break-all text-primary underline"
+            href="https://doi.org/10.1016/S0092-6566(02)00505-6"
+          >
+            https://doi.org/10.1016/S0092-6566(02)00505-6
+          </a>
         </p>
         <p>
-          Jones, D. N., &amp; Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3):
-          A brief measure of dark personality traits. <em>Assessment, 21</em>(1), 28–41.
-          <a className="break-all text-primary underline" href="https://doi.org/10.1177/1073191113514105">https://doi.org/10.1177/1073191113514105</a>
+          Jones, D. N., &amp; Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief
+          measure of dark personality traits. <em>Assessment, 21</em>(1), 28–41.
+          <a
+            className="break-all text-primary underline"
+            href="https://doi.org/10.1177/1073191113514105"
+          >
+            https://doi.org/10.1177/1073191113514105
+          </a>
         </p>
       </div>
     </section>
