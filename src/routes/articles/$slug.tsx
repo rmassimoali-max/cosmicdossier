@@ -843,6 +843,7 @@ function ArticlePage() {
             {article.content.map((paragraph, index) => {
               if (
                 (attachmentComparisons[article.slug] ||
+                  article.slug === "disorganized-fearful-avoidant-attachment" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
                   article.slug === "the-two-dimensions-of-attachment" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
@@ -920,7 +921,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "the-two-dimensions-of-attachment" ||
+                (article.slug === "disorganized-fearful-avoidant-attachment" ||
+                  article.slug === "the-two-dimensions-of-attachment" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
                   article.slug ===
                     "why-intermittent-reinforcement-makes-relationships-feel-addictive" ||
