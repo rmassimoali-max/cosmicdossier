@@ -842,6 +842,16 @@ function ArticlePage() {
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
               if (
+                article.slug === "karpman-drama-triangle" &&
+                paragraph.startsWith("The drama triangle is a helpful lens")
+              ) {
+                return (
+                  <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                    {paragraph}
+                  </aside>
+                );
+              }
+              if (
                 article.slug === "love-bombing-trauma-bonding-toxic-relationships" &&
                 paragraph.startsWith("If you are in an abusive relationship, support is available.")
               ) {
@@ -883,7 +893,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "the-five-love-languages" ||
+                (article.slug === "karpman-drama-triangle" ||
+                  article.slug === "the-five-love-languages" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "cognitive-function-stacks" ||
@@ -937,7 +948,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "the-five-love-languages" ||
+                (article.slug === "karpman-drama-triangle" ||
+                  article.slug === "the-five-love-languages" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "disorganized-fearful-avoidant-attachment" ||
@@ -972,7 +984,8 @@ function ArticlePage() {
                 (article.slug === "cognitive-function-stacks" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
-                  article.slug === "the-five-love-languages") &&
+                  article.slug === "the-five-love-languages" ||
+                  article.slug === "karpman-drama-triangle") &&
                 !paragraph.startsWith("#") &&
                 !/^1\. /.test(paragraph)
               ) {
