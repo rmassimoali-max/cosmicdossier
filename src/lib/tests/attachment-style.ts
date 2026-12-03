@@ -43,11 +43,11 @@ export const ATTACHMENT_TEST: TestDef = {
   category: "Relationships & Attachment",
   tagline: "How your nervous system learned to do closeness.",
   metaDescription:
-    "Explore anxiety about rejection and avoidance of closeness, the two dimensions of adult attachment that shape safety in your close relationships.",
+    "Take the free 18-question Adult Attachment Style Test. Explore attachment anxiety, avoidance, your four-style quadrant, and practical relationship insights.",
   whatItMeasures:
     "This test places you on the two dimensions that define adult attachment: anxiety (fear of rejection and abandonment) and avoidance (discomfort with closeness and dependence). Together they describe your default strategy for staying safe in close relationships.",
   background:
-    "Modern attachment measurement began with Hazan and Shaver applying Bowlby and Ainsworth's developmental theory to adult romantic bonds, and was formalised by Brennan, Clark and Shaver's Experiences in Close Relationships questionnaire, later revised as the ECR-R by Fraley, Waller and Brennan. This is a short, ECR-R-style form built on the same two-factor structure.",
+    "Modern attachment measurement began with Hazan and Shaver applying Bowlby and Ainsworth's developmental theory to adult romantic bonds, and was formalized by Brennan, Clark and Shaver's Experiences in Close Relationships questionnaire, later revised as the ECR-R by Fraley, Waller and Brennan. This is a short, ECR-R-style form built on the same two-factor structure.",
   citation:
     "Fraley, R. C., Waller, N. G., & Brennan, K. A. (2000). An item response theory analysis of self-report measures of adult attachment. Journal of Personality and Social Psychology, 78(2), 350–365.",
   minutes: "~3 minutes",
