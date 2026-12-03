@@ -1009,14 +1009,21 @@ function ArticlePage() {
                       <li key={itemIndex}>
                         {item
                           .slice(2)
-                          .split(/(\*\*[^*]+\*\*)/g)
-                          .map((part, partIndex) =>
-                            part.startsWith("**") ? (
-                              <strong key={partIndex}>{part.slice(2, -2)}</strong>
-                            ) : (
-                              part
-                            ),
-                          )}
+                          .split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*)/g)
+                          .map((part, partIndex) => {
+                            const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                            if (match) {
+                              return (
+                                <a key={partIndex} href={match[2]} className="text-primary underline">
+                                  {match[1]}
+                                </a>
+                              );
+                            }
+                            if (part.startsWith("**")) {
+                              return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
+                            }
+                            return part;
+                          })}
                       </li>
                     ))}
                   </ul>
