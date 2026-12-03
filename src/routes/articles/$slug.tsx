@@ -843,7 +843,9 @@ function ArticlePage() {
             {article.content.map((paragraph, index) => {
               if (
                 article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" &&
-                (paragraph.startsWith("You do not need a diagnosis to recognize harmful behavior") ||
+                (paragraph.startsWith(
+                    "You do not need a diagnosis to recognize harmful behavior",
+                  ) ||
                   paragraph.startsWith("This article is for educational purposes"))
               ) {
                 return (
