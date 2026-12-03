@@ -927,7 +927,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" ||
+                (article.slug === "understanding-the-dark-triad" ||
+                  article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" ||
                   article.slug === "personality-traits-vs-personality-disorders" ||
                   article.slug === "karpman-drama-triangle" ||
                   article.slug === "the-five-love-languages" ||
@@ -984,7 +985,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" ||
+                (article.slug === "understanding-the-dark-triad" ||
+                  article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" ||
                   article.slug === "personality-traits-vs-personality-disorders" ||
                   article.slug === "karpman-drama-triangle" ||
                   article.slug === "the-five-love-languages" ||
@@ -1025,7 +1027,8 @@ function ArticlePage() {
                   article.slug === "the-five-love-languages" ||
                   article.slug === "karpman-drama-triangle" ||
                   article.slug === "personality-traits-vs-personality-disorders" ||
-                  article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder") &&
+                  article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" ||
+                  article.slug === "understanding-the-dark-triad") &&
                 !paragraph.startsWith("#") &&
                 !/^1\. /.test(paragraph)
               ) {
