@@ -1014,7 +1014,11 @@ function ArticlePage() {
                             const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
                             if (match) {
                               return (
-                                <a key={partIndex} href={match[2]} className="text-primary underline">
+                                <a
+                                  key={partIndex}
+                                  href={match[2]}
+                                  className="text-primary underline"
+                                >
                                   {match[1]}
                                 </a>
                               );
