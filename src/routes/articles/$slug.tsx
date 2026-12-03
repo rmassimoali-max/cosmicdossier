@@ -842,6 +842,16 @@ function ArticlePage() {
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
               if (
+                article.slug === "personality-traits-vs-personality-disorders" &&
+                paragraph.startsWith("This article is for educational context only.")
+              ) {
+                return (
+                  <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                    {paragraph}
+                  </aside>
+                );
+              }
+              if (
                 article.slug === "karpman-drama-triangle" &&
                 paragraph.startsWith("The drama triangle is a helpful lens")
               ) {
@@ -893,7 +903,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "karpman-drama-triangle" ||
+                (article.slug === "personality-traits-vs-personality-disorders" ||
+                  article.slug === "karpman-drama-triangle" ||
                   article.slug === "the-five-love-languages" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
@@ -948,7 +959,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "karpman-drama-triangle" ||
+                (article.slug === "personality-traits-vs-personality-disorders" ||
+                  article.slug === "karpman-drama-triangle" ||
                   article.slug === "the-five-love-languages" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "codependency-vs-anxious-attachment" ||
@@ -985,7 +997,8 @@ function ArticlePage() {
                   article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "the-five-love-languages" ||
-                  article.slug === "karpman-drama-triangle") &&
+                  article.slug === "karpman-drama-triangle" ||
+                  article.slug === "personality-traits-vs-personality-disorders") &&
                 !paragraph.startsWith("#") &&
                 !/^1\. /.test(paragraph)
               ) {
