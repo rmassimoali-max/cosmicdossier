@@ -101,7 +101,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
         setSaveStatus("sign-in");
         return;
       }
-      await save({ data: { assessmentSlug: test.slug, displayLabel: test.name, scores } });
+      await save({ data: { assessmentSlug: test.slug, displayLabel: test.slug === "dark-triad" ? "Dark Triad (SD3 · 27 items)" : test.name, scores } });
       setSaveStatus("saved");
     } catch {
       setSaveStatus("error");
@@ -157,7 +157,9 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             ? "Exploratory Resilience Reflection · v2 (12 original items)"
             : test.slug === "attachment-style"
               ? "Library Attachment · two dimensions"
-              : test.name;
+              : test.slug === "dark-triad"
+                ? "Short Dark Triad (SD3) · 27 items"
+                : test.name;
       setSession((s) =>
         person === 2
           ? {
@@ -460,7 +462,11 @@ function Results({
                 label={dim.label}
                 value={score}
                 max={100}
-                caption={`${score}${test.slug === "big-five" ? "/100" : "%"} · ${band.label}`}
+                caption={
+                  test.slug === "dark-triad"
+                    ? `${sd3Mean(test, answers, dim.key).toFixed(2)}/5 · ${score}% · ${band.label}`
+                    : `${score}${test.slug === "big-five" ? "/100" : "%"} · ${band.label}`
+                }
                 tone="primary"
               />
             );
@@ -470,6 +476,7 @@ function Results({
 
       {test.slug === "attachment-style" ? <AttachmentResultDetails scores={scores} /> : null}
       {test.slug === "big-five" ? <BigFiveInsights scores={scores} /> : null}
+      {test.slug === "dark-triad" ? <DarkTriadInsights test={test} scores={scores} /> : null}
 
       {test.slug === "mbti" && profileType ? (
         <MbtiPreferences test={test} answers={answers} type={profileType} />
@@ -1381,6 +1388,124 @@ function BigFiveEducation() {
           </em>{" "}
           Psychological Assessment Resources.
         </p>
+      </div>
+    </section>
+  );
+}
+
+function sd3Mean(test: TestDef, answers: Record<string, number>, key: string) {
+  const items = test.items.filter((item) => item.dimension === key);
+  return (
+    items.reduce((sum, item) => {
+      const raw = answers[item.id] ?? 3;
+      return sum + (item.reverse ? 6 - raw : raw);
+    }, 0) / items.length
+  );
+}
+
+const sd3Readings: Record<string, string[][]> = {
+  machiavellianism: [
+    [
+      "You report relatively little reliance on manipulation or concealed agendas.",
+      "Transparent negotiation may feel more natural than building leverage.",
+      "Practice boundaries and verify others' intentions without assuming bad faith.",
+    ],
+    [
+      "You report some strategic caution while retaining room for cooperation.",
+      "You may weigh alliances and timing when interests conflict.",
+      "Notice when protecting your interests begins to undermine mutual trust.",
+    ],
+    [
+      "You endorse more calculated influence and guarded disclosure.",
+      "Planning and leverage may feature prominently in your approach to competition.",
+      "Check whether tactics respect consent, reciprocity, and long-term trust.",
+    ],
+  ],
+  narcissism: [
+    [
+      "You report relatively little desire for exceptional status or attention.",
+      "You may prefer contributing without public recognition.",
+      "Make room for healthy self-advocacy without equating visibility with arrogance.",
+    ],
+    [
+      "Recognition and leadership may appeal to you in some circumstances.",
+      "You may enjoy opportunities to demonstrate competence or influence.",
+      "Notice how you respond to criticism and share credit with others.",
+    ],
+    [
+      "You endorse more status seeking, admiration seeking, or exceptional self-regard.",
+      "Visibility and leadership opportunities may be especially motivating.",
+      "Practice receiving feedback, acknowledging limitations, and sharing recognition.",
+    ],
+  ],
+  psychopathy: [
+    [
+      "You report relatively little endorsement of the scale's antagonistic and risky behaviors.",
+      "You may prefer measured decisions and less confrontational approaches.",
+      "Maintain assertiveness without assuming that a low score guarantees empathy.",
+    ],
+    [
+      "You report mixed endorsement of impulsive, antagonistic, or risk-taking tendencies.",
+      "Your responses may reflect different approaches to conflict and uncertainty.",
+      "Pause before retaliating and consider consequences for yourself and others.",
+    ],
+    [
+      "You endorse more of the scale's impulsive, retaliatory, or callous tendencies.",
+      "Risk taking or rapid confrontation may influence some decisions.",
+      "Build deliberate pauses, accountability, and attention to others' boundaries.",
+    ],
+  ],
+};
+
+function DarkTriadInsights({
+  test,
+  scores,
+}: {
+  test: TestDef;
+  scores: Record<string, number>;
+}) {
+  const headings = [
+    "Interpersonal & Social Dynamics",
+    "Workplace & Strategic Tendencies",
+    "Blind Spots & Self-Regulation",
+  ];
+  return (
+    <section className="space-y-4">
+      {test.dimensions.map((dim) => {
+        const score = scores[dim.key] ?? 0;
+        const reading = sd3Readings[dim.key]?.[score <= 33 ? 0 : score >= 67 ? 2 : 1];
+        return (
+          <div key={dim.key} className="panel space-y-4 p-6 sm:p-8">
+            <h3 className="font-display text-2xl text-foreground">{dim.label}</h3>
+            {headings.map((heading, i) => (
+              <div key={heading}>
+                <h4 className="text-sm font-medium text-primary">{heading}</h4>
+                <p className="mt-1 text-sm leading-relaxed text-foreground/85">{reading?.[i]}</p>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+      <div className="panel space-y-3 p-6">
+        <h3 className="font-display text-xl text-foreground">A trait score is not a diagnosis</h3>
+        <p className="text-sm text-muted-foreground">
+          The SD3 measures subclinical traits on a continuum, not NPD or ASPD. These descriptive
+          bands are not clinical cutoffs or population percentiles.
+        </p>
+        <div className="flex flex-wrap gap-3 text-sm text-primary">
+          <Link to="/articles/$slug" params={{ slug: "understanding-the-dark-triad" }}>
+            Understanding the Dark Triad
+          </Link>
+          <Link
+            to="/articles/$slug"
+            params={{ slug: "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" }}
+          >
+            Psychopathy, sociopathy, and ASPD
+          </Link>
+          <Link to="/tests/$slug" params={{ slug: "big-five" }}>
+            Take the Big Five test
+          </Link>
+        </div>
       </div>
     </section>
   );
