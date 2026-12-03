@@ -116,6 +116,7 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "Hesse, E., & Main, M. (2000). Disorganized infant, child, and adult attachment: Collapse in behavioral and attentional strategies. Journal of the American Psychoanalytic Association, 48(4), 1097–1127. https://doi.org/10.1177/00030651000480041101",
       "This article is for educational purposes and is not a diagnosis or a substitute for professional care.",
     ],
+  },
   {
     slug: "typology-for-beginners",
     title: "Typology for Beginners: A Plain-English Guide to Personality Types",
