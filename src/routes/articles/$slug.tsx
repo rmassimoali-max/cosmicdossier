@@ -842,6 +842,19 @@ function ArticlePage() {
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
               if (
+                article.slug === "love-bombing-trauma-bonding-toxic-relationships" &&
+                paragraph.startsWith("If you are in an abusive relationship, support is available.")
+              ) {
+                return (
+                  <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                    <p>{paragraph}</p>
+                    <a href="https://www.thehotline.org/" className="text-primary underline">
+                      thehotline.org
+                    </a>
+                  </aside>
+                );
+              }
+              if (
                 (attachmentComparisons[article.slug] ||
                   article.slug === "disorganized-fearful-avoidant-attachment" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
@@ -870,7 +883,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "codependency-vs-anxious-attachment" ||
+                (article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
+                  article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "cognitive-function-stacks" ||
                   article.slug === "why-avoidant-people-pull-away-when-they-care" ||
                   article.slug === "the-two-dimensions-of-attachment" ||
@@ -922,7 +936,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "codependency-vs-anxious-attachment" ||
+                (article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
+                  article.slug === "codependency-vs-anxious-attachment" ||
                   article.slug === "disorganized-fearful-avoidant-attachment" ||
                   article.slug === "the-two-dimensions-of-attachment" ||
                   article.slug === "why-someone-can-love-you-and-still-push-you-away" ||
@@ -953,7 +968,8 @@ function ArticlePage() {
               }
               if (
                 (article.slug === "cognitive-function-stacks" ||
-                  article.slug === "codependency-vs-anxious-attachment") &&
+                  article.slug === "codependency-vs-anxious-attachment" ||
+                  article.slug === "love-bombing-trauma-bonding-toxic-relationships") &&
                 !paragraph.startsWith("#") &&
                 !/^1\. /.test(paragraph)
               ) {
@@ -1392,7 +1408,11 @@ function ArticlePage() {
 
         {readingReferences[article.slug] && (
           <section className="panel mt-8 p-6 sm:p-8">
-            <h2 className="font-display text-xl text-gold">References and further reading</h2>
+            <h2 className="font-display text-xl text-gold">
+              {article.slug === "love-bombing-trauma-bonding-toxic-relationships"
+                ? "Academic References"
+                : "References and further reading"}
+            </h2>
             <ul className="mt-4 list-disc space-y-3 pl-5 text-sm text-muted-foreground">
               {readingReferences[article.slug]?.map((reference) => (
                 <li key={reference}>{reference}</li>
