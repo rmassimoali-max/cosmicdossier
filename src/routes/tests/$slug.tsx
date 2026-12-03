@@ -11,6 +11,7 @@ import { articleBySlug } from "@/lib/articles";
 import { setSession } from "@/lib/session";
 import { TESTS, testBySlug } from "@/lib/tests";
 import { LEGACY_MBTI_TEST } from "@/lib/tests/mbti";
+import { attachmentQuadrant } from "@/lib/tests/attachment-style";
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
 export const Route = createFileRoute("/tests/$slug")({
@@ -33,9 +34,10 @@ export const Route = createFileRoute("/tests/$slug")({
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
     return {
+      scripts: test.slug === "attachment-style" ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }] : [],
       meta: [
         {
-          title: `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
+          title: test.slug === "attachment-style" ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier" : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {
@@ -231,7 +233,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
                     className={
                       test.answerMode === "choice"
                         ? "mt-4 grid gap-2 sm:grid-cols-2"
-                        : "mt-4 flex flex-wrap gap-2"
+                        : test.slug === "attachment-style" ? "mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-7" : "mt-4 flex flex-wrap gap-2"
                     }
                   >
                     {(test.answerMode === "choice"
@@ -246,7 +248,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
                           aria-pressed={active}
                           key={label}
                           onClick={() => setAnswers((a) => ({ ...a, [q.id]: value }))}
-                          className={`${test.answerMode === "choice" ? "h-auto min-h-12 justify-start whitespace-normal rounded-lg px-4 py-3 text-left text-sm" : "h-auto rounded-full px-3.5 py-2 text-xs"} border font-normal transition-colors ${
+                          className={`${test.answerMode === "choice" ? "h-auto min-h-12 justify-start whitespace-normal rounded-lg px-4 py-3 text-left text-sm" : test.slug === "attachment-style" ? "h-auto min-h-12 w-full whitespace-normal break-normal rounded-lg px-1.5 py-2 text-center text-[11px] leading-tight lg:px-2 lg:text-xs" : "h-auto rounded-full px-3.5 py-2 text-xs"} border font-normal transition-colors ${
                             active
                               ? "border-primary/70 bg-primary/10 text-foreground"
                               : "border-border bg-background/40 text-muted-foreground hover:border-primary/40"
@@ -301,6 +303,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             }}
           />
         ) : null}
+        {test.slug === "attachment-style" ? <AttachmentEducation /> : null}
       </div>
     </main>
   );
@@ -451,6 +454,8 @@ function Results({
           })}
         </div>
       </div>
+
+      {test.slug === "attachment-style" ? <AttachmentResultDetails scores={scores} /> : null}
 
       {test.slug === "mbti" && profileType ? (
         <MbtiPreferences test={test} answers={answers} type={profileType} />
@@ -701,5 +706,131 @@ function MbtiPreferences({
         Explore cognitive function stacks
       </a>
     </div>
+  );
+}
+
+const attachmentFaqs = [
+  { question: "Is this adult attachment style test free?", answer: "Yes. The 18-question Adult Attachment Style Test is free to take, and you can read your anxiety and avoidance scores, attachment quadrant, and personalized interpretation without paying. You can also add the result to your Cosmic Dossier. Creating an account is optional for taking the test; account saving is a separate feature." },
+  { question: "How accurate is an 18-question attachment test?", answer: "A short questionnaire can offer a useful snapshot of how you describe closeness, distance, and reassurance, but it cannot match the depth or established validation of longer research instruments. This 18-item ECR-inspired assessment has not been established as a validated clinical scale. Treat scores as reflection prompts, especially when they fall near the midpoint." },
+  { question: "Can you score high in both attachment anxiety and avoidance?", answer: "Yes. Anxiety and avoidance are separate dimensions, not opposite ends of one scale. Someone can strongly desire reassurance while also feeling uncomfortable with dependence or vulnerability. When both scores are elevated, this assessment places the result in the fearful-avoidant quadrant. The label describes a possible relational pattern, not a fixed identity or diagnosis." },
+  { question: "Is an attachment style test a clinical diagnosis?", answer: "No. Adult attachment styles are research-based descriptions of relationship tendencies, not psychiatric diagnoses. This educational test cannot identify a mental health disorder, determine why someone behaves a certain way, or predict whether a relationship will succeed. If relationship patterns cause persistent distress, a qualified mental health professional can help explore them in context." },
+];
+const attachmentFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: attachmentFaqs.map(({ question, answer }) => ({
+    "@type": "Question", name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+const attachmentReading: Record<string, { slug: string; pattern: string; habit: string; reframe: string; articles: string[] }> = {
+  Secure: {
+    slug: "secure",
+    pattern: "You may generally expect closeness and autonomy to coexist. A difficult conversation can still trigger uncertainty, but it need not threaten the entire bond.",
+    habit: "After a disagreement, you might assume everything is fine without checking whether the other person feels heard.",
+    reframe: "Try: 'I feel okay about where we landed. Is there anything we still need to repair?'",
+    articles: ["secure-attachment-vs-emotional-detachment"],
+  },
+  "Anxious-Preoccupied": {
+    slug: "anxious",
+    pattern: "Ambiguous distance may activate worry about being unwanted, making reassurance feel urgently necessary.",
+    habit: "A delayed reply prompts several follow-up messages or an assumption of rejection.",
+    reframe: "Try: 'I noticed I got worried when I didn't hear back. Could we talk about what response times work for us?'",
+    articles: ["why-some-people-need-reassurance-constantly", "the-pursuer-distancer-cycle-explained"],
+  },
+  "Dismissive-Avoidant": {
+    slug: "dismissive-avoidant",
+    pattern: "Requests for emotional closeness may register as pressure, especially when independence feels at risk.",
+    habit: "You go silent during conflict and leave the other person unsure when you will return.",
+    reframe: "Try: 'I need 30 minutes to settle down. I want to come back and talk at seven.'",
+    articles: ["why-avoidant-people-pull-away-when-they-care", "avoidance-vs-healthy-independence"],
+  },
+  "Fearful-Avoidant": {
+    slug: "fearful-avoidant",
+    pattern: "You may long for connection while also anticipating hurt when intimacy deepens, creating an approach-and-retreat cycle.",
+    habit: "After asking for closeness, you pull away when the other person responds.",
+    reframe: "Try: 'Part of me wants closeness and part feels overwhelmed. Could we slow down without disconnecting?'",
+    articles: ["disorganized-fearful-avoidant-attachment", "why-someone-can-love-you-and-still-push-you-away"],
+  },
+};
+
+function AttachmentResultDetails({ scores }: { scores: Record<string, number> }) {
+  const anxiety = Math.max(0, Math.min(100, scores["anxiety"] ?? 50));
+  const avoidance = Math.max(0, Math.min(100, scores["avoidance"] ?? 50));
+  const primary = attachmentQuadrant(scores);
+  const info = attachmentReading[primary];
+  const nearAnxiety = Math.abs(anxiety - 50) <= 10;
+  const nearAvoidance = Math.abs(avoidance - 50) <= 10;
+  const adjacent = [
+    nearAnxiety ? attachmentQuadrant({ anxiety: anxiety < 50 ? 51 : 49, avoidance }) : null,
+    nearAvoidance ? attachmentQuadrant({ anxiety, avoidance: avoidance < 50 ? 51 : 49 }) : null,
+  ].filter((value): value is string => value != null && value !== primary);
+  const secondary = [...new Set(adjacent)];
+  return (
+    <section className="panel space-y-6 p-6 sm:p-8" aria-label="Attachment profile details">
+      <div>
+        <p className="tracking-cosmic text-[0.65rem] text-primary/80">YOUR ATTACHMENT MAP</p>
+        <h3 className="mt-2 font-display text-2xl text-gold">Primary: {primary === "Anxious-Preoccupied" ? "Anxious" : primary}</h3>
+        <p className="mt-2 text-sm text-foreground/85">Attachment Anxiety: <strong>{anxiety}%</strong> · Attachment Avoidance: <strong>{avoidance}%</strong></p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {secondary.length ? `Near a quadrant boundary; neighboring tendency: ${secondary.join(" or ")}. Small changes in responses could change the label.` : "No adjacent quadrant falls within 10 points of your current midpoint boundary."}
+          {" "}These are normalized questionnaire scores, not population percentiles.
+        </p>
+      </div>
+      <div className="mx-auto max-w-md">
+        <svg viewBox="0 0 360 350" role="img" aria-label={`Attachment quadrant map. Anxiety ${anxiety} percent horizontally; avoidance ${avoidance} percent vertically. ${primary} quadrant.`} className="w-full">
+          <rect x="35" y="25" width="290" height="290" fill="none" stroke="currentColor" strokeOpacity=".4" />
+          <line x1="180" x2="180" y1="25" y2="315" stroke="currentColor" strokeDasharray="4 5" strokeOpacity=".5" />
+          <line x1="35" x2="325" y1="170" y2="170" stroke="currentColor" strokeDasharray="4 5" strokeOpacity=".5" />
+          <g fill="currentColor" opacity=".75" fontSize="11" textAnchor="middle">
+            <text x="107" y="96">Dismissive-Avoidant</text><text x="253" y="96">Fearful-Avoidant</text>
+            <text x="107" y="245">Secure</text><text x="253" y="245">Anxious</text>
+            <text x="180" y="342">Attachment Anxiety →</text>
+            <text transform="translate(13 170) rotate(-90)">Attachment Avoidance →</text>
+          </g>
+          <circle cx={35 + anxiety * 2.9} cy={315 - avoidance * 2.9} r="9" fill="#e6bb71" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </div>
+      <div className="space-y-5 text-sm leading-relaxed">
+        <div><h4 className="font-display text-xl text-foreground">Core Relational Pattern &amp; Trigger</h4><p className="mt-2 text-foreground/85">{info.pattern}</p></div>
+        <div><h4 className="font-display text-xl text-foreground">Default Reactive Habit → Secure Reframe</h4><p className="mt-2 text-foreground/85">{info.habit}</p><p className="mt-2 text-primary">{info.reframe}</p></div>
+        <div><h4 className="font-display text-xl text-foreground">Recommended Next Reading</h4>
+          <ul className="mt-2 list-disc space-y-2 pl-5">
+            <li><Link to="/attachment/$slug" params={{ slug: info.slug }} className="text-primary underline">Your {primary} attachment guide</Link></li>
+            <li><Link to="/articles/$slug" params={{ slug: "the-two-dimensions-of-attachment" }} className="text-primary underline">The Two Dimensions of Attachment</Link></li>
+            {info.articles.map(slug => <li key={slug}><Link to="/articles/$slug" params={{ slug }} className="text-primary underline">{articleBySlug(slug)?.title ?? slug}</Link></li>)}
+          </ul>
+        </div>
+      </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">Educational reflection only, not a diagnosis. Your attachment responses can vary across relationships and circumstances. Add this profile to your Cosmic Dossier using the button below.</p>
+    </section>
+  );
+}
+
+function AttachmentEducation() {
+  return (
+    <section className="mt-20 space-y-10 border-t border-border pt-10 text-sm leading-7 text-foreground/85">
+      <div className="space-y-4">
+        <h2 className="font-display text-3xl text-foreground">How the Adult Attachment Style Assessment Works</h2>
+        <p>This free adult attachment style test asks 18 questions about how you respond to closeness, reassurance, emotional vulnerability, and distance in relationships. Each statement uses a seven-point agreement scale. Answer based on what you tend to do, rather than what you think a healthy relationship should look like. There are no right answers and no requirement to fit a particular personality type.</p>
+        <p>The assessment uses two continuous dimensions: attachment anxiety and attachment avoidance. Anxiety describes sensitivity to possible rejection, abandonment, or changes in a partner's availability. Avoidance describes discomfort with dependence, emotional exposure, or sustained closeness. The dimensions can move independently. Someone may feel comfortable with intimacy yet worry about losing it, or prefer distance without frequently fearing abandonment.</p>
+        <p>This approach draws on the Experiences in Close Relationships (ECR) framework developed by Brennan, Clark, and Shaver (1998), with later measurement work by Fraley, Waller, and Brennan (2000). Our 18 items are an original, abbreviated educational questionnaire informed by that two-dimensional approach, not the validated full ECR or ECR-R instrument. Some security-oriented statements are reverse-scored, so agreement with comfort in dependence or trust contributes to lower insecurity scores on the relevant dimension.</p>
+        <p>Each dimension is converted to a score from 0 to 100. The percentages represent normalized responses within this questionnaire, not population percentiles, probabilities, or clinical severity ratings. A midpoint at 50 separates four descriptive quadrants. Scores near that boundary deserve special caution: a small change in answers can change the displayed style without signaling a major shift in how you relate. The map is more informative than treating any single label as a permanent identity.</p>
+        <p>Relationships also have contexts. A consistently responsive partner, prolonged conflict, recent loss, or an unfamiliar dating situation can affect what feels safe. Your answers may reflect a general tendency, a specific relationship, or a difficult period. Consider concrete examples from your life alongside the score rather than using a category to explain every reaction.</p>
+      </div>
+      <div className="space-y-4">
+        <h2 className="font-display text-3xl text-foreground">Understanding the Four Adult Attachment Styles</h2>
+        <p><Link to="/attachment/$slug" params={{ slug: "secure" }} className="text-primary underline">Secure attachment</Link> falls in the lower-anxiety, lower-avoidance quadrant. It describes relative comfort with intimacy and independence, not constant calm or the absence of conflict. Secure relating includes asking for help, respecting boundaries, and repairing misunderstandings without needing perfection from either person.</p>
+        <p><Link to="/attachment/$slug" params={{ slug: "anxious" }} className="text-primary underline">Anxious attachment</Link> combines higher anxiety with lower avoidance. Closeness matters, but uncertainty can feel especially charged. Someone may seek reassurance or closely monitor changes in tone and contact. Growth often involves naming needs clearly while building ways to tolerate ordinary ambiguity.</p>
+        <p><Link to="/attachment/$slug" params={{ slug: "dismissive-avoidant" }} className="text-primary underline">Dismissive-avoidant attachment</Link> combines lower anxiety with higher avoidance. Independence and self-reliance may feel safer than relying on others. Healthy autonomy is valuable; the useful question is whether distance remains a flexible choice or becomes an automatic response whenever vulnerability appears.</p>
+        <p><Link to="/attachment/$slug" params={{ slug: "fearful-avoidant" }} className="text-primary underline">Fearful-avoidant attachment</Link> combines higher anxiety and higher avoidance. A person may want closeness while also anticipating hurt or feeling overwhelmed by it. This tension can create an approach-and-retreat pattern, but it does not mean that every difficult relationship or mixed feeling belongs in this category.</p>
+        <p>For the wider research context, visit our <Link to="/attachment" className="text-primary underline">attachment theory guide</Link> and <Link to="/articles/$slug" params={{ slug: "the-two-dimensions-of-attachment" }} className="text-primary underline">The Two Dimensions of Attachment</Link>. These resources explain why continuous scores, relational context, and learned patterns often matter more than a four-style label. No style makes someone inherently a good or bad partner, and greater security is a set of practices that can develop over time.</p>
+      </div>
+      <div className="space-y-5">
+        <h2 className="font-display text-3xl text-foreground">Frequently Asked Questions</h2>
+        {attachmentFaqs.map(({ question, answer }) => <div key={question}><h3 className="font-display text-xl text-foreground">{question}</h3><p className="mt-2">{answer}</p></div>)}
+      </div>
+    </section>
   );
 }
