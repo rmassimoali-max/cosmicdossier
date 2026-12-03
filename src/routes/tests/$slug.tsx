@@ -34,10 +34,20 @@ export const Route = createFileRoute("/tests/$slug")({
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
     return {
-      scripts: test.slug === "attachment-style" ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }] : test.slug === "big-five" ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }] : [],
+      scripts:
+        test.slug === "attachment-style"
+          ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
+          : test.slug === "big-five"
+            ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
+            : [],
       meta: [
         {
-          title: test.slug === "big-five" ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier" : test.slug === "attachment-style" ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier" : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
+          title:
+            test.slug === "big-five"
+              ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
+              : test.slug === "attachment-style"
+                ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier"
+                : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {
@@ -233,7 +243,9 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
                     className={
                       test.answerMode === "choice"
                         ? "mt-4 grid gap-2 sm:grid-cols-2"
-                        : test.slug === "attachment-style" ? "mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-7" : "mt-4 flex flex-wrap gap-2"
+                        : test.slug === "attachment-style"
+                          ? "mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-7"
+                          : "mt-4 flex flex-wrap gap-2"
                     }
                   >
                     {(test.answerMode === "choice"
@@ -567,7 +579,9 @@ function Results({
           </>
         ) : null}
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <CButton onClick={onAdd}>{test.slug === "big-five" ? "Build My Dossier" : "Add this result to my Cosmic Dossier"}</CButton>
+          <CButton onClick={onAdd}>
+            {test.slug === "big-five" ? "Build My Dossier" : "Add this result to my Cosmic Dossier"}
+          </CButton>
           {added ? (
             <span className="text-xs text-muted-foreground">Saved to your dossier.</span>
           ) : null}
@@ -712,48 +726,81 @@ function MbtiPreferences({
 }
 
 const attachmentFaqs = [
-  { question: "Is this adult attachment style test free?", answer: "Yes. The 18-question Adult Attachment Style Test is free to take, and you can read your anxiety and avoidance scores, attachment quadrant, and personalized interpretation without paying. You can also add the result to your Cosmic Dossier. Creating an account is optional for taking the test; account saving is a separate feature." },
-  { question: "How accurate is an 18-question attachment test?", answer: "A short questionnaire can offer a useful snapshot of how you describe closeness, distance, and reassurance, but it cannot match the depth or established validation of longer research instruments. This 18-item ECR-inspired assessment has not been established as a validated clinical scale. Treat scores as reflection prompts, especially when they fall near the midpoint." },
-  { question: "Can you score high in both attachment anxiety and avoidance?", answer: "Yes. Anxiety and avoidance are separate dimensions, not opposite ends of one scale. Someone can strongly desire reassurance while also feeling uncomfortable with dependence or vulnerability. When both scores are elevated, this assessment places the result in the fearful-avoidant quadrant. The label describes a possible relational pattern, not a fixed identity or diagnosis." },
-  { question: "Is an attachment style test a clinical diagnosis?", answer: "No. Adult attachment styles are research-based descriptions of relationship tendencies, not psychiatric diagnoses. This educational test cannot identify a mental health disorder, determine why someone behaves a certain way, or predict whether a relationship will succeed. If relationship patterns cause persistent distress, a qualified mental health professional can help explore them in context." },
+  {
+    question: "Is this adult attachment style test free?",
+    answer:
+      "Yes. The 18-question Adult Attachment Style Test is free to take, and you can read your anxiety and avoidance scores, attachment quadrant, and personalized interpretation without paying. You can also add the result to your Cosmic Dossier. Creating an account is optional for taking the test; account saving is a separate feature.",
+  },
+  {
+    question: "How accurate is an 18-question attachment test?",
+    answer:
+      "A short questionnaire can offer a useful snapshot of how you describe closeness, distance, and reassurance, but it cannot match the depth or established validation of longer research instruments. This 18-item ECR-inspired assessment has not been established as a validated clinical scale. Treat scores as reflection prompts, especially when they fall near the midpoint.",
+  },
+  {
+    question: "Can you score high in both attachment anxiety and avoidance?",
+    answer:
+      "Yes. Anxiety and avoidance are separate dimensions, not opposite ends of one scale. Someone can strongly desire reassurance while also feeling uncomfortable with dependence or vulnerability. When both scores are elevated, this assessment places the result in the fearful-avoidant quadrant. The label describes a possible relational pattern, not a fixed identity or diagnosis.",
+  },
+  {
+    question: "Is an attachment style test a clinical diagnosis?",
+    answer:
+      "No. Adult attachment styles are research-based descriptions of relationship tendencies, not psychiatric diagnoses. This educational test cannot identify a mental health disorder, determine why someone behaves a certain way, or predict whether a relationship will succeed. If relationship patterns cause persistent distress, a qualified mental health professional can help explore them in context.",
+  },
 ];
 const attachmentFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: attachmentFaqs.map(({ question, answer }) => ({
-    "@type": "Question", name: question,
+    "@type": "Question",
+    name: question,
     acceptedAnswer: { "@type": "Answer", text: answer },
   })),
 };
 
-const attachmentReading: Record<string, { slug: string; pattern: string; habit: string; reframe: string; articles: string[] }> = {
+const attachmentReading: Record<
+  string,
+  { slug: string; pattern: string; habit: string; reframe: string; articles: string[] }
+> = {
   Secure: {
     slug: "secure",
-    pattern: "You may generally expect closeness and autonomy to coexist. A difficult conversation can still trigger uncertainty, but it need not threaten the entire bond.",
-    habit: "After a disagreement, you might assume everything is fine without checking whether the other person feels heard.",
+    pattern:
+      "You may generally expect closeness and autonomy to coexist. A difficult conversation can still trigger uncertainty, but it need not threaten the entire bond.",
+    habit:
+      "After a disagreement, you might assume everything is fine without checking whether the other person feels heard.",
     reframe: "Try: 'I feel okay about where we landed. Is there anything we still need to repair?'",
     articles: ["secure-attachment-vs-emotional-detachment"],
   },
   "Anxious-Preoccupied": {
     slug: "anxious",
-    pattern: "Ambiguous distance may activate worry about being unwanted, making reassurance feel urgently necessary.",
+    pattern:
+      "Ambiguous distance may activate worry about being unwanted, making reassurance feel urgently necessary.",
     habit: "A delayed reply prompts several follow-up messages or an assumption of rejection.",
-    reframe: "Try: 'I noticed I got worried when I didn't hear back. Could we talk about what response times work for us?'",
-    articles: ["why-some-people-need-reassurance-constantly", "the-pursuer-distancer-cycle-explained"],
+    reframe:
+      "Try: 'I noticed I got worried when I didn't hear back. Could we talk about what response times work for us?'",
+    articles: [
+      "why-some-people-need-reassurance-constantly",
+      "the-pursuer-distancer-cycle-explained",
+    ],
   },
   "Dismissive-Avoidant": {
     slug: "dismissive-avoidant",
-    pattern: "Requests for emotional closeness may register as pressure, especially when independence feels at risk.",
+    pattern:
+      "Requests for emotional closeness may register as pressure, especially when independence feels at risk.",
     habit: "You go silent during conflict and leave the other person unsure when you will return.",
     reframe: "Try: 'I need 30 minutes to settle down. I want to come back and talk at seven.'",
     articles: ["why-avoidant-people-pull-away-when-they-care", "avoidance-vs-healthy-independence"],
   },
   "Fearful-Avoidant": {
     slug: "fearful-avoidant",
-    pattern: "You may long for connection while also anticipating hurt when intimacy deepens, creating an approach-and-retreat cycle.",
+    pattern:
+      "You may long for connection while also anticipating hurt when intimacy deepens, creating an approach-and-retreat cycle.",
     habit: "After asking for closeness, you pull away when the other person responds.",
-    reframe: "Try: 'Part of me wants closeness and part feels overwhelmed. Could we slow down without disconnecting?'",
-    articles: ["disorganized-fearful-avoidant-attachment", "why-someone-can-love-you-and-still-push-you-away"],
+    reframe:
+      "Try: 'Part of me wants closeness and part feels overwhelmed. Could we slow down without disconnecting?'",
+    articles: [
+      "disorganized-fearful-avoidant-attachment",
+      "why-someone-can-love-you-and-still-push-you-away",
+    ],
   },
 };
 
@@ -774,39 +821,132 @@ function AttachmentResultDetails({ scores }: { scores: Record<string, number> })
     <section className="panel space-y-6 p-6 sm:p-8" aria-label="Attachment profile details">
       <div>
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">YOUR ATTACHMENT MAP</p>
-        <h3 className="mt-2 font-display text-2xl text-gold">Primary: {primary === "Anxious-Preoccupied" ? "Anxious" : primary}</h3>
-        <p className="mt-2 text-sm text-foreground/85">Attachment Anxiety: <strong>{anxiety}%</strong> · Attachment Avoidance: <strong>{avoidance}%</strong></p>
+        <h3 className="mt-2 font-display text-2xl text-gold">
+          Primary: {primary === "Anxious-Preoccupied" ? "Anxious" : primary}
+        </h3>
+        <p className="mt-2 text-sm text-foreground/85">
+        · Attachment Anxiety: <strong>{anxiety}%</strong>   Attachment Avoidance:{" "}
+          <strong>{avoidance}%</strong>
+        </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          {secondary.length ? `Near a quadrant boundary; neighboring tendency: ${secondary.join(" or ")}. Small changes in responses could change the label.` : "No adjacent quadrant falls within 10 points of your current midpoint boundary."}
-          {" "}These are normalized questionnaire scores, not population percentiles.
+          {secondary.length
+            ? `Near a quadrant boundary; neighboring tendency: ${secondary.join(" or ")}. Small changes in responses could change the label.`
+            : "No adjacent quadrant falls within 10 points of your current midpoint boundary."}{" "}
+          These are normalized questionnaire scores, not population percentiles.
         </p>
       </div>
       <div className="mx-auto max-w-md">
-        <svg viewBox="0 0 360 350" role="img" aria-label={`Attachment quadrant map. Anxiety ${anxiety} percent horizontally; avoidance ${avoidance} percent vertically. ${primary} quadrant.`} className="w-full">
-          <rect x="35" y="25" width="290" height="290" fill="none" stroke="currentColor" strokeOpacity=".4" />
-          <line x1="180" x2="180" y1="25" y2="315" stroke="currentColor" strokeDasharray="4 5" strokeOpacity=".5" />
-          <line x1="35" x2="325" y1="170" y2="170" stroke="currentColor" strokeDasharray="4 5" strokeOpacity=".5" />
+        <svg
+          viewBox="0 0 360 350"
+          role="img"
+          aria-label={`Attachment quadrant map. Anxiety ${anxiety} percent horizontally; avoidance ${avoidance} percent vertically. ${primary} quadrant.`}
+          className="w-full"
+        >
+          <rect
+            x="35"
+            y="25"
+            width="290"
+            height="290"
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity=".4"
+          />
+          <line
+            x1="180"
+            x2="180"
+            y1="25"
+            y2="315"
+            stroke="currentColor"
+            strokeDasharray="4 5"
+            strokeOpacity=".5"
+          />
+          <line
+            x1="35"
+            x2="325"
+            y1="170"
+            y2="170"
+            stroke="currentColor"
+            strokeDasharray="4 5"
+            strokeOpacity=".5"
+          />
           <g fill="currentColor" opacity=".75" fontSize="11" textAnchor="middle">
-            <text x="107" y="96">Dismissive-Avoidant</text><text x="253" y="96">Fearful-Avoidant</text>
-            <text x="107" y="245">Secure</text><text x="253" y="245">Anxious</text>
-            <text x="180" y="342">Attachment Anxiety →</text>
+            <text x="107" y="96">
+              Dismissive-Avoidant
+            </text>
+            <text x="253" y="96">
+              Fearful-Avoidant
+            </text>
+            <text x="107" y="245">
+              Secure
+            </text>
+            <text x="253" y="245">
+              Anxious
+            </text>
+            <text x="180" y="342">
+              Attachment Anxiety →
+            </text>
             <text transform="translate(13 170) rotate(-90)">Attachment Avoidance →</text>
           </g>
-          <circle cx={35 + anxiety * 2.9} cy={315 - avoidance * 2.9} r="9" fill="#e6bb71" stroke="currentColor" strokeWidth="2" />
+          <circle
+            cx={35 + anxiety * 2.9}
+            cy={315 - avoidance * 2.9}
+            r="9"
+            fill="#e6bb71"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
         </svg>
       </div>
       <div className="space-y-5 text-sm leading-relaxed">
-        <div><h4 className="font-display text-xl text-foreground">Core Relational Pattern &amp; Trigger</h4><p className="mt-2 text-foreground/85">{info.pattern}</p></div>
-        <div><h4 className="font-display text-xl text-foreground">Default Reactive Habit → Secure Reframe</h4><p className="mt-2 text-foreground/85">{info.habit}</p><p className="mt-2 text-primary">{info.reframe}</p></div>
-        <div><h4 className="font-display text-xl text-foreground">Recommended Next Reading</h4>
+        <div>
+          <h4 className="font-display text-xl text-foreground">
+            Core Relational Pattern &amp; Trigger
+          </h4>
+          <p className="mt-2 text-foreground/85">{info.pattern}</p>
+        </div>
+        <div>
+          <h4 className="font-display text-xl text-foreground">
+            Default Reactive Habit → Secure Reframe
+          </h4>
+          <p className="mt-2 text-foreground/85">{info.habit}</p>
+          <p className="mt-2 text-primary">{info.reframe}</p>
+        </div>
+        <div>
+          <h4 className="font-display text-xl text-foreground">Recommended Next Reading</h4>
           <ul className="mt-2 list-disc space-y-2 pl-5">
-            <li><Link to="/attachment/$slug" params={{ slug: info.slug }} className="text-primary underline">Your {primary} attachment guide</Link></li>
-            <li><Link to="/articles/$slug" params={{ slug: "the-two-dimensions-of-attachment" }} className="text-primary underline">The Two Dimensions of Attachment</Link></li>
-            {info.articles.map(slug => <li key={slug}><Link to="/articles/$slug" params={{ slug }} className="text-primary underline">{articleBySlug(slug)?.title ?? slug}</Link></li>)}
+            <li>
+              <Link
+                to="/attachment/$slug"
+                params={{ slug: info.slug }}
+                className="text-primary underline"
+              >
+                Your {primary} attachment guide
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
+                params={{ slug: "the-two-dimensions-of-attachment" }}
+                className="text-primary underline"
+              >
+                The Two Dimensions of Attachment
+              </Link>
+            </li>
+            {info.articles.map((slug) => (
+              <li key={slug}>
+                <Link to="/articles/$slug" params={{ slug }} className="text-primary underline">
+                  {articleBySlug(slug)?.title ?? slug}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
-      <p className="text-xs leading-relaxed text-muted-foreground">Educational reflection only, not a diagnosis. Your attachment responses can vary across relationships and circumstances. Add this profile to your Cosmic Dossier using the button below.</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        Educational reflection only, not a diagnosis. Your attachment responses can vary across
+        relationships and circumstances. Add this profile to your Cosmic Dossier using the button
+        below.
+      </p>
     </section>
   );
 }
@@ -815,126 +955,432 @@ function AttachmentEducation() {
   return (
     <section className="mt-20 space-y-10 border-t border-border pt-10 text-sm leading-7 text-foreground/85">
       <div className="space-y-4">
-        <h2 className="font-display text-3xl text-foreground">How the Adult Attachment Style Assessment Works</h2>
-        <p>This free adult attachment style test asks 18 questions about how you respond to closeness, reassurance, emotional vulnerability, and distance in relationships. Each statement uses a seven-point agreement scale. Answer based on what you tend to do, rather than what you think a healthy relationship should look like. There are no right answers and no requirement to fit a particular personality type.</p>
-        <p>The assessment uses two continuous dimensions: attachment anxiety and attachment avoidance. Anxiety describes sensitivity to possible rejection, abandonment, or changes in a partner's availability. Avoidance describes discomfort with dependence, emotional exposure, or sustained closeness. The dimensions can move independently. Someone may feel comfortable with intimacy yet worry about losing it, or prefer distance without frequently fearing abandonment.</p>
-        <p>This approach draws on the Experiences in Close Relationships (ECR) framework developed by Brennan, Clark, and Shaver (1998), with later measurement work by Fraley, Waller, and Brennan (2000). Our 18 items are an original, abbreviated educational questionnaire informed by that two-dimensional approach, not the validated full ECR or ECR-R instrument. Some security-oriented statements are reverse-scored, so agreement with comfort in dependence or trust contributes to lower insecurity scores on the relevant dimension.</p>
-        <p>Each dimension is converted to a score from 0 to 100. The percentages represent normalized responses within this questionnaire, not population percentiles, probabilities, or clinical severity ratings. A midpoint at 50 separates four descriptive quadrants. Scores near that boundary deserve special caution: a small change in answers can change the displayed style without signaling a major shift in how you relate. The map is more informative than treating any single label as a permanent identity.</p>
-        <p>Relationships also have contexts. A consistently responsive partner, prolonged conflict, recent loss, or an unfamiliar dating situation can affect what feels safe. Your answers may reflect a general tendency, a specific relationship, or a difficult period. Consider concrete examples from your life alongside the score rather than using a category to explain every reaction.</p>
+        <h2 className="font-display text-3xl text-foreground">
+          How the Adult Attachment Style Assessment Works
+        </h2>
+        <p>
+          This free adult attachment style test asks 18 questions about how you respond to
+          closeness, reassurance, emotional vulnerability, and distance in relationships. Each
+          statement uses a seven-point agreement scale. Answer based on what you tend to do, rather
+          than what you think a healthy relationship should look like. There are no right answers
+          and no requirement to fit a particular personality type.
+        </p>
+        <p>
+          The assessment uses two continuous dimensions: attachment anxiety and attachment
+          avoidance. Anxiety describes sensitivity to possible rejection, abandonment, or changes in
+          a partner's availability. Avoidance describes discomfort with dependence, emotional
+          exposure, or sustained closeness. The dimensions can move independently. Someone may feel
+          comfortable with intimacy yet worry about losing it, or prefer distance without frequently
+          fearing abandonment.
+        </p>
+        <p>
+          This approach draws on the Experiences in Close Relationships (ECR) framework developed by
+          Brennan, Clark, and Shaver (1998), with later measurement work by Fraley, Waller, and
+          Brennan (2000). Our 18 items are an original, abbreviated educational questionnaire
+          informed by that two-dimensional approach, not the validated full ECR or ECR-R instrument.
+          Some security-oriented statements are reverse-scored, so agreement with comfort in
+          dependence or trust contributes to lower insecurity scores on the relevant dimension.
+        </p>
+        <p>
+          Each dimension is converted to a score from 0 to 100. The percentages represent normalized
+          responses within this questionnaire, not population percentiles, probabilities, or
+          clinical severity ratings. A midpoint at 50 separates four descriptive quadrants. Scores
+          near that boundary deserve special caution: a small change in answers can change the
+          displayed style without signaling a major shift in how you relate. The map is more
+          informative than treating any single label as a permanent identity.
+        </p>
+        <p>
+          Relationships also have contexts. A consistently responsive partner, prolonged conflict,
+          recent loss, or an unfamiliar dating situation can affect what feels safe. Your answers
+          may reflect a general tendency, a specific relationship, or a difficult period. Consider
+          concrete examples from your life alongside the score rather than using a category to
+          explain every reaction.
+        </p>
       </div>
       <div className="space-y-4">
-        <h2 className="font-display text-3xl text-foreground">Understanding the Four Adult Attachment Styles</h2>
-        <p><Link to="/attachment/$slug" params={{ slug: "secure" }} className="text-primary underline">Secure attachment</Link> falls in the lower-anxiety, lower-avoidance quadrant. It describes relative comfort with intimacy and independence, not constant calm or the absence of conflict. Secure relating includes asking for help, respecting boundaries, and repairing misunderstandings without needing perfection from either person.</p>
-        <p><Link to="/attachment/$slug" params={{ slug: "anxious" }} className="text-primary underline">Anxious attachment</Link> combines higher anxiety with lower avoidance. Closeness matters, but uncertainty can feel especially charged. Someone may seek reassurance or closely monitor changes in tone and contact. Growth often involves naming needs clearly while building ways to tolerate ordinary ambiguity.</p>
-        <p><Link to="/attachment/$slug" params={{ slug: "dismissive-avoidant" }} className="text-primary underline">Dismissive-avoidant attachment</Link> combines lower anxiety with higher avoidance. Independence and self-reliance may feel safer than relying on others. Healthy autonomy is valuable; the useful question is whether distance remains a flexible choice or becomes an automatic response whenever vulnerability appears.</p>
-        <p><Link to="/attachment/$slug" params={{ slug: "fearful-avoidant" }} className="text-primary underline">Fearful-avoidant attachment</Link> combines higher anxiety and higher avoidance. A person may want closeness while also anticipating hurt or feeling overwhelmed by it. This tension can create an approach-and-retreat pattern, but it does not mean that every difficult relationship or mixed feeling belongs in this category.</p>
-        <p>For the wider research context, visit our <Link to="/attachment" className="text-primary underline">attachment theory guide</Link> and <Link to="/articles/$slug" params={{ slug: "the-two-dimensions-of-attachment" }} className="text-primary underline">The Two Dimensions of Attachment</Link>. These resources explain why continuous scores, relational context, and learned patterns often matter more than a four-style label. No style makes someone inherently a good or bad partner, and greater security is a set of practices that can develop over time.</p>
+        <h2 className="font-display text-3xl text-foreground">
+          Understanding the Four Adult Attachment Styles
+        </h2>
+        <p>
+          <Link
+            to="/attachment/$slug"
+            params={{ slug: "secure" }}
+            className="text-primary underline"
+          >
+            Secure attachment
+          </Link>{" "}
+          falls in the lower-anxiety, lower-avoidance quadrant. It describes relative comfort with
+          intimacy and independence, not constant calm or the absence of conflict. Secure relating
+          includes asking for help, respecting boundaries, and repairing misunderstandings without
+          needing perfection from either person.
+        </p>
+        <p>
+          <Link
+            to="/attachment/$slug"
+            params={{ slug: "anxious" }}
+            className="text-primary underline"
+          >
+            Anxious attachment
+          </Link>{" "}
+          combines higher anxiety with lower avoidance. Closeness matters, but uncertainty can feel
+          especially charged. Someone may seek reassurance or closely monitor changes in tone and
+          contact. Growth often involves naming needs clearly while building ways to tolerate
+          ordinary ambiguity.
+        </p>
+        <p>
+          <Link
+            to="/attachment/$slug"
+            params={{ slug: "dismissive-avoidant" }}
+            className="text-primary underline"
+          >
+            Dismissive-avoidant attachment
+          </Link>{" "}
+          combines lower anxiety with higher avoidance. Independence and self-reliance may feel
+          safer than relying on others. Healthy autonomy is valuable; the useful question is whether
+          distance remains a flexible choice or becomes an automatic response whenever vulnerability
+          appears.
+        </p>
+        <p>
+          <Link
+            to="/attachment/$slug"
+            params={{ slug: "fearful-avoidant" }}
+            className="text-primary underline"
+          >
+            Fearful-avoidant attachment
+          </Link>{" "}
+          combines higher anxiety and higher avoidance. A person may want closeness while also
+          anticipating hurt or feeling overwhelmed by it. This tension can create an
+          approach-and-retreat pattern, but it does not mean that every difficult relationship or
+          mixed feeling belongs in this category.
+        </p>
+        <p>
+          For the wider research context, visit our{" "}
+          <Link to="/attachment" className="text-primary underline">
+            attachment theory guide
+          </Link>{" "}
+          and{" "}
+          <Link
+            to="/articles/$slug"
+            params={{ slug: "the-two-dimensions-of-attachment" }}
+            className="text-primary underline"
+          >
+            The Two Dimensions of Attachment
+          </Link>
+          . These resources explain why continuous scores, relational context, and learned patterns
+          often matter more than a four-style label. No style makes someone inherently a good or bad
+          partner, and greater security is a set of practices that can develop over time.
+        </p>
       </div>
       <div className="space-y-5">
         <h2 className="font-display text-3xl text-foreground">Frequently Asked Questions</h2>
-        {attachmentFaqs.map(({ question, answer }) => <div key={question}><h3 className="font-display text-xl text-foreground">{question}</h3><p className="mt-2">{answer}</p></div>)}
+        {attachmentFaqs.map(({ question, answer }) => (
+          <div key={question}>
+            <h3 className="font-display text-xl text-foreground">{question}</h3>
+            <p className="mt-2">{answer}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
 }
 
 const bigFiveFaqs = [
-  { question: "Is this Big Five personality test free?", answer: "Yes. You can complete all 20 Mini-IPIP questions and view your five trait scores, behavioral interpretations, and cross-trait insights without paying. No account is required to take the test. You can also add your results to a Cosmic Dossier; optional account saving and other site features are separate from the free assessment." },
-  { question: "How accurate is a 20-question Mini-IPIP Big Five test?", answer: "The Mini-IPIP was developed and evaluated as a brief measure of broad personality traits. Four items per dimension provide a useful estimate, but longer instruments can capture more facets and offer greater precision. Self-report, context, and response habits also influence scores, so interpret small differences cautiously rather than treating them as definitive." },
-  { question: "What is the best Big Five personality score?", answer: "There is no universally best score or ideal combination of Big Five traits. Each dimension describes tendencies that can be helpful in some situations and challenging in others. A middle-range score is not a deficiency, and a high score is not an achievement. Consider how your tendencies fit your goals, relationships, and environment." },
-  { question: "Can your Big Five personality traits change over time?", answer: "Yes. Personality traits show relative stability, but they can also change gradually across adulthood, through experiences, changing roles, and sustained behavioral practice. Short-term changes in questionnaire scores may reflect mood or circumstances rather than lasting trait change. Repeated assessments over longer periods can help you reflect on patterns without overinterpreting individual fluctuations." },
-  { question: "Does a high Neuroticism score mean I have a mental health disorder?", answer: "No. Neuroticism describes a tendency toward negative emotional experiences and sensitivity to stress. A higher score does not establish a psychiatric diagnosis, and people across the trait range can experience mental health difficulties. If distress is persistent or interferes with daily functioning, a qualified mental health professional can assess your circumstances more comprehensively." },
+  {
+    question: "Is this Big Five personality test free?",
+    answer:
+      "Yes. You can complete all 20 Mini-IPIP questions and view your five trait scores, behavioral interpretations, and cross-trait insights without paying. No account is required to take the test. You can also add your results to a Cosmic Dossier; optional account saving and other site features are separate from the free assessment.",
+  },
+  {
+    question: "How accurate is a 20-question Mini-IPIP Big Five test?",
+    answer:
+      "The Mini-IPIP was developed and evaluated as a brief measure of broad personality traits. Four items per dimension provide a useful estimate, but longer instruments can capture more facets and offer greater precision. Self-report, context, and response habits also influence scores, so interpret small differences cautiously rather than treating them as definitive.",
+  },
+  {
+    question: "What is the best Big Five personality score?",
+    answer:
+      "There is no universally best score or ideal combination of Big Five traits. Each dimension describes tendencies that can be helpful in some situations and challenging in others. A middle-range score is not a deficiency, and a high score is not an achievement. Consider how your tendencies fit your goals, relationships, and environment.",
+  },
+  {
+    question: "Can your Big Five personality traits change over time?",
+    answer:
+      "Yes. Personality traits show relative stability, but they can also change gradually across adulthood, through experiences, changing roles, and sustained behavioral practice. Short-term changes in questionnaire scores may reflect mood or circumstances rather than lasting trait change. Repeated assessments over longer periods can help you reflect on patterns without overinterpreting individual fluctuations.",
+  },
+  {
+    question: "Does a high Neuroticism score mean I have a mental health disorder?",
+    answer:
+      "No. Neuroticism describes a tendency toward negative emotional experiences and sensitivity to stress. A higher score does not establish a psychiatric diagnosis, and people across the trait range can experience mental health difficulties. If distress is persistent or interferes with daily functioning, a qualified mental health professional can assess your circumstances more comprehensively.",
+  },
 ];
 const bigFiveFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: bigFiveFaqs.map(({ question, answer }) => ({
-    "@type": "Question", name: question,
+    "@type": "Question",
+    name: question,
     acceptedAnswer: { "@type": "Answer", text: answer },
   })),
 };
 
 function BigFiveInsights({ scores }: { scores: Record<string, number> }) {
   const traits = [
-    { key: "openness", name: "Openness", low: "favor familiar approaches", mid: "balance novelty and familiarity", high: "explore new possibilities" },
-    { key: "conscientiousness", name: "Conscientiousness", low: "prefer flexible routines", mid: "adapt your level of structure", high: "favor planning and follow-through" },
-    { key: "extraversion", name: "Extraversion", low: "prefer quieter settings", mid: "vary your social engagement", high: "seek social engagement" },
-    { key: "agreeableness", name: "Agreeableness", low: "prioritize direct disagreement", mid: "balance cooperation and assertion", high: "prioritize cooperation" },
-    { key: "neuroticism", name: "Neuroticism", low: "remain relatively steady under stress", mid: "vary in emotional responsiveness", high: "respond sensitively to stress" },
-  ].map(t => ({ ...t, score: scores[t.key] ?? 50 }));
-  const sorted = [...traits].sort((a,b) => b.score - a.score);
+    {
+      key: "openness",
+      name: "Openness",
+      low: "favor familiar approaches",
+      mid: "balance novelty and familiarity",
+      high: "explore new possibilities",
+    },
+    {
+      key: "conscientiousness",
+      name: "Conscientiousness",
+      low: "prefer flexible routines",
+      mid: "adapt your level of structure",
+      high: "favor planning and follow-through",
+    },
+    {
+      key: "extraversion",
+      name: "Extraversion",
+      low: "prefer quieter settings",
+      mid: "vary your social engagement",
+      high: "seek social engagement",
+    },
+    {
+      key: "agreeableness",
+      name: "Agreeableness",
+      low: "prioritize direct disagreement",
+      mid: "balance cooperation and assertion",
+      high: "prioritize cooperation",
+    },
+    {
+      key: "neuroticism",
+      name: "Neuroticism",
+      low: "remain relatively steady under stress",
+      mid: "vary in emotional responsiveness",
+      high: "respond sensitively to stress",
+    },
+  ].map((t) => ({ ...t, score: scores[t.key] ?? 50 }));
+  const sorted = [...traits].sort((a, b) => b.score - a.score);
   const highest = sorted[0]!;
   const lowest = sorted[sorted.length - 1]!;
-  const phrase = (t: typeof highest) => t.score <= 35 ? t.low : t.score >= 66 ? t.high : t.mid;
+  const phrase = (t: typeof highest) => (t.score <= 35 ? t.low : t.score >= 66 ? t.high : t.mid);
   const o = scores["openness"] ?? 50;
   const c = scores["conscientiousness"] ?? 50;
   const a = scores["agreeableness"] ?? 50;
   const n = scores["neuroticism"] ?? 50;
-  const note = o >= 66 && c <= 35
-    ? "Curiosity paired with flexible organization may make starting projects easier than finishing them. Try giving one promising idea a small, concrete deadline."
-    : o >= 66 && c >= 66
-      ? "Curiosity and planning may support turning ideas into sustained projects. Leave room for experiments that do not need an immediate outcome."
-      : a >= 66 && n >= 66
-        ? "Cooperation and emotional sensitivity may make interpersonal uncertainty especially noticeable. Check your interpretation with others and protect time for your own needs."
-        : a <= 35 && n >= 66
-          ? "Directness and emotional sensitivity may make disagreements feel urgent. Consider taking time to settle before communicating a concern."
-          : "Consider how your tendencies work together in a specific situation, rather than treating any single score as a complete explanation of your behavior.";
+  const note =
+    o >= 66 && c <= 35
+      ? "Curiosity paired with flexible organization may make starting projects easier than finishing them. Try giving one promising idea a small, concrete deadline."
+      : o >= 66 && c >= 66
+        ? "Curiosity and planning may support turning ideas into sustained projects. Leave room for experiments that do not need an immediate outcome."
+        : a >= 66 && n >= 66
+          ? "Cooperation and emotional sensitivity may make interpersonal uncertainty especially noticeable. Check your interpretation with others and protect time for your own needs."
+          : a <= 35 && n >= 66
+            ? "Directness and emotional sensitivity may make disagreements feel urgent. Consider taking time to settle before communicating a concern."
+            : "Consider how your tendencies work together in a specific situation, rather than treating any single score as a complete explanation of your behavior.";
   return (
     <section className="panel space-y-4 p-6 sm:p-8">
       <h3 className="font-display text-2xl text-gold">How your traits work together</h3>
-      <p className="text-sm text-muted-foreground">Scores are normalized questionnaire values, not population percentiles. These descriptive bands are not clinical cutoffs.</p>
-      <p className="text-sm leading-relaxed">{highest.score === lowest.score ? "Your five scores are equal, so this questionnaire does not identify a relative high or low trait." : `Your profile ranges from ${lowest.score}/100 (${lowest.name}) to ${highest.score}/100 (${highest.name}). You may ${phrase(highest)} while also tending to ${phrase(lowest)}. Consider when these tendencies complement each other or require different strategies.`}</p>
+      <p className="text-sm text-muted-foreground">
+        Scores are normalized questionnaire values, not population percentiles. These descriptive
+        bands are not clinical cutoffs.
+      </p>
+      <p className="text-sm leading-relaxed">
+        {highest.score === lowest.score
+          ? "Your five scores are equal, so this questionnaire does not identify a relative high or low trait."
+          : `Your profile ranges from ${lowest.score}/100 (${lowest.name}) to ${highest.score}/100 (${highest.name}). You may ${phrase(highest)} while also tending to ${phrase(lowest)}. Consider when these tendencies complement each other or require different strategies.`}
+      </p>
       <p className="text-sm leading-relaxed">{note}</p>
       <h4 className="font-display text-xl">Recommended next reading</h4>
       <ul className="list-disc space-y-2 pl-5 text-sm">
-        <li><Link to="/articles/$slug" params={{ slug: "personality-traits-vs-personality-disorders" }} className="text-primary underline">Personality traits vs. personality disorders</Link></li>
-        <li><Link to="/mbti" className="text-primary underline">Explore MBTI personality types</Link></li>
-        <li><Link to="/attachment" className="text-primary underline">Explore attachment theory</Link></li>
+        <li>
+          <Link
+            to="/articles/$slug"
+            params={{ slug: "personality-traits-vs-personality-disorders" }}
+            className="text-primary underline"
+          >
+            Personality traits vs. personality disorders
+          </Link>
+        </li>
+        <li>
+          <Link to="/mbti" className="text-primary underline">
+            Explore MBTI personality types
+          </Link>
+        </li>
+        <li>
+          <Link to="/attachment" className="text-primary underline">
+            Explore attachment theory
+          </Link>
+        </li>
       </ul>
-      <p className="text-sm text-muted-foreground">Use Build My Dossier below to combine these scores with other assessments.</p>
+      <p className="text-sm text-muted-foreground">
+        Use Build My Dossier below to combine these scores with other assessments.
+      </p>
     </section>
   );
 }
 
 function BigFiveEducation() {
   const rows = [
-    ["Scoring format", "Continuous trait scores", "Categorical type preferences", "Continuous trait scores"],
+    [
+      "Scoring format",
+      "Continuous trait scores",
+      "Categorical type preferences",
+      "Continuous trait scores",
+    ],
     ["Core dimensions", "5", "4 preference pairs", "6"],
-    ["Emotional stability / Neuroticism?", "Yes", "No direct equivalent", "Emotionality, a related but distinct trait"],
+    [
+      "Emotional stability / Neuroticism?",
+      "Yes",
+      "No direct equivalent",
+      "Emotionality, a related but distinct trait",
+    ],
     ["Honesty-Humility?", "No separate dimension", "No", "Yes"],
-    ["Primary use in psychology", "Trait research and individual differences", "Type-based reflection and development", "Trait research, including honesty and fairness"],
+    [
+      "Primary use in psychology",
+      "Trait research and individual differences",
+      "Type-based reflection and development",
+      "Trait research, including honesty and fairness",
+    ],
   ];
   return (
     <section className="mt-20 space-y-10 border-t border-border pt-10 text-sm leading-7 text-foreground/85">
       <div className="space-y-4">
-        <h2 className="font-display text-3xl text-foreground">How the Big Five (OCEAN) Personality Test Works</h2>
-        <p>The Five-Factor Model describes personality using five broad dimensions: Openness to Experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Together they form the acronym OCEAN. Rather than assigning a single personality type, the model describes how strongly you report each tendency. Two people can share a similar level of Extraversion while differing substantially in their approach to planning, novelty, or stress.</p>
-        <p>This free 20-item assessment uses the Mini-IPIP developed and validated by Donnellan and colleagues (2006), derived from Lewis Goldberg's public-domain International Personality Item Pool. Each trait is represented by four statements. Some statements are reverse-scored so that agreement with the opposite tendency contributes appropriately to the final score. Answer according to your typical behavior rather than your ideal self.</p>
-        <p>Continuous scores preserve differences that categorical systems can obscure, particularly near the middle of a scale. The results here range from 0 to 100 and describe your responses, not your ranking against a reference population. The three descriptive bands are educational aids rather than standardized diagnostic thresholds. A short questionnaire offers a starting point for reflection, not an exhaustive account of personality.</p>
+        <h2 className="font-display text-3xl text-foreground">
+          How the Big Five (OCEAN) Personality Test Works
+        </h2>
+        <p>
+          The Five-Factor Model describes personality using five broad dimensions: Openness to
+          Experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Together they
+          form the acronym OCEAN. Rather than assigning a single personality type, the model
+          describes how strongly you report each tendency. Two people can share a similar level of
+          Extraversion while differing substantially in their approach to planning, novelty, or
+          stress.
+        </p>
+        <p>
+          This free 20-item assessment uses the Mini-IPIP developed and validated by Donnellan and
+          colleagues (2006), derived from Lewis Goldberg's public-domain International Personality
+          Item Pool. Each trait is represented by four statements. Some statements are
+          reverse-scored so that agreement with the opposite tendency contributes appropriately to
+          the final score. Answer according to your typical behavior rather than your ideal self.
+        </p>
+        <p>
+          Continuous scores preserve differences that categorical systems can obscure, particularly
+          near the middle of a scale. The results here range from 0 to 100 and describe your
+          responses, not your ranking against a reference population. The three descriptive bands
+          are educational aids rather than standardized diagnostic thresholds. A short questionnaire
+          offers a starting point for reflection, not an exhaustive account of personality.
+        </p>
       </div>
       <div className="space-y-4">
-        <h2 className="font-display text-3xl text-foreground">The Five OCEAN Dimensions Explained</h2>
-        <p><strong>Openness to Experience:</strong> Higher scores may reflect imagination and curiosity about unfamiliar ideas. Lower scores may reflect a preference for concrete information and established approaches. Both can be useful: exploration helps generate alternatives, while familiarity can support consistency.</p>
-        <p><strong>Conscientiousness:</strong> This dimension concerns organization, persistence, and self-regulation. Higher scores may support dependable planning, while lower scores may accompany a more spontaneous approach. Structure can help with commitments, but flexibility matters when circumstances change.</p>
-        <p><strong>Extraversion:</strong> This trait describes sociability, assertiveness, and engagement with stimulating environments. Higher scores may support active participation in groups; lower scores may accompany a preference for quieter settings. Neither pole determines social skill or the capacity for meaningful relationships.</p>
-        <p><strong>Agreeableness:</strong> This dimension describes cooperation, compassion, and interpersonal accommodation. Higher scores may support collaborative relationships, while lower scores may support direct challenges to others' assumptions. Both empathy and assertiveness can be valuable depending on the situation.</p>
-        <p><strong>Neuroticism (Emotional Sensitivity):</strong> Higher scores indicate a greater reported tendency toward distress and negative emotion, while lower scores indicate greater emotional stability. Sensitivity can draw attention to concerns; steadiness can help under pressure. Neither score determines mental health or personal worth.</p>
+        <h2 className="font-display text-3xl text-foreground">
+          The Five OCEAN Dimensions Explained
+        </h2>
+        <p>
+          <strong>Openness to Experience:</strong> Higher scores may reflect imagination and
+          curiosity about unfamiliar ideas. Lower scores may reflect a preference for concrete
+          information and established approaches. Both can be useful: exploration helps generate
+          alternatives, while familiarity can support consistency.
+        </p>
+        <p>
+          <strong>Conscientiousness:</strong> This dimension concerns organization, persistence, and
+          self-regulation. Higher scores may support dependable planning, while lower scores may
+          accompany a more spontaneous approach. Structure can help with commitments, but
+          flexibility matters when circumstances change.
+        </p>
+        <p>
+          <strong>Extraversion:</strong> This trait describes sociability, assertiveness, and
+          engagement with stimulating environments. Higher scores may support active participation
+          in groups; lower scores may accompany a preference for quieter settings. Neither pole
+          determines social skill or the capacity for meaningful relationships.
+        </p>
+        <p>
+          <strong>Agreeableness:</strong> This dimension describes cooperation, compassion, and
+          interpersonal accommodation. Higher scores may support collaborative relationships, while
+          lower scores may support direct challenges to others' assumptions. Both empathy and
+          assertiveness can be valuable depending on the situation.
+        </p>
+        <p>
+          <strong>Neuroticism (Emotional Sensitivity):</strong> Higher scores indicate a greater
+          reported tendency toward distress and negative emotion, while lower scores indicate
+          greater emotional stability. Sensitivity can draw attention to concerns; steadiness can
+          help under pressure. Neither score determines mental health or personal worth.
+        </p>
       </div>
       <div className="space-y-4">
         <h2 className="font-display text-3xl text-foreground">Big Five vs. MBTI vs. HEXACO</h2>
-        <p>These frameworks organize personality differently. The Big Five and HEXACO use continuous traits, while <Link to="/mbti" className="text-primary underline">MBTI</Link> commonly reports a four-letter type. HEXACO also includes Honesty-Humility and reorganizes some emotional and interpersonal traits, so its dimensions are not exact equivalents of OCEAN.</p>
-        <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-xs sm:text-sm"><thead><tr>{["Feature", "Big Five (OCEAN)", "MBTI (16 Types)", "HEXACO"].map(h => <th key={h} scope="col" className="border border-border p-3 text-primary">{h}</th>)}</tr></thead><tbody>{rows.map(([feature,...values]) => <tr key={feature}><th scope="row" className="border border-border p-3 font-medium">{feature}</th>{values.map((v,i) => <td key={i} className="border border-border p-3">{v}</td>)}</tr>)}</tbody></table></div>
-        <p>Trait scores can complement other perspectives, including <Link to="/attachment" className="text-primary underline">attachment theory</Link>, without implying that different frameworks measure the same psychological constructs.</p>
+        <p>
+          These frameworks organize personality differently. The Big Five and HEXACO use continuous
+          traits, while{" "}
+          <Link to="/mbti" className="text-primary underline">
+            MBTI
+          </Link>{" "}
+          commonly reports a four-letter type. HEXACO also includes Honesty-Humility and reorganizes
+          some emotional and interpersonal traits, so its dimensions are not exact equivalents of
+          OCEAN.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr>
+                {["Feature", "Big Five (OCEAN)", "MBTI (16 Types)", "HEXACO"].map((h) => (
+                  <th key={h} scope="col" className="border border-border p-3 text-primary">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([feature, ...values]) => (
+                <tr key={feature}>
+                  <th scope="row" className="border border-border p-3 font-medium">
+                    {feature}
+                  </th>
+                  {values.map((v, i) => (
+                    <td key={i} className="border border-border p-3">
+                      {v}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Trait scores can complement other perspectives, including{" "}
+          <Link to="/attachment" className="text-primary underline">
+            attachment theory
+          </Link>
+          , without implying that different frameworks measure the same psychological constructs.
+        </p>
       </div>
       <div className="space-y-5">
         <h2 className="font-display text-3xl text-foreground">Frequently Asked Questions</h2>
-        {bigFiveFaqs.map(({ question, answer }) => <div key={question}><h3 className="font-display text-xl text-foreground">{question}</h3><p className="mt-2">{answer}</p></div>)}
+        {bigFiveFaqs.map(({ question, answer }) => (
+          <div key={question}>
+            <h3 className="font-display text-xl text-foreground">{question}</h3>
+            <p className="mt-2">{answer}</p>
+          </div>
+        ))}
       </div>
       <div className="space-y-3">
         <h2 className="font-display text-3xl text-foreground">Academic References</h2>
-        <p>Donnellan, M. B., Oswald, F. L., Baird, B. M., &amp; Lucas, R. E. (2006). The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality. <em>Psychological Assessment, 18</em>(2), 192–203.</p>
-        <p>Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. <em>Psychological Assessment, 4</em>(1), 26–42.</p>
-        <p>Costa, P. T., &amp; McCrae, R. R. (1992). <em>Revised NEO Personality Inventory (NEO-PI-R) and NEO Five-Factor Inventory (NEO-FFI) professional manual.</em> Psychological Assessment Resources.</p>
+        <p>
+          Donnellan, M. B., Oswald, F. L., Baird, B. M., &amp; Lucas, R. E. (2006). The Mini-IPIP
+          scales: Tiny-yet-effective measures of the Big Five factors of personality.{" "}
+          <em>Psychological Assessment, 18</em>(2), 192–203.
+        </p>
+        <p>
+          Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure.{" "}
+          <em>Psychological Assessment, 4</em>(1), 26–42.
+        </p>
+        <p>
+          Costa, P. T., &amp; McCrae, R. R. (1992).{" "}
+          <em>
+            Revised NEO Personality Inventory (NEO-PI-R) and NEO Five-Factor Inventory (NEO-FFI)
+            professional manual.
+          </em>{" "}
+          Psychological Assessment Resources.
+        </p>
       </div>
     </section>
   );
