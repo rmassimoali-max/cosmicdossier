@@ -12,7 +12,8 @@ export const DARK_TRIAD_TEST: TestDef = {
   slug: "dark-triad",
   name: "Dark Triad",
   category: "Dark Traits",
-  tagline: "Measure your subclinical Machiavellianism, Narcissism, and Psychopathy tendencies using the validated 27-item SD3 inventory.",
+  tagline:
+    "Measure your subclinical Machiavellianism, Narcissism, and Psychopathy tendencies using the validated 27-item SD3 inventory.",
   metaDescription:
     "Take the free 27-item Short Dark Triad (SD3) personality test to measure Machiavellianism, Narcissism, and Psychopathy traits with instant, research-backed scoring.",
   whatItMeasures:
