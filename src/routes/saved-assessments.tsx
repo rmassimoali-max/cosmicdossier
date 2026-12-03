@@ -19,6 +19,13 @@ export const Route = createFileRoute("/saved-assessments")({
 
 type SavedAssessment = Awaited<ReturnType<typeof listSavedAssessments>>[number];
 
+function darkTriadSource(item: SavedAssessment) {
+  if (item.assessment_slug !== "dark-triad") return undefined;
+  return item.display_label === "Dark Triad (SD3 · 27 items)"
+    ? "Short Dark Triad (SD3) · 27 items"
+    : "Legacy Dark Triad · inventory not confirmed";
+}
+
 function SavedAssessmentsPage() {
   const navigate = useNavigate();
   const load = useServerFn(listSavedAssessments);
@@ -80,7 +87,7 @@ function SavedAssessmentsPage() {
         },
         assessmentSources: {
           ...session.p1.assessmentSources,
-          [item.assessment_slug]: item.source_label ?? test.name,
+          [item.assessment_slug]: darkTriadSource(item) ?? item.source_label ?? test.name,
         },
       },
       dossier: undefined,
@@ -154,7 +161,8 @@ function SavedAssessmentsPage() {
           {items.map((item) => (
             <article key={item.id} className="panel p-6">
               <h2 className="font-display text-2xl text-foreground">
-                {item.display_label ??
+                {darkTriadSource(item) ??
+                  item.display_label ??
                   testBySlug(item.assessment_slug)?.name ??
                   item.assessment_slug}
               </h2>
