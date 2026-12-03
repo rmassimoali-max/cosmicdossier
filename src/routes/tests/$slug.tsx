@@ -825,7 +825,7 @@ function AttachmentResultDetails({ scores }: { scores: Record<string, number> })
           Primary: {primary === "Anxious-Preoccupied" ? "Anxious" : primary}
         </h3>
         <p className="mt-2 text-sm text-foreground/85">
-        · Attachment Anxiety: <strong>{anxiety}%</strong>   Attachment Avoidance:{" "}
+          Attachment Anxiety: <strong>{anxiety}%</strong> · Attachment Avoidance:{" "}
           <strong>{avoidance}%</strong>
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
