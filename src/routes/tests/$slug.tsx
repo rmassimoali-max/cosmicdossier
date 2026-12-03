@@ -1509,7 +1509,7 @@ function DarkTriadInsights({
           >
             Psychopathy, sociopathy, and ASPD
           </Link>
-          <Link to="/tests/$slug" params={{ slug: "big-five" }}>
+          <Link to="/tests/$slug" params={{ slug: "big-five" }} search={{ r: undefined, person: undefined }}>
             Take the Big Five test
           </Link>
         </div>
@@ -1676,7 +1676,7 @@ function DarkTriadEducation() {
         <p>
           Explore <Link className="text-primary underline" to="/articles/$slug" params={{ slug: "understanding-the-dark-triad" }}>the Dark Triad framework</Link>,
           read about <Link className="text-primary underline" to="/articles/$slug" params={{ slug: "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" }}>psychopathy, sociopathy, and ASPD</Link>,
-          or take the <Link className="text-primary underline" to="/tests/$slug" params={{ slug: "big-five" }}>Big Five personality test</Link> for a broader trait perspective.
+          or take the <Link className="text-primary underline" to="/tests/$slug" params={{ slug: "big-five" }} search={{ r: undefined, person: undefined }}>Big Five personality test</Link> for a broader trait perspective.
         </p>
       </div>
       <div className="space-y-5">
