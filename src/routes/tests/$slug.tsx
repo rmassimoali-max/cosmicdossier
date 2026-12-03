@@ -762,6 +762,7 @@ function AttachmentResultDetails({ scores }: { scores: Record<string, number> })
   const avoidance = Math.max(0, Math.min(100, scores["avoidance"] ?? 50));
   const primary = attachmentQuadrant(scores);
   const info = attachmentReading[primary];
+  if (!info) return null;
   const nearAnxiety = Math.abs(anxiety - 50) <= 10;
   const nearAvoidance = Math.abs(avoidance - 50) <= 10;
   const adjacent = [
@@ -865,10 +866,10 @@ function BigFiveInsights({ scores }: { scores: Record<string, number> }) {
   const highest = sorted[0]!;
   const lowest = sorted[sorted.length - 1]!;
   const phrase = (t: typeof highest) => t.score <= 35 ? t.low : t.score >= 66 ? t.high : t.mid;
-  const o = scores.openness ?? 50;
-  const c = scores.conscientiousness ?? 50;
-  const a = scores.agreeableness ?? 50;
-  const n = scores.neuroticism ?? 50;
+  const o = scores["openness"] ?? 50;
+  const c = scores["conscientiousness"] ?? 50;
+  const a = scores["agreeableness"] ?? 50;
+  const n = scores["neuroticism"] ?? 50;
   const note = o >= 66 && c <= 35
     ? "Curiosity paired with flexible organization may make starting projects easier than finishing them. Try giving one promising idea a small, concrete deadline."
     : o >= 66 && c >= 66
