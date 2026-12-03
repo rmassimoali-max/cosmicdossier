@@ -842,6 +842,30 @@ function ArticlePage() {
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
               if (
+                article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" &&
+                (paragraph.startsWith("You do not need a diagnosis to recognize harmful behavior") ||
+                  paragraph.startsWith("This article is for educational purposes"))
+              ) {
+                return (
+                  <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                    {paragraph}
+                  </aside>
+                );
+              }
+              if (
+                article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" &&
+                paragraph.startsWith("In the United States, the National Domestic Violence Hotline")
+              ) {
+                return (
+                  <p key={index}>
+                    {paragraph}{" "}
+                    <a href="https://www.thehotline.org/" className="text-primary underline">
+                      thehotline.org
+                    </a>
+                  </p>
+                );
+              }
+              if (
                 article.slug === "personality-traits-vs-personality-disorders" &&
                 paragraph.startsWith("This article is for educational context only.")
               ) {
@@ -903,7 +927,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "personality-traits-vs-personality-disorders" ||
+                (article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" ||
+                  article.slug === "personality-traits-vs-personality-disorders" ||
                   article.slug === "karpman-drama-triangle" ||
                   article.slug === "the-five-love-languages" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
@@ -959,7 +984,8 @@ function ArticlePage() {
                 );
               }
               if (
-                (article.slug === "personality-traits-vs-personality-disorders" ||
+                (article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder" ||
+                  article.slug === "personality-traits-vs-personality-disorders" ||
                   article.slug === "karpman-drama-triangle" ||
                   article.slug === "the-five-love-languages" ||
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
@@ -998,7 +1024,8 @@ function ArticlePage() {
                   article.slug === "love-bombing-trauma-bonding-toxic-relationships" ||
                   article.slug === "the-five-love-languages" ||
                   article.slug === "karpman-drama-triangle" ||
-                  article.slug === "personality-traits-vs-personality-disorders") &&
+                  article.slug === "personality-traits-vs-personality-disorders" ||
+                  article.slug === "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder") &&
                 !paragraph.startsWith("#") &&
                 !/^1\. /.test(paragraph)
               ) {
