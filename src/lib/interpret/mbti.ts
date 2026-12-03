@@ -132,7 +132,7 @@ export const MBTI_LIBRARY: Record<string, MbtiProfile> = Object.fromEntries(
       ["Pattern-reading of people", "Sustained conviction", "Depth of insight"],
       [
         "Absorbing others' states as your own",
-        "Idealising then abruptly withdrawing",
+        "Idealizing then abruptly withdrawing",
         "Naming problems late, when they are already large",
       ],
       "Careful and layered: you say the kind version first and the whole version only when trust is established.",
