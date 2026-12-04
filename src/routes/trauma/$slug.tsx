@@ -55,10 +55,8 @@ export const Route = createFileRoute("/trauma/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: guide.description },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: url }],
       scripts: schemas.map((schema) => ({ type: "application/ld+json", children: JSON.stringify(schema) })),
     };
   },
