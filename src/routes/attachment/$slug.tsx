@@ -168,6 +168,39 @@ function AttachmentStylePage() {
               {paragraph}
             </p>
           ))}
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">
+            Attachment patterns are not anxiety disorder diagnoses. Persistent fear or avoidance
+            that interferes with daily life may warrant a separate clinical assessment.
+          </p>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li>
+              <Link to="/anxiety-disorders" className="text-primary underline">
+                Understanding anxiety disorders
+              </Link>
+            </li>
+            {style.slug === "anxious" && (
+              <li>
+                <Link
+                  to="/anxiety-disorders/$slug"
+                  params={{ slug: "separation-anxiety-disorder" }}
+                  className="text-primary underline"
+                >
+                  Separation anxiety disorder and attachment-related fears
+                </Link>
+              </li>
+            )}
+            {style.slug === "fearful-avoidant" && (
+              <li>
+                <Link
+                  to="/anxiety-disorders/$slug"
+                  params={{ slug: "post-traumatic-stress-disorder" }}
+                  className="text-primary underline"
+                >
+                  PTSD and trauma-related symptoms
+                </Link>
+              </li>
+            )}
+          </ul>
           {expansion.clinicalLinks.length > 0 && (
             <ul className="mt-4 space-y-2 text-sm">
               {expansion.clinicalLinks.map(([slug, label]) => (

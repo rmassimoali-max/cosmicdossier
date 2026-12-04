@@ -5,13 +5,14 @@ import { SectionTitle } from "@/components/cosmic/ui";
 import type { Article } from "@/lib/articles";
 
 const article: Article = {
-  "slug": "personality-development",
-  "seoTitle": "Personality Development: Stages, Structures & Adaptations",
-  "title": "The Complete Guide to Personality Development: Stages, Structures & Adaptations",
-  "category": "Personality Development & Psychodynamic Theory",
-  "excerpt": "How does personality develop? Explore Erikson, Mahler, Kernberg, Greenberg, and Loevinger, and how each theory explains stages, structure, and change.",
-  "readTime": "13 min read",
-  "content": [
+  slug: "personality-development",
+  seoTitle: "Personality Development: Stages, Structures & Adaptations",
+  title: "The Complete Guide to Personality Development: Stages, Structures & Adaptations",
+  category: "Personality Development & Psychodynamic Theory",
+  excerpt:
+    "How does personality develop? Explore Erikson, Mahler, Kernberg, Greenberg, and Loevinger, and how each theory explains stages, structure, and change.",
+  readTime: "13 min read",
+  content: [
     "Personality development is the long process by which temperament, relationships, culture, and lived experience settle into a recognizable way of thinking, feeling, and relating to other people. No single theory explains all of it, because the major frameworks ask different questions: what tasks do we face at each life stage, how is a personality organized, how do people adapt to early difficulty, and which traits stay stable?",
     "This guide maps those questions so you can see where each theory fits. Each framework gets an introduction here and a full treatment in its own article.",
     "## Key takeaways",
@@ -103,52 +104,52 @@ const article: Article = {
     "Roberts, B. W., Walton, K. E., & Viechtbauer, W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25. https://doi.org/10.1037/0033-2909.132.1.1",
     "Stern, D. N. (1985). The interpersonal world of the infant: A view from psychoanalysis and developmental psychology. Basic Books.",
     "## Educational Disclaimer",
-    "This article is for educational purposes only. The developmental, structural, and adaptation frameworks described here are theoretical and clinical models, not diagnostic tools, and they are not a substitute for individualized professional assessment. If you are struggling with distress or relationship patterns, a licensed mental health professional can offer an evaluation suited to your situation."
-]
+    "This article is for educational purposes only. The developmental, structural, and adaptation frameworks described here are theoretical and clinical models, not diagnostic tools, and they are not a substitute for individualized professional assessment. If you are struggling with distress or relationship patterns, a licensed mental health professional can offer an evaluation suited to your situation.",
+  ],
 };
 
 const canonical = "https://www.cosmicdossier.com/guides/personality-development";
 const faq = [
   {
     "@type": "Question",
-    "name": "What are the main theories of personality development?",
-    "acceptedAnswer": {
+    name: "What are the main theories of personality development?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "The most influential include Erikson's psychosocial stages, Mahler's separation-individuation theory, Loevinger's ego development stages, Kernberg's levels of personality organization, Greenberg's personality adaptations, and Bowlby's attachment theory. They address different questions, so they are complementary rather than competing."
-    }
+      text: "The most influential include Erikson's psychosocial stages, Mahler's separation-individuation theory, Loevinger's ego development stages, Kernberg's levels of personality organization, Greenberg's personality adaptations, and Bowlby's attachment theory. They address different questions, so they are complementary rather than competing.",
+    },
   },
   {
     "@type": "Question",
-    "name": "What are the stages of personality development?",
-    "acceptedAnswer": {
+    name: "What are the stages of personality development?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "There is no single universal set of stages. Erikson describes eight psychosocial stages across the lifespan, Mahler describes early childhood subphases, and Loevinger describes stages of ego development. Each uses its own criteria and should be read as a framework, not a fixed timetable."
-    }
+      text: "There is no single universal set of stages. Erikson describes eight psychosocial stages across the lifespan, Mahler describes early childhood subphases, and Loevinger describes stages of ego development. Each uses its own criteria and should be read as a framework, not a fixed timetable.",
+    },
   },
   {
     "@type": "Question",
-    "name": "Does childhood determine adult personality?",
-    "acceptedAnswer": {
+    name: "Does childhood determine adult personality?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "No. Early experiences matter, but they interact with temperament, genetics, culture, and later relationships. Research shows meaningful continuity as well as meaningful change into adulthood."
-    }
+      text: "No. Early experiences matter, but they interact with temperament, genetics, culture, and later relationships. Research shows meaningful continuity as well as meaningful change into adulthood.",
+    },
   },
   {
     "@type": "Question",
-    "name": "Can adults still change their personality?",
-    "acceptedAnswer": {
+    name: "Can adults still change their personality?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "Yes, gradually. Longitudinal research shows average shifts in traits like emotional stability and conscientiousness during adulthood, and therapy and life experience can contribute to further change."
-    }
+      text: "Yes, gradually. Longitudinal research shows average shifts in traits like emotional stability and conscientiousness during adulthood, and therapy and life experience can contribute to further change.",
+    },
   },
   {
     "@type": "Question",
-    "name": "Are these theories diagnostic tools?",
-    "acceptedAnswer": {
+    name: "Are these theories diagnostic tools?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "No. They are educational and clinical frameworks, not checklists. Only a qualified professional can assess whether a pattern meets criteria for a personality disorder."
-    }
-  }
+      text: "No. They are educational and clinical frameworks, not checklists. Only a qualified professional can assess whether a pattern meets criteria for a personality disorder.",
+    },
+  },
 ];
 
 export const Route = createFileRoute("/guides/personality-development")({
@@ -192,7 +193,13 @@ export const Route = createFileRoute("/guides/personality-development")({
 function renderInline(value: string) {
   return value.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, i) => {
     const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
-    return match ? <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a> : part;
+    return match ? (
+      <a key={i} href={match[2]} className="text-primary underline">
+        {match[1]}
+      </a>
+    ) : (
+      part
+    );
   });
 }
 
@@ -205,39 +212,97 @@ function GuidePage() {
           ← All Dossier Files
         </Link>
         <header className="mt-10">
-          <p className="tracking-cosmic text-xs text-primary/80">CORNERSTONE GUIDE · {article.category}</p>
+          <p className="tracking-cosmic text-xs text-primary/80">
+            CORNERSTONE GUIDE · {article.category}
+          </p>
           <SectionTitle>{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
-          <p className="mt-4 text-xs text-muted-foreground">{article.readTime} · Cosmic Dossier Editorial</p>
+          <p className="mt-4 text-xs text-muted-foreground">
+            {article.readTime} · Cosmic Dossier Editorial
+          </p>
         </header>
         <div className="mt-10 space-y-5 leading-relaxed text-foreground/80">
           {article.content.map((paragraph, index) => {
-            if (paragraph === "## Defenses: the connective tissue") return (
-              <div key={index}>
-                <FrameworkFinderWidget />
-                <h2 className="mt-10 text-xl font-semibold text-gold">{paragraph.slice(3)}</h2>
-              </div>
-            );
-            if (paragraph.startsWith("## ")) return <h2 key={index} className="mt-10 text-xl font-semibold text-gold">{paragraph.slice(3)}</h2>;
-            if (paragraph.startsWith("### ")) return <h3 key={index} className="mt-6 text-lg font-medium text-gold">{paragraph.slice(4)}</h3>;
+            if (paragraph === "## Defenses: the connective tissue")
+              return (
+                <div key={index}>
+                  <FrameworkFinderWidget />
+                  <h2 className="mt-10 text-xl font-semibold text-gold">{paragraph.slice(3)}</h2>
+                </div>
+              );
+            if (paragraph.startsWith("## "))
+              return (
+                <h2 key={index} className="mt-10 text-xl font-semibold text-gold">
+                  {paragraph.slice(3)}
+                </h2>
+              );
+            if (paragraph.startsWith("### "))
+              return (
+                <h3 key={index} className="mt-6 text-lg font-medium text-gold">
+                  {paragraph.slice(4)}
+                </h3>
+              );
             if (paragraph.startsWith("|")) {
-              const [headers, ...rows] = paragraph.split("\n").map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim())).filter((row) => !row.every((cell) => /^[-:]+$/.test(cell)));
+              const [headers, ...rows] = paragraph
+                .split("\n")
+                .map((line) =>
+                  line
+                    .split("|")
+                    .slice(1, -1)
+                    .map((cell) => cell.trim()),
+                )
+                .filter((row) => !row.every((cell) => /^[-:]+$/.test(cell)));
               return (
                 <div key={index} className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
-                    <thead><tr className="border-b border-primary/20">{headers?.map((cell) => <th key={cell} scope="col" className="px-2 py-2 text-gold">{renderInline(cell)}</th>)}</tr></thead>
-                    <tbody>{rows.map(([first, ...cells]) => <tr key={first} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{renderInline(first)}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{renderInline(cell)}</td>)}</tr>)}</tbody>
+                    <thead>
+                      <tr className="border-b border-primary/20">
+                        {headers?.map((cell) => (
+                          <th key={cell} scope="col" className="px-2 py-2 text-gold">
+                            {renderInline(cell)}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map(([first, ...cells]) => (
+                        <tr key={first} className="border-b border-primary/10">
+                          <th scope="row" className="px-2 py-2 font-medium">
+                            {renderInline(first ?? "")}
+                          </th>
+                          {cells.map((cell, i) => (
+                            <td key={i} className="px-2 py-2">
+                              {renderInline(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
                   </table>
                 </div>
               );
             }
-            if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").map((item, i) => <li key={i}>{renderInline(item.slice(2))}</li>)}</ul>;
-            if (paragraph.startsWith("This article is for educational purposes only.")) return <aside key={index} className="rounded-lg border border-primary/30 p-5">{paragraph}</aside>;
+            if (paragraph.startsWith("- "))
+              return (
+                <ul key={index} className="list-disc space-y-2 pl-6">
+                  {paragraph.split("\n").map((item, i) => (
+                    <li key={i}>{renderInline(item.slice(2))}</li>
+                  ))}
+                </ul>
+              );
+            if (paragraph.startsWith("This article is for educational purposes only."))
+              return (
+                <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                  {paragraph}
+                </aside>
+              );
             return <p key={index}>{renderInline(paragraph)}</p>;
           })}
         </div>
         <div className="panel mt-10 p-5">
-          <Link to="/tests" className="text-primary underline">Explore the free personality assessment library</Link>
+          <Link to="/tests" className="text-primary underline">
+            Explore the free personality assessment library
+          </Link>
         </div>
       </article>
     </main>

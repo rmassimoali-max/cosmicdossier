@@ -47,7 +47,16 @@ export const topics = [
     label: "Personality Development & Psychodynamic Theory",
     guide: "The Complete Guide to Personality Development: Stages, Structures & Adaptations",
     href: "/guides/personality-development",
-    description: "Explore how personality takes shape, how psychological defenses develop, and how identity, relationships, and self-awareness evolve throughout life.",
+    description:
+      "Explore how personality takes shape, how psychological defenses develop, and how identity, relationships, and self-awareness evolve throughout life.",
+  },
+  {
+    id: "anxiety-disorders",
+    label: "Anxiety & Anxiety Disorders",
+    guide: "Understanding Anxiety Disorders",
+    href: "/anxiety-disorders",
+    description:
+      "Explore anxiety, panic, avoidance, and clinical anxiety disorders, with evidence-based treatment information and historical context for OCD and PTSD.",
   },
 ] as const;
 
@@ -58,6 +67,7 @@ const allArticles = Array.from(
 );
 
 function topicFor(article: (typeof allArticles)[number]) {
+  if (article.category === "Anxiety & Anxiety Disorders") return topics[6].id;
   if (article.category === "Personality Development & Psychodynamic Theory") return topics[5].id;
   if (article.category === "Therapy & Treatment Approaches") return topics[4].id;
   if (

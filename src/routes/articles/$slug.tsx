@@ -276,22 +276,26 @@ const readingReferences: Record<string, string[]> = {
 const portraits = {
   "masterson-developmental-self-object-relations": {
     file: "masterson-editorial.webp",
-    caption: "James F. Masterson. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    caption:
+      "James F. Masterson. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
     alt: "AI-generated editorial illustration of James F. Masterson",
   },
   "elinor-greenberg-personality-adaptations": {
     file: "greenberg-editorial.webp",
-    caption: "Elinor Greenberg. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    caption:
+      "Elinor Greenberg. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
     alt: "AI-generated editorial illustration of Elinor Greenberg",
   },
   "mahler-separation-individuation-theory": {
     file: "mahler-editorial.webp",
-    caption: "Margaret Mahler. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    caption:
+      "Margaret Mahler. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
     alt: "AI-generated editorial illustration of Margaret Mahler",
   },
   "loevinger-stages-of-ego-development": {
     file: "loevinger-editorial.webp",
-    caption: "Jane Loevinger. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    caption:
+      "Jane Loevinger. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
     alt: "AI-generated editorial illustration of Jane Loevinger",
   },
   "kernberg-levels-of-personality-organization": {
@@ -301,7 +305,8 @@ const portraits = {
   },
   "erikson-stages-of-psychosocial-development": {
     file: "Erik Erikson.jpg",
-    caption: "Erik Erikson. Unknown photographer, via WP Clipart and Wikimedia Commons; public domain in the United States.",
+    caption:
+      "Erik Erikson. Unknown photographer, via WP Clipart and Wikimedia Commons; public domain in the United States.",
     alt: "Historical portrait of Erik Erikson",
   },
   "sigmund-freud-theories-explained": {
@@ -330,7 +335,8 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   "somatic-experiencing-therapy": [
     {
       file: "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.png",
-      caption: "Peter A. Levine. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      caption:
+        "Peter A. Levine. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Peter A. Levine",
       editorial: true,
     },
@@ -348,7 +354,8 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   "emotionally-focused-therapy-eft": [
     {
       file: "1d506ddb-0db9-4396-91e8-22f26b306009.png",
-      caption: "Sue Johnson and Leslie (Les) Greenberg. AI-generated editorial illustrations commissioned by Cosmic Dossier; not archival photographs.",
+      caption:
+        "Sue Johnson and Leslie (Les) Greenberg. AI-generated editorial illustrations commissioned by Cosmic Dossier; not archival photographs.",
       alt: "Two-panel AI-generated editorial illustration of Sue Johnson and Les Greenberg",
       editorial: true,
     },
@@ -356,7 +363,8 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   "emdr-therapy": [
     {
       file: "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.png",
-      caption: "Francine Shapiro. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      caption:
+        "Francine Shapiro. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Francine Shapiro",
       editorial: true,
     },
@@ -429,7 +437,8 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   "dialectical-behavior-therapy-dbt": [
     {
       file: "230f8e75-5d45-4a68-9c59-b27b227121cc.png",
-      caption: "Marsha Linehan. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      caption:
+        "Marsha Linehan. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Marsha Linehan",
       editorial: true,
     },
@@ -714,10 +723,16 @@ function ArticlePage() {
   );
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const candidates = allArticles.filter((item) => item.slug !== article.slug);
-  const related = (["Personality Development & Psychodynamic Theory", "Astrology & Synastry"].includes(article.category)
-    ? [...candidates.filter((item) => item.category === article.category),
-       ...candidates.filter((item) => item.category !== article.category)]
-    : candidates).slice(0, 3);
+  const related = (
+    ["Personality Development & Psychodynamic Theory", "Astrology & Synastry"].includes(
+      article.category,
+    )
+      ? [
+          ...candidates.filter((item) => item.category === article.category),
+          ...candidates.filter((item) => item.category !== article.category),
+        ]
+      : candidates
+  ).slice(0, 3);
   const contextualRelated = (relatedSlugs[article.slug] ?? [])
     .map((slug) => allArticles.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
@@ -874,7 +889,11 @@ function ArticlePage() {
         {portrait && (
           <figure className="panel mx-auto mt-8 max-w-sm p-4">
             <img
-              src={portrait.file.endsWith("-editorial.webp") ? `/${portrait.file}` : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(portrait.file)}?width=640`}
+              src={
+                portrait.file.endsWith("-editorial.webp")
+                  ? `/${portrait.file}`
+                  : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(portrait.file)}?width=640`
+              }
               alt={portrait.alt}
               className="mx-auto max-h-96 w-full rounded object-contain"
               loading="lazy"
@@ -885,18 +904,23 @@ function ArticlePage() {
                 <span>{portrait.caption}</span>
               ) : (
                 <a
-                href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(portrait.file)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="underline"
-              >
-                {portrait.caption}
-              </a>
+                  href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(portrait.file)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline"
+                >
+                  {portrait.caption}
+                </a>
               )}
               {article.slug === "kernberg-levels-of-personality-organization" && (
                 <>
                   {" · "}
-                  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                  <a
+                    href="https://creativecommons.org/licenses/by/4.0/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline"
+                  >
                     License (CC BY 4.0)
                   </a>
                   {" · Resized for display"}
@@ -913,42 +937,174 @@ function ArticlePage() {
                 const inline = (value: string) =>
                   value.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
                     const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
-                    if (match) return <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a>;
-                    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
-                    if (part.startsWith("*") && part.endsWith("*")) return <em key={i}>{part.slice(1, -1)}</em>;
+                    if (match)
+                      return (
+                        <a key={i} href={match[2]} className="text-primary underline">
+                          {match[1]}
+                        </a>
+                      );
+                    if (part.startsWith("**") && part.endsWith("**"))
+                      return <strong key={i}>{part.slice(2, -2)}</strong>;
+                    if (part.startsWith("*") && part.endsWith("*"))
+                      return <em key={i}>{part.slice(1, -1)}</em>;
                     return part;
                   });
                 if (paragraph.trim() === "---") return null;
                 if (paragraph.startsWith("|")) {
-                  const [headers, ...rows] = paragraph.trim().split(/\n/).map((line) =>
-                    line.trim().split("|").slice(1, -1).map((cell) => cell.trim())
-                  ).filter((row) => row.some(Boolean) && !row.every((cell) => /^:?-{3,}:?$/.test(cell)));
+                  const [headers, ...rows] = paragraph
+                    .trim()
+                    .split(/\n/)
+                    .map((line) =>
+                      line
+                        .trim()
+                        .split("|")
+                        .slice(1, -1)
+                        .map((cell) => cell.trim()),
+                    )
+                    .filter(
+                      (row) => row.some(Boolean) && !row.every((cell) => /^:?-{3,}:?$/.test(cell)),
+                    );
                   return (
-                    <div key={index} className="overflow-x-auto" role="region" aria-label="Scrollable comparison table" tabIndex={0}>
+                    <div
+                      key={index}
+                      className="overflow-x-auto"
+                      role="region"
+                      aria-label="Scrollable comparison table"
+                      tabIndex={0}
+                    >
                       <table className="w-full border-collapse text-left text-sm">
-                        <thead><tr className="border-b border-primary/20">{headers?.map((cell, i) => <th key={i} scope="col" className="px-2 py-2 text-gold">{inline(cell)}</th>)}</tr></thead>
-                        <tbody>{rows.map(([first, ...cells], rowIndex) => <tr key={rowIndex} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{inline(first)}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{inline(cell)}</td>)}</tr>)}</tbody>
+                        <thead>
+                          <tr className="border-b border-primary/20">
+                            {headers?.map((cell, i) => (
+                              <th key={i} scope="col" className="px-2 py-2 text-gold">
+                                {inline(cell)}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {rows.map(([first, ...cells], rowIndex) => (
+                            <tr key={rowIndex} className="border-b border-primary/10">
+                              <th scope="row" className="px-2 py-2 font-medium">
+                                {inline(first ?? "")}
+                              </th>
+                              {cells.map((cell, i) => (
+                                <td key={i} className="px-2 py-2">
+                                  {inline(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
                       </table>
                     </div>
                   );
                 }
-                if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").filter(Boolean).map((item, i) => <li key={i}>{inline(item.replace(/^- /, ""))}</li>)}</ul>;
-                if (/^\d+\. /.test(paragraph)) return <ol key={index} className="list-decimal space-y-2 pl-6">{paragraph.split("\n").filter(Boolean).map((item, i) => <li key={i}>{inline(item.replace(/^\d+\. /, ""))}</li>)}</ol>;
-                if (paragraph.startsWith("This article is for educational and self-reflection purposes only.")) return <aside key={index} className="rounded-lg border border-primary/30 p-5">{inline(paragraph)}</aside>;
+                if (paragraph.startsWith("- "))
+                  return (
+                    <ul key={index} className="list-disc space-y-2 pl-6">
+                      {paragraph
+                        .split("\n")
+                        .filter(Boolean)
+                        .map((item, i) => (
+                          <li key={i}>{inline(item.replace(/^- /, ""))}</li>
+                        ))}
+                    </ul>
+                  );
+                if (/^\d+\. /.test(paragraph))
+                  return (
+                    <ol key={index} className="list-decimal space-y-2 pl-6">
+                      {paragraph
+                        .split("\n")
+                        .filter(Boolean)
+                        .map((item, i) => (
+                          <li key={i}>{inline(item.replace(/^\d+\. /, ""))}</li>
+                        ))}
+                    </ol>
+                  );
+                if (
+                  paragraph.startsWith(
+                    "This article is for educational and self-reflection purposes only.",
+                  )
+                )
+                  return (
+                    <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                      {inline(paragraph)}
+                    </aside>
+                  );
                 if (!paragraph.startsWith("#")) return <p key={index}>{inline(paragraph)}</p>;
               }
 
               if (article.category === "Personality Development & Psychodynamic Theory") {
-                const inline = (value: string) => value.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, i) => {
-                  const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
-                  return match ? <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a> : part;
-                });
+                const inline = (value: string) =>
+                  value.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, i) => {
+                    const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                    return match ? (
+                      <a key={i} href={match[2]} className="text-primary underline">
+                        {match[1]}
+                      </a>
+                    ) : (
+                      part
+                    );
+                  });
                 if (paragraph.startsWith("|")) {
-                  const [headers, ...rows] = paragraph.trim().split(/\n|(?<=\|)\s+(?=\|)/).map((line) => line.trim().split("|").slice(1, -1).map((cell) => cell.trim())).filter((row) => row.some(Boolean) && !row.every((cell) => /^:?-{3,}:?$/.test(cell)));
-                  return <div key={index} className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b border-primary/20">{headers?.map((cell) => <th key={cell} scope="col" className="px-2 py-2 text-gold">{cell}</th>)}</tr></thead><tbody>{rows.map(([first, ...cells]) => <tr key={first} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{first}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{cell}</td>)}</tr>)}</tbody></table></div>;
+                  const [headers, ...rows] = paragraph
+                    .trim()
+                    .split(/\n|(?<=\|)\s+(?=\|)/)
+                    .map((line) =>
+                      line
+                        .trim()
+                        .split("|")
+                        .slice(1, -1)
+                        .map((cell) => cell.trim()),
+                    )
+                    .filter(
+                      (row) => row.some(Boolean) && !row.every((cell) => /^:?-{3,}:?$/.test(cell)),
+                    );
+                  return (
+                    <div key={index} className="overflow-x-auto">
+                      <table className="w-full border-collapse text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-primary/20">
+                            {headers?.map((cell) => (
+                              <th key={cell} scope="col" className="px-2 py-2 text-gold">
+                                {cell}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {rows.map(([first, ...cells]) => (
+                            <tr key={first} className="border-b border-primary/10">
+                              <th scope="row" className="px-2 py-2 font-medium">
+                                {first}
+                              </th>
+                              {cells.map((cell, i) => (
+                                <td key={i} className="px-2 py-2">
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
                 }
-                if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").map((item, i) => <li key={i}>{inline(item.slice(2))}</li>)}</ul>;
-                if (paragraph.startsWith("This article is for educational purposes only.")) return <aside key={index} className="rounded-lg border border-primary/30 p-5">{paragraph}</aside>;
+                if (paragraph.startsWith("- "))
+                  return (
+                    <ul key={index} className="list-disc space-y-2 pl-6">
+                      {paragraph.split("\n").map((item, i) => (
+                        <li key={i}>{inline(item.slice(2))}</li>
+                      ))}
+                    </ul>
+                  );
+                if (paragraph.startsWith("This article is for educational purposes only."))
+                  return (
+                    <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                      {paragraph}
+                    </aside>
+                  );
                 if (!paragraph.startsWith("#")) return <p key={index}>{inline(paragraph)}</p>;
               }
 
@@ -1605,6 +1761,44 @@ function ArticlePage() {
               Cosmic Dossier editorial content. Historical theories are presented for educational
               context, not as established clinical findings.
             </p>
+          </section>
+        )}
+
+        {[
+          "personality-traits-vs-personality-disorders",
+          "what-actually-happens-during-an-attachment-trigger",
+          "the-two-dimensions-of-attachment",
+          "disorganized-fearful-avoidant-attachment",
+        ].includes(article.slug) && (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">Related clinical anxiety guides</h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              Personality and attachment patterns can overlap with anxiety symptoms, but neither
+              establishes a clinical diagnosis. Explore our{" "}
+              <a href="/anxiety-disorders" className="text-primary underline">
+                anxiety disorders library
+              </a>{" "}
+              for diagnostic distinctions and evidence-based care.
+            </p>
+            {article.slug !== "personality-traits-vs-personality-disorders" && (
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                Compare attachment-related distress with{" "}
+                <a
+                  href="/anxiety-disorders/separation-anxiety-disorder"
+                  className="text-primary underline"
+                >
+                  separation anxiety disorder
+                </a>{" "}
+                and{" "}
+                <a
+                  href="/anxiety-disorders/generalized-anxiety-disorder"
+                  className="text-primary underline"
+                >
+                  generalized anxiety disorder
+                </a>
+                .
+              </p>
+            )}
           </section>
         )}
 

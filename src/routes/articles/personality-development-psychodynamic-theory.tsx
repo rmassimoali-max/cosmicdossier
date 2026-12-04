@@ -5,8 +5,16 @@ import { topics } from "@/lib/articleTopics";
 const topic = topics[5];
 export const Route = createFileRoute("/articles/personality-development-psychodynamic-theory")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://www.cosmicdossier.com/articles/personality-development-psychodynamic-theory" }],
-    meta: [{ title: topic.label + " | Cosmic Dossier" }, { name: "description", content: topic.description }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://www.cosmicdossier.com/articles/personality-development-psychodynamic-theory",
+      },
+    ],
+    meta: [
+      { title: topic.label + " | Cosmic Dossier" },
+      { name: "description", content: topic.description },
+    ],
   }),
   component: () => <TopicPage topic={topic} />,
 });

@@ -3,13 +3,14 @@ import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
 
 const article = {
-  "slug": "astrology-and-synastry",
-  "seoTitle": "Natal Charts & Synastry: A Complete Guide to Chart Reading",
-  "title": "How Natal Charts & Synastry Work: Reading Symbolic Architecture Without Fluff",
-  "category": "Astrology & Synastry",
-  "excerpt": "Learn how natal charts and synastry work through planetary placements, houses, aspects, and chart rulers to explore personality and relationship dynamics.",
-  "readTime": "13 min read",
-  "content": [
+  slug: "astrology-and-synastry",
+  seoTitle: "Natal Charts & Synastry: A Complete Guide to Chart Reading",
+  title: "How Natal Charts & Synastry Work: Reading Symbolic Architecture Without Fluff",
+  category: "Astrology & Synastry",
+  excerpt:
+    "Learn how natal charts and synastry work through planetary placements, houses, aspects, and chart rulers to explore personality and relationship dynamics.",
+  readTime: "13 min read",
+  content: [
     "Knowing someone's Sun sign tells you roughly as much about their astrological architecture as knowing their job title tells you about their personality. It identifies one organizing feature while leaving most of the internal structure unexplored.",
     "A natal chart maps the positions of celestial bodies at the time and location of birth, organizing them into signs, houses, and angular relationships called aspects. Synastry compares two natal charts to examine how their respective configurations interact, highlighting symbolic themes of attraction, compatibility, tension, emotional responsiveness, and relational friction.",
     "Neither method is adequately represented by a compatibility percentage or a list of zodiac signs that supposedly belong together. The architecture is considerably more intricate.",
@@ -179,52 +180,52 @@ const article = {
     "### Symbolic Psychology and Personality Research",
     "- Jung, C. G. (1960). *Synchronicity: An Acausal Connecting Principle*. In *The Structure and Dynamics of the Psyche*, Collected Works, Vol. 8. Princeton University Press. Original work published in 1952.\n- John, O. P., Naumann, L. P., & Soto, C. J. (2008). Paradigm shift to the integrative Big Five trait taxonomy: History, measurement, and conceptual issues. In *Handbook of Personality: Theory and Research* (3rd ed., pp. 114–158). Guilford Press.\n- Mikulincer, M., & Shaver, P. R. (2016). *Attachment in Adulthood: Structure, Dynamics, and Change* (2nd ed.). Guilford Press.",
     "## Educational Disclaimer",
-    "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling."
-  ]
+    "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling.",
+  ],
 };
 
 const canonical = "https://www.cosmicdossier.com/guides/astrology-and-synastry";
 const faq = [
   {
     "@type": "Question",
-    "name": "What is the difference between a natal chart and a synastry chart?",
-    "acceptedAnswer": {
+    name: "What is the difference between a natal chart and a synastry chart?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "A natal chart maps celestial positions at one person's birth and provides an individual symbolic framework. A synastry chart compares two natal charts to examine interplanetary aspects, house overlays, and other relational contacts."
-    }
+      text: "A natal chart maps celestial positions at one person's birth and provides an individual symbolic framework. A synastry chart compares two natal charts to examine interplanetary aspects, house overlays, and other relational contacts.",
+    },
   },
   {
     "@type": "Question",
-    "name": "Can synastry determine whether two people are compatible?",
-    "acceptedAnswer": {
+    name: "Can synastry determine whether two people are compatible?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "Synastry identifies symbolic themes of attraction, cooperation, tension, and relational interaction. It cannot reliably determine relationship success, emotional availability, or long-term compatibility."
-    }
+      text: "Synastry identifies symbolic themes of attraction, cooperation, tension, and relational interaction. It cannot reliably determine relationship success, emotional availability, or long-term compatibility.",
+    },
   },
   {
     "@type": "Question",
-    "name": "Do you need an exact birth time for synastry?",
-    "acceptedAnswer": {
+    name: "Do you need an exact birth time for synastry?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "An accurate birth time is necessary for reliable Ascendant calculations, house placements, and house overlays. Synastry can still examine many interplanetary aspects without birth times, although Moon positions and other time-sensitive placements may be uncertain."
-    }
+      text: "An accurate birth time is necessary for reliable Ascendant calculations, house placements, and house overlays. Synastry can still examine many interplanetary aspects without birth times, although Moon positions and other time-sensitive placements may be uncertain.",
+    },
   },
   {
     "@type": "Question",
-    "name": "What are the most important aspects in synastry?",
-    "acceptedAnswer": {
+    name: "What are the most important aspects in synastry?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "Conjunctions, oppositions, squares, trines, and sextiles involving personal planets and the luminaries are commonly prioritized. Their significance depends on orb tightness, planetary functions, natal context, and the broader configuration of both charts."
-    }
+      text: "Conjunctions, oppositions, squares, trines, and sextiles involving personal planets and the luminaries are commonly prioritized. Their significance depends on orb tightness, planetary functions, natal context, and the broader configuration of both charts.",
+    },
   },
   {
     "@type": "Question",
-    "name": "Are squares and oppositions bad for relationships?",
-    "acceptedAnswer": {
+    name: "Are squares and oppositions bad for relationships?",
+    acceptedAnswer: {
       "@type": "Answer",
-      "text": "Squares and oppositions traditionally symbolize tension, activation, and polarity rather than inherently negative outcomes. They can provide a framework for examining differences, but relationship quality depends on behavior, communication, boundaries, and mutual responsiveness."
-    }
-  }
+      text: "Squares and oppositions traditionally symbolize tension, activation, and polarity rather than inherently negative outcomes. They can provide a framework for examining differences, but relationship quality depends on behavior, communication, boundaries, and mutual responsiveness.",
+    },
+  },
 ];
 
 export const Route = createFileRoute("/guides/astrology-and-synastry")({
@@ -268,8 +269,14 @@ export const Route = createFileRoute("/guides/astrology-and-synastry")({
 function renderInline(value: string) {
   return value.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
     const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
-    if (match) return <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a>;
-    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (match)
+      return (
+        <a key={i} href={match[2]} className="text-primary underline">
+          {match[1]}
+        </a>
+      );
+    if (part.startsWith("**") && part.endsWith("**"))
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
     if (part.startsWith("*") && part.endsWith("*")) return <em key={i}>{part.slice(1, -1)}</em>;
     return part;
   });
@@ -284,33 +291,94 @@ function GuidePage() {
           ← All Dossier Files
         </Link>
         <header className="mt-10">
-          <p className="tracking-cosmic text-xs text-primary/80">CORNERSTONE GUIDE · {article.category}</p>
+          <p className="tracking-cosmic text-xs text-primary/80">
+            CORNERSTONE GUIDE · {article.category}
+          </p>
           <SectionTitle>{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
-          <p className="mt-4 text-xs text-muted-foreground">{article.readTime} · Cosmic Dossier Editorial</p>
+          <p className="mt-4 text-xs text-muted-foreground">
+            {article.readTime} · Cosmic Dossier Editorial
+          </p>
         </header>
         <div className="mt-10 space-y-5 leading-relaxed text-foreground/80">
           {article.content.map((paragraph, index) => {
-            if (paragraph.startsWith("## ")) return <h2 key={index} className="mt-10 text-xl font-semibold text-gold">{paragraph.slice(3)}</h2>;
-            if (paragraph.startsWith("### ")) return <h3 key={index} className="mt-6 text-lg font-medium text-gold">{paragraph.slice(4)}</h3>;
+            if (paragraph.startsWith("## "))
+              return (
+                <h2 key={index} className="mt-10 text-xl font-semibold text-gold">
+                  {paragraph.slice(3)}
+                </h2>
+              );
+            if (paragraph.startsWith("### "))
+              return (
+                <h3 key={index} className="mt-6 text-lg font-medium text-gold">
+                  {paragraph.slice(4)}
+                </h3>
+              );
             if (paragraph.startsWith("|")) {
-              const [headers, ...rows] = paragraph.split("\n").map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim())).filter((row) => !row.every((cell) => /^[-:]+$/.test(cell)));
+              const [headers, ...rows] = paragraph
+                .split("\n")
+                .map((line) =>
+                  line
+                    .split("|")
+                    .slice(1, -1)
+                    .map((cell) => cell.trim()),
+                )
+                .filter((row) => !row.every((cell) => /^[-:]+$/.test(cell)));
               return (
                 <div key={index} className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
-                    <thead><tr className="border-b border-primary/20">{headers?.map((cell) => <th key={cell} scope="col" className="px-2 py-2 text-gold">{renderInline(cell)}</th>)}</tr></thead>
-                    <tbody>{rows.map(([first, ...cells]) => <tr key={first} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{renderInline(first)}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{renderInline(cell)}</td>)}</tr>)}</tbody>
+                    <thead>
+                      <tr className="border-b border-primary/20">
+                        {headers?.map((cell) => (
+                          <th key={cell} scope="col" className="px-2 py-2 text-gold">
+                            {renderInline(cell)}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map(([first, ...cells]) => (
+                        <tr key={first} className="border-b border-primary/10">
+                          <th scope="row" className="px-2 py-2 font-medium">
+                            {renderInline(first ?? "")}
+                          </th>
+                          {cells.map((cell, i) => (
+                            <td key={i} className="px-2 py-2">
+                              {renderInline(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
                   </table>
                 </div>
               );
             }
-            if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").map((item, i) => <li key={i}>{renderInline(item.slice(2))}</li>)}</ul>;
-            if (paragraph.startsWith("This article is for educational and self-reflection purposes only.")) return <aside key={index} className="rounded-lg border border-primary/30 p-5">{paragraph}</aside>;
+            if (paragraph.startsWith("- "))
+              return (
+                <ul key={index} className="list-disc space-y-2 pl-6">
+                  {paragraph.split("\n").map((item, i) => (
+                    <li key={i}>{renderInline(item.slice(2))}</li>
+                  ))}
+                </ul>
+              );
+            if (
+              paragraph.startsWith(
+                "This article is for educational and self-reflection purposes only.",
+              )
+            )
+              return (
+                <aside key={index} className="rounded-lg border border-primary/30 p-5">
+                  {paragraph}
+                </aside>
+              );
             return <p key={index}>{renderInline(paragraph)}</p>;
           })}
         </div>
         <div className="panel mt-10 p-5">
-          <Link to="/tests" className="text-primary underline">Explore the free personality assessment library</Link>
+          <Link to="/tests" className="text-primary underline">
+            Explore the free personality assessment library
+          </Link>
         </div>
       </article>
     </main>

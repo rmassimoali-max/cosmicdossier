@@ -54,6 +54,28 @@ if (existingUrls.length < 100) {
 const staticUrls = existingUrls.filter((url) => !url.startsWith(`${SITE_URL}/articles/`));
 
 const allUrls = new Set(staticUrls);
+
+// Rebuild clinical anxiety URLs from the published registry, not stale XML.
+const anxietySource = fs.readFileSync("src/lib/anxiety-disorders.ts", "utf8");
+const anxietyRegistry = anxietySource.match(
+  /export const publishedAnxietySlugs:[^=]+=\s*\[([\s\S]*?)\];/,
+);
+if (!anxietyRegistry) throw new Error("Published anxiety registry not found.");
+const anxietySlugs = [...anxietyRegistry[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+const knownAnxietySlugs = new Set(getArticleSlugs("src/lib/anxiety-disorders.ts"));
+if (
+  !anxietySlugs.length ||
+  anxietySlugs.some(
+    (slug) => !knownAnxietySlugs.has(slug) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),
+  )
+) {
+  throw new Error("Invalid published anxiety registry.");
+}
+for (const url of allUrls) {
+  if (url.startsWith(`${SITE_URL}/anxiety-disorders/`)) allUrls.delete(url);
+}
+allUrls.add(`${SITE_URL}/anxiety-disorders`);
+for (const slug of anxietySlugs) allUrls.add(`${SITE_URL}/anxiety-disorders/${slug}`);
 const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
 allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
@@ -68,6 +90,7 @@ for (const slug of [
   "astrology-symbolic-systems",
   "therapy-treatment-approaches",
   "personality-development-psychodynamic-theory",
+  "anxiety-disorders",
 ]) {
   allUrls.add(`${SITE_URL}/articles/${slug}`);
 }
