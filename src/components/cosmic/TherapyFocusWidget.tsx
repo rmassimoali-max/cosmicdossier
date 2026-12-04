@@ -238,7 +238,7 @@ function optionClass(selected: boolean, pill = false) {
 export function TherapyFocusWidget() {
   const [focus, setFocus] = useState<number | null>(null);
   const [style, setStyle] = useState<number | null>(null);
-  const matches = focus === null ? [] : groups[focus][style === null ? 0 : style + 1];
+  const matches = focus === null ? [] : (groups[focus]?.[style === null ? 0 : style + 1] ?? []);
 
   return (
     <section
