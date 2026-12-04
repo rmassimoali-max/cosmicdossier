@@ -468,5 +468,138 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "American Psychiatric Association: DSM-5-TR (2022)"
     }
   ]
+},
+  "specific-phobias": {
+  "title": "Specific Phobias: Symptoms and Treatment | Cosmic Dossier",
+  "description": "Explore specific phobias, the five clinical subtypes, fear conditioning, DSM-5-TR diagnostic criteria, avoidance, and evidence-based exposure therapy options.",
+  "classification": "DSM-5-TR · Anxiety Disorders",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "A specific phobia involves marked fear or anxiety associated with a particular object or situation. The feared stimulus may be an animal, a natural environment, a medical procedure, or a situation such as flying. Encountering it, or anticipating an encounter, can provoke intense distress even when the actual danger is relatively low. The disorder is distinguished from ordinary caution by the disproportionate, persistent nature of the fear and its clinical impact.",
+        "A person who fears spiders may understand that a particular spider is harmless yet experience an immediate urge to escape. Someone who fears flying may understand aviation safety statistics while experiencing intense anxiety at the prospect of boarding an airplane. Explicit knowledge about probability does not necessarily override learned threat associations or automatic physiological responses. This discrepancy can be frustrating, particularly when others dismiss the fear as irrational.",
+        "Physical reactions may include trembling, sweating, increased heart rate, nausea, or breathlessness. Some people experience intense anticipatory anxiety long before an encounter, while others primarily react when the stimulus is present. Fear can also coexist with disgust, particularly in some animal and blood-injection-injury phobias. The emotional and physiological pattern varies across individuals.",
+        "Avoidance can be subtle or extensive. Someone might choose a different route to avoid dogs, decline a career opportunity requiring air travel, or postpone medical care because of needle fear. A person whose feared stimulus is rarely encountered may have fewer obvious daily restrictions, but distress and impairment still require careful assessment. The object of fear alone does not establish a diagnosis."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The diagnostic framework requires marked fear or anxiety about a specific object or situation that almost always provokes an immediate fear response. The stimulus is actively avoided or endured with intense fear or anxiety. In children, fear may be expressed through crying, tantrums, freezing, or clinging. The fear must be disproportionate to the actual danger and sociocultural context, typically persist for six months or longer, and cause clinically significant distress or impairment. Another mental disorder must not better explain the symptoms.",
+        "DSM-5-TR distinguishes five stimulus categories. The animal type includes spiders, insects, and dogs. The natural environment type includes heights, storms, and water. The blood-injection-injury type includes seeing blood, receiving injections, or undergoing invasive medical procedures. The situational type includes flying, elevators, and enclosed spaces. The other type includes fears such as choking, vomiting, or, in children, loud sounds or costumed characters. More than one type may be present.",
+        "Blood-injection-injury phobia deserves particular attention because some affected individuals experience a vasovagal response, with a drop in blood pressure and sometimes heart rate that can lead to fainting. This differs from the sustained arousal often associated with other fears, although not everyone with this subtype faints. A history of fainting warrants appropriate medical assessment and precautions rather than an assumption that all episodes are phobic reactions.",
+        "Clinical assessment explores the feared stimulus, anticipated consequences, avoidance, duration, and functional impact. It also considers actual hazards, medical needs, and cultural circumstances. Avoiding a venomous animal or declining an unsafe activity can be adaptive. Screening measures and behavioral assessments can support a clinical formulation, but neither a high fear rating nor a colloquial phobia label establishes the disorder independently."
+      ]
+    },
+    {
+      "heading": "How specific fears develop and persist",
+      "paragraphs": [
+        "Direct conditioning is one possible pathway: an aversive encounter can establish an association between a previously neutral stimulus and danger. Observational learning and threatening information can also contribute. A child may learn fear through witnessing another person's reaction, while an adult may develop anxiety after repeated exposure to alarming accounts. Many people cannot identify a particular initiating event, and a remembered traumatic experience is not required.",
+        "Evolutionary preparedness is a theoretical account of why certain threat associations may be acquired more readily than others. Historically relevant dangers such as heights or some animals may be especially salient. This does not mean specific phobias are inevitable, genetically predetermined, or accurate measures of present-day risk. Learning history, temperament, context, and individual differences all influence fear acquisition and persistence.",
+        "Avoidance often reduces distress immediately, reinforcing the behavior through negative reinforcement. A person who leaves a room whenever a harmless insect appears may experience relief without discovering whether remaining in a genuinely safe environment would have been manageable. Fear can generalize to related stimuli, photographs, or anticipated encounters. These processes can maintain a phobia without any conscious intention to do so.",
+        "Safety behaviors can similarly limit opportunities for new learning when a person attributes every safe outcome to a precaution. However, reasonable protective measures should remain in place. Clinical treatment distinguishes unnecessary fear-maintaining behavior from legitimate safety practices, particularly when animals, heights, medical procedures, or other genuine hazards are involved."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Agoraphobia involves fear across at least two diagnostic situation categories because escape or help might be difficult if incapacitating or embarrassing symptoms occur. A specific situational phobia may involve an elevator or airplane, but the broader pattern and feared consequences help distinguish the conditions. Panic disorder requires recurrent unexpected panic attacks and their persistent aftermath; panic triggered by a particular feared stimulus does not by itself establish panic disorder.",
+        "Social anxiety disorder centers on possible scrutiny and negative evaluation. A person who avoids eating in public because of anticipated judgment may have a different primary fear from someone who fears choking regardless of who is present. Generalized anxiety disorder involves persistent worry across multiple domains rather than a circumscribed stimulus. These patterns may coexist and require assessment of their respective criteria.",
+        "OCD can involve avoidance of objects or situations associated with intrusive obsessions and compulsive neutralizing behaviors. PTSD may involve avoidance of reminders of a qualifying traumatic event alongside other required symptom clusters. A frightening encounter alone does not establish PTSD, and the presence of intrusive thoughts alone does not establish OCD. Clinicians consider the function of avoidance and the wider symptom pattern.",
+        "Fear of medical procedures may reflect previous painful experiences, realistic concerns about treatment, or a specific phobia. Fainting, dizziness, and other physical symptoms can have medical explanations. Sensory sensitivities and accessibility needs can also influence avoidance without indicating a phobic disorder. A careful assessment respects these distinctions and does not treat every refusal or preference as pathology."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Exposure-based cognitive behavioral therapy is a central evidence-supported treatment for specific phobias. Treatment involves planned, collaborative encounters with feared stimuli under appropriately safe conditions. A clinician and patient identify feared predictions, establish meaningful goals, and select suitable exposure tasks. The purpose is to develop new learning and greater behavioral flexibility, rather than to force immediate calm or erase all fear.",
+        "In vivo exposure involves encountering the actual feared stimulus when feasible and safe. Imaginal or virtual reality exposure may be useful in selected circumstances, particularly when real-world exposure is difficult to arrange. Some phobias respond to intensive single-session approaches, while others benefit from multiple sessions. Treatment intensity should reflect the person's needs, preferences, medical circumstances, and response. Unplanned confrontation or coercive flooding is not a substitute for collaborative care.",
+        "Contemporary inhibitory learning models emphasize developing alternative associations that compete with established threat expectations. A person may learn that anxiety can be tolerated, that a feared prediction does not always occur, or that uncertainty can be managed. Fear reduction during a particular session is not the sole measure of success. Practice across suitable contexts may help generalize learning, although fear can recur and further practice may be needed.",
+        "For blood-injection-injury phobia with a tendency to faint, applied tension may be incorporated under appropriate professional guidance to help counter a fall in blood pressure. Medical assessment and safe positioning are important when fainting is a concern. Medication is not generally the primary treatment for isolated specific phobia; a clinician may consider medication for co-occurring conditions or selected circumstances. Progress is measured by reduced distress and improved access to valued activities, not by willingness to take unnecessary risks."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Fear intensity",
+      "Caution proportionate to actual danger.",
+      "Marked fear disproportionate to actual danger and context."
+    ],
+    [
+      "Trigger",
+      "Concern varies with circumstances.",
+      "Specific stimulus almost always provokes immediate fear or anxiety."
+    ],
+    [
+      "Avoidance",
+      "Flexible, reasonable protective behavior.",
+      "Active avoidance or endurance with intense distress."
+    ],
+    [
+      "Duration",
+      "May resolve as circumstances change.",
+      "Typically six months or longer."
+    ],
+    [
+      "Functional impact",
+      "Ordinary activities remain broadly accessible.",
+      "Clinically significant distress or impairment."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/anxiety-disorders/agoraphobia",
+      "label": "Agoraphobia"
+    },
+    {
+      "href": "/anxiety-disorders/panic-disorder",
+      "label": "Panic disorder"
+    },
+    {
+      "href": "/anxiety-disorders/social-anxiety-disorder",
+      "label": "Social anxiety disorder"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I know my fear is disproportionate and still have a phobia?",
+      "answer": "Yes. Intellectual understanding does not necessarily override automatic fear responses. Insight is not a required diagnostic criterion, and assessment considers persistence, avoidance, distress, and impairment."
+    },
+    {
+      "question": "What are the five types of specific phobia?",
+      "answer": "Animal, natural environment, blood-injection-injury, situational, and other. A person may experience fears in more than one category."
+    },
+    {
+      "question": "Why do some people faint around needles or blood?",
+      "answer": "Some people experience a vasovagal response involving a drop in blood pressure and sometimes heart rate. Fainting has other possible causes and warrants appropriate assessment."
+    },
+    {
+      "question": "Do specific phobias always come from trauma?",
+      "answer": "No. Direct conditioning, observational learning, threatening information, and other vulnerabilities may contribute. Many people cannot identify a particular initiating event."
+    },
+    {
+      "question": "Does exposure therapy mean being forced to face my worst fear?",
+      "answer": "No. Evidence-based exposure is collaborative, planned, and adapted to safety and individual needs. It aims to develop new learning and reduce fear-driven restrictions."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.mayoclinic.org/diseases-conditions/specific-phobias/symptoms-causes/syc-20355156",
+      "label": "Mayo Clinic: Specific phobias symptoms and causes"
+    },
+    {
+      "href": "https://doi.org/10.1016/j.brat.2014.04.006",
+      "label": "Craske et al. (2014). Maximizing exposure therapy: An inhibitory learning approach."
+    },
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    }
+  ]
 }
 };
