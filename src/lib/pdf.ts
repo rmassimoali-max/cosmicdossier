@@ -19,6 +19,7 @@ export async function downloadDossierPdf(args: {
   const margin = 56;
   const width = pageW - margin * 2;
   let y = margin;
+  let lastContentPage = 1;
 
   const ensure = (needed: number) => {
     if (y + needed > pageH - margin) {
@@ -33,10 +34,19 @@ export async function downloadDossierPdf(args: {
     const lineHeight = size * 1.45;
     const paragraphs = text.split(/\n+/).filter((paragraph) => paragraph.trim());
     for (const [index, paragraph] of paragraphs.entries()) {
-      const lines = doc.splitTextToSize(paragraph, width) as string[];
-      for (const line of lines) {
+      // Strip only an actual bullet marker; keep every character of the text.
+      const bullet = /^\s*•\s+/.exec(paragraph);
+      const body = bullet ? paragraph.slice(bullet[0].length) : paragraph;
+      const indent = bullet ? 14 : 0;
+      const lines = doc.splitTextToSize(body, width - indent) as string[];
+      for (const [lineIndex, line] of lines.entries()) {
+        if (!line.trim()) continue;
         ensure(lineHeight);
-        doc.text(line, margin, y);
+        if (bullet && lineIndex === 0) {
+          doc.circle(margin + 3, y - size * 0.3, 1.5, "F");
+        }
+        doc.text(line, margin + indent, y);
+        lastContentPage = doc.getNumberOfPages();
         y += lineHeight;
       }
       if (index < paragraphs.length - 1) y += size * 0.55;
@@ -165,6 +175,11 @@ export async function downloadDossierPdf(args: {
       write(s.title, 14, "bold", 4);
       write(s.body, 11, "normal", 10);
     }
+  }
+
+  // A spacing-only overflow must not leave a blank trailing page.
+  while (doc.getNumberOfPages() > lastContentPage) {
+    doc.deletePage(doc.getNumberOfPages());
   }
 
   doc.save(`cosmic-dossier-${(p.name || "report").toLowerCase().replace(/\s+/g, "-")}.pdf`);
