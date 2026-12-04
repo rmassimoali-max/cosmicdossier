@@ -1,3 +1,4 @@
+import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle, GoldLink } from "@/components/cosmic/ui";
@@ -35,7 +36,7 @@ function AnxietyPage() {
       <article className="relative mx-auto max-w-3xl px-5 py-16 sm:py-20">
         <a href="/anxiety-disorders" className="text-xs text-muted-foreground hover:text-primary">← All anxiety disorders</a>
         <header className="mt-8">
-          <div aria-hidden="true" className="panel mb-8 flex h-48 items-center justify-center rounded-2xl text-6xl text-gold sm:h-64">◈</div>
+          <AnxietyArt slug={disorder.slug} className="mb-8 h-48 w-full rounded-2xl sm:h-64" />
           <p className="tracking-cosmic text-xs text-primary/80">{guide.classification}</p>
           <SectionTitle>{disorder.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">“{disorder.tagline}”</p>
@@ -75,7 +76,7 @@ function AnxietyPage() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Explore personality and attachment patterns for reflection, not clinical diagnosis.</p>
           <GoldLink to="/input" className="mt-5 inline-flex">Build My Dossier →</GoldLink>
         </div>
-        {related.length > 0 && <section className="mt-8"><h2 className="font-display text-xl text-gold">Related clinical guides</h2><div className="mt-4 grid gap-3">{related.map(d => <a key={d.slug} href={"/anxiety-disorders/" + d.slug} className="panel p-4 text-primary">{d.name} →</a>)}</div></section>}
+        {related.length > 0 && <section className="mt-8"><h2 className="font-display text-xl text-gold">Related clinical guides</h2><div className="mt-4 grid gap-3">{related.map(d => <a key={d.slug} href={"/anxiety-disorders/" + d.slug} className="panel flex items-center gap-3 p-4 text-primary"><AnxietyArt slug={d.slug} className="h-12 w-12 shrink-0 rounded-lg" />{d.name} →</a>)}</div></section>}
       </article>
     </main>
   );
