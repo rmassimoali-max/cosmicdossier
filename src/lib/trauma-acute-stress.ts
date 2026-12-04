@@ -45,6 +45,10 @@ export const acuteStressGuide: TraumaGuide = {
       "Seek professional support when symptoms are severe, interfere with functioning, or are not improving. A clinician can assess current safety, symptom duration, medical factors, and available resources. Follow-up is particularly important when danger continues or practical circumstances remain unstable.",
       "There is no need to wait three days or one month to ask for assistance. Immediate danger, serious injury, or inability to remain safe warrants urgent help. Cosmic Dossier's assessments are educational and cannot determine whether someone meets ASD or PTSD criteria."
     ] }
+    ,{ heading: "Practical support in the first weeks", paragraphs: [
+      "Support in the early aftermath can be concrete rather than focused on recounting the event. Assistance with transportation, medical appointments, temporary housing, childcare, or contacting trusted people may reduce additional demands. A person can choose how much to disclose and to whom. Repeated requests to describe what happened are not necessary for offering compassionate assistance.",
+      "Follow-up can help identify changes in sleep, concentration, avoidance, and daily functioning. A clinician may recommend active monitoring when symptoms are improving, or targeted intervention when distress is substantial. New symptoms or worsening functioning deserve attention even if the initial assessment did not establish acute stress disorder. The aim is to respond to clinical needs rather than predict a person's entire recovery from their earliest reactions."
+    ] }
   ],
   comparisons: [
     { heading: "Everyday adaptation versus clinical threshold", columns: ["Domain", "Possible early adaptation", "Clinical assessment considerations"], rows: [
