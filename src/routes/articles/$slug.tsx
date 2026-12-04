@@ -274,6 +274,16 @@ const readingReferences: Record<string, string[]> = {
 };
 
 const portraits = {
+  "kernberg-levels-of-personality-organization": {
+    file: "Otto Kernberg (creator of TFP – Transference-Focused Psychotherapy). B&W Digital photo by David L. Lopez. 01.jpg",
+    caption: "Otto Kernberg. David L. Lopez / AcademiadeMedicina, Wikimedia Commons, CC BY 4.0.",
+    alt: "Portrait of Otto Kernberg",
+  },
+  "erikson-stages-of-psychosocial-development": {
+    file: "Erik Erikson.jpg",
+    caption: "Erik Erikson. Unknown photographer, via WP Clipart and Wikimedia Commons; public domain in the United States.",
+    alt: "Historical portrait of Erik Erikson",
+  },
   "sigmund-freud-theories-explained": {
     file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
     caption:
@@ -838,6 +848,15 @@ function ArticlePage() {
               >
                 {portrait.caption}
               </a>
+              {article.slug === "kernberg-levels-of-personality-organization" && (
+                <>
+                  {" · "}
+                  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                    License (CC BY 4.0)
+                  </a>
+                  {" · Resized for display"}
+                </>
+              )}
             </figcaption>
           </figure>
         )}
