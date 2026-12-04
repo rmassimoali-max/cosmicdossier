@@ -666,7 +666,11 @@ function ArticlePage() {
     (therapyDisorderLinks[pd.slug] ?? []).includes(article.slug),
   );
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
-  const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const candidates = allArticles.filter((item) => item.slug !== article.slug);
+  const related = (article.category === "Personality Development & Psychodynamic Theory"
+    ? [...candidates.filter((item) => item.category === article.category),
+       ...candidates.filter((item) => item.category !== article.category)]
+    : candidates).slice(0, 3);
   const contextualRelated = (relatedSlugs[article.slug] ?? [])
     .map((slug) => allArticles.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
@@ -847,7 +851,7 @@ function ArticlePage() {
                   return match ? <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a> : part;
                 });
                 if (paragraph.startsWith("|")) {
-                  const [headers, ...rows] = paragraph.split("\n").map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim())).filter((row) => !row.every((cell) => /^[-:]+$/.test(cell)));
+                  const [headers, ...rows] = paragraph.trim().split(/\n|(?<=\|)\s+(?=\|)/).map((line) => line.trim().split("|").slice(1, -1).map((cell) => cell.trim())).filter((row) => row.some(Boolean) && !row.every((cell) => /^:?-{3,}:?$/.test(cell)));
                   return <div key={index} className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b border-primary/20">{headers?.map((cell) => <th key={cell} scope="col" className="px-2 py-2 text-gold">{cell}</th>)}</tr></thead><tbody>{rows.map(([first, ...cells]) => <tr key={first} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{first}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{cell}</td>)}</tr>)}</tbody></table></div>;
                 }
                 if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").map((item, i) => <li key={i}>{inline(item.slice(2))}</li>)}</ul>;
