@@ -1,3 +1,4 @@
+import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GuideCard, CaseCard } from "@/components/cosmic/ArticleTopics";
@@ -58,6 +59,7 @@ function AnxietyTopicPage() {
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {anxietyDisorders.filter(d => d.group === group.id && publishedAnxietySlugs.includes(d.slug)).map(d => (
                 <a key={d.slug} href={"/anxiety-disorders/" + d.slug} className="panel group block min-w-0 p-5">
+                  <AnxietyArt slug={d.slug} className="mb-4 h-24 w-full rounded-lg" />
                   <h3 className="font-display text-xl group-hover:text-gold">{d.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d.tagline}</p>
                   <span className="mt-4 inline-block text-xs text-primary">Explore clinical guide →</span>
