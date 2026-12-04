@@ -749,7 +749,7 @@ function ArticlePage() {
           <p className="tracking-cosmic text-xs text-primary/80">
             DOSSIER #{String(currentIndex + 1).padStart(2, "0")} · {article.category}
           </p>
-          <SectionTitle>{article.title}</SectionTitle>
+          <SectionTitle as="h1">{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
           <p className="mt-4 text-xs text-muted-foreground">
             {article.readTime} ·{" "}

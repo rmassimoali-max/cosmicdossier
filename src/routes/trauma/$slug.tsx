@@ -88,7 +88,7 @@ function TraumaPage() {
         <header className="mt-8">
           <TraumaArt slug={topic.slug} className="mb-8 h-48 w-full rounded-2xl sm:h-64" />
           <p className="tracking-cosmic text-xs text-primary/80">{topic.classification}</p>
-          <SectionTitle>{topic.name}</SectionTitle>
+          <SectionTitle as="h1">{topic.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">
             “{topic.tagline}”
           </p>

@@ -565,7 +565,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     slug: "cognitive-processing-therapy",
-    seoTitle: "Cognitive Processing Therapy (CPT): PTSD, Stuck Points & Treatment",
+    seoTitle: "Cognitive Processing Therapy (CPT) for PTSD | Cosmic Dossier",
     title: "Cognitive Processing Therapy (CPT)",
     category: "Therapy & Treatment Approaches",
     excerpt:
@@ -615,7 +615,6 @@ export const THERAPY_ARTICLES: Article[] = [
       "Is CPT appropriate for complex PTSD? It may be appropriate, particularly for core PTSD symptoms, but evidence specific to ICD-11 CPTSD and additional treatment needs should be considered.",
       "How long does CPT take? A common protocol uses approximately 12 sessions, with flexibility according to clinical circumstances and progress.",
       "## References",
-      "Department of Veterans Affairs & Department of Defense. (2023). Clinical practice guideline for management of posttraumatic stress disorder and acute stress disorder. https://www.healthquality.va.gov/guidelines/mh/ptsd/",
       "Resick, P. A., & Schnicke, M. K. (1993). Cognitive processing therapy for rape victims: A treatment manual. Sage.",
       "Resick, P. A., et al. (2002). A comparison of cognitive-processing therapy with prolonged exposure and a waiting condition for the treatment of chronic posttraumatic stress disorder in female rape victims. Journal of Consulting and Clinical Psychology, 70(4), 867–879. doi:10.1037/0022-006X.70.4.867.",
       "Resick, P. A., et al. (2008). A randomized clinical trial to dismantle components of cognitive processing therapy for posttraumatic stress disorder in female victims of interpersonal violence. Journal of Consulting and Clinical Psychology, 76(2), 243–258. doi:10.1037/0022-006X.76.2.243.",
@@ -626,7 +625,7 @@ export const THERAPY_ARTICLES: Article[] = [
   },
   {
     slug: "schema-therapy",
-    seoTitle: "Schema Therapy: 18 Schemas, Coping Styles, Modes & Treatment",
+    seoTitle: "Schema Therapy: 18 Schemas & Modes | Cosmic Dossier",
     title: "Schema Therapy",
     category: "Therapy & Treatment Approaches",
     excerpt:
@@ -686,7 +685,6 @@ export const THERAPY_ARTICLES: Article[] = [
       "Is Schema Therapy a first-line PTSD treatment? It is not among the established first-line trauma-focused PTSD protocols in major guidelines. It may have a role in individualized treatment of related difficulties.",
       "Can schemas change? The model aims to reduce rigid patterns and increase flexible functioning. Outcomes vary, and change may involve both new experiences and therapeutic work.",
       "## References",
-      "Department of Veterans Affairs & Department of Defense. (2023). Clinical practice guideline for management of posttraumatic stress disorder and acute stress disorder. https://www.healthquality.va.gov/guidelines/mh/ptsd/",
       "Young, J. E., Klosko, J. S., & Weishaar, M. E. (2003). Schema therapy: A practitioner's guide. Guilford Press.",
       "Giesen-Bloo, J., et al. (2006). Outpatient psychotherapy for borderline personality disorder: Randomized trial of schema-focused therapy vs transference-focused psychotherapy. Archives of General Psychiatry, 63(6), 649-658. doi:10.1001/archpsyc.63.6.649.",
       "Bamelis, L. L. M., et al. (2014). Results of a multicenter randomized controlled trial of the clinical effectiveness of schema therapy for personality disorders. American Journal of Psychiatry, 171(3), 305-322. doi:10.1176/appi.ajp.2013.12040518.",
