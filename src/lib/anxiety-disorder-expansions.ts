@@ -601,5 +601,146 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "American Psychiatric Association: DSM-5-TR (2022)"
     }
   ]
+},
+  "separation-anxiety-disorder": {
+  "title": "Separation Anxiety Disorder | Cosmic Dossier",
+  "description": "Explore separation anxiety in children and adults, DSM-5-TR criteria, differences from anxious attachment and dependent personality, and treatment options.",
+  "classification": "DSM-5-TR · Anxiety Disorders",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Separation anxiety disorder involves developmentally inappropriate and excessive fear or anxiety concerning separation from people to whom an individual is attached. Although commonly associated with childhood, the disorder can occur throughout the lifespan. Adults may experience significant distress when a partner travels, when they must leave home for work, or when they cannot establish that a loved one is safe. The central concern is separation or its anticipated consequences, rather than simply a preference for companionship.",
+        "A person may repeatedly imagine that an attachment figure will become ill, experience an accident, or disappear while they are apart. Another may fear becoming lost or incapacitated and therefore unable to reunite with someone important. These predictions can make ordinary transitions feel threatening. Physical symptoms such as nausea, headaches, and abdominal discomfort may accompany anticipated or actual separation.",
+        "The experience can involve conflicting wishes. Someone may value independence and recognize that a loved one needs personal space while feeling overwhelmed by the prospect of being apart. Children may want to attend school or participate in activities but struggle with the transition away from caregivers. These difficulties should not automatically be interpreted as manipulation, immaturity, or a lack of motivation.",
+        "Separation distress itself is a normal part of human attachment. Infants and young children commonly protest separation, and adults may understandably feel anxious during illness, bereavement, or dangerous circumstances. Clinical assessment considers developmental expectations, actual risk, cultural practices, persistence, and functional impact rather than treating closeness or interdependence as pathological."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The DSM-5-TR framework requires developmentally inappropriate and excessive fear or anxiety concerning separation from attachment figures, manifested by at least three of eight symptom patterns. These include recurrent excessive distress when anticipating or experiencing separation; persistent excessive worry about losing attachment figures or harm coming to them; and persistent excessive worry about an event that could cause separation, such as becoming lost, being kidnapped, or experiencing an accident.",
+        "The remaining patterns include persistent reluctance or refusal to leave home or attend school, work, or other places because of separation fears; excessive fear or reluctance about being alone or without major attachment figures; persistent reluctance or refusal to sleep away from home or without being near an attachment figure; repeated nightmares involving separation; and repeated physical complaints when separation occurs or is anticipated.",
+        "The duration threshold differs across age groups: at least four weeks in children and adolescents, and typically six months or longer in adults. Symptoms must cause clinically significant distress or impairment in social, academic, occupational, or other important areas of functioning. Another mental disorder must not better explain the presentation. DSM-5 removed the earlier requirement that onset occur before age eighteen, allowing recognition of adult-onset presentations.",
+        "Assessment may include interviews with the individual and, when appropriate and with suitable consent, caregivers or family members. Clinicians examine developmental history, the circumstances of separation, actual threats, family routines, medical symptoms, and co-occurring conditions. Questionnaires may help characterize severity but cannot independently establish a diagnosis. The duration requirement is not a reason to postpone support when distress is already interfering with daily life."
+      ]
+    },
+    {
+      "heading": "How separation anxiety develops and persists",
+      "paragraphs": [
+        "Developmental attachment systems support proximity to caregivers and other important people, particularly during perceived danger. Separation anxiety disorder may involve heightened sensitivity to separation-related threats, but attachment theory is not a complete causal explanation. Temperament, genetic vulnerability, learning, stressful transitions, illness, loss, and environmental circumstances may interact. Neither insecure attachment nor childhood adversity is required for the disorder.",
+        "A separation-related prediction can trigger anxiety, followed by checking, reassurance seeking, avoidance, or attempts to maintain proximity. When contact is restored or a planned separation is canceled, distress may decrease. This immediate relief can reinforce the behavior and reduce opportunities to learn that separation can be manageable. The process is a learning mechanism, not evidence that the individual deliberately chooses dependence.",
+        "Family accommodation can develop when loved ones adjust routines to reduce distress, such as remaining constantly available or repeatedly canceling independent activities. Such responses often arise from compassion and practical necessity. Some support is beneficial and appropriate; the clinical question is whether particular accommodations maintain fear or substantially restrict functioning. Treatment should not assign blame to caregivers or partners.",
+        "Transitions such as starting school, moving, relationship changes, or a loved one's illness can intensify separation fears. Realistic threats deserve practical responses, and grief or temporary distress should not be automatically medicalized. A formulation can distinguish genuine safety needs from persistent threat predictions while recognizing that both may coexist. The goal is greater flexibility and security, not emotional detachment."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Anxious attachment describes tendencies involving concern about a close other's availability, responsiveness, or commitment. It is not a psychiatric diagnosis. Separation anxiety disorder has specific symptom, duration, developmental, and impairment requirements, with separation itself or its anticipated consequences central to the presentation. A person can have anxious attachment without separation anxiety disorder, and attachment questionnaires cannot diagnose the disorder. The two constructs may overlap without being interchangeable.",
+        "Dependent personality disorder involves a pervasive and excessive need to be taken care of, associated with submissive or clinging behavior and fears of separation. Difficulties making everyday decisions, assuming responsibility, or expressing disagreement may reflect a broader personality pattern. Separation anxiety disorder does not require pervasive submissiveness or reliance on others for decision-making. Clinicians consider developmental course, breadth of functioning, and the full criteria for each condition rather than inferring a personality disorder from separation distress alone.",
+        "Agoraphobia can involve reliance on a companion because escape or help might be difficult if incapacitating symptoms occur. Separation anxiety disorder centers on separation from attachment figures. Generalized anxiety disorder involves excessive worry across multiple domains, while panic disorder centers on recurrent unexpected panic attacks. Panic symptoms during separation do not independently establish panic disorder. Multiple diagnoses may be appropriate when their respective criteria are met.",
+        "Autistic individuals may experience distress around changes in routine, sensory environments, or unfamiliar settings that is not primarily driven by separation fears. School refusal can arise from bullying, learning difficulties, depression, social anxiety, or other circumstances. PTSD and grief can also involve concerns about safety and loss. Assessment should examine the function of avoidance, the person's communication needs, and genuine environmental threats before attributing symptoms to separation anxiety."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Cognitive behavioral therapy (CBT) is an established approach for childhood anxiety disorders, including separation anxiety disorder. Treatment may involve psychoeducation, identifying feared predictions, developing coping skills, and gradually practicing manageable separations. Activities should be collaborative, developmentally appropriate, and adapted to the individual's circumstances. The objective is to reduce fear-driven restrictions while preserving healthy relationships and appropriate support.",
+        "Caregiver involvement can help children practice skills and establish predictable transitions. Clinicians may work with families to reduce unnecessary accommodation gradually while maintaining warmth and responsiveness. School collaboration may be useful when attendance is affected, particularly when genuine school-related difficulties also need attention. Abruptly withdrawing support or forcing overwhelming separations is not equivalent to therapeutic exposure.",
+        "For adults, CBT-based approaches can address separation-related predictions, reassurance seeking, avoidance, and difficulties tolerating uncertainty. Treatment may include relationship-sensitive planning and gradual practice of valued independent activities. Research specifically targeting adult separation anxiety disorder is less extensive than research on childhood anxiety, so treatment should be individualized rather than presenting pediatric findings as equally established for adults.",
+        "SSRIs may be considered for clinically significant childhood anxiety under appropriate professional supervision, particularly when psychological treatment alone is insufficient or symptoms are severe. Medication decisions require discussion of age-specific risks, adverse effects, monitoring, and available alternatives. Evidence for medication specifically targeting adult separation anxiety disorder is limited; a clinician may consider broader anxiety evidence and co-occurring conditions. Progress can involve attending school or work, sleeping more comfortably, and tolerating ordinary separations without losing meaningful connection."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Developmental context",
+      "Age-appropriate distress or concern during genuine threats.",
+      "Excessive fear that is inappropriate for developmental level and context."
+    ],
+    [
+      "Focus",
+      "Missing someone or preferring companionship.",
+      "Persistent fear of separation or its anticipated consequences."
+    ],
+    [
+      "Symptoms",
+      "Temporary sadness, worry, or protest.",
+      "At least three of eight diagnostic symptom patterns."
+    ],
+    [
+      "Duration",
+      "Often settles with adjustment or changing circumstances.",
+      "At least four weeks in children and adolescents; typically six months or longer in adults."
+    ],
+    [
+      "Functional impact",
+      "Relationships and daily activities remain broadly manageable.",
+      "Clinically significant distress or impairment."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/attachment/anxious",
+      "label": "Anxious attachment"
+    },
+    {
+      "href": "/personality-disorders/dependent",
+      "label": "Dependent personality disorder"
+    },
+    {
+      "href": "/guides/personality-development",
+      "label": "Personality development"
+    },
+    {
+      "href": "/anxiety-disorders/agoraphobia",
+      "label": "Agoraphobia"
+    },
+    {
+      "href": "/anxiety-disorders/generalized-anxiety-disorder",
+      "label": "Generalized anxiety disorder"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can adults develop separation anxiety disorder?",
+      "answer": "Yes. DSM-5 removed the childhood-onset requirement, and adults may develop the disorder even without a childhood diagnosis."
+    },
+    {
+      "question": "Is separation anxiety the same as anxious attachment?",
+      "answer": "No. Anxious attachment is a relationship-related construct, while separation anxiety disorder has specific clinical requirements involving symptoms, duration, developmental context, and impairment."
+    },
+    {
+      "question": "How long must separation anxiety last for diagnosis?",
+      "answer": "At least four weeks in children and adolescents and typically six months or longer in adults, alongside the other diagnostic requirements."
+    },
+    {
+      "question": "Does separation anxiety mean someone has dependent personality disorder?",
+      "answer": "No. Dependent personality disorder involves a broader pervasive pattern of needing care and submissive or clinging behavior. Separation anxiety alone does not establish that diagnosis."
+    },
+    {
+      "question": "Can treatment help without damaging close relationships?",
+      "answer": "Yes. Treatment aims to reduce fear-driven restrictions and improve flexibility while preserving healthy closeness, appropriate support, and meaningful relationships."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    },
+    {
+      "href": "https://doi.org/10.1016/j.jaac.2020.05.005",
+      "label": "Walter et al. (2020). Clinical Practice Guideline for the Assessment and Treatment of Children and Adolescents With Anxiety Disorders."
+    },
+    {
+      "href": "https://www.nimh.nih.gov/health/topics/anxiety-disorders",
+      "label": "National Institute of Mental Health: Anxiety Disorders"
+    }
+  ]
 }
 };
