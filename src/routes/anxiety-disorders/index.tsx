@@ -1,3 +1,4 @@
+import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
@@ -80,8 +81,8 @@ function AnxietyLanding() {
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {anxietyDisorders.filter(d => d.group === group.id).map(d => {
                 const ready = publishedAnxietySlugs.includes(d.slug);
-                const body = <><span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-primary/20 text-2xl text-gold">{group.id === "core" ? "◈" : group.id === "secondary" ? "◎" : "✦"}</span><div><h3 className="font-display text-lg text-foreground group-hover:text-gold">{d.name}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">“{d.tagline}”</p>{!ready && <p className="mt-2 text-xs text-muted-foreground">Guide in development</p>}</div></>;
-                return ready ? <a key={d.slug} href={url + "/" + d.slug} className="panel group flex items-center gap-4 p-4 transition-transform duration-300 hover:-translate-y-1">{body}</a> : <div key={d.slug} className="panel flex items-center gap-4 p-4">{body}</div>;
+                const body = <><AnxietyArt slug={d.slug} className="h-16 w-16 shrink-0 rounded-lg" /><div><h3 className="font-display text-lg text-foreground group-hover:text-gold">{d.name}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">“{d.tagline}”</p>{!ready && <p className="mt-2 text-xs text-muted-foreground">Guide in development</p>}</div></>;
+                return ready ? <a key={d.slug} href={"/anxiety-disorders/" + d.slug} className="panel group flex items-center gap-4 p-4 transition-transform duration-300 hover:-translate-y-1">{body}</a> : <div key={d.slug} className="panel flex items-center gap-4 p-4">{body}</div>;
               })}
             </div>
           </section>
