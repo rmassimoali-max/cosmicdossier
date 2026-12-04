@@ -21,4 +21,4 @@ export const anxietyDisorders = [
 export type AnxietySlug = (typeof anxietyDisorders)[number]["slug"];
 
 // Add a slug only after its complete clinical guide is implemented.
-export const publishedAnxietySlugs: readonly AnxietySlug[] = ["generalized-anxiety-disorder", "panic-disorder", "social-anxiety-disorder"];
+export const publishedAnxietySlugs: readonly AnxietySlug[] = ["generalized-anxiety-disorder", "panic-disorder", "social-anxiety-disorder", "agoraphobia"];
