@@ -335,5 +335,138 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "American Psychiatric Association: DSM-5-TR (2022)"
     }
   ]
+},
+  "agoraphobia": {
+  "title": "Agoraphobia: Symptoms and Treatment | Cosmic Dossier",
+  "description": "Understand agoraphobia, fear of difficult escape or unavailable help, DSM-5-TR diagnostic criteria, avoidance patterns, and evidence-based treatment options.",
+  "classification": "DSM-5-TR · Anxiety Disorders",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Agoraphobia involves marked fear or anxiety about situations in which escape might be difficult or help might not be available if panic-like or other incapacitating or embarrassing symptoms occur. Despite its familiar association with open spaces, the disorder is not defined by the physical size of a place. A crowded supermarket, a bus, a theater, or an unfamiliar street can become threatening because of what the person anticipates might happen there.",
+        "Consider someone who can comfortably walk through an empty parking lot near home but experiences intense anxiety while standing in a checkout line. The concern may be that dizziness, nausea, or panic will develop and that leaving will be difficult. Another person may travel comfortably with a trusted companion but avoid the same journey alone. These experiences illustrate how perceived access to safety can shape fear independently of the physical environment.",
+        "Anticipatory anxiety can begin long before an outing. Planning transportation, checking the availability of restrooms, identifying exits, or arranging accompaniment may consume considerable time. Some precautions are reasonable and necessary; others may become increasingly rigid responses to feared possibilities. The clinical significance depends on the function of the behavior, its context, and the extent to which it restricts daily life.",
+        "In severe cases, the person's accessible world may become very small. Employment, education, medical appointments, friendships, and ordinary errands can become difficult. Being homebound is a possible consequence, not a requirement for diagnosis. People who continue to leave home may still experience substantial distress or dependence on accompaniment."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The diagnostic framework requires marked fear or anxiety about at least two of five situation categories: using public transportation; being in open spaces; being in enclosed places; standing in line or being in a crowd; and being outside the home alone. These categories refer to types of situations rather than a count of individual locations. Fear of two different supermarkets, for example, does not necessarily establish two distinct categories.",
+        "The person fears or avoids these situations because of thoughts that escape might be difficult or help might not be available if panic-like symptoms or other incapacitating or embarrassing symptoms develop. Such concerns can include falling, becoming disoriented, or experiencing incontinence. Panic attacks themselves are not required. The situations almost always provoke fear or anxiety and are actively avoided, require a companion, or are endured with intense fear or anxiety.",
+        "The fear must be disproportionate to the actual danger and sociocultural context, typically persist for six months or longer, and cause clinically significant distress or impairment. If a medical condition is present, the fear or avoidance must be clearly excessive. The symptoms must not be better explained by another mental disorder. Clinicians assess these requirements together rather than treating avoidance of particular places as sufficient evidence.",
+        "Assessment includes the history of feared situations, anticipated consequences, physical symptoms, functional limitations, and use of accompaniment or other safety strategies. Accessibility barriers, disability, actual environmental danger, and medical needs must be considered. A person who avoids inaccessible transportation because it cannot safely accommodate their mobility needs is not necessarily experiencing agoraphobia."
+      ]
+    },
+    {
+      "heading": "How avoidance progressively restricts daily life",
+      "paragraphs": [
+        "Agoraphobia can develop through several pathways. Some people begin avoiding places after an unexpected panic attack, while others develop fear following experiences of illness, dizziness, or perceived inability to obtain help. A clear precipitating event is not always identifiable. Temperament, learning, biological vulnerability, and environmental stress can interact without any single factor being necessary or sufficient.",
+        "Avoidance often provides immediate relief. If someone leaves a crowded store when anxiety rises, the reduction in distress can reinforce leaving in similar circumstances. Over time, the feared association may generalize to other stores, queues, or transportation settings. This process, known as negative reinforcement, describes how removing an unpleasant experience can increase the likelihood of a behavior. It does not imply that avoidance is deliberate self-sabotage.",
+        "Safety behaviors can also maintain threat expectations. A person may feel able to enter a building only if accompanied or positioned near an exit. When nothing feared happens, they may attribute the outcome entirely to those precautions. However, companionship and accessibility supports can also be valuable resources. Their function should be assessed collaboratively rather than assuming every support must be removed.",
+        "As avoidance expands, opportunities for corrective learning and meaningful activity may diminish. Isolation, reduced independence, and financial or occupational consequences can create additional stress. Family members may understandably adapt routines to reduce distress. Supportive treatment can help families encourage autonomy without abruptly withdrawing assistance or pressuring someone into overwhelming situations."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Panic disorder and agoraphobia are separate DSM-5-TR diagnoses. Panic disorder requires recurrent unexpected panic attacks and persistent concern or maladaptive behavioral change following an attack. Agoraphobia centers on feared situations where escape or help may be difficult. Either condition can occur independently, and both diagnoses may be assigned when their respective criteria are met.",
+        "Specific phobia involves fear of a particular object or situation, such as flying or elevators. Agoraphobia involves at least two diagnostic situation categories and a characteristic concern about escape or help. Social anxiety disorder centers on scrutiny and negative evaluation. A person avoiding a restaurant because they fear being judged while eating may have a different primary fear from someone who avoids it because they fear being unable to leave if they become dizzy. Both fears can coexist.",
+        "Separation anxiety disorder centers on separation from attachment figures, whereas agoraphobic reliance on a companion may primarily reflect concern about obtaining assistance or escaping a feared situation. PTSD-related avoidance is organized around trauma reminders. Depression may restrict activity through loss of interest, fatigue, or low motivation. These distinctions concern the function of avoidance, not merely its outward appearance.",
+        "Vestibular disorders, cardiovascular conditions, gastrointestinal illness, mobility limitations, and medication effects can influence willingness to travel or remain in particular settings. Clinicians should investigate relevant medical explanations and distinguish realistic precautions from excessive fear. New severe chest pain, fainting, or marked breathing difficulty warrants urgent medical assessment rather than an assumption that anxiety is responsible."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Cognitive behavioral therapy with exposure-based methods is an established treatment approach for agoraphobic avoidance. A clinician and patient can develop a shared formulation of feared outcomes, avoidance patterns, and meaningful goals. Treatment may involve gradually approaching feared situations in a planned and collaborative manner. The purpose is to develop new learning about uncertainty, distress, and coping, rather than to force a person to remain in an unsafe situation.",
+        "In vivo exposure involves approaching real-world situations that have become feared. A treatment plan might progress from manageable outings toward more challenging activities, adjusted to the individual's needs. When fear of bodily sensations is prominent, panic-focused CBT may also incorporate medically appropriate interoceptive exposure. Exposure is not a demand to eliminate anxiety before progressing, nor should medically necessary supports be removed without appropriate assessment.",
+        "Medication may be considered, particularly when panic disorder or other anxiety conditions coexist. SSRIs and SNRIs are commonly used in anxiety treatment, with the choice depending on diagnosis, medical history, preferences, and tolerability. Evidence and guideline recommendations are especially established for panic disorder with or without agoraphobia. A prescriber should discuss benefits, adverse effects, and discontinuation risks; medication changes should not be made abruptly.",
+        "Access to treatment can itself be difficult when travel is feared. Remote appointments or other accessible arrangements may help initiate care, with a plan tailored to the person's goals. Progress can mean reclaiming valued activities, increasing flexibility, and reducing dependence on unnecessary avoidance, even if anxiety remains present. Recovery is not measured by how far someone travels or how independently they live without regard to their actual needs."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Situational concern",
+      "Reasonable concern about safety, accessibility, or unfamiliar places.",
+      "Marked fear involving at least two of five diagnostic situation categories."
+    ],
+    [
+      "Feared outcome",
+      "Concern proportionate to actual circumstances.",
+      "Fear that escape or help may be difficult if incapacitating or embarrassing symptoms occur."
+    ],
+    [
+      "Behavior",
+      "Flexible planning or necessary accommodations.",
+      "Active avoidance, required accompaniment, or intense distress when enduring situations."
+    ],
+    [
+      "Duration",
+      "Often changes with circumstances.",
+      "Typically six months or longer."
+    ],
+    [
+      "Functional impact",
+      "Activities remain accessible within realistic constraints.",
+      "Clinically significant distress or impairment."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/anxiety-disorders/panic-disorder",
+      "label": "Panic disorder"
+    },
+    {
+      "href": "/anxiety-disorders/social-anxiety-disorder",
+      "label": "Social anxiety disorder"
+    },
+    {
+      "href": "/anxiety-disorders/generalized-anxiety-disorder",
+      "label": "Generalized anxiety disorder"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is agoraphobia simply a fear of leaving home?",
+      "answer": "No. It involves fear of situations where escape or help may be difficult if panic-like or other incapacitating or embarrassing symptoms occur. Being homebound is not required."
+    },
+    {
+      "question": "Can agoraphobia occur without panic attacks?",
+      "answer": "Yes. Panic attacks are not required for agoraphobia. The feared consequences can involve other incapacitating or embarrassing symptoms."
+    },
+    {
+      "question": "What are the five types of situations associated with agoraphobia?",
+      "answer": "Public transportation, open spaces, enclosed places, lines or crowds, and being outside the home alone. Diagnostic criteria require marked fear or anxiety involving at least two categories, along with other requirements."
+    },
+    {
+      "question": "Does needing someone to accompany me mean I have agoraphobia?",
+      "answer": "Not necessarily. Accompaniment may reflect accessibility needs, realistic safety concerns, or other circumstances. A clinician considers the underlying fear, persistence, and functional impact."
+    },
+    {
+      "question": "Can agoraphobia improve if I struggle to attend appointments?",
+      "answer": "Yes. Accessible or remote care may help initiate treatment. Collaborative CBT and exposure-based approaches can support gradual recovery of valued activities."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.mayoclinic.org/diseases-conditions/agoraphobia/symptoms-causes/syc-20355987",
+      "label": "Mayo Clinic: Agoraphobia symptoms and causes"
+    },
+    {
+      "href": "https://www.nice.org.uk/guidance/cg113",
+      "label": "NICE CG113: Panic disorder with or without agoraphobia"
+    },
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    }
+  ]
 }
 };
