@@ -9,7 +9,7 @@ const seoTitles: Record<string, string> = {
   "generalized-anxiety-disorder": "GAD: Symptoms & Treatment | Cosmic Dossier",
   "panic-disorder": "Panic Disorder: Symptoms & Treatment | Cosmic Dossier",
   "social-anxiety-disorder": "Social Anxiety Disorder: Treatment | Cosmic Dossier",
-  "agoraphobia": "Agoraphobia: Symptoms & Treatment | Cosmic Dossier",
+  agoraphobia: "Agoraphobia: Symptoms & Treatment | Cosmic Dossier",
   "specific-phobias": "Specific Phobias: Symptoms & Treatment | Cosmic Dossier",
   "separation-anxiety-disorder": "Separation Anxiety Disorder: Treatment | Cosmic Dossier",
   "selective-mutism": "Selective Mutism: Symptoms & Treatment | Cosmic Dossier",
