@@ -74,7 +74,7 @@ function AnxietyLanding() {
           ← Cosmic Dossier
         </Link>
         <div className="mt-10 max-w-3xl">
-          <SectionTitle kicker="The Dossier Files">Understanding Anxiety Disorders</SectionTitle>
+          <SectionTitle as="h1" kicker="The Dossier Files">Understanding Anxiety Disorders</SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Anxiety is part of a functioning threat-detection system. It helps us anticipate
             uncertainty, prepare for challenges, and respond to danger. An anxiety disorder is not
