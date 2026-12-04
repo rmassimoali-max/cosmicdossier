@@ -196,8 +196,8 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 }
 ,
   "social-anxiety-disorder": {
-  "title": "Social Anxiety Disorder: Symptoms and Treatment | Cosmic Dossier",
-  "description": "Explore social anxiety disorder, fear of negative evaluation, DSM-5-TR criteria, differences from avoidant personality disorder, and evidence-based treatment.",
+  "title": "Social Anxiety Disorder: Symptoms & Care | Cosmic Dossier",
+  "description": "Explore social anxiety disorder, fear of negative evaluation, DSM-5-TR criteria, differences from avoidant personality disorder, and treatment options.",
   "classification": "DSM-5-TR · Anxiety Disorders",
   "sections": [
     {
@@ -338,7 +338,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 },
   "agoraphobia": {
   "title": "Agoraphobia: Symptoms and Treatment | Cosmic Dossier",
-  "description": "Understand agoraphobia, fear of difficult escape or unavailable help, DSM-5-TR diagnostic criteria, avoidance patterns, and evidence-based treatment options.",
+  "description": "Understand agoraphobia, fear of difficult escape or unavailable help, DSM-5-TR criteria, avoidance patterns, and evidence-based treatment options.",
   "classification": "DSM-5-TR · Anxiety Disorders",
   "sections": [
     {
@@ -471,7 +471,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 },
   "specific-phobias": {
   "title": "Specific Phobias: Symptoms and Treatment | Cosmic Dossier",
-  "description": "Explore specific phobias, the five clinical subtypes, fear conditioning, DSM-5-TR diagnostic criteria, avoidance, and evidence-based exposure therapy options.",
+  "description": "Explore specific phobias, five clinical subtypes, fear conditioning, DSM-5-TR diagnostic criteria, avoidance, and evidence-based exposure therapy options.",
   "classification": "DSM-5-TR · Anxiety Disorders",
   "sections": [
     {
@@ -603,7 +603,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
   ]
 },
   "separation-anxiety-disorder": {
-  "title": "Separation Anxiety Disorder | Cosmic Dossier",
+  "title": "Separation Anxiety Disorder: Symptoms | Cosmic Dossier",
   "description": "Explore separation anxiety in children and adults, DSM-5-TR criteria, differences from anxious attachment and dependent personality, and treatment options.",
   "classification": "DSM-5-TR · Anxiety Disorders",
   "sections": [
@@ -745,7 +745,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 },
   "selective-mutism": {
   "title": "Selective Mutism: Symptoms and Treatment | Cosmic Dossier",
-  "description": "Understand selective mutism, anxiety-related speech inhibition, DSM-5-TR diagnostic criteria, childhood development, and supportive evidence-based treatment.",
+  "description": "Understand selective mutism, anxiety-related speech inhibition, DSM-5-TR criteria, childhood development, and supportive evidence-based treatment options.",
   "classification": "DSM-5-TR · Anxiety Disorders",
   "sections": [
     {
@@ -878,7 +878,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 },
   "substance-medication-induced-anxiety": {
   "title": "Substance-Induced Anxiety Disorder | Cosmic Dossier",
-  "description": "Explore substance and medication-induced anxiety, intoxication, withdrawal, DSM-5-TR criteria, medical assessment, and safe, individualized treatment options.",
+  "description": "Explore substance and medication-induced anxiety, intoxication, withdrawal, DSM-5-TR criteria, medical assessment, and individualized treatment options.",
   "classification": "DSM-5-TR · Anxiety Disorders · Substance/Medication-Induced",
   "sections": [
     {
@@ -1011,7 +1011,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 },
   "anxiety-due-to-medical-condition": {
   "title": "Anxiety Due to a Medical Condition | Cosmic Dossier",
-  "description": "Explore anxiety caused by medical conditions, physiological mechanisms, DSM-5-TR diagnostic criteria, differential assessment, and individualized treatment.",
+  "description": "Explore anxiety caused by medical conditions, physiological mechanisms, DSM-5-TR criteria, differential assessment, and individualized treatment options.",
   "classification": "DSM-5-TR · Anxiety Disorders · Due to Another Medical Condition",
   "sections": [
     {
@@ -1148,7 +1148,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 },
   "obsessive-compulsive-disorder": {
   "title": "Obsessive-Compulsive Disorder (OCD) | Cosmic Dossier",
-  "description": "Understand OCD, intrusive thoughts, mental rituals, DSM-5-TR criteria, differences from OCPD, diagnostic reclassification, and exposure and response prevention.",
+  "description": "Understand OCD, intrusive thoughts, mental rituals, DSM-5-TR criteria, differences from OCPD, reclassification, and exposure and response prevention.",
   "classification": "DSM-5-TR · Obsessive-Compulsive and Related Disorders · Historically classified with anxiety disorders",
   "sections": [
     {
@@ -1289,7 +1289,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
 },
   "post-traumatic-stress-disorder": {
   "title": "Post-Traumatic Stress Disorder (PTSD) | Cosmic Dossier",
-  "description": "Explore PTSD symptoms, trauma-related memory, DSM-5-TR criteria, complex PTSD, dissociation, diagnostic reclassification, and evidence-based trauma treatments.",
+  "description": "Explore PTSD symptoms, trauma-related memory, DSM-5-TR criteria, complex PTSD, dissociation, classification changes, and evidence-based trauma treatments.",
   "classification": "DSM-5-TR · Trauma- and Stressor-Related Disorders · Historically classified with anxiety disorders",
   "sections": [
     {
