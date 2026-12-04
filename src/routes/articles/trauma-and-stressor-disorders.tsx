@@ -44,12 +44,12 @@ function TraumaTopic() {
           <h2 className="font-display text-2xl text-gold">Featured case files</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {featured.map((topic) => (
-              <article key={topic.slug} className="panel p-5">
+              <a key={topic.slug} href={"/trauma/" + topic.slug} className="panel p-5 hover:border-primary/40">
                 <TraumaArt slug={topic.slug} className="mb-4 h-32 w-full rounded-lg" />
                 <h3 className="font-display text-xl text-gold">{topic.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{topic.slug === "complex-ptsd" ? "Explore the differential diagnosis of complex PTSD, PTSD, and borderline personality disorder." : topic.tagline}</p>
-                <p className="mt-3 text-xs text-muted-foreground">Guide in development</p>
-              </article>
+                <p className="mt-3 text-xs text-primary">Read guide →</p>
+              </a>
             ))}
           </div>
         </section>
