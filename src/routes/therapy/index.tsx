@@ -15,7 +15,6 @@ const faq = [
 export const Route = createFileRoute("/therapy/")({
   head: () => ({
     meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }],
-    links: [{ rel: "canonical", href: base + "/therapy" }],
     scripts: [
       { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: base + "/therapy", mainEntity: { "@type": "ItemList", itemListElement: THERAPY_ARTICLES.map((article, index) => ({ "@type": "ListItem", position: index + 1, name: article.title, url: base + "/articles/" + article.slug })) } },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
