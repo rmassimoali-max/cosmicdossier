@@ -175,9 +175,28 @@ function PDPage() {
             Differential diagnosis: What it looks like vs. what it isn't
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{clinical.differential}</p>
+          {(["borderline", "avoidant", "dependent", "paranoid", "schizotypal"].includes(pd.slug)) && (
+            <div className="mt-5 rounded-lg border border-primary/20 p-4 text-sm leading-7 text-muted-foreground">
+              <h3 className="font-display text-lg text-gold">Trauma-related distinctions</h3>
+              <p className="mt-2">{({
+                borderline: "CPTSD and BPD may share emotion regulation and relationship difficulties, but their diagnostic requirements differ and both can coexist.",
+                avoidant: "Trauma-related withdrawal may overlap with fear of rejection, but does not establish enduring avoidant personality pathology.",
+                dependent: "Appeasement and reliance on others may be protective responses to danger rather than evidence of a pervasive dependent personality pattern.",
+                paranoid: "Vigilance following betrayal or ongoing danger should be distinguished from pervasive, disproportionate suspiciousness.",
+                schizotypal: "Dissociation and trauma-related perceptual experiences require assessment distinct from enduring schizotypal patterns.",
+              } as Record<string, string>)[pd.slug]}</p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <a href="/trauma/complex-ptsd" className="text-primary underline">Complex PTSD</a>
+                <a href="/trauma/attachment-trauma" className="text-primary underline">Attachment trauma</a>
+                {pd.slug === "dependent" && <a href="/trauma/nervous-system-and-trauma-responses" className="text-primary underline">Protective appeasement</a>}
+                {pd.slug === "paranoid" && <a href="/trauma/betrayal-and-relational-trauma" className="text-primary underline">Betrayal trauma</a>}
+                {pd.slug === "schizotypal" && <a href="/trauma/dissociation-and-dissociative-responses" className="text-primary underline">Dissociation</a>}
+              </div>
+            </div>
+          )}
           {anxietyComparisons[pd.slug]?.map((item) => (
             <div key={item.slug} className="mt-4 text-sm leading-7 text-muted-foreground">
-              <a href={"/anxiety-disorders/" + item.slug} className="text-primary underline">
+              <a href={(item.slug === "post-traumatic-stress-disorder" ? "/trauma/" : "/anxiety-disorders/") + item.slug} className="text-primary underline">
                 {item.label}
               </a>
               <p>{item.context}</p>
