@@ -299,7 +299,7 @@ function GuidePage() {
                 <div key={index} className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead><tr className="border-b border-primary/20">{headers?.map((cell) => <th key={cell} scope="col" className="px-2 py-2 text-gold">{renderInline(cell)}</th>)}</tr></thead>
-                    <tbody>{rows.map(([first, ...cells]) => <tr key={first} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{renderInline(first)}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{renderInline(cell)}</td>)}</tr>)}</tbody>
+                    <tbody>{rows.map(([first, ...cells]) => <tr key={first} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{renderInline(first ?? "")}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{renderInline(cell)}</td>)}</tr>)}</tbody>
                   </table>
                 </div>
               );
