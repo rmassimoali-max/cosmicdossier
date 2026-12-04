@@ -87,7 +87,9 @@ function TherapyDirectory() {
           ← The Dossier Library
         </a>
         <header className="mt-8">
-          <SectionTitle as="h1" kicker="THE DOSSIER FILES">Therapy &amp; Treatment Approaches</SectionTitle>
+          <SectionTitle as="h1" kicker="THE DOSSIER FILES">
+            Therapy &amp; Treatment Approaches
+          </SectionTitle>
           <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
             Explore how different psychotherapy approaches work, what sessions may involve, and
             where the evidence is strongest. Treatment depends on the condition, individual
