@@ -7,7 +7,7 @@ const article: Article = {
   "slug": "personality-development",
   "seoTitle": "Personality Development: Stages, Structures & Adaptations",
   "title": "The Complete Guide to Personality Development: Stages, Structures & Adaptations",
-  "category": "Personality Development",
+  "category": "Personality Development & Psychodynamic Theory",
   "excerpt": "How does personality develop? Explore Erikson, Mahler, Kernberg, Greenberg, and Loevinger, and how each theory explains stages, structure, and change.",
   "readTime": "13 min read",
   "content": [
@@ -33,21 +33,21 @@ const article: Article = {
     "Stage theories share a simple premise: people face recurring developmental tasks, and how those tasks are handled shapes later functioning. They differ in what they track and when. Treat the ages and sequences as useful maps, not deadlines.",
     "### Erikson: the lifespan view",
     "Erik Erikson proposed eight psychosocial stages, each organized around a central tension, from trust versus mistrust in infancy to integrity versus despair in late life (Erikson, 1950). Adolescence brings the famous crisis of identity versus role confusion. His distinctive contribution was extending development across the whole lifespan rather than ending it in childhood.",
-    "Erikson also made clear that these tensions are not resolved once and for all. A person can revisit questions of trust, autonomy, or purpose in midlife or after a major loss. The full model, including its virtues and cultural limits, is covered in Erikson's eight stages of psychosocial development.",
+    "Erikson also made clear that these tensions are not resolved once and for all. A person can revisit questions of trust, autonomy, or purpose in midlife or after a major loss. The full model, including its virtues and cultural limits, is covered in [Erikson's eight stages of psychosocial development](/articles/erikson-stages-of-psychosocial-development).",
     "### Mahler: early separation and individuation",
     "Margaret Mahler and colleagues proposed that infants gradually develop a sense of being a separate person while staying emotionally connected to a caregiver. Her subphases are differentiation, practicing, rapprochement, and consolidation, the last tied to what she called emotional object constancy: the capacity to hold a stable internal sense of someone even when they are absent (Mahler et al., 1975).",
-    "Mahler's work shaped later clinical thinking about autonomy and closeness. Some of its premises, especially the proposed early “autistic” and “symbiotic” phases, are disputed by infant research, which shows babies are socially responsive much earlier than her model assumed (Stern, 1985). Her historical use of “autistic” also has nothing to do with the contemporary autism spectrum. These issues are covered in Mahler's separation-individuation theory.",
+    "Mahler's work shaped later clinical thinking about autonomy and closeness. Some of its premises, especially the proposed early “autistic” and “symbiotic” phases, are disputed by infant research, which shows babies are socially responsive much earlier than her model assumed (Stern, 1985). Her historical use of “autistic” also has nothing to do with the contemporary autism spectrum. These issues are covered in [Mahler's separation-individuation theory](/articles/mahler-separation-individuation-theory).",
     "### Loevinger: maturing ways of making meaning",
     "Jane Loevinger approached development differently. Instead of tracking events or relationships, she tracked the structure of a person's thinking about themselves and others. Her stages move from impulsive and self-protective orientations, through conformity to group rules, toward greater self-awareness, nuance, and tolerance for ambiguity (Loevinger, 1976).",
-    "She also built a measurement tool, the Washington University Sentence Completion Test, which scores how people complete sentence stems. Her model describes differences in psychological complexity, not intelligence, goodness, or human worth. The framework is explained in Loevinger's stages of ego development.",
+    "She also built a measurement tool, the Washington University Sentence Completion Test, which scores how people complete sentence stems. Her model describes differences in psychological complexity, not intelligence, goodness, or human worth. The framework is explained in [Loevinger's stages of ego development](/articles/loevinger-stages-of-ego-development).",
     "## Structural models: how personality is organized",
     "Where stage models ask when, structural models ask how well integrated. Otto Kernberg, working in the psychoanalytic object relations tradition, proposed that personalities can be described by three structural criteria: how stable and integrated a person's sense of identity is, which defensive operations they rely on, and how well they can distinguish internal fantasy from external reality (Kernberg, 1967).",
     "From these criteria he described three broad levels: neurotic, borderline, and psychotic organization. At the higher level, identity is relatively integrated and defenses are more mature. At lower levels, identity can be fragmented, and defenses such as splitting become more prominent. Two cautions matter here:",
     "- Borderline personality organization is not borderline personality disorder. One is a structural concept and the other is a diagnosis.\n- Psychotic personality organization is not the same as a psychotic disorder. It describes structure, not symptoms like hallucinations or delusions.",
-    "Kernberg's model is influential in clinical training, though it is more clinical heuristic than empirically validated taxonomy. The detail belongs in Kernberg's levels of personality organization. It also connects closely to psychological defense mechanisms, which Kernberg grouped into primitive and higher-level operations, and to the broader psychodynamic therapy tradition.",
+    "Kernberg's model is influential in clinical training, though it is more clinical heuristic than empirically validated taxonomy. The detail belongs in [Kernberg's levels of personality organization](/articles/kernberg-levels-of-personality-organization). It also connects closely to psychological defense mechanisms, which Kernberg grouped into primitive and higher-level operations, and to the broader psychodynamic therapy tradition.",
     "## Adaptation models: patterns that protect",
     "Adaptation models start from a different question: what is this pattern for? Elinor Greenberg's framework describes borderline, narcissistic, and schizoid adaptations as organized survival strategies, each centered on a different pursuit: love, admiration, or safety (Greenberg, 2016). Each pattern carries its own interpersonal dilemma, a no-win bind around closeness, autonomy, or self-worth that the person tries to manage.",
-    "This is a clinical framework, not a diagnostic system. It overlaps in vocabulary with borderline personality disorder, narcissistic personality disorder, and schizoid personality disorder, but it does not replace those categories, and it is not a map from attachment styles to adaptations. Greenberg's framing is also deliberately non-pathologizing, treating patterns as strategies that once made sense. The full discussion is in Greenberg's borderline, narcissistic, and schizoid adaptations.",
+    "This is a clinical framework, not a diagnostic system. It overlaps in vocabulary with borderline personality disorder, narcissistic personality disorder, and schizoid personality disorder, but it does not replace those categories, and it is not a map from attachment styles to adaptations. Greenberg's framing is also deliberately non-pathologizing, treating patterns as strategies that once made sense. The full discussion is in [Greenberg's borderline, narcissistic, and schizoid adaptations](/articles/elinor-greenberg-personality-adaptations).",
     "## Trait and type models: measuring differences",
     "The empirical mainstream in personality psychology takes a different route. Instead of asking how a personality developed or what it protects, trait research asks how people reliably differ. The Big Five model measures five broad dimensions, and it is widely used in research because of its statistical support and cross-cultural replication. What the Big Five actually measures explains both its strengths and what it leaves out.",
     "Typologies like MBTI sort people into preference categories instead. It remains popular for self-reflection, though its scientific standing is contested, as discussed in why your MBTI type isn't your personality. Neither model is a developmental theory. They describe patterns at a given point in time, not how those patterns arose.",
@@ -89,7 +89,7 @@ const article: Article = {
     "## The Dossier Connection",
     "Personality development theories describe how patterns form. Self-reflection starts with noticing what yours look like today. The free personality assessment library offers educational tools that can help you explore traits, attachment tendencies, and emotional skills. They are for self-reflection, not clinical evaluation, and they work best as prompts for questions rather than final answers.",
     "## Related Dossiers",
-    "- Kernberg's levels of personality organization: how identity integration, defenses, and reality testing distinguish neurotic, borderline, and psychotic structures.\n- Erikson's eight stages of psychosocial development: a lifespan tour of the tensions that shape identity, relationships, and meaning.\n- Mahler's separation-individuation theory: the historical model of how early bonds relate to adult autonomy and closeness.",
+    "- [Kernberg's levels of personality organization](/articles/kernberg-levels-of-personality-organization): how identity integration, defenses, and reality testing distinguish neurotic, borderline, and psychotic structures.\n- [Erikson's eight stages of psychosocial development](/articles/erikson-stages-of-psychosocial-development): a lifespan tour of the tensions that shape identity, relationships, and meaning.\n- [Mahler's separation-individuation theory](/articles/mahler-separation-individuation-theory): the historical model of how early bonds relate to adult autonomy and closeness.",
     "## References & Further Reading",
     "American Psychiatric Association. (2022). Diagnostic and statistical manual of mental disorders (5th ed., text rev.). https://doi.org/10.1176/appi.books.9780890425787",
     "Bowlby, J. (1969). Attachment and loss: Vol. 1. Attachment. Basic Books.",
@@ -103,7 +103,7 @@ const article: Article = {
     "Stern, D. N. (1985). The interpersonal world of the infant: A view from psychoanalysis and developmental psychology. Basic Books.",
     "## Educational Disclaimer",
     "This article is for educational purposes only. The developmental, structural, and adaptation frameworks described here are theoretical and clinical models, not diagnostic tools, and they are not a substitute for individualized professional assessment. If you are struggling with distress or relationship patterns, a licensed mental health professional can offer an evaluation suited to your situation."
-  ]
+]
 };
 
 const canonical = "https://www.cosmicdossier.com/guides/personality-development";
@@ -188,6 +188,13 @@ export const Route = createFileRoute("/guides/personality-development")({
   component: GuidePage,
 });
 
+function renderInline(value: string) {
+  return value.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, i) => {
+    const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+    return match ? <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a> : part;
+  });
+}
+
 function GuidePage() {
   return (
     <main className="relative min-h-screen">
@@ -217,9 +224,9 @@ function GuidePage() {
                 </div>
               );
             }
-            if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").map((item, i) => <li key={i}>{item.slice(2)}</li>)}</ul>;
+            if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").map((item, i) => <li key={i}>{renderInline(item.slice(2))}</li>)}</ul>;
             if (paragraph.startsWith("This article is for educational purposes only.")) return <aside key={index} className="rounded-lg border border-primary/30 p-5">{paragraph}</aside>;
-            return <p key={index}>{paragraph}</p>;
+            return <p key={index}>{renderInline(paragraph)}</p>;
           })}
         </div>
         <div className="panel mt-10 p-5">
