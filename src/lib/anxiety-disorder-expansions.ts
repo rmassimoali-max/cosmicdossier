@@ -1286,5 +1286,161 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "NICE: Obsessive-compulsive disorder and body dysmorphic disorder treatment"
     }
   ]
+},
+  "post-traumatic-stress-disorder": {
+  "title": "Post-Traumatic Stress Disorder (PTSD) | Cosmic Dossier",
+  "description": "Explore PTSD symptoms, trauma-related memory, DSM-5-TR criteria, complex PTSD, dissociation, diagnostic reclassification, and evidence-based trauma treatments.",
+  "classification": "DSM-5-TR · Trauma- and Stressor-Related Disorders · Historically classified with anxiety disorders",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Post-traumatic stress disorder (PTSD) can develop following exposure to qualifying traumatic events. It involves a persistent pattern of trauma-related intrusions, avoidance, changes in cognition and mood, and alterations in arousal and reactivity. Although fear may be prominent, PTSD can also involve shame, anger, grief, emotional numbness, and difficulties experiencing connection. No single emotional response defines every presentation.",
+        "A reminder of a traumatic experience may evoke distressing memories, bodily reactions, or a sense that danger is present even when circumstances have changed. Some people experience nightmares or flashbacks; others notice persistent vigilance, disrupted sleep, or difficulty concentrating. A flashback is a dissociative reaction involving a sense of recurrence, not simply any unpleasant recollection. Experiences vary in intensity and duration.",
+        "Avoidance may involve places, conversations, activities, memories, or feelings associated with trauma. These responses can initially serve protective functions, especially when danger remains present. In safer circumstances, persistent avoidance may restrict daily life and reduce opportunities to distinguish reminders from current threats. Recovery does not require abandoning reasonable precautions or denying the reality of past harm.",
+        "Trauma exposure does not inevitably lead to PTSD. Many people experience substantial distress after traumatic events without developing the disorder, and trajectories differ considerably. Social support, ongoing adversity, prior experiences, individual vulnerability, and access to care can influence recovery. Symptoms are not evidence of weakness, and the absence of a PTSD diagnosis does not invalidate suffering."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "For adults, adolescents, and children older than six, the diagnostic framework begins with exposure to actual or threatened death, serious injury, or sexual violence. Qualifying exposure may involve direct experience, witnessing the event in person, learning that it occurred to a close family member or friend under specified circumstances, or repeated or extreme exposure to aversive details. Learning of actual or threatened death of a close person requires that the event be violent or accidental. Exposure through electronic media generally does not qualify unless work-related.",
+        "Four symptom clusters are required. Intrusion requires at least one symptom, such as involuntary distressing memories, trauma-related dreams, dissociative reactions, or marked psychological or physiological reactions to reminders. Avoidance requires at least one symptom involving efforts to avoid trauma-related internal experiences or external reminders. These clusters concern symptoms associated with the qualifying trauma rather than unrelated worries.",
+        "Negative alterations in cognition and mood require at least two symptoms, which may include trauma-related memory gaps, persistent negative beliefs, distorted blame, persistent negative emotions, diminished interest, detachment, or difficulty experiencing positive emotions. Alterations in arousal and reactivity require at least two symptoms, such as irritability, reckless behavior, hypervigilance, exaggerated startle, concentration difficulties, or sleep disturbance.",
+        "The disturbance must last more than one month, cause clinically significant distress or impairment, and not be attributable to a substance or another medical condition. Separate developmentally adapted criteria apply to children six and younger. The dissociative subtype involves persistent or recurrent depersonalization or derealization in addition to PTSD criteria, subject to relevant exclusions. The delayed-expression specifier applies when full criteria are not met until at least six months after the event, although some symptoms may begin earlier. Screening questionnaires can support assessment but do not independently establish diagnosis."
+      ]
+    },
+    {
+      "heading": "Why PTSD was reclassified in 2013",
+      "paragraphs": [
+        "DSM-IV included PTSD within anxiety disorders. DSM-5 moved it into Trauma- and Stressor-Related Disorders in 2013, a classification retained in DSM-5-TR. This grouping emphasizes the relationship between symptoms and exposure to traumatic or stressful events and recognizes that responses extend beyond fear and anxiety. Other diagnoses in this chapter have their own exposure and symptom requirements.",
+        "Cosmic Dossier includes PTSD here for historical and educational continuity, not as a current DSM anxiety disorder. Adverse experiences such as emotional neglect, relationship instability, or chronic criticism can have profound developmental effects without necessarily meeting the specific PTSD exposure criterion. Their clinical significance should be assessed on its own merits rather than requiring a PTSD label to validate distress."
+      ]
+    },
+    {
+      "heading": "Trauma-related memory and maintaining processes",
+      "paragraphs": [
+        "Learning and memory models help explain why cues associated with trauma may later evoke defensive responses. A sound, smell, location, or interpersonal situation can acquire threat significance through association. Generalization may extend fear to related cues. These models describe possible processes rather than a universal account of trauma memory, and bodily reactions are not proof that a particular forgotten event occurred.",
+        "Hypervigilance involves heightened monitoring for potential danger. It can be adaptive in threatening environments but exhausting when it persists across safer contexts. Sleep disruption and exaggerated startle may further reduce opportunities for recovery. Trauma-related interpretations, including persistent self-blame or beliefs that danger is everywhere, can interact with physiological arousal and avoidance.",
+        "Dissociation can involve altered experiences of self, surroundings, or continuity of awareness. Depersonalization refers to experiences of detachment from oneself, while derealization involves a sense that surroundings are unreal. Dissociation is not required for PTSD and can occur in other conditions. Clinicians assess its context, severity, and potential medical or substance-related explanations.",
+        "Avoidance can reduce distress in the short term and thereby become reinforced. However, avoiding an ongoing threat is not pathological merely because trauma has occurred. Treatment must distinguish current safety needs from fear-maintaining avoidance and respect the individual's circumstances. Social isolation, stigma, and ongoing instability can also complicate recovery."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Acute stress disorder can occur from three days to one month after qualifying trauma and has its own symptom requirements. PTSD requires symptoms lasting more than one month. Adjustment disorder can follow a wider range of stressors and does not require the PTSD symptom pattern. Depression, panic disorder, OCD, substance effects, and medical conditions can also overlap with aspects of PTSD. Assessment considers the relationship of symptoms to trauma and the complete clinical presentation.",
+        "ICD-11 recognizes complex PTSD as a distinct diagnosis requiring its core PTSD features plus persistent disturbances in self-organization: difficulties regulating affect, a persistently negative self-concept, and difficulties sustaining relationships or feeling close to others. It commonly follows prolonged or repeated trauma from which escape is difficult, but exposure history alone does not establish the diagnosis. ICD-11 PTSD criteria differ from DSM-5-TR criteria, and DSM-5-TR does not list complex PTSD as a separate diagnosis.",
+        "Borderline personality disorder (BPD) can overlap with PTSD and complex PTSD in emotional dysregulation, dissociation, and interpersonal difficulties. BPD involves a broader pattern of instability in relationships, self-image, and affect, with marked impulsivity and other possible features. PTSD requires qualifying trauma and its characteristic symptom pattern. Trauma is not a required criterion for BPD, and the diagnoses can coexist. Neither attachment style nor a history of adversity independently establishes either diagnosis.",
+        "Attachment insecurity and developmental adaptations may help contextualize interpersonal experiences but are not substitutes for trauma assessment. Clinicians should also consider current abuse, housing insecurity, discrimination, and other ongoing threats. A trauma-informed approach avoids assuming that all difficulties arise from past events or that every defensive response is disproportionate to present circumstances."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Trauma-focused psychotherapies are central evidence-based treatments for PTSD. Cognitive Processing Therapy (CPT) addresses trauma-related beliefs and interpretations, including persistent blame and beliefs about safety, trust, and control. Prolonged Exposure (PE) involves structured, collaborative engagement with trauma memories and safe avoided situations. Eye Movement Desensitization and Reprocessing (EMDR) uses a structured protocol involving trauma-related material and bilateral stimulation. These approaches have empirical support, although their proposed mechanisms and individual outcomes vary.",
+        "Treatment selection should consider preferences, developmental level, medical needs, dissociation, co-occurring conditions, and current safety. Trauma-focused CBT approaches adapted for children and adolescents can involve caregivers when appropriate. Skills for managing distress and practical safety planning may be useful, but a universal lengthy stabilization phase is not required for every person before trauma-focused treatment. Pacing and readiness should be assessed collaboratively.",
+        "Medication may be considered when appropriate. Sertraline and paroxetine are FDA-approved for PTSD in the United States, and venlafaxine is also supported by clinical guideline evidence. Medication decisions require professional assessment of benefits, adverse effects, interactions, and individual circumstances. Benzodiazepines are generally not recommended for PTSD treatment in major clinical guidelines. Co-occurring substance use and other conditions deserve coordinated care rather than automatic exclusion from trauma treatment.",
+        "Recovery may involve fewer intrusions, improved sleep, greater participation in valued activities, and a more flexible relationship with trauma-related memories. It does not require forgetting the event, forgiving someone responsible, or recounting traumatic experiences publicly. No one should be pressured into disclosing details outside an appropriate therapeutic context. Immediate danger or medical emergencies require emergency assistance; in the United States call 911. Crisis support is also available through 988 for emotional distress or suicidal crises."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Exposure and context",
+      "Distress may follow many adverse experiences.",
+      "Requires qualifying trauma exposure under the DSM framework."
+    ],
+    [
+      "Intrusion",
+      "Unpleasant recollections may occur without persistent disruption.",
+      "At least one trauma-related intrusion symptom."
+    ],
+    [
+      "Avoidance",
+      "Temporary withdrawal or reasonable safety precautions.",
+      "At least one trauma-related avoidance symptom within the full clinical pattern."
+    ],
+    [
+      "Mood and arousal",
+      "Emotional and physical reactions may gradually settle.",
+      "At least two symptoms in each of the negative cognition/mood and arousal/reactivity clusters."
+    ],
+    [
+      "Duration and impact",
+      "Recovery varies; distress may still warrant support.",
+      "Symptoms last more than one month and cause clinically significant distress or impairment."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/personality-disorders/borderline",
+      "label": "Borderline personality disorder"
+    },
+    {
+      "href": "/attachment/fearful-avoidant",
+      "label": "Fearful-avoidant attachment"
+    },
+    {
+      "href": "/guides/personality-development",
+      "label": "Personality development"
+    },
+    {
+      "href": "/anxiety-disorders/panic-disorder",
+      "label": "Panic disorder"
+    },
+    {
+      "href": "/anxiety-disorders/obsessive-compulsive-disorder",
+      "label": "Obsessive-compulsive disorder"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is PTSD still classified as an anxiety disorder?",
+      "answer": "No. DSM-5 moved PTSD into Trauma- and Stressor-Related Disorders in 2013, and DSM-5-TR retains that classification."
+    },
+    {
+      "question": "Does every traumatic experience lead to PTSD?",
+      "answer": "No. Trauma exposure alone does not establish PTSD. The required symptom pattern, duration, impairment, and other diagnostic criteria must also be met."
+    },
+    {
+      "question": "What is the difference between PTSD and complex PTSD?",
+      "answer": "ICD-11 complex PTSD includes its core PTSD features plus disturbances in affect regulation, self-concept, and relationships. DSM-5-TR does not recognize complex PTSD as a separate diagnosis."
+    },
+    {
+      "question": "Can PTSD and borderline personality disorder coexist?",
+      "answer": "Yes. They have distinct diagnostic requirements despite overlapping features, and a qualified clinician can assess both."
+    },
+    {
+      "question": "Which therapies have evidence for PTSD?",
+      "answer": "Trauma-focused therapies including Cognitive Processing Therapy, Prolonged Exposure, and EMDR have strong evidence. Treatment should be individualized and consider current safety and preferences."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp",
+      "label": "VA National Center for PTSD: DSM-5 PTSD criteria"
+    },
+    {
+      "href": "https://www.healthquality.va.gov/guidelines/MH/ptsd/",
+      "label": "VA/DoD Clinical Practice Guideline for PTSD and Acute Stress Disorder (2023)"
+    },
+    {
+      "href": "https://icd.who.int/browse11",
+      "label": "World Health Organization: ICD-11, PTSD (6B40) and Complex PTSD (6B41)"
+    },
+    {
+      "href": "https://www.nice.org.uk/guidance/ng116",
+      "label": "NICE: Post-traumatic stress disorder guideline"
+    },
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    }
+  ]
 }
 };
