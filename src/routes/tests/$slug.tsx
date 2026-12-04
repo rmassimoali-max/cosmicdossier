@@ -329,7 +329,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             }}
           />
         ) : null}
-        {test.slug === "attachment-style" ? <AttachmentEducation /> : null}
+        {test.slug === "attachment-style" ? <><AttachmentEducation /><div className="panel mt-6 p-5 text-sm leading-7 text-muted-foreground"><p>Attachment scores describe relationship tendencies, not trauma exposure or psychiatric diagnoses. Explore how adversity and protective responses may influence relationships.</p><div className="mt-3 flex flex-wrap gap-3"><a href="/trauma/attachment-trauma" className="text-primary underline">Attachment trauma</a><a href="/trauma/nervous-system-and-trauma-responses" className="text-primary underline">Fight, flight, freeze and fawn</a></div></div></> : null}
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
       </div>
@@ -487,7 +487,7 @@ function Results({
         </div>
       </div>
 
-      {test.slug === "attachment-style" ? <AttachmentResultDetails scores={scores} /> : null}
+      {test.slug === "attachment-style" ? <><AttachmentResultDetails scores={scores} /><div className="panel mt-6 p-5 text-sm leading-7 text-muted-foreground"><p>Attachment scores describe relationship tendencies, not trauma exposure or psychiatric diagnoses. Explore how adversity and protective responses may influence relationships.</p><div className="mt-3 flex flex-wrap gap-3"><a href="/trauma/attachment-trauma" className="text-primary underline">Attachment trauma</a><a href="/trauma/nervous-system-and-trauma-responses" className="text-primary underline">Fight, flight, freeze and fawn</a></div></div></> : null}
       {test.slug === "big-five" ? <BigFiveInsights scores={scores} /> : null}
       {test.slug === "dark-triad" ? <DarkTriadInsights test={test} scores={scores} /> : null}
 
