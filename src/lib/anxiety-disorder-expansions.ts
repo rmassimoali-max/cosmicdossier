@@ -742,5 +742,138 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "National Institute of Mental Health: Anxiety Disorders"
     }
   ]
+},
+  "selective-mutism": {
+  "title": "Selective Mutism: Symptoms and Treatment | Cosmic Dossier",
+  "description": "Understand selective mutism, anxiety-related speech inhibition, DSM-5-TR diagnostic criteria, childhood development, and supportive evidence-based treatment.",
+  "classification": "DSM-5-TR · Anxiety Disorders",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Selective mutism is an anxiety disorder characterized by a consistent failure to speak in particular social situations where speaking is expected, despite speaking in other situations. A child may talk freely at home yet remain silent in a classroom, during a medical appointment, or around unfamiliar adults. The contrast between settings can be striking, and people who see only one side of the pattern may misunderstand the child's abilities or intentions.",
+        "The word selective describes the context-dependent pattern, not a deliberate decision to withhold speech. Some individuals describe wanting to answer but feeling unable to initiate speech under pressure. Others experience physical tension, freezing, or intense apprehension about being heard. These experiences vary, and a particular subjective sensation is not required for diagnosis. Silence should not automatically be interpreted as opposition, indifference, or an attempt to control others.",
+        "Communication may remain possible through gestures, writing, facial expressions, whispering to a trusted person, or other methods. Some children become physically still and struggle with nonverbal communication as well. A person may participate in activities without speaking, or may withdraw from activities in which verbal participation is expected. Their ability to demonstrate knowledge in a particular setting may therefore underestimate what they understand.",
+        "Although selective mutism typically begins in childhood and often becomes apparent when school starts, difficulties can persist into adolescence or adulthood. The presentation may change as social demands increase. Adults may have developed compensatory communication strategies or selected environments that minimize speaking demands. Assessment should recognize these adaptations without assuming that silence alone establishes the disorder."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The DSM-5-TR framework requires consistent failure to speak in specific social situations where there is an expectation for speaking, despite speaking in other situations. The disturbance must interfere with educational or occupational achievement or with social communication. The pattern must last at least one month and must not be limited to the first month of school. A brief adjustment period in a new environment does not by itself establish selective mutism.",
+        "The failure to speak must not be attributable to a lack of knowledge of, or comfort with, the spoken language required in the social situation. This distinction is particularly important for multilingual children and people entering unfamiliar language environments. A clinician considers communication across languages and settings, rather than treating quietness in a newly acquired language as evidence of a psychiatric disorder.",
+        "The disturbance must not be better explained by a communication disorder, such as childhood-onset fluency disorder, and must not occur exclusively during the course of autism spectrum disorder, schizophrenia, or another psychotic disorder. These exclusions require careful assessment rather than blanket assumptions about people with developmental or communication differences. Co-occurring conditions may require additional evaluation and tailored support.",
+        "Assessment often benefits from collaboration among mental health clinicians, speech-language pathologists, families, and educational professionals. Information about speech in comfortable settings, developmental history, hearing, language proficiency, and the circumstances in which communication changes can clarify the pattern. With appropriate consent, recordings or observations from familiar environments may help demonstrate abilities that are difficult to assess in a clinic. Requiring speech during an initial appointment can obscure rather than clarify the presentation."
+      ]
+    },
+    {
+      "heading": "How speech inhibition develops and persists",
+      "paragraphs": [
+        "Behavioral inhibition, social anxiety, inherited vulnerability, and learning processes may contribute to selective mutism. Some children are especially sensitive to unfamiliar people or situations involving attention. Speaking can become associated with anticipated scrutiny or uncertainty. However, no single developmental pathway explains every case, and neither trauma nor a particular parenting style is required. The disorder should not be attributed to family dynamics without evidence.",
+        "A useful behavioral formulation examines what happens before and after a speaking demand. A direct question may increase anxiety; remaining silent may reduce the immediate pressure when the question is withdrawn or another person answers. Relief can reinforce avoidance without any conscious intention to do so. This is one possible maintenance mechanism, not proof that silence is voluntary or that adults should insist on an answer.",
+        "Attention directed toward speech can itself become stressful. Repeated prompting, public praise for an unexpected word, or expressions of disappointment may increase the sense that speaking is a performance under observation. Predictable interactions, adequate response time, and reduced pressure can make communication more accessible. The appropriate level of support depends on the individual and the setting.",
+        "As the pattern persists, fewer opportunities to practice communication in unfamiliar contexts may make transitions more difficult. Peers and adults may develop expectations about who speaks and who does not, and the individual may become increasingly self-conscious about changing those expectations. Supportive intervention can create opportunities for gradual participation without treating a child's identity as defined by silence."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Social anxiety disorder frequently co-occurs with selective mutism. Both can involve fear of scrutiny, but selective mutism specifically requires the context-dependent failure to speak despite speaking elsewhere. Social anxiety disorder can occur without this pattern, and its diagnostic requirements must be assessed separately. Ordinary shyness may involve hesitation or reduced speech without persistent interference in functioning.",
+        "Speech and language disorders can make communication difficult across settings, although performance may vary with context and anxiety. A speech-language evaluation can help identify fluency, language, speech sound, or other communication needs. Hearing difficulties should also be considered. Selective mutism should not be diagnosed solely because a person speaks less in a demanding environment, and co-occurring communication needs should receive appropriate support.",
+        "Autistic people may experience context-dependent communication difficulties, sensory overload, or reduced access to speech under stress. These experiences are not automatically selective mutism. Assessment should examine developmental history, communication patterns, sensory needs, and whether the specific diagnostic requirements are met beyond symptoms explained by autism. Alternative communication methods and reasonable accommodations should be respected.",
+        "Trauma-related changes in speech, depression, psychotic disorders, and neurological conditions may also affect communication. Sudden loss of speech, particularly with other neurological symptoms, requires urgent medical assessment. Deliberate refusal to answer a particular question is not equivalent to the persistent context-dependent pattern of selective mutism. Clinicians should avoid inferring motivation from silence and consider actual threats, bullying, and language barriers."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Behavioral and cognitive behavioral interventions are commonly used to treat selective mutism, particularly in children. Treatment typically aims to reduce anxiety and expand comfortable communication across settings. Research supports promising outcomes for combined behavioral and systems-based approaches, although the evidence base is smaller and more heterogeneous than for several other anxiety disorders. Individualized assessment and progress monitoring remain important.",
+        "Stimulus fading involves gradually introducing new people or settings into an interaction in which communication is already comfortable. Shaping involves reinforcing manageable steps toward a communication goal, while graded exposure creates planned opportunities to approach increasingly challenging situations. These methods should be collaborative and adapted to the person's developmental level and needs. Forced speech, punishment, and public confrontation are not appropriate substitutes for therapeutic practice.",
+        "Coordination between home, school, and clinical settings can help establish consistent expectations and reduce unnecessary pressure. Educators may provide alternative ways to demonstrate knowledge, predictable routines, and opportunities for low-pressure participation. Speech-language professionals can address co-occurring communication difficulties. Alternative communication should remain available when needed; access to education, basic needs, and support should never depend on producing speech.",
+        "SSRIs may be considered by a qualified prescriber in selected cases, particularly when anxiety is severe or behavioral intervention alone has been insufficient. Evidence specifically supporting medication for selective mutism is limited, and age-specific risks, monitoring, and alternatives require careful discussion. Adult treatment research is also limited, so approaches should be adapted rather than assuming childhood protocols generalize directly. Meaningful progress includes greater participation, reduced distress, and increased communication flexibility, not merely the number of words spoken."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Speech pattern",
+      "Temporary quietness or hesitation in unfamiliar settings.",
+      "Consistent failure to speak in expected settings despite speaking elsewhere."
+    ],
+    [
+      "Duration",
+      "Often improves with familiarity or adjustment.",
+      "At least one month, not limited to the first month of school."
+    ],
+    [
+      "Communication context",
+      "Speech generally becomes accessible as comfort increases.",
+      "Persistent context-dependent inhibition interferes with communication."
+    ],
+    [
+      "Language proficiency",
+      "Quietness may reflect learning an unfamiliar language.",
+      "Pattern is not attributable to insufficient knowledge of or comfort with the required language."
+    ],
+    [
+      "Functional impact",
+      "Educational, occupational, and social participation remain broadly accessible.",
+      "Interference with educational or occupational achievement or social communication."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/anxiety-disorders/social-anxiety-disorder",
+      "label": "Social anxiety disorder"
+    },
+    {
+      "href": "/anxiety-disorders/separation-anxiety-disorder",
+      "label": "Separation anxiety disorder"
+    },
+    {
+      "href": "/guides/personality-development",
+      "label": "Personality development"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is selective mutism a deliberate refusal to speak?",
+      "answer": "No. The term selective describes a context-dependent pattern, not a deliberate choice. Anxiety-related inhibition can make speech difficult even when someone wants to communicate."
+    },
+    {
+      "question": "Can someone with selective mutism speak normally at home?",
+      "answer": "Yes. Speaking in some settings while consistently failing to speak in others where speech is expected is central to the diagnostic framework."
+    },
+    {
+      "question": "Can selective mutism occur in adults?",
+      "answer": "Yes. It typically begins in childhood but can persist into adulthood. Adult-specific treatment research remains limited."
+    },
+    {
+      "question": "Is selective mutism the same as social anxiety disorder?",
+      "answer": "No. They frequently coexist, but selective mutism has specific criteria involving context-dependent failure to speak. Social anxiety disorder does not require that pattern."
+    },
+    {
+      "question": "Should teachers insist that a child speak?",
+      "answer": "Forced speech and punishment are not recommended. Collaborative behavioral treatment, appropriate accommodations, and gradual low-pressure opportunities for communication are more supportive."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.asha.org/practice-portal/clinical-topics/selective-mutism/",
+      "label": "American Speech-Language-Hearing Association: Selective Mutism"
+    },
+    {
+      "href": "https://www.nhs.uk/mental-health/conditions/selective-mutism/",
+      "label": "NHS: Selective mutism"
+    },
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    }
+  ]
 }
 };
