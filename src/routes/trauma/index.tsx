@@ -68,7 +68,7 @@ function TraumaLanding() {
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Therapy &amp; Treatment Approaches</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">Recovery is possible. Evidence-based PTSD treatments include cognitive processing therapy, prolonged exposure, and EMDR. Treatment selection depends on the condition, current safety, individual preferences, and clinical assessment.</p>
-          <a href="/articles/therapy-treatment-approaches" className="mt-4 inline-block text-primary underline">Explore therapy guides →</a>
+          <a href="/therapy" className="mt-4 inline-block text-primary underline">Explore therapy guides →</a>
         </section>
         {traumaGroups.map((group) => (
           <section key={group.id} className="mt-12">
