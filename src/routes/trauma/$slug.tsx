@@ -135,7 +135,7 @@ function TraumaPage() {
         <section className="panel mt-6 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">When to seek support</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">If symptoms cause distress or interfere with daily life, speak with a qualified clinician. In the US, call or text <a className="text-primary underline" href="https://988lifeline.org/">988</a> for crisis support, or text HOME to 741741 through <a className="text-primary underline" href="https://www.crisistextline.org/">Crisis Text Line</a>. Call 911 for immediate danger or a medical emergency.</p>
-          <a href="/articles/therapy-treatment-approaches" className="mt-4 inline-block text-primary underline">Explore therapy guides →</a>
+          <a href="/therapy" className="mt-4 inline-block text-primary underline">Explore therapy guides →</a>
         </section>
         <section className="panel mt-8 p-6 sm:p-8">
           <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
