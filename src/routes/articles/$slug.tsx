@@ -845,6 +845,35 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
+              if (article.category === "Astrology & Synastry") {
+                const inline = (value: string) =>
+                  value.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+                    const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+                    if (match) return <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a>;
+                    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+                    if (part.startsWith("*") && part.endsWith("*")) return <em key={i}>{part.slice(1, -1)}</em>;
+                    return part;
+                  });
+                if (paragraph.trim() === "---") return null;
+                if (paragraph.startsWith("|")) {
+                  const [headers, ...rows] = paragraph.trim().split(/\n/).map((line) =>
+                    line.trim().split("|").slice(1, -1).map((cell) => cell.trim())
+                  ).filter((row) => row.some(Boolean) && !row.every((cell) => /^:?-{3,}:?$/.test(cell)));
+                  return (
+                    <div key={index} className="overflow-x-auto" role="region" aria-label="Scrollable comparison table" tabIndex={0}>
+                      <table className="w-full border-collapse text-left text-sm">
+                        <thead><tr className="border-b border-primary/20">{headers?.map((cell, i) => <th key={i} scope="col" className="px-2 py-2 text-gold">{inline(cell)}</th>)}</tr></thead>
+                        <tbody>{rows.map(([first, ...cells], rowIndex) => <tr key={rowIndex} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{inline(first)}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{inline(cell)}</td>)}</tr>)}</tbody>
+                      </table>
+                    </div>
+                  );
+                }
+                if (paragraph.startsWith("- ")) return <ul key={index} className="list-disc space-y-2 pl-6">{paragraph.split("\n").filter(Boolean).map((item, i) => <li key={i}>{inline(item.replace(/^- /, ""))}</li>)}</ul>;
+                if (/^\d+\. /.test(paragraph)) return <ol key={index} className="list-decimal space-y-2 pl-6">{paragraph.split("\n").filter(Boolean).map((item, i) => <li key={i}>{inline(item.replace(/^\d+\. /, ""))}</li>)}</ol>;
+                if (paragraph.startsWith("This article is for educational and self-reflection purposes only.")) return <aside key={index} className="rounded-lg border border-primary/30 p-5">{inline(paragraph)}</aside>;
+                if (!paragraph.startsWith("#")) return <p key={index}>{inline(paragraph)}</p>;
+              }
+
               if (article.category === "Personality Development & Psychodynamic Theory") {
                 const inline = (value: string) => value.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, i) => {
                   const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
