@@ -6,6 +6,8 @@ import { topics, searchIndex } from "@/lib/articleTopics";
 import { anxietyDisorders, anxietyGroups, publishedAnxietySlugs } from "@/lib/anxiety-disorders";
 
 const topic = topics[6];
+const title = "Anxiety & Anxiety Disorders: Guides | Cosmic Dossier";
+const description = "Explore clinical guides to anxiety, panic, phobias, and avoidance, with evidence-based treatment information and historical context for OCD and PTSD.";
 const url = "https://www.cosmicdossier.com/articles/anxiety-disorders";
 const relatedSlugs = ["personality-traits-vs-personality-disorders", "what-actually-happens-during-an-attachment-trigger", "the-two-dimensions-of-attachment"];
 const related = searchIndex.filter(({ article }) => relatedSlugs.includes(article.slug));
@@ -13,15 +15,15 @@ const related = searchIndex.filter(({ article }) => relatedSlugs.includes(articl
 export const Route = createFileRoute("/articles/anxiety-disorders")({
   head: () => ({
     meta: [
-      { title: "Anxiety & Anxiety Disorders | Cosmic Dossier" },
-      { name: "description", content: topic.description },
-      { property: "og:title", content: topic.label + " | Cosmic Dossier" },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
       { property: "og:description", content: topic.description },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify({
         "@context": "https://schema.org", "@type": "CollectionPage",
-        name: topic.label, description: topic.description, url,
+        name: topic.label, description, url,
         mainEntity: { "@type": "ItemList", itemListElement: anxietyDisorders.filter(d => publishedAnxietySlugs.includes(d.slug)).map((d, i) => ({
           "@type": "ListItem", position: i + 1, name: d.name, url: "https://www.cosmicdossier.com/anxiety-disorders/" + d.slug
         })) }
