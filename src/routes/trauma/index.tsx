@@ -19,7 +19,7 @@ export const Route = createFileRoute("/trauma/")({
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url,
+        "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url, mainEntity: { "@type": "ItemList", itemListElement: traumaTopics.map((topic, index) => ({ "@type": "ListItem", position: index + 1, name: topic.name, url: url + "/" + topic.slug })) },
       }) },
       { type: "application/ld+json", children: JSON.stringify({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -79,15 +79,15 @@ function TraumaLanding() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {traumaTopics.filter((topic) => topic.group === group.id).map((topic) => (
-                <div key={topic.slug} className="panel flex items-center gap-4 p-4">
+                <a key={topic.slug} href={"/trauma/" + topic.slug} className="panel flex items-center gap-4 p-4 hover:border-primary/40">
                   <TraumaArt slug={topic.slug} className="h-16 w-16 shrink-0 rounded-lg" />
                   <div>
                     <h3 className="font-display text-lg text-foreground">{topic.name}</h3>
                     <p className="mt-1 text-xs text-primary/80">{topic.classification}</p>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">“{topic.tagline}”</p>
-                    <p className="mt-2 text-xs text-muted-foreground">Guide in development</p>
+                    <p className="mt-2 text-xs text-primary">Read guide →</p>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </section>
