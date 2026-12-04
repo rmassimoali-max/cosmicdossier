@@ -68,7 +68,7 @@ function TraumaLanding() {
           ← Cosmic Dossier
         </a>
         <header className="mt-10 max-w-3xl">
-          <SectionTitle kicker="The Dossier Files">
+          <SectionTitle as="h1" kicker="The Dossier Files">
             Understanding Trauma &amp; Stressor-Related Patterns
           </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
