@@ -16,6 +16,8 @@ const SECTIONS: NavLink[] = [
   { label: "Astrology & Synastry", to: "/systems/$slug", params: { slug: "astrology" } },
   { label: "Articles", to: "/articles" },
   { label: "Anxiety Disorders", to: "/anxiety-disorders" },
+  { label: "Trauma", to: "/trauma" },
+  { label: "Therapy", to: "/therapy" },
   { label: "My Dashboard", to: "/dashboard" },
   { label: "Start My Report", to: "/input", prominent: true },
 ];
