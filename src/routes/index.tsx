@@ -49,7 +49,10 @@ const TOPICS = [
   { id: "clinical-personality-disorders", label: "Clinical Guides & Personality Disorders" },
   { id: "astrology-symbolic-systems", label: "Astrology & Zodiac" },
   { id: "therapy-treatment-approaches", label: "Therapy & Treatment Approaches" },
-  { id: "personality-development-psychodynamic-theory", label: "Personality Development & Psychodynamic Theory" },
+  {
+    id: "personality-development-psychodynamic-theory",
+    label: "Personality Development & Psychodynamic Theory",
+  },
   { id: "anxiety-disorders", label: "Anxiety & Anxiety Disorders" },
 ];
 

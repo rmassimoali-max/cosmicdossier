@@ -8,13 +8,42 @@ import { THERAPY_ARTICLES } from "@/lib/therapyArticles";
 import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 
 const anxietyComparisons: Record<string, { slug: string; label: string; context: string }[]> = {
-  avoidant: [{ slug: "social-anxiety-disorder", label: "Social anxiety disorder", context: "Compare fear of social evaluation with pervasive interpersonal inhibition and feelings of inadequacy. The diagnoses can coexist." }],
-  "obsessive-compulsive": [
-    { slug: "obsessive-compulsive-disorder", label: "Obsessive-compulsive disorder (OCD)", context: "Distinguish intrusive obsessions and compulsions from enduring perfectionism and control." },
-    { slug: "generalized-anxiety-disorder", label: "Generalized anxiety disorder", context: "Compare persistent, difficult-to-control worry with rigid personality patterns." },
+  avoidant: [
+    {
+      slug: "social-anxiety-disorder",
+      label: "Social anxiety disorder",
+      context:
+        "Compare fear of social evaluation with pervasive interpersonal inhibition and feelings of inadequacy. The diagnoses can coexist.",
+    },
   ],
-  dependent: [{ slug: "separation-anxiety-disorder", label: "Separation anxiety disorder", context: "Distinguish distress about separation from a pervasive need to be cared for." }],
-  borderline: [{ slug: "post-traumatic-stress-disorder", label: "PTSD and complex PTSD", context: "Explore trauma-specific symptoms and overlapping difficulties in emotion regulation and relationships without treating the diagnoses as interchangeable." }],
+  "obsessive-compulsive": [
+    {
+      slug: "obsessive-compulsive-disorder",
+      label: "Obsessive-compulsive disorder (OCD)",
+      context:
+        "Distinguish intrusive obsessions and compulsions from enduring perfectionism and control.",
+    },
+    {
+      slug: "generalized-anxiety-disorder",
+      label: "Generalized anxiety disorder",
+      context: "Compare persistent, difficult-to-control worry with rigid personality patterns.",
+    },
+  ],
+  dependent: [
+    {
+      slug: "separation-anxiety-disorder",
+      label: "Separation anxiety disorder",
+      context: "Distinguish distress about separation from a pervasive need to be cared for.",
+    },
+  ],
+  borderline: [
+    {
+      slug: "post-traumatic-stress-disorder",
+      label: "PTSD and complex PTSD",
+      context:
+        "Explore trauma-specific symptoms and overlapping difficulties in emotion regulation and relationships without treating the diagnoses as interchangeable.",
+    },
+  ],
 };
 
 export const Route = createFileRoute("/personality-disorders/$slug")({
@@ -148,7 +177,9 @@ function PDPage() {
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{clinical.differential}</p>
           {anxietyComparisons[pd.slug]?.map((item) => (
             <div key={item.slug} className="mt-4 text-sm leading-7 text-muted-foreground">
-              <a href={"/anxiety-disorders/" + item.slug} className="text-primary underline">{item.label}</a>
+              <a href={"/anxiety-disorders/" + item.slug} className="text-primary underline">
+                {item.label}
+              </a>
               <p>{item.context}</p>
             </div>
           ))}

@@ -33,7 +33,8 @@ const lenses = [
     name: "Otto Kernberg (Personality Organization)",
     slug: "kernberg-levels-of-personality-organization",
     why: "Kernberg's clinical framework offers concepts for exploring identity integration and defenses, without assigning you a level of personality organization.",
-    question: "Can you recall a situation where both positive and negative qualities of someone were true at once?",
+    question:
+      "Can you recall a situation where both positive and negative qualities of someone were true at once?",
     assessment: "emotional-intelligence",
     assessmentName: "Emotional Intelligence",
   },
@@ -51,23 +52,31 @@ const lenses = [
 const instincts = [
   {
     label: "Seek reassurance or closeness",
-    reflection: "Your selected instinct offers a starting point for exploring how connection helps you respond to uncertainty.",
-    question: "What reassurance would feel meaningful, and what could you do to support yourself while waiting for it?",
+    reflection:
+      "Your selected instinct offers a starting point for exploring how connection helps you respond to uncertainty.",
+    question:
+      "What reassurance would feel meaningful, and what could you do to support yourself while waiting for it?",
   },
   {
     label: "Withdraw and protect my space",
-    reflection: "Your selected instinct invites reflection on how distance and boundaries help you manage stress.",
-    question: "How can you distinguish restorative space from withdrawal that leaves your needs unresolved?",
+    reflection:
+      "Your selected instinct invites reflection on how distance and boundaries help you manage stress.",
+    question:
+      "How can you distinguish restorative space from withdrawal that leaves your needs unresolved?",
   },
   {
     label: "Focus on achievement, status, or doing things right",
-    reflection: "Your selected instinct invites exploration of how accomplishment, standards, and recognition relate to your sense of stability.",
-    question: "What would feeling secure enough look like if you did not need to achieve or prove anything in that moment?",
+    reflection:
+      "Your selected instinct invites exploration of how accomplishment, standards, and recognition relate to your sense of stability.",
+    question:
+      "What would feeling secure enough look like if you did not need to achieve or prove anything in that moment?",
   },
   {
     label: "Analyze what went wrong or blame myself",
-    reflection: "Your selected instinct offers a chance to distinguish constructive reflection from harsh self-judgment.",
-    question: "What alternative explanation could you consider that acknowledges your responsibility without assuming all the blame?",
+    reflection:
+      "Your selected instinct offers a chance to distinguish constructive reflection from harsh self-judgment.",
+    question:
+      "What alternative explanation could you consider that acknowledges your responsibility without assuming all the blame?",
   },
 ] as const;
 
@@ -83,19 +92,35 @@ export function FrameworkFinderWidget() {
   }
 
   return (
-    <section aria-labelledby="framework-finder-title" className="panel my-8 space-y-6 rounded-lg border border-primary/20 p-5 sm:p-7">
+    <section
+      aria-labelledby="framework-finder-title"
+      className="panel my-8 space-y-6 rounded-lg border border-primary/20 p-5 sm:p-7"
+    >
       <header>
         <p className="tracking-cosmic text-xs text-primary/80">INTERACTIVE SELF-REFLECTION</p>
-        <h3 id="framework-finder-title" className="mt-2 font-display text-2xl text-gold">Find Your Framework</h3>
-        <p className="mt-2 text-sm text-muted-foreground">Choose a question and a stress response to discover a useful lens for further reading.</p>
+        <h3 id="framework-finder-title" className="mt-2 font-display text-2xl text-gold">
+          Find Your Framework
+        </h3>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Choose a question and a stress response to discover a useful lens for further reading.
+        </p>
       </header>
       <fieldset className="space-y-3">
-        <legend className="font-medium text-gold">1. What are you trying to understand right now?</legend>
+        <legend className="font-medium text-gold">
+          1. What are you trying to understand right now?
+        </legend>
         <div className="grid gap-2">
           {lenses.map((item, index) => (
-            <button key={item.slug} type="button" aria-pressed={lensIndex === index}
-              onClick={() => { setLensIndex(index); setInstinctIndex(null); }}
-              className={`rounded-lg border px-4 py-3 text-left text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${lensIndex === index ? "border-primary bg-primary/10 text-gold" : "border-primary/20 hover:border-primary/60"}`}>
+            <button
+              key={item.slug}
+              type="button"
+              aria-pressed={lensIndex === index}
+              onClick={() => {
+                setLensIndex(index);
+                setInstinctIndex(null);
+              }}
+              className={`rounded-lg border px-4 py-3 text-left text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${lensIndex === index ? "border-primary bg-primary/10 text-gold" : "border-primary/20 hover:border-primary/60"}`}
+            >
               {item.option}
             </button>
           ))}
@@ -103,12 +128,18 @@ export function FrameworkFinderWidget() {
       </fieldset>
       {lens && (
         <fieldset className="space-y-3">
-          <legend className="font-medium text-gold">2. Under stress, what is your default instinct?</legend>
+          <legend className="font-medium text-gold">
+            2. Under stress, what is your default instinct?
+          </legend>
           <div className="flex flex-wrap gap-2">
             {instincts.map((item, index) => (
-              <button key={item.label} type="button" aria-pressed={instinctIndex === index}
+              <button
+                key={item.label}
+                type="button"
+                aria-pressed={instinctIndex === index}
                 onClick={() => setInstinctIndex(index)}
-                className={`rounded-full border px-4 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${instinctIndex === index ? "border-primary bg-primary/10 text-gold" : "border-primary/20 hover:border-primary/60"}`}>
+                className={`rounded-full border px-4 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${instinctIndex === index ? "border-primary bg-primary/10 text-gold" : "border-primary/20 hover:border-primary/60"}`}
+              >
                 {item.label}
               </button>
             ))}
@@ -119,9 +150,13 @@ export function FrameworkFinderWidget() {
         {lens && instinct && (
           <div className="space-y-4 rounded-lg border border-primary/30 bg-primary/5 p-4 sm:p-5">
             <div>
-              <p className="tracking-cosmic text-xs text-primary/80">RECOMMENDED FRAMEWORK & WHY IT FITS</p>
+              <p className="tracking-cosmic text-xs text-primary/80">
+                RECOMMENDED FRAMEWORK & WHY IT FITS
+              </p>
               <h4 className="mt-2 font-display text-xl text-gold">{lens.name}</h4>
-              <p className="mt-2 text-sm leading-relaxed">{lens.why} {instinct.reflection}</p>
+              <p className="mt-2 text-sm leading-relaxed">
+                {lens.why} {instinct.reflection}
+              </p>
             </div>
             <div>
               <h5 className="font-medium text-gold">Two reflection questions</h5>
@@ -131,14 +166,31 @@ export function FrameworkFinderWidget() {
               </ol>
             </div>
             <div className="flex flex-col items-start gap-3">
-              <a href={`/articles/${lens.slug}`} className="inline-flex rounded-lg border border-primary/50 bg-primary/10 px-4 py-3 text-sm font-medium text-gold hover:bg-primary/20">Explore this framework →</a>
-              <a href={`/tests/${lens.assessment}`} className="text-sm text-primary underline">Companion assessment: {lens.assessmentName}</a>
+              <a
+                href={`/articles/${lens.slug}`}
+                className="inline-flex rounded-lg border border-primary/50 bg-primary/10 px-4 py-3 text-sm font-medium text-gold hover:bg-primary/20"
+              >
+                Explore this framework →
+              </a>
+              <a href={`/tests/${lens.assessment}`} className="text-sm text-primary underline">
+                Companion assessment: {lens.assessmentName}
+              </a>
             </div>
           </div>
         )}
       </div>
-      {lens && <button type="button" onClick={reset} className="rounded-lg border border-primary/20 px-4 py-2 text-sm text-primary hover:border-primary/60">Reset / Try Another Lens</button>}
-      <footer className="border-t border-primary/20 pt-3 text-xs text-muted-foreground">Educational self-reflection tool only—not a clinical assessment or diagnostic test.</footer>
+      {lens && (
+        <button
+          type="button"
+          onClick={reset}
+          className="rounded-lg border border-primary/20 px-4 py-2 text-sm text-primary hover:border-primary/60"
+        >
+          Reset / Try Another Lens
+        </button>
+      )}
+      <footer className="border-t border-primary/20 pt-3 text-xs text-muted-foreground">
+        Educational self-reflection tool only—not a clinical assessment or diagnostic test.
+      </footer>
     </section>
   );
 }

@@ -595,13 +595,15 @@ import { THERAPY_ARTICLES } from "./therapyArticles";
 
 const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
   {
-    "slug": "kernberg-levels-of-personality-organization",
-    "seoTitle": "Kernberg's Levels of Personality Organization Explained",
-    "title": "Otto Kernberg's Levels of Personality Organization: Neurotic, Borderline & Psychotic Structures Explained",
-    "category": "Personality Development & Psychodynamic Theory",
-    "excerpt": "Kernberg's levels of personality organization explained: how identity, defenses, and reality testing shape neurotic, borderline, and psychotic structures.",
-    "readTime": "9 min read",
-    "content": [
+    slug: "kernberg-levels-of-personality-organization",
+    seoTitle: "Kernberg's Levels of Personality Organization Explained",
+    title:
+      "Otto Kernberg's Levels of Personality Organization: Neurotic, Borderline & Psychotic Structures Explained",
+    category: "Personality Development & Psychodynamic Theory",
+    excerpt:
+      "Kernberg's levels of personality organization explained: how identity, defenses, and reality testing shape neurotic, borderline, and psychotic structures.",
+    readTime: "9 min read",
+    content: [
       "Otto Kernberg's levels of personality organization describe how a personality is structured, not which symptoms a person has. He sorted structure into neurotic, borderline, and psychotic levels using three questions: How integrated is the person's sense of identity? Which defenses do they rely on most? How well can they tell inner experience from outer reality?",
       "The result is a map of how a personality holds together under stress. It is not a diagnosis, a ranking of character, or a checklist. This article is a deep dive within our [guide to how personality develops](/guides/personality-development).",
       "## Key takeaways",
@@ -680,17 +682,19 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
       "Stern, B. L., Caligor, E., Clarkin, J. F., Critchfield, K. L., Horz, S., MacCornack, V., Lenzenweger, M. F., & Kernberg, O. F. (2010). Structured Interview of Personality Organization (STIPO): Preliminary psychometrics in a clinical sample. Journal of Personality Assessment, 92(1), 35–44.",
       "Yeomans, F. E., Clarkin, J. F., & Kernberg, O. F. (2015). Transference-focused psychotherapy for borderline personality disorder: A clinical guide. American Psychiatric Publishing.",
       "## Educational Disclaimer",
-      "This article is for educational purposes only. Kernberg's levels of personality organization are a clinical framework, not a diagnostic checklist, and cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your own functioning or relationships, a licensed mental health professional can offer an evaluation suited to your situation."
-    ]
+      "This article is for educational purposes only. Kernberg's levels of personality organization are a clinical framework, not a diagnostic checklist, and cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your own functioning or relationships, a licensed mental health professional can offer an evaluation suited to your situation.",
+    ],
   },
   {
-    "slug": "elinor-greenberg-personality-adaptations",
-    "seoTitle": "Elinor Greenberg's Personality Adaptations: A Plain Guide",
-    "title": "Borderline, Narcissistic & Schizoid Adaptations: Elinor Greenberg's Guide to Survival Patterns",
-    "category": "Personality Development & Psychodynamic Theory",
-    "excerpt": "Elinor Greenberg's personality adaptations explained: how borderline, narcissistic, and schizoid patterns work as survival strategies, not diagnoses.",
-    "readTime": "9 min read",
-    "content": [
+    slug: "elinor-greenberg-personality-adaptations",
+    seoTitle: "Elinor Greenberg's Personality Adaptations: A Plain Guide",
+    title:
+      "Borderline, Narcissistic & Schizoid Adaptations: Elinor Greenberg's Guide to Survival Patterns",
+    category: "Personality Development & Psychodynamic Theory",
+    excerpt:
+      "Elinor Greenberg's personality adaptations explained: how borderline, narcissistic, and schizoid patterns work as survival strategies, not diagnoses.",
+    readTime: "9 min read",
+    content: [
       "Elinor Greenberg's personality adaptations describe borderline, narcissistic, and schizoid patterns as organized survival strategies, not character flaws. Each is built around a different pursuit (love, admiration, or safety) and a different interpersonal dilemma that a person has learned to manage, often outside awareness.",
       "This article explains the framework, what each adaptation protects, and where its limits lie. It is one lens within our [guide to how personality develops](/guides/personality-development), and it works at a different level from structural models and diagnostic manuals.",
       "## Key takeaways",
@@ -759,17 +763,18 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
       "Masterson, J. F. (1981). The narcissistic and borderline disorders: An integrated developmental approach. Brunner/Mazel.",
       "Stern, D. N. (1985). The interpersonal world of the infant: A view from psychoanalysis and developmental psychology. Basic Books.",
       "## Educational Disclaimer",
-      "This article is for educational purposes only. Greenberg's personality adaptations are a clinical framework, not a diagnostic system, and cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your own patterns or relationships, a licensed mental health professional can offer an evaluation suited to your situation."
-    ]
+      "This article is for educational purposes only. Greenberg's personality adaptations are a clinical framework, not a diagnostic system, and cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your own patterns or relationships, a licensed mental health professional can offer an evaluation suited to your situation.",
+    ],
   },
   {
-    "slug": "erikson-stages-of-psychosocial-development",
-    "seoTitle": "Erikson's 8 Stages of Psychosocial Development Explained",
-    "title": "Erik Erikson's 8 Stages of Psychosocial Development: How Life Crises Shape Identity",
-    "category": "Personality Development & Psychodynamic Theory",
-    "excerpt": "Erikson's stages of psychosocial development explained: all eight crises, their virtues, and how identity and relationships evolve across the lifespan.",
-    "readTime": "9 min read",
-    "content": [
+    slug: "erikson-stages-of-psychosocial-development",
+    seoTitle: "Erikson's 8 Stages of Psychosocial Development Explained",
+    title: "Erik Erikson's 8 Stages of Psychosocial Development: How Life Crises Shape Identity",
+    category: "Personality Development & Psychodynamic Theory",
+    excerpt:
+      "Erikson's stages of psychosocial development explained: all eight crises, their virtues, and how identity and relationships evolve across the lifespan.",
+    readTime: "9 min read",
+    content: [
       "Erik Erikson's eight stages of psychosocial development describe a series of tensions, from trust versus mistrust in infancy to integrity versus despair in late life, that people face as their relationships and social worlds change. Each stage pairs a healthy and an unhealthy pole, and Erikson linked the balance between them to a “virtue” such as hope, will, or wisdom.",
       "His model matters because it treats personality as something that keeps developing across the whole lifespan, not something settled in childhood. This article is a deep dive within our [guide to how personality develops](/guides/personality-development).",
       "## Key takeaways",
@@ -836,17 +841,19 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
       "Marcia, J. E. (1966). Development and validation of ego-identity status. Journal of Personality and Social Psychology, 3(5), 551–558.",
       "Roberts, B. W., Walton, K. E., & Viechtbauer, W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25. https://doi.org/10.1037/0033-2909.132.1.1",
       "## Educational Disclaimer",
-      "This article is for educational purposes only. Erikson's stages are a historical developmental framework, not a diagnostic tool or a measure of personal success or failure, and they are not a substitute for individualized professional assessment. If you are struggling with identity, relationships, or your mood, a licensed mental health professional can offer an evaluation suited to your situation."
-    ]
+      "This article is for educational purposes only. Erikson's stages are a historical developmental framework, not a diagnostic tool or a measure of personal success or failure, and they are not a substitute for individualized professional assessment. If you are struggling with identity, relationships, or your mood, a licensed mental health professional can offer an evaluation suited to your situation.",
+    ],
   },
   {
-    "slug": "mahler-separation-individuation-theory",
-    "seoTitle": "Mahler's Separation-Individuation Theory Explained",
-    "title": "Margaret Mahler's Separation-Individuation Theory: How Early Bonds Shape Adult Boundaries",
-    "category": "Personality Development & Psychodynamic Theory",
-    "excerpt": "Mahler's separation-individuation theory explained: the four subphases, emotional object constancy, what research disputes, and how it differs from attachment.",
-    "readTime": "9 min read",
-    "content": [
+    slug: "mahler-separation-individuation-theory",
+    seoTitle: "Mahler's Separation-Individuation Theory Explained",
+    title:
+      "Margaret Mahler's Separation-Individuation Theory: How Early Bonds Shape Adult Boundaries",
+    category: "Personality Development & Psychodynamic Theory",
+    excerpt:
+      "Mahler's separation-individuation theory explained: the four subphases, emotional object constancy, what research disputes, and how it differs from attachment.",
+    readTime: "9 min read",
+    content: [
       "Margaret Mahler's separation-individuation theory proposes that during the first three years of life, a child gradually becomes a psychologically separate person while staying emotionally connected to a caregiver. She called this process “psychological birth,” and she divided its central stretch into four subphases: differentiation, practicing, rapprochement, and consolidation.",
       "The theory is historically influential, especially for thinking about autonomy, closeness, and boundaries. It is also partly outdated, and this article says plainly which parts. It is a deep dive within our [guide to how personality develops](/guides/personality-development).",
       "## Key takeaways",
@@ -918,17 +925,18 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
       "Mahler, M. S., Pine, F., & Bergman, A. (1975). The psychological birth of the human infant: Symbiosis and individuation. Basic Books.",
       "Stern, D. N. (1985). The interpersonal world of the infant: A view from psychoanalysis and developmental psychology. Basic Books.",
       "## Educational Disclaimer",
-      "This article is for educational purposes only. Mahler's separation-individuation theory is a historical developmental framework, not a diagnostic tool, and it cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your relationships or emotional wellbeing, a licensed mental health professional can offer an evaluation suited to your situation."
-    ]
+      "This article is for educational purposes only. Mahler's separation-individuation theory is a historical developmental framework, not a diagnostic tool, and it cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your relationships or emotional wellbeing, a licensed mental health professional can offer an evaluation suited to your situation.",
+    ],
   },
   {
-    "slug": "loevinger-stages-of-ego-development",
-    "seoTitle": "Loevinger's Stages of Ego Development Explained",
-    "title": "Jane Loevinger's Stages of Ego Development: How Self-Awareness & Maturity Evolve",
-    "category": "Personality Development & Psychodynamic Theory",
-    "excerpt": "Loevinger's stages of ego development explained: how impulse control, self-awareness, and meaning-making mature, plus the WUSCT and its limits.",
-    "readTime": "9 min read",
-    "content": [
+    slug: "loevinger-stages-of-ego-development",
+    seoTitle: "Loevinger's Stages of Ego Development Explained",
+    title: "Jane Loevinger's Stages of Ego Development: How Self-Awareness & Maturity Evolve",
+    category: "Personality Development & Psychodynamic Theory",
+    excerpt:
+      "Loevinger's stages of ego development explained: how impulse control, self-awareness, and meaning-making mature, plus the WUSCT and its limits.",
+    readTime: "9 min read",
+    content: [
       "Jane Loevinger's theory of ego development describes how a person's way of making sense of themselves and other people becomes more complex over time. Her stages run from impulsive and rule-bound orientations toward self-reflective, nuanced, and flexible ones, and she tied each to changes in impulse control, interpersonal style, and thinking.",
       "The theory is about how a person understands experience, not how good, smart, or successful they are. This article is a deep dive within our [guide to how personality develops](/guides/personality-development).",
       "## Key takeaways",
@@ -1001,17 +1009,19 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
       "McCrae, R. R., & Costa, P. T., Jr. (1980). Openness to experience and ego level in Loevinger's Sentence Completion Test: Dispositional contributions to developmental models of personality. Journal of Personality and Social Psychology, 39(6), 1179–1190.",
       "Roberts, B. W., Walton, K. E., & Viechtbauer, W. (2006). Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies. Psychological Bulletin, 132(1), 1–25. https://doi.org/10.1037/0033-2909.132.1.1",
       "## Educational Disclaimer",
-      "This article is for educational purposes only. Loevinger's stages of ego development are a research and theoretical framework, not a diagnostic tool or a ranking of personal worth, and they cannot be applied reliably to yourself or others without trained assessment. If you are concerned about your wellbeing or relationships, a licensed mental health professional can offer an evaluation suited to your situation."
-    ]
+      "This article is for educational purposes only. Loevinger's stages of ego development are a research and theoretical framework, not a diagnostic tool or a ranking of personal worth, and they cannot be applied reliably to yourself or others without trained assessment. If you are concerned about your wellbeing or relationships, a licensed mental health professional can offer an evaluation suited to your situation.",
+    ],
   },
   {
-    "slug": "masterson-developmental-self-object-relations",
-    "seoTitle": "James Masterson's DSOR Approach: The Real Self Explained",
-    "title": "James Masterson and the Developmental, Self, and Object Relations (DSOR) Approach: The Real Self and Its Defenses",
-    "category": "Personality Development & Psychodynamic Theory",
-    "excerpt": "James Masterson's DSOR approach explained: the Real Self, abandonment depression, split object relations, and how it differs from Kernberg and Greenberg.",
-    "readTime": "10 min read",
-    "content": [
+    slug: "masterson-developmental-self-object-relations",
+    seoTitle: "James Masterson's DSOR Approach: The Real Self Explained",
+    title:
+      "James Masterson and the Developmental, Self, and Object Relations (DSOR) Approach: The Real Self and Its Defenses",
+    category: "Personality Development & Psychodynamic Theory",
+    excerpt:
+      "James Masterson's DSOR approach explained: the Real Self, abandonment depression, split object relations, and how it differs from Kernberg and Greenberg.",
+    readTime: "10 min read",
+    content: [
       "James Masterson's Developmental, Self, and Object Relations (DSOR) approach holds that some personality disorders involve a difficulty in letting a “Real Self” emerge, and that the person builds defenses to avoid a painful state he called abandonment depression. It is a clinical model that blends Margaret Mahler's developmental ideas, object relations theory, and a theory of the self.",
       "Its central question is not “what is the diagnosis?” but “what happens inside a person when they try to be themselves?” This article is a deep dive within our [guide to how personality develops](/guides/personality-development).",
       "## Key takeaways",
@@ -1070,20 +1080,21 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
       "## References & Further Reading",
       "- Greenberg, E. (2016). Borderline, narcissistic, and schizoid adaptations: The pursuit of love, admiration, and safety. Greenbrier Press.\n- Kernberg, O. F. (1967). Borderline personality organization. Journal of the American Psychoanalytic Association, 15(3), 641–685. https://doi.org/10.1177/000306516701500309\n- Mahler, M. S., Pine, F., & Bergman, A. (1975). The psychological birth of the human infant: Symbiosis and individuation. Basic Books.\n- Masterson, J. F. (1976). Psychotherapy of the borderline adult: A developmental approach. Brunner/Mazel.\n- Masterson, J. F. (1985). The real self: A developmental, self, and object relations approach. Brunner/Mazel.\n- Masterson, J. F. (1988). The search for the real self: Unmasking the personality disorders of our age. Free Press.\n- Masterson, J. F. (1993). The emerging self: A developmental, self, and object relations approach to the treatment of the closet narcissistic disorder of the self. Brunner/Mazel.\n- Masterson, J. F., & Klein, R. (Eds.). (1995). Disorders of the self: New therapeutic horizons: The Masterson approach. Brunner/Mazel.\n- Masterson, J. F., & Rinsley, D. B. (1975). The borderline syndrome: The role of the mother in the genesis and psychic structure of the borderline personality. International Journal of Psycho-Analysis, 56, 163–177.\n- Stern, D. N. (1985). The interpersonal world of the infant: A view from psychoanalysis and developmental psychology. Basic Books.\n- Winnicott, D. W. (1960). Ego distortion in terms of true and false self. In The maturational processes and the facilitating environment (1965, pp. 140–152). International Universities Press.",
       "## Educational Disclaimer",
-      "This article is for educational purposes only. Masterson's DSOR approach is a clinical and historical framework, not a diagnostic tool, and it cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your relationships or emotional wellbeing, a licensed mental health professional can offer an evaluation suited to your situation."
-    ]
-  }
+      "This article is for educational purposes only. Masterson's DSOR approach is a clinical and historical framework, not a diagnostic tool, and it cannot be applied reliably to yourself or others without professional assessment. If you are concerned about your relationships or emotional wellbeing, a licensed mental health professional can offer an evaluation suited to your situation.",
+    ],
+  },
 ];
 
 export const ASTROLOGY_SYNASTRY_ARTICLES: Article[] = [
   {
-    "slug": "synastry-chart-explained",
-    "seoTitle": "Synastry Charts Explained: How Two Birth Charts Interact",
-    "title": "Synastry Charts Explained: How Two Birth Charts Interact in Relationships",
-    "category": "Astrology & Synastry",
-    "excerpt": "Learn how synastry charts compare two birth charts through planetary aspects, house overlays, and angular contacts to explore relationship dynamics.",
-    "readTime": "10 min read",
-    "content": [
+    slug: "synastry-chart-explained",
+    seoTitle: "Synastry Charts Explained: How Two Birth Charts Interact",
+    title: "Synastry Charts Explained: How Two Birth Charts Interact in Relationships",
+    category: "Astrology & Synastry",
+    excerpt:
+      "Learn how synastry charts compare two birth charts through planetary aspects, house overlays, and angular contacts to explore relationship dynamics.",
+    readTime: "10 min read",
+    content: [
       "Two people can feel immediately familiar to each other and still struggle to sustain a functional relationship. Attraction, emotional security, communication, and compatibility are separate dimensions of interpersonal experience, and synastry provides a symbolic architecture for examining their intersections.",
       "A synastry chart compares two natal birth charts by examining angular relationships between their planets, the placement of each person's planets within the other's houses, and connections involving significant chart angles. Rather than assigning a relationship a single compatibility rating, synastry separates the interaction into distinct symbolic functions.",
       "The result is not a verdict about whether two people belong together. It is a framework for examining where their respective architectures reinforce, activate, or complicate one another.",
@@ -1219,17 +1230,18 @@ export const ASTROLOGY_SYNASTRY_ARTICLES: Article[] = [
       "### Psychological and Relationship Frameworks",
       "- Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. *Journal of Personality and Social Psychology, 59*(1), 73–81.\n- Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. *Journal of Personality and Social Psychology, 52*(3), 511–524.\n- Jung, C. G. (1960). *Synchronicity: An Acausal Connecting Principle*. In *The Structure and Dynamics of the Psyche*, Collected Works, Vol. 8. Princeton University Press.\n- Mikulincer, M., & Shaver, P. R. (2016). *Attachment in Adulthood: Structure, Dynamics, and Change* (2nd ed.). Guilford Press.",
       "## Educational Disclaimer",
-      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling."
-    ]
+      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling.",
+    ],
   },
   {
-    "slug": "synastry-house-overlays",
-    "seoTitle": "Synastry House Overlays: What All 12 Houses Mean in Love",
-    "title": "Synastry House Overlays: What It Means When Someone's Planets Land in Your Houses",
-    "category": "Astrology & Synastry",
-    "excerpt": "Explore all 12 synastry house overlays, how planetary placements shape symbolic relationship dynamics, and why the same connection can feel different to each person.",
-    "readTime": "10 min read",
-    "content": [
+    slug: "synastry-house-overlays",
+    seoTitle: "Synastry House Overlays: What All 12 Houses Mean in Love",
+    title: "Synastry House Overlays: What It Means When Someone's Planets Land in Your Houses",
+    category: "Astrology & Synastry",
+    excerpt:
+      "Explore all 12 synastry house overlays, how planetary placements shape symbolic relationship dynamics, and why the same connection can feel different to each person.",
+    readTime: "10 min read",
+    content: [
       "Two people can participate in the same relationship while experiencing it through entirely different emotional contexts. One experiences familiarity and domestic comfort; the other experiences attraction, vulnerability, and an uncomfortable degree of exposure.",
       "Synastry house overlays examine this asymmetry by mapping one person's planetary positions onto the houses of another person's natal chart. While interplanetary aspects describe how symbolic functions interact, house overlays describe the areas of experience in which those interactions become relevant.",
       "The distinction explains why relationship astrology cannot be reduced to mutual attraction or a collection of favorable aspects. The same connection may occupy a different symbolic territory for each individual.",
@@ -1379,17 +1391,18 @@ export const ASTROLOGY_SYNASTRY_ARTICLES: Article[] = [
       "### Psychological and Relationship Frameworks",
       "- Bowlby, J. (1982). *Attachment and Loss: Vol. 1. Attachment* (2nd ed.). Basic Books.\n- Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. *Journal of Personality and Social Psychology, 59*(1), 73–81.\n- Jung, C. G. (1960). *Synchronicity: An Acausal Connecting Principle*. In *The Structure and Dynamics of the Psyche*, Collected Works, Vol. 8. Princeton University Press.\n- Mikulincer, M., & Shaver, P. R. (2016). *Attachment in Adulthood: Structure, Dynamics, and Change* (2nd ed.). Guilford Press.",
       "## Educational Disclaimer",
-      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling."
-    ]
+      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling.",
+    ],
   },
   {
-    "slug": "hard-aspects-in-synastry",
-    "seoTitle": "Hard Aspects in Synastry: Squares, Oppositions & Chemistry",
-    "title": "Squares, Oppositions & Conjunctions in Synastry: Why Friction Creates Chemistry",
-    "category": "Astrology & Synastry",
-    "excerpt": "Explore squares, oppositions, and conjunctions in synastry, how planetary friction shapes symbolic attraction, and why chemistry differs from compatibility.",
-    "readTime": "10 min read",
-    "content": [
+    slug: "hard-aspects-in-synastry",
+    seoTitle: "Hard Aspects in Synastry: Squares, Oppositions & Chemistry",
+    title: "Squares, Oppositions & Conjunctions in Synastry: Why Friction Creates Chemistry",
+    category: "Astrology & Synastry",
+    excerpt:
+      "Explore squares, oppositions, and conjunctions in synastry, how planetary friction shapes symbolic attraction, and why chemistry differs from compatibility.",
+    readTime: "10 min read",
+    content: [
       "The person who generates the strongest emotional response is not necessarily the person with whom you function best. Attraction can emerge alongside disagreement, uncertainty, and competing needs, creating a connection that commands attention without providing corresponding stability.",
       "In synastry, squares, oppositions, and certain conjunctions describe symbolic relationships between planetary functions that emphasize activation, polarity, and concentration. These configurations are frequently associated with compelling interpersonal dynamics because they introduce contrast rather than uninterrupted cooperation.",
       "Understanding hard aspects requires distinguishing three experiences that popular relationship astrology frequently conflates: attraction, emotional activation, and sustainable compatibility.",
@@ -1534,17 +1547,18 @@ export const ASTROLOGY_SYNASTRY_ARTICLES: Article[] = [
       "### Psychological and Behavioral Frameworks",
       "- Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. *Journal of Personality and Social Psychology, 59*(1), 73–81.\n- Ferster, C. B., & Skinner, B. F. (1957). *Schedules of Reinforcement*. Appleton-Century-Crofts.\n- Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. *Journal of Personality and Social Psychology, 52*(3), 511–524.\n- Jung, C. G. (1960). *The Structure and Dynamics of the Psyche*. Collected Works, Vol. 8. Princeton University Press.\n- Mikulincer, M., & Shaver, P. R. (2016). *Attachment in Adulthood: Structure, Dynamics, and Change* (2nd ed.). Guilford Press.",
       "## Educational Disclaimer",
-      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling."
-    ]
+      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling.",
+    ],
   },
   {
-    "slug": "saturn-chiron-nodes-synastry",
-    "seoTitle": "Saturn, Chiron & Lunar Nodes in Synastry: Growth and Bonds",
-    "title": "Saturn, Chiron & the Lunar Nodes in Synastry: Longevity, Triggers & Growth Edges",
-    "category": "Astrology & Synastry",
-    "excerpt": "Explore Saturn, Chiron, and lunar node contacts in synastry, including symbolic themes of commitment, emotional vulnerability, familiarity, and growth.",
-    "readTime": "10 min read",
-    "content": [
+    slug: "saturn-chiron-nodes-synastry",
+    seoTitle: "Saturn, Chiron & Lunar Nodes in Synastry: Growth and Bonds",
+    title: "Saturn, Chiron & the Lunar Nodes in Synastry: Longevity, Triggers & Growth Edges",
+    category: "Astrology & Synastry",
+    excerpt:
+      "Explore Saturn, Chiron, and lunar node contacts in synastry, including symbolic themes of commitment, emotional vulnerability, familiarity, and growth.",
+    readTime: "10 min read",
+    content: [
       "Some relationships remain psychologically significant long after they stop being enjoyable. Others introduce a degree of vulnerability, responsibility, or familiarity that feels disproportionate to the amount of time two people have actually spent together.",
       "In synastry, Saturn, Chiron, and the lunar nodes provide three distinct symbolic frameworks for examining these experiences. Saturn concerns structure, limitation, and continuity; Chiron introduces themes of sensitivity and vulnerability; the lunar nodes provide an interpretive axis between established patterns and unfamiliar developmental territory.",
       "These placements are frequently grouped under the language of karmic relationships. That classification obscures important differences between their astronomical properties, historical interpretations, and symbolic functions.",
@@ -1702,17 +1716,18 @@ export const ASTROLOGY_SYNASTRY_ARTICLES: Article[] = [
       "### Psychological and Developmental Frameworks",
       "- Bowlby, J. (1982). *Attachment and Loss: Vol. 1. Attachment* (2nd ed.). Basic Books.\n- Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. *Journal of Personality and Social Psychology, 59*(1), 73–81.\n- Jung, C. G. (1960). *The Structure and Dynamics of the Psyche*. Collected Works, Vol. 8. Princeton University Press.\n- Mikulincer, M., & Shaver, P. R. (2016). *Attachment in Adulthood: Structure, Dynamics, and Change* (2nd ed.). Guilford Press.\n- Rusbult, C. E. (1980). Commitment and satisfaction in romantic associations: A test of the investment model. *Journal of Experimental Social Psychology, 16*(2), 172–186.",
       "## Educational Disclaimer",
-      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling."
-    ]
+      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling.",
+    ],
   },
   {
-    "slug": "sun-moon-rising-chart-rulers",
-    "seoTitle": "Sun, Moon, Rising & Chart Rulers: Your Natal Architecture",
-    "title": "Beyond Your Sun Sign: How Moon, Rising & Chart Rulers Shape Your Natal Architecture",
-    "category": "Astrology & Synastry",
-    "excerpt": "Discover how your Sun, Moon, rising sign, and chart ruler interact to shape natal chart interpretation, emotional patterns, identity, and self-reflection.",
-    "readTime": "10 min read",
-    "content": [
+    slug: "sun-moon-rising-chart-rulers",
+    seoTitle: "Sun, Moon, Rising & Chart Rulers: Your Natal Architecture",
+    title: "Beyond Your Sun Sign: How Moon, Rising & Chart Rulers Shape Your Natal Architecture",
+    category: "Astrology & Synastry",
+    excerpt:
+      "Discover how your Sun, Moon, rising sign, and chart ruler interact to shape natal chart interpretation, emotional patterns, identity, and self-reflection.",
+    readTime: "10 min read",
+    content: [
       "Someone can identify strongly with their Sun sign while recognizing almost none of its stereotypical behavior in themselves. The apparent contradiction becomes less surprising when identity, emotional responsiveness, and outward orientation are understood as separate functions within a larger natal architecture.",
       "The Sun, Moon, and rising sign, commonly called the Big Three in astrology, represent three distinct organizing components of a birth chart. The chart ruler adds another layer by connecting the Ascendant to a specific planetary placement, house, and network of aspects.",
       "Together, these components provide a more differentiated framework for interpretation than a Sun sign alone. Their significance lies not simply in their individual meanings, but in how their respective functions coexist, reinforce one another, or introduce competing demands.",
@@ -1861,9 +1876,9 @@ export const ASTROLOGY_SYNASTRY_ARTICLES: Article[] = [
       "### Psychological and Personality Frameworks",
       "- Erikson, E. H. (1968). *Identity: Youth and Crisis*. W. W. Norton.\n- John, O. P., Naumann, L. P., & Soto, C. J. (2008). Paradigm shift to the integrative Big Five trait taxonomy: History, measurement, and conceptual issues. In *Handbook of Personality: Theory and Research* (3rd ed., pp. 114–158). Guilford Press.\n- Jung, C. G. (1960). *The Structure and Dynamics of the Psyche*. Collected Works, Vol. 8. Princeton University Press.\n- Mikulincer, M., & Shaver, P. R. (2016). *Attachment in Adulthood: Structure, Dynamics, and Change* (2nd ed.). Guilford Press.\n- Myers, I. B., & Myers, P. B. (1995). *Gifts Differing: Understanding Personality Type*. Davies-Black Publishing.",
       "## Educational Disclaimer",
-      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling."
-    ]
-  }
+      "This article is for educational and self-reflection purposes only. Astrology is a symbolic, interpretive tradition with no accepted scientific mechanism, and natal or synastry charts are not predictive tools or substitutes for psychological or relationship counseling.",
+    ],
+  },
 ];
 
 export const articles = [

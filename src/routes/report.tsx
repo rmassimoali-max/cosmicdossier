@@ -260,7 +260,9 @@ function DossierView({
           {dossier.sections.map((s) => (
             <article key={s.title} className="panel p-6">
               <h4 className="font-display text-2xl text-foreground">{s.title}</h4>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                {s.body}
+              </p>
             </article>
           ))}
         </div>
