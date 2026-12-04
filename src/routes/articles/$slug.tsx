@@ -418,7 +418,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
       alt: "Yearbook portrait of Aaron Beck",
     },
   ],
-  "dialectical-behavioral-therapy-dbt": [
+  "dialectical-behavior-therapy-dbt": [
     {
       file: "230f8e75-5d45-4a68-9c59-b27b227121cc.png",
       caption: "Marsha Linehan. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
