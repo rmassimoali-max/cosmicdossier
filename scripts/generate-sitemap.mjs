@@ -75,7 +75,21 @@ for (const url of allUrls) {
   if (url.startsWith(`${SITE_URL}/anxiety-disorders/`)) allUrls.delete(url);
 }
 allUrls.add(`${SITE_URL}/anxiety-disorders`);
-for (const slug of anxietySlugs) allUrls.add(`${SITE_URL}/anxiety-disorders/${slug}`);
+for (const slug of anxietySlugs) {
+  if (slug !== "post-traumatic-stress-disorder")
+    allUrls.add(`${SITE_URL}/anxiety-disorders/${slug}`);
+}
+for (const url of allUrls) {
+  if (url.startsWith(`${SITE_URL}/trauma/`) || url.startsWith(`${SITE_URL}/therapy/`))
+    allUrls.delete(url);
+}
+const traumaSlugs = getArticleSlugs("src/lib/trauma.ts");
+if (!traumaSlugs.length || traumaSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+  throw new Error("Invalid trauma registry.");
+}
+allUrls.add(`${SITE_URL}/trauma`);
+allUrls.add(`${SITE_URL}/therapy`);
+for (const slug of traumaSlugs) allUrls.add(`${SITE_URL}/trauma/${slug}`);
 const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
 allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
@@ -91,6 +105,7 @@ for (const slug of [
   "therapy-treatment-approaches",
   "personality-development-psychodynamic-theory",
   "anxiety-disorders",
+  "trauma-and-stressor-disorders",
 ]) {
   allUrls.add(`${SITE_URL}/articles/${slug}`);
 }
