@@ -194,4 +194,146 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
     }
   ]
 }
+,
+  "social-anxiety-disorder": {
+  "title": "Social Anxiety Disorder: Symptoms and Treatment | Cosmic Dossier",
+  "description": "Explore social anxiety disorder, fear of negative evaluation, DSM-5-TR criteria, differences from avoidant personality disorder, and evidence-based treatment.",
+  "classification": "DSM-5-TR · Anxiety Disorders",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Social anxiety disorder involves marked fear or anxiety about social situations in which a person may be scrutinized by others. Conversations, meeting unfamiliar people, eating while observed, and public speaking can become sources of distress. The central concern is that one's behavior or visible anxiety will lead to humiliation, rejection, embarrassment, or offending others. The fear can extend beyond formal performance situations into ordinary interactions that other people navigate with relatively little preparation.",
+        "Someone may rehearse a simple introduction repeatedly, monitor their voice during a conversation, and later replay the exchange for evidence of mistakes. Attention that might otherwise be available for listening and responding becomes occupied by monitoring the self. This can make conversation more effortful and contribute to the impression that social performance is deteriorating. The internal experience may be far more distressing than an observer realizes.",
+        "Physical symptoms can include blushing, sweating, trembling, nausea, and a racing heart. Fear of these symptoms becoming visible may itself intensify anxiety. Some people worry that others will interpret a pause as incompetence or a trembling hand as weakness. Others fear appearing rude, awkward, or uninteresting. These examples illustrate possible experiences rather than requirements that every person must meet.",
+        "Social anxiety is not necessarily a lack of interest in people. A person may strongly desire friendship, intimacy, or professional participation while fearing the evaluation that accompanies those experiences. Conversely, someone who prefers solitude may have no significant fear of scrutiny. The distinction between preference and fear-driven restriction is particularly important when considering personality traits."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The DSM-5-TR framework requires marked fear or anxiety about one or more social situations involving possible scrutiny. The individual fears acting in a way or displaying anxiety symptoms that will be negatively evaluated. The situations almost always provoke fear or anxiety and are avoided or endured with intense fear or anxiety. In children, anxiety must occur in peer settings, not solely during interactions with adults, and may be expressed through crying, freezing, clinging, shrinking away, or failing to speak.",
+        "The fear must be disproportionate to the actual threat and sociocultural context, persistent for typically six months or more, and associated with clinically significant distress or impairment. A clinician considers the person's circumstances rather than treating every instance of social discomfort as pathological. Experiences of discrimination, bullying, or genuine interpersonal danger can make vigilance understandable and require careful contextual assessment.",
+        "Symptoms must not be attributable to a substance or another medical condition and must not be better explained by another mental disorder. If another medical condition is present, the social fear must be clearly unrelated to it or excessive. The performance-only specifier applies when fear is restricted to speaking or performing in public; it does not describe all people who experience public speaking anxiety.",
+        "Assessment may include a clinical interview, developmental history, and measures such as the Social Phobia Inventory or Liebowitz Social Anxiety Scale. These instruments can help characterize severity and monitor progress, but they do not independently establish a diagnosis. Seeking help before the typical duration threshold is appropriate when symptoms are distressing."
+      ]
+    },
+    {
+      "heading": "How social anxiety develops and persists",
+      "paragraphs": [
+        "Social anxiety can emerge through interactions among temperament, inherited vulnerability, learning, and social experiences. Behavioral inhibition in childhood is one possible risk factor, not a predetermined outcome. Peer rejection, criticism, or humiliating experiences may contribute to threat expectations, but a history of such experiences is not necessary for the disorder. No single parenting style or developmental event explains every case.",
+        "Cognitive models describe a maintenance cycle involving anticipated negative evaluation, self-focused attention, negative self-imagery, and safety behaviors. A person may avoid eye contact, speak very little, rehearse every sentence, or conceal signs of anxiety. These strategies can reduce immediate distress while preventing opportunities to discover how others actually respond. Some may also interfere with the natural flow of interaction, although this does not mean the person is responsible for being anxious.",
+        "After an interaction, post-event processing may involve repeatedly reviewing perceived mistakes while discounting neutral or positive information. Anticipatory worry before the next encounter can then draw on this selective recollection. Treatment can help distinguish observable evidence from feared interpretations and reduce repetitive review. The goal is not to demand perfect confidence but to make participation possible without exhaustive self-surveillance.",
+        "Social norms differ across cultures and communities. Quietness, limited eye contact, or deference may be appropriate expressions of respect rather than symptoms. Assessment must consider the person's own goals, cultural context, communication needs, and actual environment. A supportive intervention should not require someone to adopt an extroverted personality or tolerate mistreatment."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Introversion describes a personality tendency, often involving preference for lower stimulation or solitary activities. Shyness can involve social discomfort without meeting clinical thresholds. Social anxiety disorder involves persistent fear of negative evaluation with significant distress or impairment. Introverted people can be socially confident, and extroverted people can experience severe social anxiety.",
+        "Avoidant personality disorder (AvPD) involves a pervasive pattern of social inhibition, feelings of inadequacy, and hypersensitivity to negative evaluation across contexts, beginning by early adulthood. Social anxiety disorder and AvPD share substantial features and frequently coexist. A clinician considers the breadth, stability, developmental course, self-concept, and interpersonal functioning of the pattern. It is misleading to describe AvPD simply as severe social anxiety or to assume that social anxiety is always restricted to particular situations.",
+        "Anxious attachment concerns expectations of availability and responsiveness in close relationships, while avoidant attachment concerns tendencies to distance from intimacy or dependence. Neither is a psychiatric diagnosis. Social anxiety can affect close relationships, but its defining fear concerns scrutiny and negative evaluation. Generalized anxiety disorder involves worry across multiple domains, while panic disorder centers on recurrent unexpected panic attacks. Panic attacks triggered by social scrutiny can occur in social anxiety disorder without establishing panic disorder.",
+        "Autistic people may experience social anxiety, communication differences, sensory overload, or distress following repeated exclusion. These experiences should not automatically be attributed to fear of evaluation. Body dysmorphic disorder may involve social avoidance driven primarily by appearance preoccupations. Depression may involve withdrawal associated with reduced interest or energy. Careful assessment recognizes that multiple conditions can coexist and avoids interpreting all social withdrawal as one disorder."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Individual cognitive behavioral therapy specifically developed for social anxiety disorder is a first-line psychological treatment in NICE guidance. Approaches based on the Clark and Wells or Heimberg models address feared predictions, attention patterns, avoidance, and safety behaviors. Therapy may use behavioral experiments, attention training, video feedback where appropriate, and gradual exposure to feared situations. The specific methods depend on the formulation and the person's preferences.",
+        "Exposure is collaborative rather than coercive. A person may gradually approach meaningful social activities while reducing unnecessary safety behaviors and examining what actually happens. The aim is to develop more flexible responses to uncertainty and evaluation, not to guarantee that every interaction will go well. Appropriate accommodations and protective boundaries should be preserved, especially when the environment presents genuine risks.",
+        "SSRIs are established medication options, and certain SNRIs may be considered depending on response and tolerability. A prescriber should discuss potential side effects, interactions, and discontinuation symptoms. NICE does not recommend routine benzodiazepine treatment for social anxiety disorder. For children and adolescents, age-appropriate psychological treatment is generally prioritized, with specialist assessment guiding decisions.",
+        "Progress may involve attending a class, contributing to a meeting, or initiating a friendship despite some remaining anxiety. Treatment should respect the person's preferred level of social engagement. Becoming outgoing is not a clinical requirement. When avoidance is longstanding or accompanied by pervasive difficulties in self-concept and relationships, a clinician may adapt the treatment plan to address these broader needs."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Social preference",
+      "Solitude or quiet settings may be preferred without fear.",
+      "Social situations provoke marked fear of scrutiny or negative evaluation."
+    ],
+    [
+      "Anticipation",
+      "Temporary nervousness before unfamiliar interactions.",
+      "Persistent anticipatory fear and avoidance or intense distress."
+    ],
+    [
+      "Duration",
+      "Discomfort may settle with familiarity or changing circumstances.",
+      "Pattern typically persists for at least six months."
+    ],
+    [
+      "Self-monitoring",
+      "Occasional concern about impressions.",
+      "Self-focused attention and safety behaviors may maintain distress."
+    ],
+    [
+      "Functional impact",
+      "Preferred social life remains broadly accessible.",
+      "Clinically significant distress or impairment in important activities."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/personality-disorders/avoidant",
+      "label": "Avoidant personality disorder"
+    },
+    {
+      "href": "/attachment/anxious",
+      "label": "Anxious attachment"
+    },
+    {
+      "href": "/anxiety-disorders/generalized-anxiety-disorder",
+      "label": "Generalized anxiety disorder"
+    },
+    {
+      "href": "/anxiety-disorders/panic-disorder",
+      "label": "Panic disorder"
+    },
+    {
+      "href": "/guides/personality-development",
+      "label": "Personality development"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is social anxiety the same as introversion?",
+      "answer": "No. Introversion is a personality tendency, whereas social anxiety disorder involves persistent fear of negative evaluation and clinically significant distress or impairment. Either can occur without the other."
+    },
+    {
+      "question": "How does social anxiety differ from avoidant personality disorder?",
+      "answer": "The conditions overlap substantially. Avoidant personality disorder involves a pervasive pattern of inhibition, inadequacy, and sensitivity to negative evaluation across contexts. Assessment considers developmental course, personality functioning, and the full criteria for both diagnoses."
+    },
+    {
+      "question": "Can I have social anxiety and still enjoy being around people?",
+      "answer": "Yes. A desire for social connection can coexist with intense fear of scrutiny. Enjoying relationships does not rule out social anxiety disorder."
+    },
+    {
+      "question": "Why do I replay conversations afterward?",
+      "answer": "Post-event processing is a pattern of reviewing perceived social mistakes that can maintain anxiety. It also occurs outside social anxiety disorder and is not diagnostic by itself."
+    },
+    {
+      "question": "Can social anxiety improve without becoming extroverted?",
+      "answer": "Yes. Treatment aims to reduce distress and fear-driven restrictions, not change a person's preferred level of social engagement."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness",
+      "label": "National Institute of Mental Health: Social Anxiety Disorder"
+    },
+    {
+      "href": "https://www.nice.org.uk/guidance/cg159",
+      "label": "NICE CG159: Social anxiety disorder: recognition, assessment and treatment"
+    },
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    }
+  ]
+}
 };
