@@ -841,7 +841,7 @@ function ArticlePage() {
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {article.content.map((paragraph, index) => {
-              if (article.category === "Personality Development") {
+              if (article.category === "Personality Development & Psychodynamic Theory") {
                 const inline = (value: string) => value.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, i) => {
                   const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
                   return match ? <a key={i} href={match[2]} className="text-primary underline">{match[1]}</a> : part;
