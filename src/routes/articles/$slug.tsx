@@ -667,7 +667,7 @@ function ArticlePage() {
   );
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const candidates = allArticles.filter((item) => item.slug !== article.slug);
-  const related = (article.category === "Personality Development & Psychodynamic Theory"
+  const related = (["Personality Development & Psychodynamic Theory", "Astrology & Synastry"].includes(article.category)
     ? [...candidates.filter((item) => item.category === article.category),
        ...candidates.filter((item) => item.category !== article.category)]
     : candidates).slice(0, 3);
