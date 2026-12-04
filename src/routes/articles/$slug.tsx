@@ -327,6 +327,14 @@ type TherapyPortrait = {
 };
 
 const therapyPortraits: Record<string, TherapyPortrait[]> = {
+  "somatic-experiencing-therapy": [
+    {
+      file: "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.png",
+      caption: "Peter A. Levine. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Peter A. Levine",
+      editorial: true,
+    },
+  ],
   "internal-family-systems-ifs-therapy": [
     {
       file: "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.png",
