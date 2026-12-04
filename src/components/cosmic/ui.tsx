@@ -129,7 +129,15 @@ export function Bar({
   );
 }
 
-export function SectionTitle({ children, kicker, as: Heading = "h2" }: { children: ReactNode; kicker?: string; as?: "h1" | "h2" | "h3" }) {
+export function SectionTitle({
+  children,
+  kicker,
+  as: Heading = "h2",
+}: {
+  children: ReactNode;
+  kicker?: string;
+  as?: "h1" | "h2" | "h3";
+}) {
   return (
     <div className="mb-5">
       {kicker ? <p className="tracking-cosmic text-[0.65rem] text-primary/80">{kicker}</p> : null}
