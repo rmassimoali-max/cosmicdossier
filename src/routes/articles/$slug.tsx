@@ -927,7 +927,7 @@ function ArticlePage() {
                     <div key={index} className="overflow-x-auto" role="region" aria-label="Scrollable comparison table" tabIndex={0}>
                       <table className="w-full border-collapse text-left text-sm">
                         <thead><tr className="border-b border-primary/20">{headers?.map((cell, i) => <th key={i} scope="col" className="px-2 py-2 text-gold">{inline(cell)}</th>)}</tr></thead>
-                        <tbody>{rows.map(([first, ...cells], rowIndex) => <tr key={rowIndex} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{inline(first)}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{inline(cell)}</td>)}</tr>)}</tbody>
+                        <tbody>{rows.map(([first, ...cells], rowIndex) => <tr key={rowIndex} className="border-b border-primary/10"><th scope="row" className="px-2 py-2 font-medium">{inline(first ?? "")}</th>{cells.map((cell, i) => <td key={i} className="px-2 py-2">{inline(cell)}</td>)}</tr>)}</tbody>
                       </table>
                     </div>
                   );
