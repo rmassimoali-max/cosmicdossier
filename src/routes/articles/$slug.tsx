@@ -1608,6 +1608,21 @@ function ArticlePage() {
           </section>
         )}
 
+        {["personality-traits-vs-personality-disorders", "what-actually-happens-during-an-attachment-trigger", "the-two-dimensions-of-attachment", "disorganized-fearful-avoidant-attachment"].includes(article.slug) && (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">Related clinical anxiety guides</h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              Personality and attachment patterns can overlap with anxiety symptoms, but neither establishes a clinical diagnosis.
+              Explore our <a href="/anxiety-disorders" className="text-primary underline">anxiety disorders library</a> for diagnostic distinctions and evidence-based care.
+            </p>
+            {article.slug !== "personality-traits-vs-personality-disorders" && (
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                Compare attachment-related distress with <a href="/anxiety-disorders/separation-anxiety-disorder" className="text-primary underline">separation anxiety disorder</a> and <a href="/anxiety-disorders/generalized-anxiety-disorder" className="text-primary underline">generalized anxiety disorder</a>.
+              </p>
+            )}
+          </section>
+        )}
+
         {contextualRelated.length > 0 ? (
           <section className="mt-8">
             <div className="flex items-center gap-3 text-xs text-primary/80">
