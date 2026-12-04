@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { FrameworkFinderWidget } from "@/components/cosmic/FrameworkFinderWidget";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
 import type { Article } from "@/lib/articles";
@@ -211,6 +212,12 @@ function GuidePage() {
         </header>
         <div className="mt-10 space-y-5 leading-relaxed text-foreground/80">
           {article.content.map((paragraph, index) => {
+            if (paragraph === "## Defenses: the connective tissue") return (
+              <div key={index}>
+                <FrameworkFinderWidget />
+                <h2 className="mt-10 text-xl font-semibold text-gold">{paragraph.slice(3)}</h2>
+              </div>
+            );
             if (paragraph.startsWith("## ")) return <h2 key={index} className="mt-10 text-xl font-semibold text-gold">{paragraph.slice(3)}</h2>;
             if (paragraph.startsWith("### ")) return <h3 key={index} className="mt-6 text-lg font-medium text-gold">{paragraph.slice(4)}</h3>;
             if (paragraph.startsWith("|")) {
