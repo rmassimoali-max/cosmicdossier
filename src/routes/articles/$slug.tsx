@@ -323,6 +323,7 @@ type TherapyPortrait = {
   alt: string;
   source?: string;
   note?: string;
+  editorial?: boolean;
 };
 
 const therapyPortraits: Record<string, TherapyPortrait[]> = {
@@ -336,13 +337,20 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
       note: "Images of Dr. Richard Schwartz are used with permission to represent the history and development of the Internal Family Systems model. His appearance does not imply endorsement of specific programs or organizations beyond the IFS Institute.",
     },
   ],
+  "emotionally-focused-therapy-eft": [
+    {
+      file: "1d506ddb-0db9-4396-91e8-22f26b306009.png",
+      caption: "Sue Johnson and Leslie (Les) Greenberg. AI-generated editorial illustrations commissioned by Cosmic Dossier; not archival photographs.",
+      alt: "Two-panel AI-generated editorial illustration of Sue Johnson and Les Greenberg",
+      editorial: true,
+    },
+  ],
   "emdr-therapy": [
     {
-      file: "46b1186e-bc4e-40f5-8f72-54697962931b.png",
-      caption: "Francine Shapiro, Bali, July 9, 2010. Video still by Ghylaine Manet; CC0 1.0.",
-      alt: "Conference photograph of Francine Shapiro",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Conference-Francine-Shapiro-Bali-09-July-2010-1.webm",
+      file: "230f8e75-5d45-4a68-9c59-b27b227121cc.png",
+      caption: "Francine Shapiro. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Francine Shapiro",
+      editorial: true,
     },
   ],
   "acceptance-and-commitment-therapy-act": [
@@ -412,9 +420,10 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "dialectical-behavioral-therapy-dbt": [
     {
-      file: "Marsha M. Linehan (The Loyolan, 1968).jpg",
-      caption: "Marsha Linehan, The Loyolan, 1968. Unknown photographer; US public domain.",
-      alt: "Yearbook portrait of Marsha Linehan",
+      file: "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.png",
+      caption: "Marsha Linehan. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Marsha Linehan",
+      editorial: true,
     },
   ],
   "gestalt-therapy": [
@@ -782,7 +791,7 @@ function ArticlePage() {
               <figure key={photo.file} className="panel min-w-0 p-4">
                 <img
                   src={
-                    photo.source
+                    photo.editorial || photo.source
                       ? `/${photo.file}`
                       : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`
                   }
@@ -792,17 +801,21 @@ function ArticlePage() {
                   referrerPolicy="no-referrer"
                 />
                 <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-                  <a
-                    href={
-                      photo.source ??
-                      `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}`
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline"
-                  >
-                    {photo.caption}
-                  </a>
+                  {photo.editorial ? (
+                    <span>{photo.caption}</span>
+                  ) : (
+                    <a
+                      href={
+                        photo.source ??
+                        `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}`
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline"
+                    >
+                      {photo.caption}
+                    </a>
+                  )}
                   {photo.note && <p className="mt-2">{photo.note}</p>}
                   {photo.file === "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg" && (
                     <>
