@@ -875,5 +875,138 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "American Psychiatric Association: DSM-5-TR (2022)"
     }
   ]
+},
+  "substance-medication-induced-anxiety": {
+  "title": "Substance-Induced Anxiety Disorder | Cosmic Dossier",
+  "description": "Explore substance and medication-induced anxiety, intoxication, withdrawal, DSM-5-TR criteria, medical assessment, and safe, individualized treatment options.",
+  "classification": "DSM-5-TR · Anxiety Disorders · Substance/Medication-Induced",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Substance/medication-induced anxiety disorder describes clinically significant anxiety or panic that is attributable to the physiological effects of a substance or medication. Symptoms may emerge during intoxication, during withdrawal, or following medication exposure. The diagnosis is not a judgment about why someone used a substance, whether it was prescribed, or whether they have a substance use disorder. Prescribed treatment and ordinary consumption of psychoactive substances can also be relevant to assessment.",
+        "The experience can resemble an independent anxiety disorder. A person may develop intense apprehension, trembling, sweating, palpitations, restlessness, or panic. Some experience a persistent sense of impending danger rather than discrete attacks. The subjective intensity of these symptoms does not establish their cause. Anxiety arising from pharmacological effects is real, and psychological interpretations and physiological changes can interact.",
+        "Intoxication and withdrawal can produce different patterns. Stimulant exposure may increase arousal and sympathetic nervous system activity, while withdrawal from certain sedating substances can produce heightened excitability as the nervous system adjusts. Cannabis can provoke anxiety or panic in some individuals. Caffeine may also contribute to anxiety symptoms. Individual responses vary with exposure, health, sleep, other substances, and underlying vulnerability.",
+        "Medications used for legitimate medical purposes can sometimes contribute to anxiety. Examples include certain corticosteroids, sympathomimetic decongestants, and medications that increase adrenergic activity. An adverse effect does not necessarily mean a medication is inappropriate or should be stopped. The benefits, risks, timing, and possible alternatives need to be evaluated with a qualified prescriber."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The DSM-5-TR framework requires panic attacks or anxiety to predominate in the clinical presentation. Evidence from the history, physical examination, or laboratory findings must support that symptoms developed during or soon after substance intoxication or withdrawal, or after medication exposure, and that the substance or medication is capable of producing the symptoms. A temporal association is important but does not independently establish causation.",
+        "The disturbance must not be better explained by an independent anxiety disorder. Evidence favoring an independent disorder can include symptoms preceding substance or medication exposure, persistence for a substantial period after acute withdrawal or severe intoxication has ended, or a history of recurrent episodes unrelated to exposure. The DSM framework gives approximately one month as an example of substantial persistence, not a universal biological deadline or a mandatory waiting period before receiving care.",
+        "The disturbance must not occur exclusively during delirium and must cause clinically significant distress or impairment in social, occupational, or other important areas of functioning. Anxiety that occurs as an expected, transient feature of intoxication or withdrawal does not automatically warrant a separate anxiety disorder diagnosis. Clinical judgment considers whether anxiety predominates and warrants independent clinical attention.",
+        "Assessment may include a detailed timeline of symptoms, prescribed and nonprescribed medications, supplements, substance exposure, recent changes, and previous anxiety episodes. Physical examination and targeted testing may be appropriate. A positive toxicology result can support evidence of exposure but cannot by itself establish the cause of anxiety; a negative result does not exclude every relevant substance. Accurate, nonjudgmental communication helps clinicians interpret findings and identify immediate safety concerns."
+      ]
+    },
+    {
+      "heading": "How pharmacological anxiety develops and persists",
+      "paragraphs": [
+        "Different substances affect different neurotransmitter systems and physiological processes. Stimulants can increase catecholaminergic signaling and bodily arousal. Alcohol and benzodiazepines influence inhibitory signaling, and physiological adaptation during repeated exposure can contribute to increased excitability during withdrawal. These mechanisms are simplified explanatory models; effects depend on the substance, individual, exposure history, and other clinical factors.",
+        "Withdrawal and rebound symptoms are related but not interchangeable concepts. Rebound anxiety refers to the return of anxiety at greater intensity following reduction or discontinuation of a medication or substance, while withdrawal may include a broader constellation of physiological and psychological symptoms. Neither pattern automatically establishes a substance use disorder. Physical dependence can develop during appropriately prescribed treatment.",
+        "Sleep disruption, dehydration, nutritional problems, and interactions between medications or substances can complicate the clinical picture. Anxiety about bodily sensations may amplify distress after the initial pharmacological effect. For example, palpitations may prompt catastrophic interpretations and avoidance, potentially maintaining fear even after the immediate physiological trigger has resolved. This does not mean the original symptoms were imaginary.",
+        "A useful formulation distinguishes predisposing vulnerability, precipitating exposure, and maintaining factors. Someone with an existing anxiety disorder may experience worsening symptoms after medication changes, while another person may experience anxiety for the first time during withdrawal. Multiple mechanisms can coexist, and the diagnosis may need revision as additional history becomes available."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Panic disorder requires recurrent unexpected panic attacks and their persistent aftermath that are not attributable to substance effects or another medical condition. Generalized anxiety disorder involves persistent, difficult-to-control worry across multiple domains and has similar exclusion requirements. An exposure-related panic attack does not independently establish panic disorder. Symptoms that clearly predate exposure may suggest an independent condition, but both patterns can occur in the same person.",
+        "Anxiety disorder due to another medical condition requires evidence that anxiety is a direct physiological consequence of a medical illness rather than a substance or medication. Thyroid dysfunction, arrhythmias, and other conditions may produce overlapping symptoms. Medication prescribed for a medical illness can further complicate attribution. Clinicians evaluate competing explanations rather than assuming the most recent exposure is necessarily responsible.",
+        "Substance use disorders involve a broader pattern of problematic use and associated impairment. A substance-induced anxiety disorder can occur without meeting those criteria, including following prescribed medication exposure. Conversely, a person with a substance use disorder may also have an independent anxiety disorder. Delirium involves disturbances of attention and awareness and requires medical evaluation, especially when associated with intoxication or withdrawal.",
+        "Severe withdrawal from alcohol or benzodiazepines can be life-threatening. Seizures, hallucinations, confusion, severe chest pain, fainting, or marked breathing difficulty require urgent medical assessment. In the United States, call 911 for a medical emergency. A history of anxiety does not make new physical symptoms safe to dismiss, and a crisis counseling service is not a substitute for emergency medical treatment."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Treatment begins with identifying the likely contributing substance or medication, assessing immediate medical risk, and establishing a safe management plan. The appropriate response depends on the exposure, severity, medical history, and presence of withdrawal or intoxication. Medication changes should be coordinated with the prescriber. Abrupt discontinuation of alcohol in a physically dependent person or of certain sedative medications can be dangerous; medically supervised withdrawal or tapering may be necessary.",
+        "When symptoms arise from a prescribed medication, clinicians may review its indication, adverse effects, interactions, and possible alternatives. The decision may involve adjusting treatment under supervision or continuing an essential medication while managing symptoms. No single approach applies to every medication, and a suspected adverse effect should not prompt unsupervised changes to essential treatment.",
+        "Psychological support can address catastrophic interpretations, fear of bodily sensations, avoidance, and distress during recovery. CBT-based approaches may be useful when these processes persist, although evidence for treating substance-induced anxiety as a distinct diagnosis is less extensive than evidence for primary anxiety disorders. When a substance use disorder coexists, integrated treatment can address both substance-related risks and mental health needs without requiring one problem to be ignored until the other resolves.",
+        "Follow-up helps determine whether symptoms improve as the relevant physiological effects resolve or whether an independent anxiety disorder requires further assessment. Recovery timelines vary considerably. Supportive sleep routines, appropriate medical care, and nonjudgmental discussion of substance use can assist recovery. The objective is safe stabilization and improved functioning, not assigning blame or demanding that a person prove the origin of every symptom."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Exposure relationship",
+      "Brief nervousness may follow ordinary exposure without substantial impairment.",
+      "History or clinical findings support a causal relationship with a capable substance or medication."
+    ],
+    [
+      "Symptoms",
+      "Transient arousal or expected mild effects.",
+      "Anxiety or panic predominates and warrants clinical attention."
+    ],
+    [
+      "Course",
+      "Symptoms may settle as ordinary effects resolve.",
+      "Timing and persistence require assessment of intoxication, withdrawal, medication effects, and independent anxiety."
+    ],
+    [
+      "Functional impact",
+      "Daily activities remain broadly manageable.",
+      "Clinically significant distress or impairment."
+    ],
+    [
+      "Clinical response",
+      "Routine monitoring may be sufficient for mild effects.",
+      "Individualized medical assessment and safe management of exposure or withdrawal."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/anxiety-disorders/panic-disorder",
+      "label": "Panic disorder"
+    },
+    {
+      "href": "/anxiety-disorders/generalized-anxiety-disorder",
+      "label": "Generalized anxiety disorder"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can prescribed medication cause an anxiety disorder?",
+      "answer": "Yes. Certain medications can produce clinically significant anxiety. Diagnosis requires evidence of a causal relationship and the remaining clinical criteria. Discuss suspected adverse effects with your prescriber."
+    },
+    {
+      "question": "Can withdrawal cause panic attacks?",
+      "answer": "Yes. Withdrawal from certain substances can produce anxiety or panic. Alcohol and benzodiazepine withdrawal can be medically dangerous and may require supervised care."
+    },
+    {
+      "question": "Does substance-induced anxiety mean someone has an addiction?",
+      "answer": "No. The diagnosis does not require a substance use disorder and can occur following prescribed medication exposure."
+    },
+    {
+      "question": "How long does substance-induced anxiety last?",
+      "answer": "Duration varies with the substance, exposure history, withdrawal course, and individual circumstances. Persistent symptoms may warrant assessment for independent anxiety or other causes."
+    },
+    {
+      "question": "Should I stop a medication if it makes me anxious?",
+      "answer": "Do not abruptly stop prescribed medication without professional guidance. Contact your prescriber to discuss symptoms and safe options. Seek emergency care for severe or potentially dangerous symptoms."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    },
+    {
+      "href": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
+      "label": "American Society of Addiction Medicine: Alcohol Withdrawal Management Guideline"
+    },
+    {
+      "href": "https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering",
+      "label": "ASAM: Joint Clinical Practice Guideline on Benzodiazepine Tapering"
+    },
+    {
+      "href": "https://www.nimh.nih.gov/health/topics/anxiety-disorders",
+      "label": "National Institute of Mental Health: Anxiety Disorders"
+    }
+  ]
 }
 };
