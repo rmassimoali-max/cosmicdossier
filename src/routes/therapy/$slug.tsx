@@ -8,7 +8,9 @@ const destinations: Record<string, string> = {
 
 export const Route = createFileRoute("/therapy/$slug")({
   beforeLoad: ({ params }) => {
-    const destination = Object.prototype.hasOwnProperty.call(destinations, params.slug) ? destinations[params.slug] : undefined;
+    const destination = Object.prototype.hasOwnProperty.call(destinations, params.slug)
+      ? destinations[params.slug]
+      : undefined;
     if (!destination) throw notFound();
     throw redirect({ href: destination, statusCode: 301 });
   },

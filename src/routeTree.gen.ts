@@ -18,20 +18,27 @@ import { Route as ReportRouteImport } from './routes/report'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedAssessmentsRouteImport } from './routes/saved-assessments'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as AnxietyDisordersIndexRouteImport } from './routes/anxiety-disorders/index'
+import { Route as AnxietyDisordersSlugRouteImport } from './routes/anxiety-disorders/$slug'
 import { Route as ArchetypeSlugRouteImport } from './routes/archetype/$slug'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
+import { Route as ArticlesAnxietyDisordersRouteImport } from './routes/articles/anxiety-disorders'
 import { Route as ArticlesAstrologySymbolicSystemsRouteImport } from './routes/articles/astrology-symbolic-systems'
 import { Route as ArticlesAttachmentRelationshipsRouteImport } from './routes/articles/attachment-relationships'
 import { Route as ArticlesClinicalPersonalityDisordersRouteImport } from './routes/articles/clinical-personality-disorders'
+import { Route as ArticlesPersonalityDevelopmentPsychodynamicTheoryRouteImport } from './routes/articles/personality-development-psychodynamic-theory'
 import { Route as ArticlesPersonalityTypesTraitsRouteImport } from './routes/articles/personality-types-traits'
 import { Route as ArticlesTherapyTreatmentApproachesRouteImport } from './routes/articles/therapy-treatment-approaches'
+import { Route as ArticlesTraumaAndStressorDisordersRouteImport } from './routes/articles/trauma-and-stressor-disorders'
 import { Route as AssessmentKindRouteImport } from './routes/assessment.$kind'
 import { Route as AssessmentsComprehensivePsy5PersonalityInventoryRouteImport } from './routes/assessments.comprehensive-psy5-personality-inventory'
 import { Route as AttachmentIndexRouteImport } from './routes/attachment/index'
 import { Route as AttachmentSlugRouteImport } from './routes/attachment/$slug'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthConfirmedRouteImport } from './routes/auth/confirmed'
+import { Route as GuidesAstrologyAndSynastryRouteImport } from './routes/guides/astrology-and-synastry'
+import { Route as GuidesPersonalityDevelopmentRouteImport } from './routes/guides/personality-development'
 import { Route as MbtiIndexRouteImport } from './routes/mbti/index'
 import { Route as MbtiTypeRouteImport } from './routes/mbti/$type'
 import { Route as PersonalityDisordersIndexRouteImport } from './routes/personality-disorders/index'
@@ -39,6 +46,10 @@ import { Route as PersonalityDisordersSlugRouteImport } from './routes/personali
 import { Route as SystemsSlugRouteImport } from './routes/systems/$slug'
 import { Route as TestsIndexRouteImport } from './routes/tests/index'
 import { Route as TestsSlugRouteImport } from './routes/tests/$slug'
+import { Route as TherapyIndexRouteImport } from './routes/therapy/index'
+import { Route as TherapySlugRouteImport } from './routes/therapy/$slug'
+import { Route as TraumaIndexRouteImport } from './routes/trauma/index'
+import { Route as TraumaSlugRouteImport } from './routes/trauma/$slug'
 import { Route as ZodiacIndexRouteImport } from './routes/zodiac/index'
 import { Route as ZodiacSlugRouteImport } from './routes/zodiac/$slug'
 
@@ -87,6 +98,16 @@ const SignInRoute = SignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnxietyDisordersIndexRoute = AnxietyDisordersIndexRouteImport.update({
+  id: '/anxiety-disorders/',
+  path: '/anxiety-disorders/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnxietyDisordersSlugRoute = AnxietyDisordersSlugRouteImport.update({
+  id: '/anxiety-disorders/$slug',
+  path: '/anxiety-disorders/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArchetypeSlugRoute = ArchetypeSlugRouteImport.update({
   id: '/archetype/$slug',
   path: '/archetype/$slug',
@@ -102,6 +123,12 @@ const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
   path: '/articles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticlesAnxietyDisordersRoute =
+  ArticlesAnxietyDisordersRouteImport.update({
+    id: '/articles/anxiety-disorders',
+    path: '/articles/anxiety-disorders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ArticlesAstrologySymbolicSystemsRoute =
   ArticlesAstrologySymbolicSystemsRouteImport.update({
     id: '/articles/astrology-symbolic-systems',
@@ -120,6 +147,12 @@ const ArticlesClinicalPersonalityDisordersRoute =
     path: '/articles/clinical-personality-disorders',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute =
+  ArticlesPersonalityDevelopmentPsychodynamicTheoryRouteImport.update({
+    id: '/articles/personality-development-psychodynamic-theory',
+    path: '/articles/personality-development-psychodynamic-theory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ArticlesPersonalityTypesTraitsRoute =
   ArticlesPersonalityTypesTraitsRouteImport.update({
     id: '/articles/personality-types-traits',
@@ -130,6 +163,12 @@ const ArticlesTherapyTreatmentApproachesRoute =
   ArticlesTherapyTreatmentApproachesRouteImport.update({
     id: '/articles/therapy-treatment-approaches',
     path: '/articles/therapy-treatment-approaches',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ArticlesTraumaAndStressorDisordersRoute =
+  ArticlesTraumaAndStressorDisordersRouteImport.update({
+    id: '/articles/trauma-and-stressor-disorders',
+    path: '/articles/trauma-and-stressor-disorders',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AssessmentKindRoute = AssessmentKindRouteImport.update({
@@ -163,6 +202,18 @@ const AuthConfirmedRoute = AuthConfirmedRouteImport.update({
   path: '/auth/confirmed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesAstrologyAndSynastryRoute =
+  GuidesAstrologyAndSynastryRouteImport.update({
+    id: '/guides/astrology-and-synastry',
+    path: '/guides/astrology-and-synastry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesPersonalityDevelopmentRoute =
+  GuidesPersonalityDevelopmentRouteImport.update({
+    id: '/guides/personality-development',
+    path: '/guides/personality-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MbtiIndexRoute = MbtiIndexRouteImport.update({
   id: '/mbti/',
   path: '/mbti/',
@@ -200,6 +251,26 @@ const TestsSlugRoute = TestsSlugRouteImport.update({
   path: '/tests/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TherapyIndexRoute = TherapyIndexRouteImport.update({
+  id: '/therapy/',
+  path: '/therapy/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TherapySlugRoute = TherapySlugRouteImport.update({
+  id: '/therapy/$slug',
+  path: '/therapy/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TraumaIndexRoute = TraumaIndexRouteImport.update({
+  id: '/trauma/',
+  path: '/trauma/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TraumaSlugRoute = TraumaSlugRouteImport.update({
+  id: '/trauma/$slug',
+  path: '/trauma/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ZodiacIndexRoute = ZodiacIndexRouteImport.update({
   id: '/zodiac/',
   path: '/zodiac/',
@@ -221,28 +292,39 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
   '/articles/astrology-symbolic-systems': typeof ArticlesAstrologySymbolicSystemsRoute
   '/articles/attachment-relationships': typeof ArticlesAttachmentRelationshipsRoute
   '/articles/clinical-personality-disorders': typeof ArticlesClinicalPersonalityDisordersRoute
+  '/articles/personality-development-psychodynamic-theory': typeof ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute
   '/articles/personality-types-traits': typeof ArticlesPersonalityTypesTraitsRoute
   '/articles/therapy-treatment-approaches': typeof ArticlesTherapyTreatmentApproachesRoute
+  '/articles/trauma-and-stressor-disorders': typeof ArticlesTraumaAndStressorDisordersRoute
   '/assessment/$kind': typeof AssessmentKindRoute
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
+  '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
+  '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
+  '/therapy/$slug': typeof TherapySlugRoute
+  '/trauma/$slug': typeof TraumaSlugRoute
   '/zodiac/$slug': typeof ZodiacSlugRoute
+  '/anxiety-disorders/': typeof AnxietyDisordersIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
   '/personality-disorders/': typeof PersonalityDisordersIndexRoute
   '/tests/': typeof TestsIndexRoute
+  '/therapy/': typeof TherapyIndexRoute
+  '/trauma/': typeof TraumaIndexRoute
   '/zodiac/': typeof ZodiacIndexRoute
 }
 export interface FileRoutesByTo {
@@ -255,28 +337,39 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
   '/articles/astrology-symbolic-systems': typeof ArticlesAstrologySymbolicSystemsRoute
   '/articles/attachment-relationships': typeof ArticlesAttachmentRelationshipsRoute
   '/articles/clinical-personality-disorders': typeof ArticlesClinicalPersonalityDisordersRoute
+  '/articles/personality-development-psychodynamic-theory': typeof ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute
   '/articles/personality-types-traits': typeof ArticlesPersonalityTypesTraitsRoute
   '/articles/therapy-treatment-approaches': typeof ArticlesTherapyTreatmentApproachesRoute
+  '/articles/trauma-and-stressor-disorders': typeof ArticlesTraumaAndStressorDisordersRoute
   '/assessment/$kind': typeof AssessmentKindRoute
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
+  '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
+  '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
+  '/therapy/$slug': typeof TherapySlugRoute
+  '/trauma/$slug': typeof TraumaSlugRoute
   '/zodiac/$slug': typeof ZodiacSlugRoute
+  '/anxiety-disorders': typeof AnxietyDisordersIndexRoute
   '/articles': typeof ArticlesIndexRoute
   '/attachment': typeof AttachmentIndexRoute
   '/mbti': typeof MbtiIndexRoute
   '/personality-disorders': typeof PersonalityDisordersIndexRoute
   '/tests': typeof TestsIndexRoute
+  '/therapy': typeof TherapyIndexRoute
+  '/trauma': typeof TraumaIndexRoute
   '/zodiac': typeof ZodiacIndexRoute
 }
 export interface FileRoutesById {
@@ -290,28 +383,39 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
   '/articles/astrology-symbolic-systems': typeof ArticlesAstrologySymbolicSystemsRoute
   '/articles/attachment-relationships': typeof ArticlesAttachmentRelationshipsRoute
   '/articles/clinical-personality-disorders': typeof ArticlesClinicalPersonalityDisordersRoute
+  '/articles/personality-development-psychodynamic-theory': typeof ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute
   '/articles/personality-types-traits': typeof ArticlesPersonalityTypesTraitsRoute
   '/articles/therapy-treatment-approaches': typeof ArticlesTherapyTreatmentApproachesRoute
+  '/articles/trauma-and-stressor-disorders': typeof ArticlesTraumaAndStressorDisordersRoute
   '/assessment/$kind': typeof AssessmentKindRoute
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
+  '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
+  '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
+  '/therapy/$slug': typeof TherapySlugRoute
+  '/trauma/$slug': typeof TraumaSlugRoute
   '/zodiac/$slug': typeof ZodiacSlugRoute
+  '/anxiety-disorders/': typeof AnxietyDisordersIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
   '/personality-disorders/': typeof PersonalityDisordersIndexRoute
   '/tests/': typeof TestsIndexRoute
+  '/therapy/': typeof TherapyIndexRoute
+  '/trauma/': typeof TraumaIndexRoute
   '/zodiac/': typeof ZodiacIndexRoute
 }
 export interface FileRouteTypes {
@@ -326,28 +430,39 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/anxiety-disorders/$slug'
     | '/archetype/$slug'
     | '/articles/$slug'
+    | '/articles/anxiety-disorders'
     | '/articles/astrology-symbolic-systems'
     | '/articles/attachment-relationships'
     | '/articles/clinical-personality-disorders'
+    | '/articles/personality-development-psychodynamic-theory'
     | '/articles/personality-types-traits'
     | '/articles/therapy-treatment-approaches'
+    | '/articles/trauma-and-stressor-disorders'
     | '/assessment/$kind'
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
+    | '/guides/astrology-and-synastry'
+    | '/guides/personality-development'
     | '/mbti/$type'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
     | '/tests/$slug'
+    | '/therapy/$slug'
+    | '/trauma/$slug'
     | '/zodiac/$slug'
+    | '/anxiety-disorders/'
     | '/articles/'
     | '/attachment/'
     | '/mbti/'
     | '/personality-disorders/'
     | '/tests/'
+    | '/therapy/'
+    | '/trauma/'
     | '/zodiac/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -360,28 +475,39 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/anxiety-disorders/$slug'
     | '/archetype/$slug'
     | '/articles/$slug'
+    | '/articles/anxiety-disorders'
     | '/articles/astrology-symbolic-systems'
     | '/articles/attachment-relationships'
     | '/articles/clinical-personality-disorders'
+    | '/articles/personality-development-psychodynamic-theory'
     | '/articles/personality-types-traits'
     | '/articles/therapy-treatment-approaches'
+    | '/articles/trauma-and-stressor-disorders'
     | '/assessment/$kind'
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
+    | '/guides/astrology-and-synastry'
+    | '/guides/personality-development'
     | '/mbti/$type'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
     | '/tests/$slug'
+    | '/therapy/$slug'
+    | '/trauma/$slug'
     | '/zodiac/$slug'
+    | '/anxiety-disorders'
     | '/articles'
     | '/attachment'
     | '/mbti'
     | '/personality-disorders'
     | '/tests'
+    | '/therapy'
+    | '/trauma'
     | '/zodiac'
   id:
     | '__root__'
@@ -394,28 +520,39 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/anxiety-disorders/$slug'
     | '/archetype/$slug'
     | '/articles/$slug'
+    | '/articles/anxiety-disorders'
     | '/articles/astrology-symbolic-systems'
     | '/articles/attachment-relationships'
     | '/articles/clinical-personality-disorders'
+    | '/articles/personality-development-psychodynamic-theory'
     | '/articles/personality-types-traits'
     | '/articles/therapy-treatment-approaches'
+    | '/articles/trauma-and-stressor-disorders'
     | '/assessment/$kind'
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
+    | '/guides/astrology-and-synastry'
+    | '/guides/personality-development'
     | '/mbti/$type'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
     | '/tests/$slug'
+    | '/therapy/$slug'
+    | '/trauma/$slug'
     | '/zodiac/$slug'
+    | '/anxiety-disorders/'
     | '/articles/'
     | '/attachment/'
     | '/mbti/'
     | '/personality-disorders/'
     | '/tests/'
+    | '/therapy/'
+    | '/trauma/'
     | '/zodiac/'
   fileRoutesById: FileRoutesById
 }
@@ -429,28 +566,39 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SavedAssessmentsRoute: typeof SavedAssessmentsRoute
   SignInRoute: typeof SignInRoute
+  AnxietyDisordersSlugRoute: typeof AnxietyDisordersSlugRoute
   ArchetypeSlugRoute: typeof ArchetypeSlugRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
+  ArticlesAnxietyDisordersRoute: typeof ArticlesAnxietyDisordersRoute
   ArticlesAstrologySymbolicSystemsRoute: typeof ArticlesAstrologySymbolicSystemsRoute
   ArticlesAttachmentRelationshipsRoute: typeof ArticlesAttachmentRelationshipsRoute
   ArticlesClinicalPersonalityDisordersRoute: typeof ArticlesClinicalPersonalityDisordersRoute
+  ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute: typeof ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute
   ArticlesPersonalityTypesTraitsRoute: typeof ArticlesPersonalityTypesTraitsRoute
   ArticlesTherapyTreatmentApproachesRoute: typeof ArticlesTherapyTreatmentApproachesRoute
+  ArticlesTraumaAndStressorDisordersRoute: typeof ArticlesTraumaAndStressorDisordersRoute
   AssessmentKindRoute: typeof AssessmentKindRoute
   AssessmentsComprehensivePsy5PersonalityInventoryRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   AttachmentSlugRoute: typeof AttachmentSlugRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmedRoute: typeof AuthConfirmedRoute
+  GuidesAstrologyAndSynastryRoute: typeof GuidesAstrologyAndSynastryRoute
+  GuidesPersonalityDevelopmentRoute: typeof GuidesPersonalityDevelopmentRoute
   MbtiTypeRoute: typeof MbtiTypeRoute
   PersonalityDisordersSlugRoute: typeof PersonalityDisordersSlugRoute
   SystemsSlugRoute: typeof SystemsSlugRoute
   TestsSlugRoute: typeof TestsSlugRoute
+  TherapySlugRoute: typeof TherapySlugRoute
+  TraumaSlugRoute: typeof TraumaSlugRoute
   ZodiacSlugRoute: typeof ZodiacSlugRoute
+  AnxietyDisordersIndexRoute: typeof AnxietyDisordersIndexRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AttachmentIndexRoute: typeof AttachmentIndexRoute
   MbtiIndexRoute: typeof MbtiIndexRoute
   PersonalityDisordersIndexRoute: typeof PersonalityDisordersIndexRoute
   TestsIndexRoute: typeof TestsIndexRoute
+  TherapyIndexRoute: typeof TherapyIndexRoute
+  TraumaIndexRoute: typeof TraumaIndexRoute
   ZodiacIndexRoute: typeof ZodiacIndexRoute
 }
 
@@ -519,6 +667,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anxiety-disorders/': {
+      id: '/anxiety-disorders/'
+      path: '/anxiety-disorders'
+      fullPath: '/anxiety-disorders/'
+      preLoaderRoute: typeof AnxietyDisordersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anxiety-disorders/$slug': {
+      id: '/anxiety-disorders/$slug'
+      path: '/anxiety-disorders/$slug'
+      fullPath: '/anxiety-disorders/$slug'
+      preLoaderRoute: typeof AnxietyDisordersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/archetype/$slug': {
       id: '/archetype/$slug'
       path: '/archetype/$slug'
@@ -538,6 +700,13 @@ declare module '@tanstack/react-router' {
       path: '/articles/$slug'
       fullPath: '/articles/$slug'
       preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/anxiety-disorders': {
+      id: '/articles/anxiety-disorders'
+      path: '/articles/anxiety-disorders'
+      fullPath: '/articles/anxiety-disorders'
+      preLoaderRoute: typeof ArticlesAnxietyDisordersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/articles/astrology-symbolic-systems': {
@@ -561,6 +730,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticlesClinicalPersonalityDisordersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/articles/personality-development-psychodynamic-theory': {
+      id: '/articles/personality-development-psychodynamic-theory'
+      path: '/articles/personality-development-psychodynamic-theory'
+      fullPath: '/articles/personality-development-psychodynamic-theory'
+      preLoaderRoute: typeof ArticlesPersonalityDevelopmentPsychodynamicTheoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/articles/personality-types-traits': {
       id: '/articles/personality-types-traits'
       path: '/articles/personality-types-traits'
@@ -573,6 +749,13 @@ declare module '@tanstack/react-router' {
       path: '/articles/therapy-treatment-approaches'
       fullPath: '/articles/therapy-treatment-approaches'
       preLoaderRoute: typeof ArticlesTherapyTreatmentApproachesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/trauma-and-stressor-disorders': {
+      id: '/articles/trauma-and-stressor-disorders'
+      path: '/articles/trauma-and-stressor-disorders'
+      fullPath: '/articles/trauma-and-stressor-disorders'
+      preLoaderRoute: typeof ArticlesTraumaAndStressorDisordersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/assessment/$kind': {
@@ -615,6 +798,20 @@ declare module '@tanstack/react-router' {
       path: '/auth/confirmed'
       fullPath: '/auth/confirmed'
       preLoaderRoute: typeof AuthConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/astrology-and-synastry': {
+      id: '/guides/astrology-and-synastry'
+      path: '/guides/astrology-and-synastry'
+      fullPath: '/guides/astrology-and-synastry'
+      preLoaderRoute: typeof GuidesAstrologyAndSynastryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/personality-development': {
+      id: '/guides/personality-development'
+      path: '/guides/personality-development'
+      fullPath: '/guides/personality-development'
+      preLoaderRoute: typeof GuidesPersonalityDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mbti/': {
@@ -666,6 +863,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/therapy/': {
+      id: '/therapy/'
+      path: '/therapy'
+      fullPath: '/therapy/'
+      preLoaderRoute: typeof TherapyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/therapy/$slug': {
+      id: '/therapy/$slug'
+      path: '/therapy/$slug'
+      fullPath: '/therapy/$slug'
+      preLoaderRoute: typeof TherapySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trauma/': {
+      id: '/trauma/'
+      path: '/trauma'
+      fullPath: '/trauma/'
+      preLoaderRoute: typeof TraumaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trauma/$slug': {
+      id: '/trauma/$slug'
+      path: '/trauma/$slug'
+      fullPath: '/trauma/$slug'
+      preLoaderRoute: typeof TraumaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/zodiac/': {
       id: '/zodiac/'
       path: '/zodiac'
@@ -693,31 +918,44 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SavedAssessmentsRoute: SavedAssessmentsRoute,
   SignInRoute: SignInRoute,
+  AnxietyDisordersSlugRoute: AnxietyDisordersSlugRoute,
   ArchetypeSlugRoute: ArchetypeSlugRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
+  ArticlesAnxietyDisordersRoute: ArticlesAnxietyDisordersRoute,
   ArticlesAstrologySymbolicSystemsRoute: ArticlesAstrologySymbolicSystemsRoute,
   ArticlesAttachmentRelationshipsRoute: ArticlesAttachmentRelationshipsRoute,
   ArticlesClinicalPersonalityDisordersRoute:
     ArticlesClinicalPersonalityDisordersRoute,
+  ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute:
+    ArticlesPersonalityDevelopmentPsychodynamicTheoryRoute,
   ArticlesPersonalityTypesTraitsRoute: ArticlesPersonalityTypesTraitsRoute,
   ArticlesTherapyTreatmentApproachesRoute:
     ArticlesTherapyTreatmentApproachesRoute,
+  ArticlesTraumaAndStressorDisordersRoute:
+    ArticlesTraumaAndStressorDisordersRoute,
   AssessmentKindRoute: AssessmentKindRoute,
   AssessmentsComprehensivePsy5PersonalityInventoryRoute:
     AssessmentsComprehensivePsy5PersonalityInventoryRoute,
   AttachmentSlugRoute: AttachmentSlugRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmedRoute: AuthConfirmedRoute,
+  GuidesAstrologyAndSynastryRoute: GuidesAstrologyAndSynastryRoute,
+  GuidesPersonalityDevelopmentRoute: GuidesPersonalityDevelopmentRoute,
   MbtiTypeRoute: MbtiTypeRoute,
   PersonalityDisordersSlugRoute: PersonalityDisordersSlugRoute,
   SystemsSlugRoute: SystemsSlugRoute,
   TestsSlugRoute: TestsSlugRoute,
+  TherapySlugRoute: TherapySlugRoute,
+  TraumaSlugRoute: TraumaSlugRoute,
   ZodiacSlugRoute: ZodiacSlugRoute,
+  AnxietyDisordersIndexRoute: AnxietyDisordersIndexRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   AttachmentIndexRoute: AttachmentIndexRoute,
   MbtiIndexRoute: MbtiIndexRoute,
   PersonalityDisordersIndexRoute: PersonalityDisordersIndexRoute,
   TestsIndexRoute: TestsIndexRoute,
+  TherapyIndexRoute: TherapyIndexRoute,
+  TraumaIndexRoute: TraumaIndexRoute,
   ZodiacIndexRoute: ZodiacIndexRoute,
 }
 export const routeTree = rootRouteImport

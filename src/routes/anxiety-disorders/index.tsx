@@ -36,7 +36,10 @@ export const Route = createFileRoute("/anxiety-disorders/")({
                 "@type": "ListItem",
                 position: i + 1,
                 name: d.name,
-                url: d.slug === "post-traumatic-stress-disorder" ? "https://www.cosmicdossier.com/trauma/post-traumatic-stress-disorder" : url + "/" + d.slug,
+                url:
+                  d.slug === "post-traumatic-stress-disorder"
+                    ? "https://www.cosmicdossier.com/trauma/post-traumatic-stress-disorder"
+                    : url + "/" + d.slug,
               })),
           },
         }),
@@ -123,14 +126,25 @@ function AnxietyLanding() {
             combination. OCD and PTSD have specialized treatment approaches, while medically induced
             anxiety requires attention to its underlying cause.
           </p>
-          <Link
-            to="/therapy"
-            className="mt-4 inline-block text-primary underline"
-          >
+          <Link to="/therapy" className="mt-4 inline-block text-primary underline">
             Explore therapy guides →
           </Link>
         </section>
-        <section className="panel mt-6 p-6 sm:p-8"><h2 className="font-display text-xl text-gold">Trauma and stressor-related disorders</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">PTSD was historically classified with anxiety disorders, but DSM-5 and DSM-5-TR place it in a separate trauma and stressor-related category. Explore the dedicated <a href="/trauma" className="text-primary underline">trauma library</a> and <a href="/trauma/complex-ptsd" className="text-primary underline">complex PTSD guide</a> for diagnostic distinctions and treatment context.</p></section>
+        <section className="panel mt-6 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">Trauma and stressor-related disorders</h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">
+            PTSD was historically classified with anxiety disorders, but DSM-5 and DSM-5-TR place it
+            in a separate trauma and stressor-related category. Explore the dedicated{" "}
+            <a href="/trauma" className="text-primary underline">
+              trauma library
+            </a>{" "}
+            and{" "}
+            <a href="/trauma/complex-ptsd" className="text-primary underline">
+              complex PTSD guide
+            </a>{" "}
+            for diagnostic distinctions and treatment context.
+          </p>
+        </section>
         {anxietyGroups.map((group) => (
           <section key={group.id} className="mt-12">
             <div className="flex items-center gap-3 text-xs text-primary/80">
@@ -173,7 +187,11 @@ function AnxietyLanding() {
                   return ready ? (
                     <a
                       key={d.slug}
-                      href={(d.slug === "post-traumatic-stress-disorder" ? "/trauma/" : "/anxiety-disorders/") + d.slug}
+                      href={
+                        (d.slug === "post-traumatic-stress-disorder"
+                          ? "/trauma/"
+                          : "/anxiety-disorders/") + d.slug
+                      }
                       className="panel group flex items-center gap-4 p-4 transition-transform duration-300 hover:-translate-y-1"
                     >
                       {body}

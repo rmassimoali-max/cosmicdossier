@@ -76,10 +76,12 @@ for (const url of allUrls) {
 }
 allUrls.add(`${SITE_URL}/anxiety-disorders`);
 for (const slug of anxietySlugs) {
-  if (slug !== "post-traumatic-stress-disorder") allUrls.add(`${SITE_URL}/anxiety-disorders/${slug}`);
+  if (slug !== "post-traumatic-stress-disorder")
+    allUrls.add(`${SITE_URL}/anxiety-disorders/${slug}`);
 }
 for (const url of allUrls) {
-  if (url.startsWith(`${SITE_URL}/trauma/`) || url.startsWith(`${SITE_URL}/therapy/`)) allUrls.delete(url);
+  if (url.startsWith(`${SITE_URL}/trauma/`) || url.startsWith(`${SITE_URL}/therapy/`))
+    allUrls.delete(url);
 }
 const traumaSlugs = getArticleSlugs("src/lib/trauma.ts");
 if (!traumaSlugs.length || traumaSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {

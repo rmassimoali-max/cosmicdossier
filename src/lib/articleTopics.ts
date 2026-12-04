@@ -63,7 +63,8 @@ export const topics = [
     label: "Trauma & Stressor-Related Disorders",
     guide: "Understanding Trauma & Stressor-Related Patterns",
     href: "/trauma",
-    description: "Explore PTSD, complex PTSD, dissociation, developmental trauma, and protective adaptations through clinically grounded guides.",
+    description:
+      "Explore PTSD, complex PTSD, dissociation, developmental trauma, and protective adaptations through clinically grounded guides.",
   },
 ] as const;
 

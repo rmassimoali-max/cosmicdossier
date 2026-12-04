@@ -564,13 +564,14 @@ export const THERAPY_ARTICLES: Article[] = [
     ],
   },
   {
-    "slug": "cognitive-processing-therapy",
-    "seoTitle": "Cognitive Processing Therapy (CPT): PTSD, Stuck Points & Treatment",
-    "title": "Cognitive Processing Therapy (CPT)",
-    "category": "Therapy & Treatment Approaches",
-    "excerpt": "Explore Patricia Resick's evidence-based PTSD treatment, trauma-related stuck points, the five belief domains, session structure, and applications to complex trauma.",
-    "readTime": "9 min read",
-    "content": [
+    slug: "cognitive-processing-therapy",
+    seoTitle: "Cognitive Processing Therapy (CPT): PTSD, Stuck Points & Treatment",
+    title: "Cognitive Processing Therapy (CPT)",
+    category: "Therapy & Treatment Approaches",
+    excerpt:
+      "Explore Patricia Resick's evidence-based PTSD treatment, trauma-related stuck points, the five belief domains, session structure, and applications to complex trauma.",
+    readTime: "9 min read",
+    content: [
       "## What is Cognitive Processing Therapy?",
       "Cognitive Processing Therapy (CPT) is a structured, trauma-focused psychotherapy developed to treat post-traumatic stress disorder (PTSD). It helps people examine how traumatic experiences have affected their interpretations of themselves, other people, and the world. The aim is not to persuade someone that the event was less harmful than it was, but to develop more accurate and flexible conclusions about its meaning.",
       "CPT belongs to the cognitive behavioral therapy family. Its central premise is that interpretations of trauma can contribute to persistent distress and avoidance. A person may understand that an event has ended while continuing to believe that they are responsible for it, that nobody can be trusted, or that they have permanently lost the ability to make decisions. Treatment examines these beliefs collaboratively rather than imposing positive thinking.",
@@ -620,17 +621,18 @@ export const THERAPY_ARTICLES: Article[] = [
       "Resick, P. A., et al. (2008). A randomized clinical trial to dismantle components of cognitive processing therapy for posttraumatic stress disorder in female victims of interpersonal violence. Journal of Consulting and Clinical Psychology, 76(2), 243–258. doi:10.1037/0022-006X.76.2.243.",
       "Resick, P. A., Monson, C. M., & Chard, K. M. (2017). Cognitive processing therapy for PTSD: A comprehensive manual. Guilford Press.",
       "Department of Veterans Affairs & Department of Defense. (2023). VA/DoD clinical practice guideline for management of posttraumatic stress disorder and acute stress disorder. https://www.healthquality.va.gov/guidelines/mh/ptsd/",
-      "National Institute for Health and Care Excellence. (2018). Post-traumatic stress disorder (NG116). https://www.nice.org.uk/guidance/ng116"
-    ]
+      "National Institute for Health and Care Excellence. (2018). Post-traumatic stress disorder (NG116). https://www.nice.org.uk/guidance/ng116",
+    ],
   },
   {
-    "slug": "schema-therapy",
-    "seoTitle": "Schema Therapy: 18 Schemas, Coping Styles, Modes & Treatment",
-    "title": "Schema Therapy",
-    "category": "Therapy & Treatment Approaches",
-    "excerpt": "Explore Jeffrey Young's 18 early maladaptive schemas, five schema domains, coping styles, schema modes, and applications to personality disorders and developmental trauma.",
-    "readTime": "10 min read",
-    "content": [
+    slug: "schema-therapy",
+    seoTitle: "Schema Therapy: 18 Schemas, Coping Styles, Modes & Treatment",
+    title: "Schema Therapy",
+    category: "Therapy & Treatment Approaches",
+    excerpt:
+      "Explore Jeffrey Young's 18 early maladaptive schemas, five schema domains, coping styles, schema modes, and applications to personality disorders and developmental trauma.",
+    readTime: "10 min read",
+    content: [
       "## What is Schema Therapy?",
       "Schema Therapy is an integrative psychotherapy developed by Jeffrey Young to address persistent emotional and interpersonal difficulties, particularly patterns that may not respond adequately to brief symptom-focused treatment. It combines cognitive behavioral, attachment-informed, experiential, and relational methods. Its central concern is how longstanding beliefs, emotions, memories, and coping responses interact to maintain difficulties.",
       "An early maladaptive schema is a broad pattern involving beliefs, emotions, memories, and bodily sensations concerning oneself and relationships. In the model, schemas develop through interactions among temperament, experience, and unmet emotional needs. They are theoretical constructs rather than psychiatric diagnoses, and identifying a schema does not establish that a particular childhood event occurred.",
@@ -689,7 +691,7 @@ export const THERAPY_ARTICLES: Article[] = [
       "Giesen-Bloo, J., et al. (2006). Outpatient psychotherapy for borderline personality disorder: Randomized trial of schema-focused therapy vs transference-focused psychotherapy. Archives of General Psychiatry, 63(6), 649-658. doi:10.1001/archpsyc.63.6.649.",
       "Bamelis, L. L. M., et al. (2014). Results of a multicenter randomized controlled trial of the clinical effectiveness of schema therapy for personality disorders. American Journal of Psychiatry, 171(3), 305-322. doi:10.1176/appi.ajp.2013.12040518.",
       "Arntz, A., et al. (2022). Effectiveness of predominantly group schema therapy and combined individual and group schema therapy for borderline personality disorder: A randomized clinical trial. JAMA Psychiatry, 79(4), 287-299. doi:10.1001/jamapsychiatry.2022.0010.",
-      "Department of Veterans Affairs & Department of Defense. (2023). VA/DoD clinical practice guideline for management of posttraumatic stress disorder and acute stress disorder. https://www.healthquality.va.gov/guidelines/mh/ptsd/"
-    ]
+      "Department of Veterans Affairs & Department of Defense. (2023). VA/DoD clinical practice guideline for management of posttraumatic stress disorder and acute stress disorder. https://www.healthquality.va.gov/guidelines/mh/ptsd/",
+    ],
   },
 ];

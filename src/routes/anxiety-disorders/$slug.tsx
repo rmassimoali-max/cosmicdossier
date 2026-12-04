@@ -8,7 +8,8 @@ import { anxietyGuides } from "@/lib/anxiety-disorder-expansions";
 const base = "https://www.cosmicdossier.com";
 export const Route = createFileRoute("/anxiety-disorders/$slug")({
   beforeLoad: ({ params }) => {
-    if (params.slug === "post-traumatic-stress-disorder") throw redirect({ href: "/trauma/post-traumatic-stress-disorder", statusCode: 301 });
+    if (params.slug === "post-traumatic-stress-disorder")
+      throw redirect({ href: "/trauma/post-traumatic-stress-disorder", statusCode: 301 });
   },
   loader: ({ params }) => {
     const disorder = anxietyDisorders.find((d) => d.slug === params.slug);
@@ -186,10 +187,7 @@ function AnxietyPage() {
             </a>
             . Call 911 for immediate danger or a medical emergency.
           </p>
-          <Link
-            to="/therapy"
-            className="mt-4 inline-block text-primary underline"
-          >
+          <Link to="/therapy" className="mt-4 inline-block text-primary underline">
             Explore therapy guides →
           </Link>
         </section>
@@ -212,7 +210,11 @@ function AnxietyPage() {
               {related.map((d) => (
                 <a
                   key={d.slug}
-                  href={(d.slug === "post-traumatic-stress-disorder" ? "/trauma/" : "/anxiety-disorders/") + d.slug}
+                  href={
+                    (d.slug === "post-traumatic-stress-disorder"
+                      ? "/trauma/"
+                      : "/anxiety-disorders/") + d.slug
+                  }
                   className="panel flex items-center gap-3 p-4 text-primary"
                 >
                   <AnxietyArt slug={d.slug} className="h-12 w-12 shrink-0 rounded-lg" />
