@@ -159,10 +159,10 @@ function SignLinks({ label, signs }: { label: string; signs: ZodiacSign[] }) {
 
 function SignPage() {
   const sign = Route.useLoaderData();
-  const extra = editorial[sign.slug];
+  const extra = editorial[sign.slug] ?? ["", "", "", "", "", ""];
   const index = ZODIAC_SIGNS.findIndex((item) => item.slug === sign.slug);
-  const previous = ZODIAC_SIGNS[(index + 11) % 12];
-  const next = ZODIAC_SIGNS[(index + 1) % 12];
+  const previous = ZODIAC_SIGNS[(index + ZODIAC_SIGNS.length - 1) % ZODIAC_SIGNS.length] ?? sign;
+  const next = ZODIAC_SIGNS[(index + 1) % ZODIAC_SIGNS.length] ?? sign;
   const sameEl = signsByElement(sign.element).filter((s) => s.slug !== sign.slug);
   const sameMod = signsByModality(sign.modality).filter((s) => s.slug !== sign.slug);
 
