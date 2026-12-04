@@ -1881,7 +1881,9 @@ function ArticlePage() {
             ))}
           </div>
         </section>
-      </article>
+        {isTherapy && <section className="panel mt-6 p-5 text-sm leading-7 text-muted-foreground"><h2 className="font-display text-xl text-gold">Explore treatment in context</h2><p className="mt-2">Treatment evidence varies by diagnosis and protocol. Explore the clinical guides for additional context.</p><div className="mt-3 flex flex-wrap gap-3"><a href="/therapy" className="text-primary underline">Therapy directory</a><a href="/trauma" className="text-primary underline">Trauma and stressor-related patterns</a><a href="/trauma/complex-ptsd" className="text-primary underline">Complex PTSD</a><a href="/anxiety-disorders" className="text-primary underline">Anxiety disorders</a></div></section>}
+          {article.slug === "personality-traits-vs-personality-disorders" && <section className="panel mt-6 p-5 text-sm leading-7 text-muted-foreground"><h2 className="font-display text-xl text-gold">Trauma and personality: a clinical distinction</h2><p className="mt-2">Trauma-related changes in self-concept, emotion regulation, and relationships may resemble personality disorder features. These conditions have distinct diagnostic requirements and may coexist. Read our <a href="/trauma/complex-ptsd" className="text-primary underline">complex PTSD differential guide</a> and <a href="/trauma/attachment-trauma" className="text-primary underline">attachment trauma guide</a>.</p></section>}
+        </article>
     </main>
   );
 }
