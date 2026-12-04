@@ -37,8 +37,8 @@ export const topics = [
   {
     id: "therapy-treatment-approaches",
     label: "Therapy & Treatment Approaches",
-    guide: "",
-    href: "/articles/therapy-treatment-approaches",
+    guide: "Therapy & Treatment Approaches",
+    href: "/therapy",
     description:
       "Explore evidence-based and depth-oriented therapy modalities—from CBT and DBT to IFS, EMDR, and psychodynamic therapy—and how they apply to personality patterns.",
   },
@@ -57,6 +57,13 @@ export const topics = [
     href: "/anxiety-disorders",
     description:
       "Explore anxiety, panic, avoidance, and clinical anxiety disorders, with evidence-based treatment information and historical context for OCD and PTSD.",
+  },
+  {
+    id: "trauma-and-stressor-disorders",
+    label: "Trauma & Stressor-Related Disorders",
+    guide: "Understanding Trauma & Stressor-Related Patterns",
+    href: "/trauma",
+    description: "Explore PTSD, complex PTSD, dissociation, developmental trauma, and protective adaptations through clinically grounded guides.",
   },
 ] as const;
 
