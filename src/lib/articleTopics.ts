@@ -42,6 +42,13 @@ export const topics = [
     description:
       "Explore evidence-based and depth-oriented therapy modalities—from CBT and DBT to IFS, EMDR, and psychodynamic therapy—and how they apply to personality patterns.",
   },
+  {
+    id: "personality-development-psychodynamic-theory",
+    label: "Personality Development & Psychodynamic Theory",
+    guide: "The Complete Guide to Personality Development: Stages, Structures & Adaptations",
+    href: "/guides/personality-development",
+    description: "Explore how personality takes shape, how psychological defenses develop, and how identity, relationships, and self-awareness evolve throughout life.",
+  },
 ] as const;
 
 const allArticles = Array.from(
@@ -51,6 +58,7 @@ const allArticles = Array.from(
 );
 
 function topicFor(article: (typeof allArticles)[number]) {
+  if (article.category === "Personality Development & Psychodynamic Theory") return topics[5].id;
   if (article.category === "Therapy & Treatment Approaches") return topics[4].id;
   if (
     [

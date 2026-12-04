@@ -59,12 +59,14 @@ allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
 
 allUrls.add(`${SITE_URL}/articles`);
+allUrls.add(`${SITE_URL}/guides/personality-development`);
 for (const slug of [
   "attachment-relationships",
   "personality-types-traits",
   "clinical-personality-disorders",
   "astrology-symbolic-systems",
   "therapy-treatment-approaches",
+  "personality-development-psychodynamic-theory",
 ]) {
   allUrls.add(`${SITE_URL}/articles/${slug}`);
 }
