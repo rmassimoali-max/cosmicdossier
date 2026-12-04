@@ -1008,5 +1008,142 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "National Institute of Mental Health: Anxiety Disorders"
     }
   ]
+},
+  "anxiety-due-to-medical-condition": {
+  "title": "Anxiety Due to a Medical Condition | Cosmic Dossier",
+  "description": "Explore anxiety caused by medical conditions, physiological mechanisms, DSM-5-TR diagnostic criteria, differential assessment, and individualized treatment.",
+  "classification": "DSM-5-TR · Anxiety Disorders · Due to Another Medical Condition",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Anxiety disorder due to another medical condition describes clinically significant anxiety or panic attributable to the direct physiological effects of a medical illness. It is not simply anxiety about receiving a diagnosis, undergoing treatment, or facing an uncertain prognosis. Those experiences may be understandable psychological responses to illness and can also warrant care, but the diagnostic distinction concerns the mechanism producing the symptoms.",
+        "Physical illness can affect systems involved in arousal, cardiovascular regulation, breathing, metabolism, and neurological function. Changes in these systems may produce sensations such as palpitations, trembling, sweating, breathlessness, dizziness, or intense apprehension. These symptoms can resemble those of primary anxiety disorders, and their subjective intensity does not reliably identify their origin.",
+        "For example, excessive thyroid hormone activity may contribute to restlessness and increased heart rate. An abnormal heart rhythm may produce sudden palpitations that are experienced as frightening. Low blood glucose can cause sweating, shaking, and anxiety-like sensations. These examples illustrate possible physiological pathways, not evidence that every person with these conditions has an anxiety disorder.",
+        "A person may understandably become frightened by unfamiliar bodily changes. Physiological arousal and psychological threat interpretations can reinforce each other, making the experience more complicated than a simple division between physical and mental symptoms. Recognizing a medical contribution does not invalidate emotional distress, and identifying anxiety does not eliminate the need to evaluate physical symptoms."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The DSM-5-TR framework requires panic attacks or anxiety to predominate in the clinical presentation. Evidence from the history, physical examination, or laboratory findings must support that the disturbance is a direct pathophysiological consequence of another medical condition. The presence of a medical diagnosis alongside anxiety is not sufficient to establish this relationship.",
+        "The disturbance must not be better explained by another mental disorder, including an adjustment disorder involving anxiety in response to a serious medical diagnosis. It must not occur exclusively during delirium and must cause clinically significant distress or impairment in social, occupational, or other important areas of functioning. There is no universal six-month duration requirement for this diagnosis.",
+        "Clinical reasoning considers the plausibility of the physiological mechanism, the timing of symptom onset, changes in the underlying illness, previous psychiatric history, and competing explanations. Improvement following treatment of the medical condition may support the formulation, but improvement alone does not prove causation. Some symptoms persist because of additional medical or psychological factors.",
+        "Assessment is individualized. A clinician may review vital signs, medications, supplements, substance exposure, sleep, and relevant medical history, then select examinations or tests based on the presentation. Thyroid testing, glucose measurement, electrocardiography, or other investigations may be appropriate in selected circumstances. A fixed battery of tests is not necessary for everyone, and normal initial results do not independently establish a psychiatric diagnosis."
+      ]
+    },
+    {
+      "heading": "Physiological pathways and maintaining factors",
+      "paragraphs": [
+        "Endocrine and metabolic conditions can influence arousal through hormonal signaling and energy regulation. Hyperthyroidism may produce tremor, heat intolerance, palpitations, and anxiety. Hypoglycemia can activate counterregulatory responses associated with sweating and shaking. The pattern, timing, and accompanying symptoms help guide evaluation; neither condition can be diagnosed from anxiety symptoms alone.",
+        "Cardiovascular and respiratory conditions may produce sensations that overlap with panic. Arrhythmias can cause palpitations or lightheadedness, while respiratory illness can cause breathlessness and distress. Oxygenation and ventilation abnormalities may contribute to changes in mental state. These possibilities require attention to actual medical risk rather than an assumption that symptoms are benign because anxiety is present.",
+        "Neurological conditions can also affect emotional regulation and autonomic function. Certain seizure disorders, for example, may involve sudden fear as part of a seizure presentation. Changes in awareness, unusual stereotyped episodes, or other neurological features may warrant specialist evaluation. Such examples are not intended to suggest that common anxiety symptoms routinely indicate a neurological disease.",
+        "Once physical symptoms become associated with danger, anticipatory fear, body monitoring, and avoidance may persist alongside the underlying illness. Someone may restrict activities because of uncertainty about symptoms or repeatedly seek reassurance. Some precautions are medically necessary, while others may become unnecessarily restrictive. A collaborative formulation distinguishes these functions and avoids treating legitimate health management as pathological."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "An adjustment disorder with anxiety may occur in response to the stress of illness, treatment, disability, or changes in daily life. Its defining relationship is to an identifiable psychosocial stressor rather than direct physiological causation. A person with a serious medical condition may experience either pattern, both contributing mechanisms, or an understandable response that does not meet criteria for a disorder.",
+        "Substance/medication-induced anxiety disorder involves anxiety attributable to pharmacological exposure or withdrawal. A medication used to treat an illness may contribute to anxiety even when the illness itself is not the direct cause. Reviewing treatment changes and interactions is therefore important. Prescribed medication should not be stopped abruptly without appropriate professional guidance.",
+        "Panic disorder and generalized anxiety disorder require that symptoms are not attributable to the physiological effects of a substance or another medical condition. A history of anxiety preceding illness may suggest an independent disorder, but it does not rule out new medical contributions. Illness anxiety disorder involves preoccupation with having or acquiring serious illness, while somatic symptom disorder involves disproportionate thoughts, feelings, or behaviors related to distressing somatic symptoms. Neither diagnosis implies that physical symptoms are fabricated.",
+        "Delirium involves disturbances in attention and awareness and may reflect an acute medical emergency. New severe chest pain, fainting, marked breathing difficulty, sudden neurological changes, or acute confusion require urgent medical evaluation. In the United States, call 911 for a medical emergency. A previous anxiety diagnosis should never be used as the sole reason to dismiss new or severe physical symptoms."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Treatment begins with identifying and managing the underlying medical condition when possible. The appropriate intervention depends on the specific illness, its severity, and the individual's medical history. Endocrine, cardiovascular, respiratory, neurological, or other specialist care may be needed. There is no single medication or psychological protocol that treats every form of medically induced anxiety.",
+        "Coordinated care can help distinguish symptoms requiring medical intervention from distress that may benefit from psychological support. Clinicians may review medication interactions, monitor changes in symptoms, and adjust the treatment plan as new information becomes available. Psychiatric medication may be considered when appropriate, with attention to medical contraindications, interactions, and the limited evidence for a universal approach to this diagnostic category.",
+        "Cognitive behavioral approaches may help address persistent catastrophic interpretations, avoidance, and difficulty coping with uncertainty. Their use should be adapted to the person's medical status. Exposure exercises involving physical exertion or induced bodily sensations require appropriate clinical assessment when medical illness is present. Therapy should not encourage ignoring medically significant symptoms or abandoning necessary precautions.",
+        "Recovery may involve improvement in physiological symptoms, greater confidence in managing illness, and renewed participation in meaningful activities. Some medical conditions require ongoing management rather than a definitive cure. Psychological care can remain valuable even when physical symptoms persist. The objective is improved safety, functioning, and quality of life through an integrated approach that respects both medical and emotional needs."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Relationship to illness",
+      "Understandable worry about diagnosis, treatment, or prognosis.",
+      "Evidence supports anxiety as a direct physiological consequence of illness."
+    ],
+    [
+      "Symptoms",
+      "Distress may vary with circumstances and perceived threats.",
+      "Anxiety or panic predominates in the clinical presentation."
+    ],
+    [
+      "Duration",
+      "May fluctuate with adjustment and medical events.",
+      "No fixed universal duration; clinical course and causation require assessment."
+    ],
+    [
+      "Functional impact",
+      "Daily functioning may remain manageable despite concern.",
+      "Clinically significant distress or impairment."
+    ],
+    [
+      "Clinical response",
+      "Support and medical information may address ordinary concerns.",
+      "Targeted medical evaluation and individualized treatment of contributing mechanisms."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/anxiety-disorders/substance-medication-induced-anxiety",
+      "label": "Substance/medication-induced anxiety disorder"
+    },
+    {
+      "href": "/anxiety-disorders/panic-disorder",
+      "label": "Panic disorder"
+    },
+    {
+      "href": "/anxiety-disorders/generalized-anxiety-disorder",
+      "label": "Generalized anxiety disorder"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can a physical illness directly cause anxiety?",
+      "answer": "Yes. Some medical conditions can produce physiological changes that contribute directly to anxiety or panic. Diagnosis requires evidence of that relationship and the remaining clinical criteria."
+    },
+    {
+      "question": "Is anxiety about having an illness the same diagnosis?",
+      "answer": "No. Psychological distress about illness differs from anxiety caused directly by its physiological effects, although both mechanisms can coexist."
+    },
+    {
+      "question": "What medical tests are needed to evaluate anxiety?",
+      "answer": "Testing depends on symptoms, medical history, examination, and risk factors. A clinician may select thyroid tests, glucose measurement, an ECG, or other investigations when indicated."
+    },
+    {
+      "question": "Can medical anxiety coexist with an independent anxiety disorder?",
+      "answer": "Yes. A person may have an independent anxiety disorder alongside medical contributors to symptoms. Assessment should consider each mechanism rather than assuming a single cause."
+    },
+    {
+      "question": "Will treating the medical condition eliminate anxiety?",
+      "answer": "It may improve anxiety attributable to the illness, but outcomes vary. Persistent symptoms may require further medical assessment or psychological treatment."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    },
+    {
+      "href": "https://www.nimh.nih.gov/health/topics/anxiety-disorders",
+      "label": "National Institute of Mental Health: Anxiety Disorders"
+    },
+    {
+      "href": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hyperthyroidism",
+      "label": "NIDDK: Hyperthyroidism"
+    },
+    {
+      "href": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia",
+      "label": "NIDDK: Low Blood Glucose (Hypoglycemia)"
+    }
+  ]
 }
 };
