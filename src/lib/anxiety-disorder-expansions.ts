@@ -1145,5 +1145,146 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
       "label": "NIDDK: Low Blood Glucose (Hypoglycemia)"
     }
   ]
+},
+  "obsessive-compulsive-disorder": {
+  "title": "Obsessive-Compulsive Disorder (OCD) | Cosmic Dossier",
+  "description": "Understand OCD, intrusive thoughts, mental rituals, DSM-5-TR criteria, differences from OCPD, diagnostic reclassification, and exposure and response prevention.",
+  "classification": "DSM-5-TR · Obsessive-Compulsive and Related Disorders · Historically classified with anxiety disorders",
+  "sections": [
+    {
+      "heading": "Core mechanism and internal experience",
+      "paragraphs": [
+        "Obsessive-compulsive disorder (OCD) involves obsessions, compulsions, or both. Obsessions are recurrent, intrusive, unwanted thoughts, urges, or images that typically cause marked anxiety or distress. Compulsions are repetitive behaviors or mental acts performed in response to an obsession or according to rules that must be followed rigidly. The experience is not adequately captured by popular descriptions of OCD as tidiness, perfectionism, or a preference for symmetry.",
+        "Intrusive experiences may involve contamination, accidental harm, moral or religious concerns, sexual themes, relationship doubts, or a sense that something is incomplete or not quite right. Their content does not establish a person's values, intentions, or identity. Many obsessions are ego-dystonic, meaning they conflict with the person's wishes or self-concept, although insight and the experience of unwantedness can vary. Assessment of actual risk is distinct from interpreting the content of an intrusive thought.",
+        "Compulsions may include washing, checking, arranging, repeating, counting, silently praying, reviewing memories, or mentally neutralizing a thought. Repeated reassurance seeking can also function as a compulsion when it is used to resolve obsessional uncertainty. The same outward behavior can have different functions in different contexts. A routine safety check is not automatically a ritual, and an individual may experience severe OCD without visible repetitive behaviors.",
+        "The term primarily obsessional OCD, sometimes informally called Pure O, is not a separate DSM diagnosis. It often describes presentations in which mental rituals or other less visible responses are prominent. A person may spend considerable time reviewing whether a thought means something dangerous, attempting to establish certainty about past events, or testing their emotional reactions. These processes can interfere with attention, relationships, and ordinary decision-making even when observers see little outward distress."
+      ]
+    },
+    {
+      "heading": "DSM-5-TR diagnostic overview",
+      "paragraphs": [
+        "The diagnostic framework requires obsessions, compulsions, or both. Obsessions involve recurrent and persistent intrusive thoughts, urges, or images that are experienced as unwanted and generally cause marked distress, with attempts to ignore, suppress, or neutralize them. Compulsions involve repetitive behaviors or mental acts that the person feels driven to perform in response to an obsession or according to rigid rules. They aim to reduce distress or prevent a feared event, but are excessive or not realistically connected to what they are intended to prevent.",
+        "Symptoms must be time-consuming, for example taking more than one hour per day, or cause clinically significant distress or impairment in social, occupational, or other important areas. The one-hour example is not a mandatory threshold when significant distress or impairment is present. Symptoms must not be attributable to a substance, medication, or another medical condition and must not be better explained by another mental disorder. There is no universal six-month duration criterion for OCD.",
+        "DSM-5-TR includes insight specifiers ranging from good or fair insight to poor insight and absent insight or delusional beliefs. A tic-related specifier identifies a current or past tic disorder. Children may have difficulty articulating the purpose of compulsions. Assessment considers developmental context, symptom function, severity, avoidance, and co-occurring conditions. Measures such as the Yale-Brown Obsessive Compulsive Scale can support severity assessment but do not replace a diagnostic evaluation."
+      ]
+    },
+    {
+      "heading": "Why OCD was reclassified in 2013",
+      "paragraphs": [
+        "DSM-IV classified OCD among anxiety disorders. With the publication of DSM-5 in 2013, OCD moved into a separate chapter, Obsessive-Compulsive and Related Disorders, a classification retained in DSM-5-TR. The chapter also includes body dysmorphic disorder, hoarding disorder, trichotillomania, and excoriation disorder, among other diagnoses. These conditions have distinct criteria and should not be treated as interchangeable manifestations of OCD.",
+        "The change reflects evidence concerning shared clinical features, repetitive behaviors, and relationships among these disorders, rather than a conclusion that anxiety is irrelevant to OCD. Anxiety remains prominent in many presentations, while disgust, incompleteness, and other distressing experiences may also motivate compulsions. Cosmic Dossier includes OCD in this library for historical and educational continuity, not because it remains a current DSM anxiety disorder."
+      ]
+    },
+    {
+      "heading": "How obsessions and compulsions persist",
+      "paragraphs": [
+        "Intrusive thoughts occur in people with and without OCD. Cognitive models emphasize the significance assigned to an intrusion, including inflated responsibility, overestimation of threat, intolerance of uncertainty, and beliefs about the importance or controllability of thoughts. Thought-action fusion refers to beliefs that having a thought is morally equivalent to acting on it or that thinking about an event increases its likelihood. These are possible maintaining processes rather than universal diagnostic requirements.",
+        "An intrusion may trigger distress, followed by checking, avoidance, reassurance seeking, or a mental ritual. Temporary relief can negatively reinforce the response, increasing the likelihood of repeating it when uncertainty returns. Compulsions may also be driven by incompleteness rather than an explicit feared catastrophe. Repeated checking can undermine confidence in memory, making the search for certainty increasingly difficult.",
+        "Family accommodation can occur when loved ones repeatedly provide reassurance, participate in rituals, or change routines to reduce distress. These responses often arise from compassion. Collaborative treatment can help families distinguish ordinary support from participation in compulsive patterns without blaming the individual or abruptly withdrawing necessary care. Biological vulnerability and learning processes may interact; no single parenting style, personality type, or brain mechanism explains every case."
+      ]
+    },
+    {
+      "heading": "Differential diagnosis and overlap",
+      "paragraphs": [
+        "Obsessive-compulsive personality disorder (OCPD) involves a pervasive pattern of preoccupation with orderliness, perfectionism, and control at the expense of flexibility and efficiency. OCD centers on obsessions and compulsions. OCPD traits may be experienced as consistent with personal standards, while OCD symptoms are often unwanted, but this ego-syntonic versus ego-dystonic distinction is not absolute. Both disorders can coexist, and neatness alone establishes neither diagnosis.",
+        "Generalized anxiety disorder often involves excessive worry across everyday domains. OCD may involve intrusive doubts and ritualized attempts to neutralize uncertainty. The subject matter can overlap, so clinicians examine the function of thoughts and responses rather than relying on whether a fear sounds realistic. Specific phobias may involve avoidance of circumscribed stimuli without the obsession-compulsion pattern.",
+        "Depressive rumination, trauma-related intrusions, body dysmorphic concerns, illness anxiety, and autism-related repetitive behaviors may resemble aspects of OCD. Assessment considers the broader symptom pattern, developmental context, and function of repetition. Poor insight in OCD also requires careful differentiation from psychotic disorders. Intrusive harm thoughts should not automatically be equated with intent, but actual intent, plans, and safety concerns require independent assessment."
+      ]
+    },
+    {
+      "heading": "Evidence-based treatments",
+      "paragraphs": [
+        "Exposure and Response Prevention (ERP) is a specialized form of cognitive behavioral therapy and a first-line psychological treatment for OCD. Exposure involves collaboratively approaching relevant triggers or uncertainty under appropriate conditions. Response prevention involves reducing the compulsive responses that ordinarily follow. This can include visible rituals, mental neutralizing, reassurance seeking, and avoidance. The goal is to develop greater flexibility and tolerance of uncertainty, not to prove that every feared outcome is impossible.",
+        "ERP is individualized and should distinguish ordinary safety practices from compulsive precautions. Imaginal exposure may be appropriate when feared scenarios cannot be safely or realistically reproduced. Treatment does not require acting on harmful intrusive thoughts, violating personal values, or taking genuine risks. Anxiety need not disappear during a session for meaningful learning to occur. A trained clinician can help identify covert rituals and adapt treatment to severity and co-occurring needs.",
+        "Selective serotonin reuptake inhibitors (SSRIs) are established pharmacological options for OCD, and clomipramine may be considered in appropriate circumstances. Medication selection, dosing, duration, adverse effects, and monitoring require a qualified prescriber. Combined treatment may be appropriate depending on severity, preference, access, and response. Persistent symptoms can warrant specialist review and consideration of additional evidence-based options rather than an assumption that recovery is impossible.",
+        "Recovery may involve spending less time ritualizing, participating more fully in valued activities, and responding differently to intrusive experiences. Treatment is not intended to eliminate every unwanted thought or guarantee certainty. Supportive relationships can validate distress without repeatedly resolving obsessional doubts. Progress varies, and setbacks can be addressed through continued practice and professional support."
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Intrusive thoughts",
+      "Occasional unwanted thoughts that can pass without extensive engagement.",
+      "Recurrent intrusive experiences associated with distress and/or compulsive responses."
+    ],
+    [
+      "Repetition",
+      "Flexible routines or proportionate safety checks.",
+      "Driven repetitive behaviors or mental acts that are excessive or unrealistically linked to feared outcomes."
+    ],
+    [
+      "Uncertainty",
+      "Can generally remain unresolved without major disruption.",
+      "May prompt repeated neutralizing, checking, or reassurance seeking."
+    ],
+    [
+      "Time and impact",
+      "Daily activities remain broadly manageable.",
+      "Time-consuming symptoms or clinically significant distress or impairment."
+    ],
+    [
+      "Insight",
+      "Recognizes ordinary preferences and concerns.",
+      "Insight varies from good or fair to absent."
+    ]
+  ],
+  "related": [
+    {
+      "href": "/personality-disorders/obsessive-compulsive",
+      "label": "Obsessive-compulsive personality disorder (OCPD)"
+    },
+    {
+      "href": "/anxiety-disorders/generalized-anxiety-disorder",
+      "label": "Generalized anxiety disorder"
+    },
+    {
+      "href": "/anxiety-disorders/specific-phobias",
+      "label": "Specific phobias"
+    },
+    {
+      "href": "/articles/therapy-treatment-approaches",
+      "label": "Therapy and treatment approaches"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is OCD still classified as an anxiety disorder?",
+      "answer": "No. DSM-5 moved OCD into Obsessive-Compulsive and Related Disorders in 2013, and DSM-5-TR retains that classification. Anxiety remains a common feature."
+    },
+    {
+      "question": "Can OCD occur without visible compulsions?",
+      "answer": "Yes. Compulsions can be mental acts such as reviewing memories, counting, or neutralizing thoughts. The diagnostic framework also permits obsessions without compulsions."
+    },
+    {
+      "question": "Does an intrusive thought mean I want to act on it?",
+      "answer": "An unwanted intrusive thought alone does not establish intent or desire. Actual intent and safety concerns are assessed separately by a qualified professional."
+    },
+    {
+      "question": "What is the difference between OCD and OCPD?",
+      "answer": "OCD involves obsessions and/or compulsions, whereas OCPD involves a pervasive pattern of perfectionism, orderliness, and control. They can coexist but have distinct diagnostic criteria."
+    },
+    {
+      "question": "How does ERP treat OCD?",
+      "answer": "ERP involves planned exposure to relevant triggers or uncertainty while reducing compulsive responses. It supports new learning without requiring dangerous actions or the elimination of all intrusive thoughts."
+    }
+  ],
+  "references": [
+    {
+      "href": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "label": "American Psychiatric Association: DSM-5-TR (2022)"
+    },
+    {
+      "href": "https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd",
+      "label": "National Institute of Mental Health: Obsessive-Compulsive Disorder"
+    },
+    {
+      "href": "https://iocdf.org/about-ocd/treatment/erp/",
+      "label": "International OCD Foundation: Exposure and Response Prevention"
+    },
+    {
+      "href": "https://www.nice.org.uk/guidance/cg31",
+      "label": "NICE: Obsessive-compulsive disorder and body dysmorphic disorder treatment"
+    }
+  ]
 }
 };
