@@ -54,6 +54,7 @@ const TOPICS = [
     label: "Personality Development & Psychodynamic Theory",
   },
   { id: "anxiety-disorders", label: "Anxiety & Anxiety Disorders" },
+  { id: "trauma-and-stressor-disorders", label: "Trauma & Stressor-Related Disorders" },
 ];
 
 function Landing() {
