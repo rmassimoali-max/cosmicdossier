@@ -347,7 +347,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "emdr-therapy": [
     {
-      file: "230f8e75-5d45-4a68-9c59-b27b227121cc.png",
+      file: "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.png",
       caption: "Francine Shapiro. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Francine Shapiro",
       editorial: true,
@@ -420,7 +420,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "dialectical-behavioral-therapy-dbt": [
     {
-      file: "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.png",
+      file: "230f8e75-5d45-4a68-9c59-b27b227121cc.png",
       caption: "Marsha Linehan. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Marsha Linehan",
       editorial: true,
