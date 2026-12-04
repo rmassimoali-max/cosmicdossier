@@ -5,7 +5,7 @@ import { SectionTitle } from "@/components/cosmic/ui";
 import { anxietyDisorders, anxietyGroups, publishedAnxietySlugs } from "@/lib/anxiety-disorders";
 
 const url = "https://www.cosmicdossier.com/anxiety-disorders";
-const title = "Understanding Anxiety Disorders | Cosmic Dossier";
+const title = "Understanding Anxiety Disorders: Guide | Cosmic Dossier";
 const description = "Understand anxiety disorders, their symptoms, clinical thresholds, and treatment options, including how OCD and PTSD differ from primary anxiety disorders.";
 
 export const Route = createFileRoute("/anxiety-disorders/")({
