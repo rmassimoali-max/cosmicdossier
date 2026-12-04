@@ -181,6 +181,16 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteNav />
       <Outlet />
+      <footer className="border-t border-primary/15 px-5 py-8 text-center text-sm text-muted-foreground">
+        <nav aria-label="Clinical education resources" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-3">
+          <a href="/personality-disorders" className="hover:text-primary">Personality disorders</a>
+          <a href="/anxiety-disorders" className="hover:text-primary">Anxiety disorders</a>
+          <a href="/trauma" className="hover:text-primary">Trauma &amp; stressor-related patterns</a>
+          <a href="/therapy" className="hover:text-primary">Therapy &amp; treatment</a>
+          <a href="/attachment" className="hover:text-primary">Attachment theory</a>
+        </nav>
+        <p className="mt-4 text-xs">Educational resources, not a substitute for professional diagnosis or treatment.</p>
+      </footer>
       <SiteAnalytics />
     </QueryClientProvider>
   );
