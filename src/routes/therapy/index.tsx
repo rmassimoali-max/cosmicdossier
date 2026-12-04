@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { TherapyFocusWidget } from "@/components/cosmic/TherapyFocusWidget";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
 import { THERAPY_ARTICLES } from "@/lib/therapyArticles";
@@ -86,7 +87,9 @@ function TherapyDirectory() {
           ← The Dossier Library
         </a>
         <header className="mt-8">
-          <SectionTitle kicker="THE DOSSIER FILES">Therapy &amp; Treatment Approaches</SectionTitle>
+          <SectionTitle as="h1" kicker="THE DOSSIER FILES">
+            Therapy &amp; Treatment Approaches
+          </SectionTitle>
           <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
             Explore how different psychotherapy approaches work, what sessions may involve, and
             where the evidence is strongest. Treatment depends on the condition, individual
@@ -119,6 +122,7 @@ function TherapyDirectory() {
             Explore anxiety guides →
           </a>
         </section>
+        <TherapyFocusWidget />
         <section className="mt-10">
           <h2 className="font-display text-2xl text-gold">Treatment library</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
