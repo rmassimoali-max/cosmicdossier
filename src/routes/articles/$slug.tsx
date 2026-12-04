@@ -274,6 +274,26 @@ const readingReferences: Record<string, string[]> = {
 };
 
 const portraits = {
+  "masterson-developmental-self-object-relations": {
+    file: "masterson-editorial.webp",
+    caption: "James F. Masterson. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of James F. Masterson",
+  },
+  "elinor-greenberg-personality-adaptations": {
+    file: "greenberg-editorial.webp",
+    caption: "Elinor Greenberg. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Elinor Greenberg",
+  },
+  "mahler-separation-individuation-theory": {
+    file: "mahler-editorial.webp",
+    caption: "Margaret Mahler. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Margaret Mahler",
+  },
+  "loevinger-stages-of-ego-development": {
+    file: "loevinger-editorial.webp",
+    caption: "Jane Loevinger. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Jane Loevinger",
+  },
   "kernberg-levels-of-personality-organization": {
     file: "Otto Kernberg (creator of TFP – Transference-Focused Psychotherapy). B&W Digital photo by David L. Lopez. 01.jpg",
     caption: "Otto Kernberg. David L. Lopez / AcademiadeMedicina, Wikimedia Commons, CC BY 4.0.",
@@ -833,14 +853,17 @@ function ArticlePage() {
         {portrait && (
           <figure className="panel mx-auto mt-8 max-w-sm p-4">
             <img
-              src={`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(portrait.file)}?width=640`}
+              src={portrait.file.endsWith("-editorial.webp") ? `/${portrait.file}` : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(portrait.file)}?width=640`}
               alt={portrait.alt}
               className="mx-auto max-h-96 w-full rounded object-contain"
               loading="lazy"
               referrerPolicy="no-referrer"
             />
             <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-              <a
+              {portrait.file.endsWith("-editorial.webp") ? (
+                <span>{portrait.caption}</span>
+              ) : (
+                <a
                 href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(portrait.file)}`}
                 target="_blank"
                 rel="noreferrer"
@@ -848,6 +871,7 @@ function ArticlePage() {
               >
                 {portrait.caption}
               </a>
+              )}
               {article.slug === "kernberg-levels-of-personality-organization" && (
                 <>
                   {" · "}
