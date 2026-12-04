@@ -5,6 +5,19 @@ import { SectionTitle, GoldLink } from "@/components/cosmic/ui";
 import { anxietyDisorders, publishedAnxietySlugs } from "@/lib/anxiety-disorders";
 import { anxietyGuides } from "@/lib/anxiety-disorder-expansions";
 
+const seoTitles: Record<string, string> = {
+  "generalized-anxiety-disorder": "GAD: Symptoms & Treatment | Cosmic Dossier",
+  "panic-disorder": "Panic Disorder: Symptoms & Treatment | Cosmic Dossier",
+  "social-anxiety-disorder": "Social Anxiety Disorder: Treatment | Cosmic Dossier",
+  "agoraphobia": "Agoraphobia: Symptoms & Treatment | Cosmic Dossier",
+  "specific-phobias": "Specific Phobias: Symptoms & Treatment | Cosmic Dossier",
+  "separation-anxiety-disorder": "Separation Anxiety Disorder: Treatment | Cosmic Dossier",
+  "selective-mutism": "Selective Mutism: Symptoms & Treatment | Cosmic Dossier",
+  "substance-medication-induced-anxiety": "Substance-Induced Anxiety: Treatment | Cosmic Dossier",
+  "anxiety-due-to-medical-condition": "Anxiety Due to Medical Conditions | Cosmic Dossier",
+  "obsessive-compulsive-disorder": "OCD: Symptoms & Treatment | Cosmic Dossier",
+};
+
 const base = "https://www.cosmicdossier.com";
 export const Route = createFileRoute("/anxiety-disorders/$slug")({
   beforeLoad: ({ params }) => {
@@ -21,6 +34,7 @@ export const Route = createFileRoute("/anxiety-disorders/$slug")({
     if (!loaderData) return { meta: [{ title: "Not found | Cosmic Dossier" }] };
     const { disorder, guide } = loaderData;
     const url = base + "/anxiety-disorders/" + disorder.slug;
+    const title = seoTitles[disorder.slug] ?? guide.title;
     const schemas = [
       {
         "@context": "https://schema.org",
@@ -57,9 +71,9 @@ export const Route = createFileRoute("/anxiety-disorders/$slug")({
     ];
     return {
       meta: [
-        { title: guide.title },
+        { title },
         { name: "description", content: guide.description },
-        { property: "og:title", content: guide.title },
+        { property: "og:title", content: title },
         { property: "og:description", content: guide.description },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -88,7 +102,7 @@ function AnxietyPage() {
         <header className="mt-8">
           <AnxietyArt slug={disorder.slug} className="mb-8 h-48 w-full rounded-2xl sm:h-64" />
           <p className="tracking-cosmic text-xs text-primary/80">{guide.classification}</p>
-          <SectionTitle>{disorder.name}</SectionTitle>
+          <SectionTitle as="h1">{disorder.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">
             “{disorder.tagline}”
           </p>
