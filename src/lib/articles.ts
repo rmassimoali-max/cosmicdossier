@@ -598,7 +598,7 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
     "slug": "kernberg-levels-of-personality-organization",
     "seoTitle": "Kernberg's Levels of Personality Organization Explained",
     "title": "Otto Kernberg's Levels of Personality Organization: Neurotic, Borderline & Psychotic Structures Explained",
-    "category": "Personality Development",
+    "category": "Personality Development & Psychodynamic Theory",
     "excerpt": "Kernberg's levels of personality organization explained: how identity, defenses, and reality testing shape neurotic, borderline, and psychotic structures.",
     "readTime": "9 min read",
     "content": [
@@ -687,7 +687,7 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
     "slug": "elinor-greenberg-personality-adaptations",
     "seoTitle": "Elinor Greenberg's Personality Adaptations: A Plain Guide",
     "title": "Borderline, Narcissistic & Schizoid Adaptations: Elinor Greenberg's Guide to Survival Patterns",
-    "category": "Personality Development",
+    "category": "Personality Development & Psychodynamic Theory",
     "excerpt": "Elinor Greenberg's personality adaptations explained: how borderline, narcissistic, and schizoid patterns work as survival strategies, not diagnoses.",
     "readTime": "9 min read",
     "content": [
@@ -766,7 +766,7 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
     "slug": "erikson-stages-of-psychosocial-development",
     "seoTitle": "Erikson's 8 Stages of Psychosocial Development Explained",
     "title": "Erik Erikson's 8 Stages of Psychosocial Development: How Life Crises Shape Identity",
-    "category": "Personality Development",
+    "category": "Personality Development & Psychodynamic Theory",
     "excerpt": "Erikson's stages of psychosocial development explained: all eight crises, their virtues, and how identity and relationships evolve across the lifespan.",
     "readTime": "9 min read",
     "content": [
@@ -843,7 +843,7 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
     "slug": "mahler-separation-individuation-theory",
     "seoTitle": "Mahler's Separation-Individuation Theory Explained",
     "title": "Margaret Mahler's Separation-Individuation Theory: How Early Bonds Shape Adult Boundaries",
-    "category": "Personality Development",
+    "category": "Personality Development & Psychodynamic Theory",
     "excerpt": "Mahler's separation-individuation theory explained: the four subphases, emotional object constancy, what research disputes, and how it differs from attachment.",
     "readTime": "9 min read",
     "content": [
@@ -925,7 +925,7 @@ const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
     "slug": "loevinger-stages-of-ego-development",
     "seoTitle": "Loevinger's Stages of Ego Development Explained",
     "title": "Jane Loevinger's Stages of Ego Development: How Self-Awareness & Maturity Evolve",
-    "category": "Personality Development",
+    "category": "Personality Development & Psychodynamic Theory",
     "excerpt": "Loevinger's stages of ego development explained: how impulse control, self-awareness, and meaning-making mature, plus the WUSCT and its limits.",
     "readTime": "9 min read",
     "content": [
