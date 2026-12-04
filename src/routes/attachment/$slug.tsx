@@ -191,16 +191,20 @@ function AttachmentStylePage() {
             )}
             {style.slug === "fearful-avoidant" && (
               <li>
-                <Link
-                  to="/anxiety-disorders/$slug"
-                  params={{ slug: "post-traumatic-stress-disorder" }}
-                  className="text-primary underline"
-                >
-                  PTSD and trauma-related symptoms
-                </Link>
+                <a href="/trauma/post-traumatic-stress-disorder" className="text-primary underline">PTSD and trauma-related symptoms</a>
               </li>
             )}
           </ul>
+          {(style.slug === "anxious" || style.slug === "fearful-avoidant") && (
+            <div className="mt-4 text-sm leading-7 text-muted-foreground">
+              <p>Attachment insecurity can overlap with protective responses to adversity, but attachment style alone does not establish trauma exposure or a clinical diagnosis.</p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <a href="/trauma/attachment-trauma" className="text-primary underline">Attachment and developmental trauma</a>
+                <a href="/trauma/nervous-system-and-trauma-responses" className="text-primary underline">Fight, flight, freeze and fawn</a>
+                {style.slug === "fearful-avoidant" && <a href="/trauma/complex-ptsd" className="text-primary underline">Complex PTSD</a>}
+              </div>
+            </div>
+          )}
           {expansion.clinicalLinks.length > 0 && (
             <ul className="mt-4 space-y-2 text-sm">
               {expansion.clinicalLinks.map(([slug, label]) => (
