@@ -36,7 +36,7 @@ export const Route = createFileRoute("/anxiety-disorders/")({
                 "@type": "ListItem",
                 position: i + 1,
                 name: d.name,
-                url: url + "/" + d.slug,
+                url: d.slug === "post-traumatic-stress-disorder" ? "https://www.cosmicdossier.com/trauma/post-traumatic-stress-disorder" : url + "/" + d.slug,
               })),
           },
         }),
