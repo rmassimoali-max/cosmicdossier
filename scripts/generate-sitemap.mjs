@@ -60,6 +60,7 @@ if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
 
 allUrls.add(`${SITE_URL}/articles`);
 allUrls.add(`${SITE_URL}/guides/personality-development`);
+allUrls.add(`${SITE_URL}/guides/astrology-and-synastry`);
 for (const slug of [
   "attachment-relationships",
   "personality-types-traits",

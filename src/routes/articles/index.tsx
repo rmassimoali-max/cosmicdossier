@@ -7,7 +7,7 @@ import { CaseCard, GuideCard } from "@/components/cosmic/ArticleTopics";
 
 const title = "Psychology Articles & Guides | Cosmic Dossier";
 const description =
-  "Explore psychology articles and core guides on attachment, relationships, personality traits, personality disorders and astrology in one organized library.";
+  "Explore psychology articles and core guides on attachment, relationships, personality traits, personality disorders, astrology and synastry in one organized library.";
 const url = "https://www.cosmicdossier.com/articles";
 const schema = {
   "@context": "https://schema.org",
@@ -56,7 +56,7 @@ function ArticlesIndex() {
           Psychology articles &amp; guides
         </h1>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          Explore the patterns beneath personality, relationships and human behavior in the Dossier
+          Explore personality, relationships, human behavior, astrology and synastry in the Dossier
           Library.
         </p>
         <div className="panel mt-6 p-4">

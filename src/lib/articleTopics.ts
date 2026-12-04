@@ -28,9 +28,9 @@ export const topics = [
   },
   {
     id: "astrology-symbolic-systems",
-    label: "Astrology & Symbolic Systems",
-    guide: "Zodiac Signs",
-    href: "/zodiac",
+    label: "Astrology & Synastry",
+    guide: "How Natal Charts & Synastry Work: Reading Symbolic Architecture Without Fluff",
+    href: "/guides/astrology-and-synastry",
     description:
       "Explore zodiac signs, natal charts and synastry as symbolic frameworks for reflection. Learn how astrology can provide optional context rather than scientific diagnosis.",
   },

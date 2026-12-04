@@ -95,6 +95,13 @@ function SystemPage() {
               Explore Synastry →
             </Link>
           ) : null}
+          {["astrology", "synastry"].includes(system.slug) && (
+            <div className="w-full space-y-3">
+              <a href="/guides/astrology-and-synastry" className="block text-sm text-primary hover:text-gold">Read the complete natal charts and synastry guide →</a>
+              <a href={system.slug === "astrology" ? "/articles/sun-moon-rising-chart-rulers" : "/articles/synastry-chart-explained"} className="block text-sm text-primary hover:text-gold"> {system.slug === "astrology" ? "Explore Sun, Moon, rising and chart rulers" : "Learn how synastry charts work"} →</a>
+              <a href="/articles/astrology-symbolic-systems" className="block text-sm text-primary hover:text-gold">Browse Astrology &amp; Synastry articles →</a>
+            </div>
+          )}
           <Link to="/articles" className="text-xs text-muted-foreground hover:text-primary">
             Explore the article library →
           </Link>
