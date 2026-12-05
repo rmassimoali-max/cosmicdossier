@@ -25,6 +25,7 @@ import type { NatalChart } from "./astro";
 import type { PersonInput } from "./session";
 import { TESTS } from "./tests";
 import { bandFor } from "./tests/types";
+import { integratedRead } from "./integrated-read";
 
 /* ------------------------------- rule engine ------------------------------ */
 
@@ -693,23 +694,10 @@ function careerAndGrowth(p: Profile): ReportSection[] {
 }
 
 function finalDossier(p: Profile): ReportSection {
-  const m = matched(p);
-  const conv = m.convergence[0] ?? m.construct_overlap[0] ?? m.complementary[0];
-  const ten = m.tension[0] ?? m.unresolved[0] ?? m.contradiction[0];
   return {
     group: GROUPS.final,
     title: "The Integrated Read",
-    body: join([
-      p.psychometricDomainCount > 0
-        ? `${p.name} reads most consistently as ${headlineFor(p).toLowerCase().replace(/^the /, "")}.`
-        : p.chart
-          ? `This dossier currently contains a symbolic natal-chart interpretation for ${p.name}, not a psychological personality profile.`
-          : `No assessment evidence is available yet for ${p.name}.`,
-      conv ? `A possible overlap across completed domains: ${lowerFirst(conv)}` : "",
-      ten ? `A possible difference or tension to consider: ${lowerFirst(ten)}` : "",
-      `Completed psychological assessment domains: ${p.psychometricDomainCount}. Symbolic astrology chart: ${p.symbolicDomainCount ? "included" : "not included"}. Additional assessments may provide context, but no number of tests can establish a complete or definitive personality profile.`,
-      "Read these findings as hypotheses from self-report and interpretive frameworks, not as diagnoses or verdicts.",
-    ]),
+    body: integratedRead(p),
   };
 }
 
