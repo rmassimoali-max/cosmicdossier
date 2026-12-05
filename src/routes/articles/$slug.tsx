@@ -651,7 +651,6 @@ export const Route = createFileRoute("/articles/$slug")({
     };
     const faq = articleFaq(loaderData.content);
     return {
-      links: [{ rel: "canonical", href: canonical }],
       scripts: [
         {
           type: "application/ld+json",
@@ -703,7 +702,6 @@ export const Route = createFileRoute("/articles/$slug")({
               : loaderData.excerpt,
         },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: canonical },
         { name: "twitter:card", content: "summary_large_image" },
       ],
     };
