@@ -134,37 +134,50 @@ describe("expanded attachment and Enneagram contracts", () => {
     for (const anxiety of [0, 100]) {
       for (const avoidance of [0, 100]) {
         const expected = { anxiety, avoidance };
-        const answers = Object.fromEntries(ATTACHMENT_TEST.items.map((q) => [
-          q.id, (expected[q.dimension] === 100) !== Boolean(q.reverse) ? 7 : 1,
-        ]));
+        const answers = Object.fromEntries(
+          ATTACHMENT_TEST.items.map((q) => [
+            q.id,
+            (expected[q.dimension] === 100) !== Boolean(q.reverse) ? 7 : 1,
+          ]),
+        );
         expect(scoreTest(ATTACHMENT_TEST, answers)).toEqual(expected);
         expect(ATTACHMENT_TEST.dossierPatch(expected).attachmentEstimates).toEqual([
-          { label: "Anxiety", percent: anxiety }, { label: "Avoidance", percent: avoidance },
+          { label: "Anxiety", percent: anxiety },
+          { label: "Avoidance", percent: avoidance },
         ]);
       }
     }
     for (const value of [1, 4, 7]) {
-      const scores = scoreTest(ATTACHMENT_TEST, Object.fromEntries(
-        ATTACHMENT_TEST.items.map((q) => [q.id, value]),
-      ));
-      expect(Object.values(scores).every((v) => Number.isFinite(v) && v >= 0 && v <= 100)).toBe(true);
+      const scores = scoreTest(
+        ATTACHMENT_TEST,
+        Object.fromEntries(ATTACHMENT_TEST.items.map((q) => [q.id, value])),
+      );
+      expect(Object.values(scores).every((v) => Number.isFinite(v) && v >= 0 && v <= 100)).toBe(
+        true,
+      );
     }
   });
   test("Enneagram has three items per type and deterministic adjacent wings", () => {
     for (let type = 1; type <= 9; type++) {
       expect(ENNEAGRAM_QUESTIONS.filter((q) => q.type === type)).toHaveLength(3);
-      const result = scoreEnneagram(Object.fromEntries(
-        ENNEAGRAM_QUESTIONS.map((q) => [q.id, q.type === type ? 5 : 1]),
-      ));
+      const result = scoreEnneagram(
+        Object.fromEntries(ENNEAGRAM_QUESTIONS.map((q) => [q.id, q.type === type ? 5 : 1])),
+      );
       expect(result.core).toBe(type);
       expect(result.wing).toBe(type === 1 ? 9 : type - 1);
       expect(result.estimates.reduce((sum, e) => sum + e.percent, 0)).toBe(100);
     }
     for (const value of [1, 3, 5]) {
-      const result = scoreEnneagram(Object.fromEntries(ENNEAGRAM_QUESTIONS.map((q) => [q.id, value])));
+      const result = scoreEnneagram(
+        Object.fromEntries(ENNEAGRAM_QUESTIONS.map((q) => [q.id, value])),
+      );
       expect(result.core).toBe(1);
       expect(result.wing).toBe(9);
-      expect(result.estimates.every((e) => Number.isFinite(e.percent) && e.percent >= 0 && e.percent <= 100)).toBe(true);
+      expect(
+        result.estimates.every(
+          (e) => Number.isFinite(e.percent) && e.percent >= 0 && e.percent <= 100,
+        ),
+      ).toBe(true);
     }
   });
   test("historical 18-item links still decode and score", () => {
