@@ -71,7 +71,11 @@ function hydrate() {
     if (raw) {
       state = { ...initial, ...(JSON.parse(raw) as SessionState) };
       if (state.dossier && state.dossierRevision !== DOSSIER_REVISION) {
-        state = { ...state, hasGeneratedDossier: Boolean(state.dossier.p1 || state.hasGeneratedDossier), dossier: undefined };
+        state = {
+          ...state,
+          hasGeneratedDossier: Boolean(state.dossier.p1 || state.hasGeneratedDossier),
+          dossier: undefined,
+        };
       }
     }
   } catch {
@@ -89,7 +93,10 @@ export function setSession(patch: Partial<SessionState> | ((s: SessionState) => 
   const hadDossier = Boolean(state.dossier?.p1 || state.hasGeneratedDossier);
   const previous = state;
   state = typeof patch === "function" ? patch(state) : { ...state, ...patch };
-  if (state.dossier === previous.dossier && (state.p1 !== previous.p1 || state.p2 !== previous.p2)) {
+  if (
+    state.dossier === previous.dossier &&
+    (state.p1 !== previous.p1 || state.p2 !== previous.p2)
+  ) {
     state = { ...state, dossier: undefined };
   }
   if (state.dossier?.p1) state = { ...state, dossierRevision: DOSSIER_REVISION };

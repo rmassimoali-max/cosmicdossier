@@ -104,7 +104,8 @@ export const PAIR_RULES: PairRule[] = [
   ),
   P(
     "friction",
-    (p) => Boolean(p.a.attachment && p.b.attachment && p.a.attachment.style !== p.b.attachment.style),
+    (p) =>
+      Boolean(p.a.attachment && p.b.attachment && p.a.attachment.style !== p.b.attachment.style),
     (p) => attachmentInteraction(p.a, p.b),
     ["attachment"],
   ),
@@ -274,26 +275,55 @@ function communicationInteraction(a: Profile, b: Profile): string {
   if (!a.mbti || !b.mbti) return "";
   const x = a.mbti.type;
   const y = b.mbti.type;
-  const shared = x[1] === y[1]
-    ? x[1] === "N" ? "Both types emphasize patterns and implications, offering a shared starting point for abstract conversation." : "Both types emphasize concrete information, offering a shared starting point for practical discussion."
-    : "Their different information preferences invite explicit discussion of both concrete details and broader implications.";
-  const energy = x[0] !== y[0]
-    ? `${x[0] === "I" ? a.name : b.name} may prefer more time for private reflection, while ${x[0] === "E" ? a.name : b.name} may prefer more interaction while processing an experience. A request for quiet need not signal disinterest, and a request to talk need not signal pressure.`
-    : "Their shared energy preference offers a topic for discussing how much interaction and recovery time each actually needs.";
+  const shared =
+    x[1] === y[1]
+      ? x[1] === "N"
+        ? "Both types emphasize patterns and implications, offering a shared starting point for abstract conversation."
+        : "Both types emphasize concrete information, offering a shared starting point for practical discussion."
+      : "Their different information preferences invite explicit discussion of both concrete details and broader implications.";
+  const energy =
+    x[0] !== y[0]
+      ? `${x[0] === "I" ? a.name : b.name} may prefer more time for private reflection, while ${x[0] === "E" ? a.name : b.name} may prefer more interaction while processing an experience. A request for quiet need not signal disinterest, and a request to talk need not signal pressure.`
+      : "Their shared energy preference offers a topic for discussing how much interaction and recovery time each actually needs.";
   return [shared, energy].join(" ");
 }
 
-function relationshipSynthesis(a: Profile, b: Profile, matched: Record<PairRule["kind"], string[]>): string {
+function relationshipSynthesis(
+  a: Profile,
+  b: Profile,
+  matched: Record<PairRule["kind"], string[]>,
+): string {
   const communication = communicationInteraction(a, b);
-  const motivation = a.ennea && b.ennea
-    ? `Within the Enneagram framework, ${a.name}'s Type ${a.ennea.type} emphasizes the desire "${a.ennea.coreDesire.replace(/[.!]+$/, "")}", while ${b.name}'s Type ${b.ennea.type} emphasizes "${b.ennea.coreDesire.replace(/[.!]+$/, "")}". Discussing what each person hopes to protect or achieve can clarify why the same situation carries different meaning.`
-    : "";
+  const motivation =
+    a.ennea && b.ennea
+      ? `Within the Enneagram framework, ${a.name}'s Type ${a.ennea.type} emphasizes the desire "${a.ennea.coreDesire.replace(/[.!]+$/, "")}", while ${b.name}'s Type ${b.ennea.type} emphasizes "${b.ennea.coreDesire.replace(/[.!]+$/, "")}". Discussing what each person hopes to protect or achieve can clarify why the same situation carries different meaning.`
+      : "";
   const attachment = attachmentInteraction(a, b);
   const symbolic = a.chart && b.chart ? elementMix(a.chart, b.chart) : "";
-  const first = [communication, motivation, !communication && a.bigFive && b.bigFive ? bigFiveGap(a, b) : ""].filter(Boolean).join(" ");
-  const second = [attachment, symbolic, !attachment ? matched.friction[0] : ""].filter(Boolean).join(" ");
-  const third = [matched.misunderstanding[0] || matched.complement[0] || "", "A useful relationship practice is to state needs explicitly, check interpretations against each person's actual experience, and agree on how to return to difficult conversations. Neither person should be expected to carry the entire responsibility for repair."].filter(Boolean).join(" ");
-  return [first || `The shared profile information for ${a.name} and ${b.name} provides a starting point for discussing their individual preferences.`, second || "The available frameworks do not establish a specific pattern of emotional regulation or conflict between these two people.", third, "Read this synthesis as an interpretive map of relationship dynamics across self-report and symbolic frameworks rather than a prediction of compatibility or relationship outcomes."].join("\n\n");
+  const first = [
+    communication,
+    motivation,
+    !communication && a.bigFive && b.bigFive ? bigFiveGap(a, b) : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const second = [attachment, symbolic, !attachment ? matched.friction[0] : ""]
+    .filter(Boolean)
+    .join(" ");
+  const third = [
+    matched.misunderstanding[0] || matched.complement[0] || "",
+    "A useful relationship practice is to state needs explicitly, check interpretations against each person's actual experience, and agree on how to return to difficult conversations. Neither person should be expected to carry the entire responsibility for repair.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return [
+    first ||
+      `The shared profile information for ${a.name} and ${b.name} provides a starting point for discussing their individual preferences.`,
+    second ||
+      "The available frameworks do not establish a specific pattern of emotional regulation or conflict between these two people.",
+    third,
+    "Read this synthesis as an interpretive map of relationship dynamics across self-report and symbolic frameworks rather than a prediction of compatibility or relationship outcomes.",
+  ].join("\n\n");
 }
 
 /* --------------------------- cross-chart synastry -------------------------- */
@@ -394,7 +424,11 @@ export function generateSynastry(a: Profile, b: Profile): Report {
         : evidence.level === "partial"
           ? "Only partial shared assessment data is available, so the observations below are limited examples rather than a comprehensive dynamic."
           : [
-              communicationInteraction(a, b) || attachmentInteraction(a, b) || (a.bigFive && b.bigFive ? bigFiveGap(a, b) : `${a.name} and ${b.name} report different or shared personality preferences that provide topics for discussion.`),
+              communicationInteraction(a, b) ||
+                attachmentInteraction(a, b) ||
+                (a.bigFive && b.bigFive
+                  ? bigFiveGap(a, b)
+                  : `${a.name} and ${b.name} report different or shared personality preferences that provide topics for discussion.`),
               matched.friction.length
                 ? "Potential friction patterns are listed below as possibilities, not predictions."
                 : "No high-friction structural pattern was surfaced, but this does not establish compatibility.",
