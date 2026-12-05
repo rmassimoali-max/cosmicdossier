@@ -154,14 +154,12 @@ const faq = [
 
 export const Route = createFileRoute("/guides/personality-development")({
   head: () => ({
-    links: [{ rel: "canonical", href: canonical }],
     meta: [
       { title: article.seoTitle + " | Cosmic Dossier" },
       { name: "description", content: article.excerpt },
       { property: "og:title", content: article.title },
       { property: "og:description", content: article.excerpt },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: canonical },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
