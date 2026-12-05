@@ -101,9 +101,9 @@ export const UNCERTAINTY_TEST: TestDef = {
       label: "Desire for Predictability",
       blurb: "Discomfort with unknown outcomes and a preference for advance information.",
       bands: bands(
-        "You report relatively little need to resolve uncertainty in advance.",
-        "You may seek additional information or preparation in some situations.",
-        "You may frequently over-prepare, seek reassurance, or find ambiguity uncomfortable.",
+        "You report relatively little need to resolve uncertainty in advance. In unfamiliar situations, incomplete information may be tolerable without extensive preparation or mental rehearsal. This does not mean that planning is unimportant. Consider distinguishing situations where additional information genuinely improves a decision from those where a flexible plan is sufficient.",
+        "You may seek additional information or preparation in some situations, particularly when plans change or an outcome matters to you. Preparation can be useful, but repeated attempts to settle an unanswered question may consume time without improving the decision. Consider setting a reasonable information limit and identifying what remains within your control.",
+        "You may frequently over-prepare, seek reassurance, or find ambiguity uncomfortable. Unanswered questions, unexpected changes, and the possibility of being caught off guard may demand considerable mental attention. Notice whether additional preparation changes your options or primarily offers temporary relief. For manageable, low-risk decisions, practicing flexibility without resolving every unknown may be a useful experiment.",
       ),
     },
     {
@@ -111,9 +111,9 @@ export const UNCERTAINTY_TEST: TestDef = {
       label: "Uncertainty Paralysis",
       blurb: "Difficulty continuing or taking action when outcomes are unclear.",
       bands: bands(
-        "You generally report being able to act without knowing the outcome.",
-        "Uncertainty may sometimes delay decisions or interrupt concentration.",
-        "Uncertainty may frequently contribute to hesitation, avoidance, or decision paralysis.",
+        "You generally report being able to act without knowing the outcome. An unresolved question may not prevent you from starting a task or continuing with everyday responsibilities. This does not imply that every uncertain situation is easy. Consider which practical safeguards help you act while leaving room to revise your approach as new information becomes available.",
+        "Uncertainty may sometimes delay decisions or interrupt concentration. You may find it easier to proceed in familiar situations than when the consequences are unclear. Notice whether postponing a choice provides useful information or simply extends the period of uncertainty. Breaking a decision into smaller, reversible steps may help you maintain momentum.",
+        "Uncertainty may frequently contribute to hesitation, avoidance, or decision paralysis. Even manageable tasks can become difficult to begin when an unanswered question competes for attention. Unlike a preference for preparation, this dimension concerns the reported impact of uncertainty on action. Consider choosing one small, reversible step that does not require a final answer. If these difficulties regularly disrupt daily functioning, professional support may be useful.",
       ),
     },
   ],
