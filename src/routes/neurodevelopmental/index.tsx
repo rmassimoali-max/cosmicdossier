@@ -1,3 +1,4 @@
+import { ReadingRouter, type ReadingOption } from "@/components/cosmic/ReadingRouter";
 import { createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
@@ -5,6 +6,89 @@ import { NeurodevelopmentalArt } from "@/components/cosmic/NeurodevelopmentalArt
 import { neurodevelopmentalGroups, neurodevelopmentalTopics } from "@/lib/neurodevelopmental";
 
 const url = "https://www.cosmicdossier.com/neurodevelopmental";
+const readingOptions = [
+  {
+    "label": "Attention regulation, task initiation, restlessness, and executive functioning",
+    "guides": [
+      {
+        "title": "Attention-Deficit/Hyperactivity Disorder (ADHD)",
+        "href": "/neurodevelopmental/adhd",
+        "summary": "Explores developmental patterns of inattention and hyperactivity or impulsivity and clinical impairment criteria."
+      },
+      {
+        "title": "Sensory Processing & Executive Functioning",
+        "href": "/neurodevelopmental/sensory-processing-and-executive-functioning",
+        "summary": "Examines cross-cutting sensory and executive processes that are not specific to one diagnosis."
+      }
+    ]
+  },
+  {
+    "label": "Social communication styles, routines, sensory sensitivity, and autistic traits",
+    "guides": [
+      {
+        "title": "Autism Spectrum Disorder (ASD)",
+        "href": "/neurodevelopmental/autism-spectrum-disorder",
+        "summary": "Explores developmental social communication differences and restricted or repetitive patterns."
+      },
+      {
+        "title": "Masking, Camouflaging & Neurodivergent Burnout",
+        "href": "/neurodevelopmental/masking-and-neurodivergent-burnout",
+        "summary": "Examines adaptation to social expectations and associated exhaustion as non-diagnostic concepts."
+      }
+    ]
+  },
+  {
+    "label": "Overlapping autism and ADHD traits (needing routine while craving novelty)",
+    "guides": [
+      {
+        "title": "AuDHD: Co-Occurring Autism & ADHD",
+        "href": "/neurodevelopmental/audhd-co-occurring-autism-and-adhd",
+        "summary": "Explores co-occurrence of two diagnoses rather than a separate diagnostic category."
+      },
+      {
+        "title": "Attention-Deficit/Hyperactivity Disorder (ADHD)",
+        "href": "/neurodevelopmental/adhd",
+        "summary": "Examines ADHD-specific developmental criteria and functional impacts."
+      },
+      {
+        "title": "Autism Spectrum Disorder (ASD)",
+        "href": "/neurodevelopmental/autism-spectrum-disorder",
+        "summary": "Examines autism-specific developmental criteria and support needs."
+      }
+    ]
+  },
+  {
+    "label": "Motor or vocal tics, speech fluency, or physical coordination differences",
+    "guides": [
+      {
+        "title": "Tic Disorders & Tourette Syndrome",
+        "href": "/neurodevelopmental/tic-disorders-and-tourette-syndrome",
+        "summary": "Explores motor and vocal tics and distinctions among tic disorders."
+      },
+      {
+        "title": "Communication & Developmental Coordination Disorders",
+        "href": "/neurodevelopmental/communication-and-motor-disorders",
+        "summary": "Examines developmental communication and coordination differences distinct from tic phenomena."
+      }
+    ]
+  },
+  {
+    "label": "Reading, writing, or math processing differences in school or adulthood",
+    "guides": [
+      {
+        "title": "Specific Learning Disorders",
+        "href": "/neurodevelopmental/specific-learning-disorders",
+        "summary": "Explores persistent difficulties acquiring academic skills and associated diagnostic criteria."
+      },
+      {
+        "title": "Sensory Processing & Executive Functioning",
+        "href": "/neurodevelopmental/sensory-processing-and-executive-functioning",
+        "summary": "Examines broader processes affecting learning and daily tasks without establishing a learning disorder."
+      }
+    ]
+  }
+] satisfies readonly ReadingOption[];
+
 const title = "Neurodevelopmental Conditions & Traits | Cosmic Dossier";
 const description =
   "Explore ADHD, autism, learning, communication, motor and tic disorders, alongside sensory differences and neurodivergent experiences.";
@@ -126,6 +210,7 @@ function NeurodevelopmentalLanding() {
             Explore therapy guides →
           </a>
         </section>
+        <ReadingRouter id="neurodevelopmental-reading-router" title="Explore Neurodevelopmental Guides by Focus" prompt="Which developmental pattern or experience do you want to explore?" options={readingOptions} />
         {neurodevelopmentalGroups.map((group) => (
           <section key={group.id} className="mt-12">
             <div className="flex items-center gap-3 text-xs text-primary/80">
@@ -172,6 +257,7 @@ function NeurodevelopmentalLanding() {
             <a className="underline" href="/anxiety-disorders">
               Anxiety Disorders →
             </a>
+            <a className="underline" href="/trauma">Trauma →</a>
             <a className="underline" href="/personality-disorders">
               Personality Disorders →
             </a>
