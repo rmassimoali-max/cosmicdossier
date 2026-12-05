@@ -1,3 +1,4 @@
+import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
@@ -432,6 +433,7 @@ function PDPage() {
           </GoldLink>
         </div>
 
+        <NeurodevelopmentalRelated slug={pd.slug} />
         {related.length ? (
           <section className="mt-12">
             <div className="flex items-center gap-3 text-xs text-primary/80">
