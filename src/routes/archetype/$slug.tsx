@@ -49,7 +49,7 @@ function ArchetypePage() {
         </Link>
 
         <div className="mt-8">
-          <SectionTitle kicker="Archetype">
+          <SectionTitle as="h1" kicker="Archetype">
             {archetype.symbol} {archetype.name}
           </SectionTitle>
           <p className="-mt-2 text-lg italic text-foreground/80">"{archetype.tagline}"</p>
