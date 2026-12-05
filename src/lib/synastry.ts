@@ -244,6 +244,47 @@ export const PAIR_RULES: PairRule[] = [
   ),
 ];
 
+const ATTACHMENT_NEEDS: Record<string, string> = {
+  Secure: "maintaining connection while allowing independence",
+  Anxious: "seeking reassurance when connection feels uncertain",
+  Avoidant: "protecting autonomy and taking space under pressure",
+  "Fearful-Avoidant": "balancing a desire for closeness with concerns about vulnerability",
+};
+
+function attachmentInteraction(a: Profile, b: Profile): string {
+  if (!a.attachment || !b.attachment) return "";
+  const x = ATTACHMENT_NEEDS[a.attachment.style];
+  const y = ATTACHMENT_NEEDS[b.attachment.style];
+  if (!x || !y) return "";
+  return `${a.name}'s reported attachment style emphasizes ${x}, while ${b.name}'s emphasizes ${y}. During disagreement, the meaning of contact or distance may differ between them. Agreeing on how to request space, offer reassurance, and reconnect can help prevent either person's needs from being mistaken for rejection or pressure.`;
+}
+
+function communicationInteraction(a: Profile, b: Profile): string {
+  if (!a.mbti || !b.mbti) return "";
+  const x = a.mbti.type;
+  const y = b.mbti.type;
+  const shared = x[1] === y[1]
+    ? x[1] === "N" ? "Both types emphasize patterns and implications, offering a shared starting point for abstract conversation." : "Both types emphasize concrete information, offering a shared starting point for practical discussion."
+    : "Their different information preferences invite explicit discussion of both concrete details and broader implications.";
+  const energy = x[0] !== y[0]
+    ? `${x[0] === "I" ? a.name : b.name} may prefer more time for private reflection, while ${x[0] === "E" ? a.name : b.name} may prefer more interaction while processing an experience. A request for quiet need not signal disinterest, and a request to talk need not signal pressure.`
+    : "Their shared energy preference offers a topic for discussing how much interaction and recovery time each actually needs.";
+  return [shared, energy].join(" ");
+}
+
+function relationshipSynthesis(a: Profile, b: Profile, matched: Record<PairRule["kind"], string[]>): string {
+  const communication = communicationInteraction(a, b);
+  const motivation = a.ennea && b.ennea
+    ? `Within the Enneagram framework, ${a.name}'s Type ${a.ennea.type} emphasizes the desire "${a.ennea.coreDesire.replace(/[.!]+$/, "")}", while ${b.name}'s Type ${b.ennea.type} emphasizes "${b.ennea.coreDesire.replace(/[.!]+$/, "")}". Discussing what each person hopes to protect or achieve can clarify why the same situation carries different meaning.`
+    : "";
+  const attachment = attachmentInteraction(a, b);
+  const symbolic = a.chart && b.chart ? elementMix(a.chart, b.chart) : "";
+  const first = [communication, motivation, !communication && a.bigFive && b.bigFive ? bigFiveGap(a, b) : ""].filter(Boolean).join(" ");
+  const second = [attachment, symbolic, !attachment ? matched.friction[0] : ""].filter(Boolean).join(" ");
+  const third = [matched.misunderstanding[0] || matched.complement[0] || "", "A useful relationship practice is to state needs explicitly, check interpretations against each person's actual experience, and agree on how to return to difficult conversations. Neither person should be expected to carry the entire responsibility for repair."].filter(Boolean).join(" ");
+  return [first || `The shared profile information for ${a.name} and ${b.name} provides a starting point for discussing their individual preferences.`, second || "The available frameworks do not establish a specific pattern of emotional regulation or conflict between these two people.", third, "Read this synthesis as an interpretive map of relationship dynamics across self-report and symbolic frameworks rather than a prediction of compatibility or relationship outcomes."].join("\n\n");
+}
+
 /* --------------------------- cross-chart synastry -------------------------- */
 
 const CROSS_PAIRS = ["Sun", "Moon", "Venus", "Mars", "Mercury", "Saturn"];
@@ -338,7 +379,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
     title: "Attachment Dynamic",
     body:
       evidence.attachment && a.attachment && b.attachment
-        ? `${a.name} is ${a.attachment.style.toLowerCase()}; ${b.name} is ${b.attachment.style.toLowerCase()}. ${a.attachment.conflict} Meanwhile, ${lower(b.attachment.conflict)}. Under stress these patterns may meet before either person chooses a response. This is a possibility, not a prediction.`
+        ? attachmentInteraction(a, b)
         : "Insufficient evidence: both people need a completed attachment assessment to describe an attachment dynamic.",
     premium: true,
   });
@@ -348,12 +389,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
     title: "Communication Compatibility",
     body:
       a.mbti && b.mbti
-        ? [
-            `${a.name}: ${a.mbti.communication}`,
-            `${b.name}: ${b.mbti.communication}`,
-            matched.misunderstanding[0] ??
-              "No supported personality-based misunderstanding pattern was identified.",
-          ].join(" ")
+        ? communicationInteraction(a, b)
         : "Insufficient evidence: both people need a shared personality framework, such as MBTI, to support this comparison.",
   });
 
@@ -510,7 +546,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
     sections.push({
       group: G.lenses,
       title: `Enneagram Interaction — ${a.ennea.type} × ${b.ennea.type}`,
-      body: `${a.name} is organised around ${lower(a.ennea.coreMotivation)}. ${b.name} is organised around ${lower(b.ennea.coreMotivation)}. Under pressure, ${lower(a.ennea.stress)}. Their styles may meet as ${lower(b.ennea.stress)}.`,
+      body: `${a.name} identifies with Type ${a.ennea.type}, with the stated motivation "${a.ennea.coreMotivation.replace(/[.!]+$/, "")}". ${b.name} identifies with Type ${b.ennea.type}, with the stated motivation "${b.ennea.coreMotivation.replace(/[.!]+$/, "")}". Explore how these motivations shape expectations of support, autonomy, and reassurance rather than assuming either person responds to stress in a predetermined way.`,
       premium: true,
     });
   }
@@ -523,7 +559,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
         ? `Insufficient shared assessment data is available for ${a.name} and ${b.name}. This section does not establish resonance, friction, compatibility, or incompatibility. Complete more assessments for both people before drawing relationship conclusions.`
         : evidence.level === "partial"
           ? `Partial data is available through ${evidence.sharedDomains} shared assessment domain. Observations below are limited and should not be treated as a comprehensive relationship reading.`
-          : `Across ${evidence.sharedDomains} shared assessment domains, possible patterns include ${verdict(matched)}. None of this is prediction; the measures use different frameworks and do not establish compatibility or diagnosis.`,
+          : relationshipSynthesis(a, b, matched),
   });
 
   const evidenceSummary =
@@ -596,19 +632,6 @@ function letterCompare(a: Profile, b: Profile, i: number, domain: string) {
   return la === lb
     ? `You share ${la} on ${domain}, which removes a common source of translation work.`
     : `You differ on ${domain} (${la} vs ${lb}) — a real complement when explicit, a recurring irritation when assumed.`;
-}
-
-function verdict(m: Record<PairRule["kind"], string[]>) {
-  const support = m.strength.length + m.complement.length + m.similarity.length;
-  const friction = m.friction.length + m.misunderstanding.length;
-  if (support > friction * 1.5) return "workable ease with identifiable edges";
-  if (friction > support * 1.5)
-    return "high-contact intensity that will require explicit skill rather than good intentions";
-  return "a genuine mix: real resonance alongside real structural friction";
-}
-
-function verdictSentence(m: Record<PairRule["kind"], string[]>) {
-  return `On balance this reads as ${verdict(m)}.`;
 }
 
 function pairHeadline(m: Record<PairRule["kind"], string[]>) {
