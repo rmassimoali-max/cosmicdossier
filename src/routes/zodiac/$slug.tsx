@@ -183,7 +183,7 @@ function SignPage() {
 
         <div className="mt-8">
           <p className="text-5xl text-primary">{SIGN_GLYPH[sign.name]}</p>
-          <SectionTitle kicker="Zodiac archive">{sign.name}</SectionTitle>
+          <SectionTitle as="h1" kicker="Zodiac archive">{sign.name}</SectionTitle>
           <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ["Element", sign.element],
