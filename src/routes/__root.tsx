@@ -128,7 +128,7 @@ function CanonicalTags() {
       ),
     }),
   });
-  if (isNotFound || !pathname) return null;
+  if (isNotFound || !pathname || pathname.startsWith("/assessment/")) return null;
   const url = canonicalUrl(pathname);
   return (
     <>
