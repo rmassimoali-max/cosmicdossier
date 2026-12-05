@@ -301,7 +301,9 @@ function relationshipSynthesis(
       ? `Their Type ${a.ennea.type} and Type ${b.ennea.type} motivations add another question: whether a proposed solution addresses what each person values, rather than merely ending a disagreement.`
       : "",
     !a.mbti && a.bigFive && b.bigFive ? bigFiveGap(a, b) : "",
-  ].filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
   const second = [
     a.attachment && b.attachment
       ? `The ${a.attachment.style} and ${b.attachment.style} patterns invite attention to the difference between intention and impact. A gesture intended to protect the relationship may not be experienced that way by the other person. Understanding this distinction can make it easier to discuss boundaries without treating them as a measure of affection.`
@@ -309,9 +311,14 @@ function relationshipSynthesis(
     a.chart && b.chart
       ? "The symbolic chart comparison provides a separate vocabulary for exploring differences in emotional expression; it does not confirm the psychological observations."
       : "",
-    !a.attachment && matched.friction.length ? "The reported differences are best explored through specific examples of everyday interactions." : "",
-  ].filter(Boolean).join(" ");
-  const third = "A useful shared practice is to agree on what a successful conversation looks like before attempting to solve a difficult issue. Each person can name a need, reflect back what they heard, and propose a next step that respects both perspectives. Over time, actual experiences of follow-through offer more useful information about the relationship than agreement between personality labels.";
+    !a.attachment && matched.friction.length
+      ? "The reported differences are best explored through specific examples of everyday interactions."
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const third =
+    "A useful shared practice is to agree on what a successful conversation looks like before attempting to solve a difficult issue. Each person can name a need, reflect back what they heard, and propose a next step that respects both perspectives. Over time, actual experiences of follow-through offer more useful information about the relationship than agreement between personality labels.";
   return [
     first ||
       `The shared profile information for ${a.name} and ${b.name} provides a starting point for discussing their individual preferences.`,
@@ -422,10 +429,9 @@ export function generateSynastry(a: Profile, b: Profile): Report {
           : [
               a.mbti && b.mbti && a.attachment && b.attachment
                 ? `${a.name} and ${b.name} bring together personality preferences and different ways of navigating closeness. Shared interests do not necessarily imply shared needs for connection or recovery.`
-                :
-                (a.bigFive && b.bigFive
+                : a.bigFive && b.bigFive
                   ? bigFiveGap(a, b)
-                  : `${a.name} and ${b.name} report different or shared personality preferences that provide topics for discussion.`),
+                  : `${a.name} and ${b.name} report different or shared personality preferences that provide topics for discussion.`,
               matched.friction.length
                 ? "Potential friction patterns are listed below as possibilities, not predictions."
                 : "No high-friction structural pattern was surfaced, but this does not establish compatibility.",
@@ -481,10 +487,10 @@ export function generateSynastry(a: Profile, b: Profile): Report {
         ? "Insufficient evidence: no relationship-specific conflict pattern can be established from the data provided."
         : evidence.attachment || evidence.personality
           ? (evidence.attachment
-            ? "During disagreement, separate the issue being discussed from the need to regulate distress. Agree on a time to resume a paused conversation, and distinguish a request for space from ending the discussion."
-            : matched.friction.length
-              ? "When expectations differ, identify the specific disagreement before interpreting it as a personal failing. Agree on a concrete next step and revisit whether it helped."
-              : "") ||
+              ? "During disagreement, separate the issue being discussed from the need to regulate distress. Agree on a time to resume a paused conversation, and distinguish a request for space from ending the discussion."
+              : matched.friction.length
+                ? "When expectations differ, identify the specific disagreement before interpreting it as a personal failing. Agree on a concrete next step and revisit whether it helped."
+                : "") ||
             "No supported structural conflict pattern was identified. This does not establish compatibility or incompatibility."
           : "Insufficient evidence: the shared data do not support a conflict interpretation.",
     premium: true,
