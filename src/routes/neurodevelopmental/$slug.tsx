@@ -6,6 +6,10 @@ import { neurodevelopmentalTopics } from "@/lib/neurodevelopmental";
 import { neurodevelopmentalGuides } from "@/lib/neurodevelopmental-guides";
 
 const base = "https://www.cosmicdossier.com";
+const conditionNames: Record<string, string[]> = {
+  "tic-disorders-and-tourette-syndrome": ["Tourette syndrome", "Persistent motor or vocal tic disorder", "Provisional tic disorder"],
+  "communication-and-motor-disorders": ["Language disorder", "Childhood-onset fluency disorder", "Developmental coordination disorder"],
+};
 const diagnoses = new Set<string>(neurodevelopmentalTopics.filter((topic) => topic.group === "clinical").map((topic) => topic.slug));
 
 export const Route = createFileRoute("/neurodevelopmental/$slug")({
@@ -29,7 +33,7 @@ export const Route = createFileRoute("/neurodevelopmental/$slug")({
         url,
         mainEntityOfPage: url,
         ...(diagnoses.has(topic.slug)
-          ? { about: { "@type": "MedicalCondition", name: topic.name } }
+          ? { about: (conditionNames[topic.slug] ?? [topic.name]).map((name) => ({ "@type": "MedicalCondition", name })) }
           : {}),
       },
       {
