@@ -41,6 +41,8 @@ import { Route as GuidesAstrologyAndSynastryRouteImport } from './routes/guides/
 import { Route as GuidesPersonalityDevelopmentRouteImport } from './routes/guides/personality-development'
 import { Route as MbtiIndexRouteImport } from './routes/mbti/index'
 import { Route as MbtiTypeRouteImport } from './routes/mbti/$type'
+import { Route as NeurodevelopmentalIndexRouteImport } from './routes/neurodevelopmental/index'
+import { Route as NeurodevelopmentalSlugRouteImport } from './routes/neurodevelopmental/$slug'
 import { Route as PersonalityDisordersIndexRouteImport } from './routes/personality-disorders/index'
 import { Route as PersonalityDisordersSlugRouteImport } from './routes/personality-disorders/$slug'
 import { Route as SystemsSlugRouteImport } from './routes/systems/$slug'
@@ -224,6 +226,16 @@ const MbtiTypeRoute = MbtiTypeRouteImport.update({
   path: '/mbti/$type',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeurodevelopmentalIndexRoute = NeurodevelopmentalIndexRouteImport.update({
+  id: '/neurodevelopmental/',
+  path: '/neurodevelopmental/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeurodevelopmentalSlugRoute = NeurodevelopmentalSlugRouteImport.update({
+  id: '/neurodevelopmental/$slug',
+  path: '/neurodevelopmental/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PersonalityDisordersIndexRoute =
   PersonalityDisordersIndexRouteImport.update({
     id: '/personality-disorders/',
@@ -311,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
+  '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
@@ -321,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/articles/': typeof ArticlesIndexRoute
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
+  '/neurodevelopmental/': typeof NeurodevelopmentalIndexRoute
   '/personality-disorders/': typeof PersonalityDisordersIndexRoute
   '/tests/': typeof TestsIndexRoute
   '/therapy/': typeof TherapyIndexRoute
@@ -356,6 +370,7 @@ export interface FileRoutesByTo {
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
+  '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
@@ -366,6 +381,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesIndexRoute
   '/attachment': typeof AttachmentIndexRoute
   '/mbti': typeof MbtiIndexRoute
+  '/neurodevelopmental': typeof NeurodevelopmentalIndexRoute
   '/personality-disorders': typeof PersonalityDisordersIndexRoute
   '/tests': typeof TestsIndexRoute
   '/therapy': typeof TherapyIndexRoute
@@ -402,6 +418,7 @@ export interface FileRoutesById {
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
+  '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
@@ -412,6 +429,7 @@ export interface FileRoutesById {
   '/articles/': typeof ArticlesIndexRoute
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
+  '/neurodevelopmental/': typeof NeurodevelopmentalIndexRoute
   '/personality-disorders/': typeof PersonalityDisordersIndexRoute
   '/tests/': typeof TestsIndexRoute
   '/therapy/': typeof TherapyIndexRoute
@@ -449,6 +467,7 @@ export interface FileRouteTypes {
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
     | '/mbti/$type'
+    | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
     | '/tests/$slug'
@@ -459,6 +478,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/attachment/'
     | '/mbti/'
+    | '/neurodevelopmental/'
     | '/personality-disorders/'
     | '/tests/'
     | '/therapy/'
@@ -494,6 +514,7 @@ export interface FileRouteTypes {
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
     | '/mbti/$type'
+    | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
     | '/tests/$slug'
@@ -504,6 +525,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/attachment'
     | '/mbti'
+    | '/neurodevelopmental'
     | '/personality-disorders'
     | '/tests'
     | '/therapy'
@@ -539,6 +561,7 @@ export interface FileRouteTypes {
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
     | '/mbti/$type'
+    | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
     | '/tests/$slug'
@@ -549,6 +572,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/attachment/'
     | '/mbti/'
+    | '/neurodevelopmental/'
     | '/personality-disorders/'
     | '/tests/'
     | '/therapy/'
@@ -585,6 +609,7 @@ export interface RootRouteChildren {
   GuidesAstrologyAndSynastryRoute: typeof GuidesAstrologyAndSynastryRoute
   GuidesPersonalityDevelopmentRoute: typeof GuidesPersonalityDevelopmentRoute
   MbtiTypeRoute: typeof MbtiTypeRoute
+  NeurodevelopmentalSlugRoute: typeof NeurodevelopmentalSlugRoute
   PersonalityDisordersSlugRoute: typeof PersonalityDisordersSlugRoute
   SystemsSlugRoute: typeof SystemsSlugRoute
   TestsSlugRoute: typeof TestsSlugRoute
@@ -595,6 +620,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AttachmentIndexRoute: typeof AttachmentIndexRoute
   MbtiIndexRoute: typeof MbtiIndexRoute
+  NeurodevelopmentalIndexRoute: typeof NeurodevelopmentalIndexRoute
   PersonalityDisordersIndexRoute: typeof PersonalityDisordersIndexRoute
   TestsIndexRoute: typeof TestsIndexRoute
   TherapyIndexRoute: typeof TherapyIndexRoute
@@ -828,6 +854,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MbtiTypeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/neurodevelopmental/': {
+      id: '/neurodevelopmental/'
+      path: '/neurodevelopmental'
+      fullPath: '/neurodevelopmental/'
+      preLoaderRoute: typeof NeurodevelopmentalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neurodevelopmental/$slug': {
+      id: '/neurodevelopmental/$slug'
+      path: '/neurodevelopmental/$slug'
+      fullPath: '/neurodevelopmental/$slug'
+      preLoaderRoute: typeof NeurodevelopmentalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/personality-disorders/': {
       id: '/personality-disorders/'
       path: '/personality-disorders'
@@ -942,6 +982,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesAstrologyAndSynastryRoute: GuidesAstrologyAndSynastryRoute,
   GuidesPersonalityDevelopmentRoute: GuidesPersonalityDevelopmentRoute,
   MbtiTypeRoute: MbtiTypeRoute,
+  NeurodevelopmentalSlugRoute: NeurodevelopmentalSlugRoute,
   PersonalityDisordersSlugRoute: PersonalityDisordersSlugRoute,
   SystemsSlugRoute: SystemsSlugRoute,
   TestsSlugRoute: TestsSlugRoute,
@@ -952,6 +993,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   AttachmentIndexRoute: AttachmentIndexRoute,
   MbtiIndexRoute: MbtiIndexRoute,
+  NeurodevelopmentalIndexRoute: NeurodevelopmentalIndexRoute,
   PersonalityDisordersIndexRoute: PersonalityDisordersIndexRoute,
   TestsIndexRoute: TestsIndexRoute,
   TherapyIndexRoute: TherapyIndexRoute,

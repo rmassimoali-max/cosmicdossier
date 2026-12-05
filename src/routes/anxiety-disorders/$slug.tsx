@@ -1,3 +1,4 @@
+import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -217,6 +218,7 @@ function AnxietyPage() {
             Build My Dossier →
           </GoldLink>
         </div>
+        <NeurodevelopmentalRelated slug={disorder.slug} />
         {related.length > 0 && (
           <section className="mt-8">
             <h2 className="font-display text-xl text-gold">Related clinical guides</h2>
