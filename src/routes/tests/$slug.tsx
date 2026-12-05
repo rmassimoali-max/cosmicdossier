@@ -354,6 +354,25 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
         ) : null}
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
+        {test.slug === "adhd-traits" || test.slug === "autism-quotient" ? (
+          <section className="panel mt-8 space-y-3 p-6">
+            <h2 className="font-display text-xl text-gold">Understand the clinical context</h2>
+            <p className="text-sm text-muted-foreground">
+              This self-reflection assessment cannot establish or rule out a diagnosis. Professional
+              assessment considers developmental history, functional impact, and alternative explanations.
+            </p>
+            <a
+              className="text-primary underline"
+              href={
+                test.slug === "adhd-traits"
+                  ? "/neurodevelopmental/adhd"
+                  : "/neurodevelopmental/autism-spectrum-disorder"
+              }
+            >
+              Read the clinical education guide →
+            </a>
+          </section>
+        ) : null}
       </div>
     </main>
   );
