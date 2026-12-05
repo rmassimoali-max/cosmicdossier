@@ -27,7 +27,7 @@ export const ticGuide = defineGuide({
       heading: "DSM-5-TR and ICD-11 diagnostic overview",
       paragraphs: [
         "DSM-5-TR distinguishes Tourette disorder, persistent motor or vocal tic disorder, and provisional tic disorder. Tourette disorder requires multiple motor tics and at least one vocal tic at some point during the illness, although they need not occur concurrently. Tics may wax and wane but must persist for more than one year since first tic onset. Onset must occur before age 18, and symptoms must not be attributable to a substance or another medical condition.",
-        "Persistent motor or vocal tic disorder involves motor tics or vocal tics, but not both, with the same duration and developmental onset requirements. Criteria for Tourette disorder must never have been met. Provisional tic disorder involves motor and/or vocal tics present for less than one year since first onset, without a prior diagnosis meeting criteria for Tourette disorder or persistent motor or vocal tic disorder.",
+        "Persistent motor or vocal tic disorder involves motor tics or vocal tics, but not both, with the same duration and developmental onset requirements. Criteria for Tourette disorder must never have been met. Provisional tic disorder involves motor and/or vocal tics present for less than one year since first onset, with onset before age 18 and no better explanation from substances or another medical condition. Criteria for Tourette disorder or persistent motor or vocal tic disorder must never have been met.",
         "ICD-11 classifies primary tic disorders within its nervous system chapter and distinguishes Tourette syndrome, chronic motor and phonic tic disorders, and transient motor tic disorder. Its terminology and organization are not identical to DSM-5-TR. Clinicians should use the applicable classification system rather than assume that every category maps directly across manuals.",
         "Unlike some other neurodevelopmental diagnoses, the DSM-5-TR criteria for these primary tic disorders do not require a separate threshold of clinically significant distress or impairment. Functional impact nevertheless matters greatly when determining whether treatment is needed. A person with mild tics may meet diagnostic criteria without requiring medication or intensive intervention.",
         "Assessment typically considers the history of movements and sounds, age at onset, duration, variability, medications, medical history, and co-occurring symptoms. A clinician may not observe every tic during an appointment. Routine imaging or laboratory testing is not generally necessary for a typical presentation, but unusual features may warrant further neurological evaluation.",
@@ -144,7 +144,7 @@ export const ticGuide = defineGuide({
     refs.who,
     {
       label: "CDC: Diagnosing Tic Disorders",
-      href: "https://www.cdc.gov/tourette-syndrome/diagnosis/index.html",
+      href: "https://www.cdc.gov/tourette-syndrome/diagnosis/",
     },
     {
       label:
