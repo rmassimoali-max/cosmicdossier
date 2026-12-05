@@ -15,7 +15,7 @@ import {
   scoreMbti,
   type Estimate,
 } from "@/lib/assessments";
-import { setSession, type PersonInput } from "@/lib/session";
+import { canGenerateDossier, getSession, setSession, useSession, type PersonInput } from "@/lib/session";
 
 type Kind = "mbti" | "enneagram" | "attachment" | "bigfive";
 
@@ -73,6 +73,8 @@ function AssessmentPage() {
   const k = (["mbti", "enneagram", "attachment", "bigfive"].includes(kind) ? kind : "mbti") as Kind;
   const meta = META[k];
 
+  const session = useSession();
+  const [added, setAdded] = useState(false);
   const [choice, setChoice] = useState<Record<string, string>>({});
   const [scale, setScale] = useState<Record<string, number>>({});
   const [result, setResult] = useState<{
@@ -127,7 +129,7 @@ function AssessmentPage() {
   };
 
   const save = () => {
-    if (!result) return;
+    if (!result || (person === 2 && !getSession().p2)) return;
     const sourceName = {
       mbti: "MBTI-style estimate · 36 choices",
       enneagram: "Legacy Enneagram · 18 statements",
@@ -169,7 +171,7 @@ function AssessmentPage() {
             dossier: undefined,
           },
     );
-    navigate({ to: "/input" });
+    setAdded(true);
   };
 
   return (
@@ -218,8 +220,18 @@ function AssessmentPage() {
               An estimate, not a verdict. MBTI percentages are relative type-match scores.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <CButton onClick={save}>Save & continue</CButton>
-              <CButton variant="outline" onClick={() => setResult(null)}>
+              <CButton onClick={save} disabled={added || (person === 2 && !session.p2)}>
+                {added ? "Added to Dossier ✓" : "Add to Dossier"}
+              </CButton>
+              {added ? (
+                <>
+                  <CButton variant="outline" onClick={() => navigate({ to: canGenerateDossier(session) ? "/report" : "/input" })}>
+                    {canGenerateDossier(session) ? "View Updated Dossier" : "Complete profile details"}
+                  </CButton>
+                  <CButton variant="ghost" onClick={() => navigate({ to: "/tests" })}>Continue Exploring Assessments</CButton>
+                </>
+              ) : null}
+              <CButton variant="outline" onClick={() => { setAdded(false); setResult(null); }}>
                 Revise answers
               </CButton>
             </div>
