@@ -37,7 +37,7 @@ describe("astrology-only dossier evidence and copy", () => {
     const final = report.sections.find((s) => s.title === "The Integrated Read");
     expect(final?.body).toContain("not a psychological personality profile");
     expect(final?.body).not.toContain("reads most consistently as");
-    expect(final?.body).toContain("Completed psychological assessment domains: 0");
+    expect(final?.body).not.toContain("Completed psychological assessment domains:");
   });
 
   test("no-assessment report does not invent an archetype", () => {
