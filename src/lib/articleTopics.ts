@@ -66,6 +66,13 @@ export const topics = [
     description:
       "Explore PTSD, complex PTSD, dissociation, developmental trauma, and protective adaptations through clinically grounded guides.",
   },
+  {
+    id: "neurodevelopmental-conditions",
+    label: "Neurodevelopmental Conditions & Traits",
+    guide: "Neurodevelopmental Conditions & Traits",
+    href: "/neurodevelopmental",
+    description: "Explore ADHD, autism, learning, communication, motor and tic disorders, alongside overlapping neurodivergent experiences.",
+  },
 ] as const;
 
 const allArticles = Array.from(
