@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { MBTI_QUESTIONS, ENNEAGRAM_QUESTIONS, scoreMbti, scoreEnneagram } from "../assessments";
 import { ARCHETYPES } from "../archetypes";
 import { LEGACY_MBTI_TEST, MBTI_TEST } from "./mbti";
-import { ENNEAGRAM_TEST } from "./enneagram";
+import { ENNEAGRAM_TEST, LEGACY_ENNEAGRAM_TEST } from "./enneagram";
 import { BIG_FIVE_TEST } from "./big-five";
-import { ATTACHMENT_TEST } from "./attachment-style";
+import { ATTACHMENT_TEST, LEGACY_ATTACHMENT_TEST } from "./attachment-style";
 import { DARK_TRIAD_TEST } from "./dark-triad";
 import { HSP_TEST } from "./highly-sensitive-person";
 import { decodeAnswers, encodeAnswers, scoreDimensions, scoreTest } from "./types";
@@ -46,8 +46,8 @@ describe("legacy personality adapters", () => {
     expect(LEGACY_MBTI_TEST.resultProfileType(scoreTest(LEGACY_MBTI_TEST, answers))).toBe("INTJ");
     expect(decodeAnswers(MBTI_TEST.items, encoded, MBTI_TEST.scale)).toBeNull();
   });
-  test("18 Enneagram responses preserve numeric core and wing as saved strings", () => {
-    expect(ENNEAGRAM_TEST.items).toHaveLength(18);
+  test("27 Enneagram responses preserve numeric core and wing as saved strings", () => {
+    expect(ENNEAGRAM_TEST.items).toHaveLength(27);
     const answers = Object.fromEntries(
       ENNEAGRAM_QUESTIONS.map((q) => [q.id, q.type === 9 ? 5 : q.type === 8 ? 4 : 1]),
     );
@@ -121,6 +121,59 @@ describe("legacy personality adapters", () => {
           ),
         ).toEqual(answers);
       }
+    }
+  });
+});
+
+describe("expanded attachment and Enneagram contracts", () => {
+  test("attachment dimensions retain equal coverage and all four quadrants", () => {
+    expect(ATTACHMENT_TEST.items).toHaveLength(28);
+    for (const dimension of ["anxiety", "avoidance"]) {
+      expect(ATTACHMENT_TEST.items.filter((q) => q.dimension === dimension)).toHaveLength(14);
+    }
+    for (const anxiety of [0, 100]) {
+      for (const avoidance of [0, 100]) {
+        const expected = { anxiety, avoidance };
+        const answers = Object.fromEntries(ATTACHMENT_TEST.items.map((q) => [
+          q.id, (expected[q.dimension] === 100) !== Boolean(q.reverse) ? 7 : 1,
+        ]));
+        expect(scoreTest(ATTACHMENT_TEST, answers)).toEqual(expected);
+        expect(ATTACHMENT_TEST.dossierPatch(expected).attachmentEstimates).toEqual([
+          { label: "Anxiety", percent: anxiety }, { label: "Avoidance", percent: avoidance },
+        ]);
+      }
+    }
+    for (const value of [1, 4, 7]) {
+      const scores = scoreTest(ATTACHMENT_TEST, Object.fromEntries(
+        ATTACHMENT_TEST.items.map((q) => [q.id, value]),
+      ));
+      expect(Object.values(scores).every((v) => Number.isFinite(v) && v >= 0 && v <= 100)).toBe(true);
+    }
+  });
+  test("Enneagram has three items per type and deterministic adjacent wings", () => {
+    for (let type = 1; type <= 9; type++) {
+      expect(ENNEAGRAM_QUESTIONS.filter((q) => q.type === type)).toHaveLength(3);
+      const result = scoreEnneagram(Object.fromEntries(
+        ENNEAGRAM_QUESTIONS.map((q) => [q.id, q.type === type ? 5 : 1]),
+      ));
+      expect(result.core).toBe(type);
+      expect(result.wing).toBe(type === 1 ? 9 : type - 1);
+      expect(result.estimates.reduce((sum, e) => sum + e.percent, 0)).toBe(100);
+    }
+    for (const value of [1, 3, 5]) {
+      const result = scoreEnneagram(Object.fromEntries(ENNEAGRAM_QUESTIONS.map((q) => [q.id, value])));
+      expect(result.core).toBe(1);
+      expect(result.wing).toBe(9);
+      expect(result.estimates.every((e) => Number.isFinite(e.percent) && e.percent >= 0 && e.percent <= 100)).toBe(true);
+    }
+  });
+  test("historical 18-item links still decode and score", () => {
+    for (const definition of [LEGACY_ATTACHMENT_TEST, LEGACY_ENNEAGRAM_TEST]) {
+      expect(definition.items).toHaveLength(18);
+      const encoded = "v1" + "3".repeat(18);
+      const answers = decodeAnswers(definition.items, encoded, definition.scale);
+      expect(answers).not.toBeNull();
+      expect(Object.values(scoreTest(definition, answers)).every(Number.isFinite)).toBe(true);
     }
   });
 });
