@@ -8,85 +8,87 @@ import { anxietyDisorders, anxietyGroups, publishedAnxietySlugs } from "@/lib/an
 const url = "https://www.cosmicdossier.com/anxiety-disorders";
 const readingOptions = [
   {
-    "label": "Constant \"what-if\" worry across work, health, or daily life",
-    "guides": [
+    label: 'Constant "what-if" worry across work, health, or daily life',
+    guides: [
       {
-        "title": "Generalized Anxiety Disorder (GAD)",
-        "href": "/anxiety-disorders/generalized-anxiety-disorder",
-        "summary": "Explores persistent worry across multiple everyday domains."
+        title: "Generalized Anxiety Disorder (GAD)",
+        href: "/anxiety-disorders/generalized-anxiety-disorder",
+        summary: "Explores persistent worry across multiple everyday domains.",
       },
       {
-        "title": "Obsessive-Compulsive Disorder (OCD)",
-        "href": "/anxiety-disorders/obsessive-compulsive-disorder",
-        "summary": "Distinguishes intrusive obsessions and compulsions from generalized worry."
-      }
-    ]
+        title: "Obsessive-Compulsive Disorder (OCD)",
+        href: "/anxiety-disorders/obsessive-compulsive-disorder",
+        summary: "Distinguishes intrusive obsessions and compulsions from generalized worry.",
+      },
+    ],
   },
   {
-    "label": "Sudden physical surges of fear, racing heart, or feeling trapped",
-    "guides": [
+    label: "Sudden physical surges of fear, racing heart, or feeling trapped",
+    guides: [
       {
-        "title": "Panic Disorder",
-        "href": "/anxiety-disorders/panic-disorder",
-        "summary": "Explores recurrent unexpected panic attacks and concerns about further attacks."
+        title: "Panic Disorder",
+        href: "/anxiety-disorders/panic-disorder",
+        summary: "Explores recurrent unexpected panic attacks and concerns about further attacks.",
       },
       {
-        "title": "Agoraphobia",
-        "href": "/anxiety-disorders/agoraphobia",
-        "summary": "Examines fear of situations where escape or help may be difficult."
-      }
-    ]
+        title: "Agoraphobia",
+        href: "/anxiety-disorders/agoraphobia",
+        summary: "Examines fear of situations where escape or help may be difficult.",
+      },
+    ],
   },
   {
-    "label": "Fear of judgment, scrutiny, or freezing up when expected to speak",
-    "guides": [
+    label: "Fear of judgment, scrutiny, or freezing up when expected to speak",
+    guides: [
       {
-        "title": "Social Anxiety Disorder",
-        "href": "/anxiety-disorders/social-anxiety-disorder",
-        "summary": "Explores fear of negative evaluation in social situations."
+        title: "Social Anxiety Disorder",
+        href: "/anxiety-disorders/social-anxiety-disorder",
+        summary: "Explores fear of negative evaluation in social situations.",
       },
       {
-        "title": "Selective Mutism",
-        "href": "/anxiety-disorders/selective-mutism",
-        "summary": "Examines persistent difficulty speaking in specific settings despite speaking in others."
-      }
-    ]
+        title: "Selective Mutism",
+        href: "/anxiety-disorders/selective-mutism",
+        summary:
+          "Examines persistent difficulty speaking in specific settings despite speaking in others.",
+      },
+    ],
   },
   {
-    "label": "Intense fear tied to a specific trigger or separation from a loved one",
-    "guides": [
+    label: "Intense fear tied to a specific trigger or separation from a loved one",
+    guides: [
       {
-        "title": "Specific Phobias",
-        "href": "/anxiety-disorders/specific-phobias",
-        "summary": "Explores fear associated with particular objects or situations."
+        title: "Specific Phobias",
+        href: "/anxiety-disorders/specific-phobias",
+        summary: "Explores fear associated with particular objects or situations.",
       },
       {
-        "title": "Separation Anxiety Disorder",
-        "href": "/anxiety-disorders/separation-anxiety-disorder",
-        "summary": "Examines excessive fear concerning separation from attachment figures."
-      }
-    ]
+        title: "Separation Anxiety Disorder",
+        href: "/anxiety-disorders/separation-anxiety-disorder",
+        summary: "Examines excessive fear concerning separation from attachment figures.",
+      },
+    ],
   },
   {
-    "label": "Anxiety symptoms linked to medications, substances, physical illness, or past trauma",
-    "guides": [
+    label: "Anxiety symptoms linked to medications, substances, physical illness, or past trauma",
+    guides: [
       {
-        "title": "Substance/Medication-Induced Anxiety Disorder",
-        "href": "/anxiety-disorders/substance-medication-induced-anxiety",
-        "summary": "Examines anxiety attributable to substance or medication effects."
+        title: "Substance/Medication-Induced Anxiety Disorder",
+        href: "/anxiety-disorders/substance-medication-induced-anxiety",
+        summary: "Examines anxiety attributable to substance or medication effects.",
       },
       {
-        "title": "Anxiety Disorder Due to Another Medical Condition",
-        "href": "/anxiety-disorders/anxiety-due-to-medical-condition",
-        "summary": "Explores anxiety attributable to physiological effects of a medical condition."
+        title: "Anxiety Disorder Due to Another Medical Condition",
+        href: "/anxiety-disorders/anxiety-due-to-medical-condition",
+        summary: "Explores anxiety attributable to physiological effects of a medical condition.",
       },
       {
-        "title": "Post-Traumatic Stress Disorder (PTSD)",
-        "href": "/trauma/post-traumatic-stress-disorder",
-        "summary": "Examines trauma-related symptoms following qualifying exposure rather than direct substance or medical effects."
-      }
-    ]
-  }
+        title: "Post-Traumatic Stress Disorder (PTSD)",
+        href: "/trauma/post-traumatic-stress-disorder",
+        summary:
+          "Examines trauma-related symptoms following qualifying exposure rather than direct substance or medical effects.",
+      },
+    ],
+  },
 ] satisfies readonly ReadingOption[];
 
 const title = "Understanding Anxiety Disorders: Guide | Cosmic Dossier";
@@ -231,7 +233,12 @@ function AnxietyLanding() {
             for diagnostic distinctions and treatment context.
           </p>
         </section>
-        <ReadingRouter id="anxiety-disorders-reading-router" title="Explore Anxiety Guides by Pattern" prompt="Which pattern are you interested in reading about?" options={readingOptions} />
+        <ReadingRouter
+          id="anxiety-disorders-reading-router"
+          title="Explore Anxiety Guides by Pattern"
+          prompt="Which pattern are you interested in reading about?"
+          options={readingOptions}
+        />
         {anxietyGroups.map((group) => (
           <section key={group.id} className="mt-12">
             <div className="flex items-center gap-3 text-xs text-primary/80">
