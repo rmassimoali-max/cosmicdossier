@@ -22,7 +22,7 @@ export function integratedRead(p: Profile): string {
 
   if (p.mbti && p.ennea) {
     core.push(
-      `Your ${p.mbti.type} preferences and Enneagram ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} bring together a way of processing experience and a motivational theme: ${p.ennea.coreDesire.toLowerCase().replace(/\.$/, "")}.`,
+      `Your ${p.mbti.type} preferences and Enneagram ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} connect your preferred way of processing experience with a motivational theme: ${p.ennea.coreDesire.toLowerCase().replace(/\.$/, "")}.`,
     );
   } else if (p.mbti) {
     core.push(`Your ${p.mbti.type} preferences describe an orientation toward ${isL(p, "I") ? "private reflection" : "outward engagement"} and ${isL(p, "N") ? "patterns and possibilities" : "concrete experience"}.`);
@@ -101,6 +101,12 @@ export function integratedRead(p: Profile): string {
     } else {
       closing.push(`Your ${test.name} reflection adds ${band.label.toLowerCase()} ${first.label.toLowerCase()} to the picture.`);
     }
+  }
+  if (p.mbti && p.ennea?.type === 5 && isL(p, "N")) {
+    core.push("Pattern-oriented thinking and the Investigator's emphasis on understanding make reflection a natural meeting point between these lenses.");
+  }
+  if (p.attachment && high(iu?.["predictability"])) {
+    dynamics.push("In relationships, the distinction between a need for clarity and the availability of clear answers is especially worth exploring.");
   }
   if (!core.length) core.push("Your completed reflections provide a starting point for understanding how you experience everyday demands.");
   if (!dynamics.length) dynamics.push("The available results describe a limited set of preferences; their relationship to daily habits and interpersonal experiences remains open.");
