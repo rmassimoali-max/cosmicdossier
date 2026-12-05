@@ -43,14 +43,14 @@ export const ATTACHMENT_TEST: TestDef = {
   category: "Relationships & Attachment",
   tagline: "How your nervous system learned to do closeness.",
   metaDescription:
-    "Take the free 18-question Adult Attachment Style Test. Explore attachment anxiety, avoidance, your four-style quadrant, and practical relationship insights.",
+    "Take the free 28-question Adult Attachment Style Test. Explore attachment anxiety, avoidance, your four-style quadrant, and practical relationship insights.",
   whatItMeasures:
     "This test places you on the two dimensions that define adult attachment: anxiety (fear of rejection and abandonment) and avoidance (discomfort with closeness and dependence). Together they describe your default strategy for staying safe in close relationships.",
   background:
-    "Modern attachment measurement began with Hazan and Shaver applying Bowlby and Ainsworth's developmental theory to adult romantic bonds, and was formalized by Brennan, Clark and Shaver's Experiences in Close Relationships questionnaire, later revised as the ECR-R by Fraley, Waller and Brennan. This is a short, ECR-R-style form built on the same two-factor structure.",
+    "Modern attachment measurement began with Hazan and Shaver applying Bowlby and Ainsworth's developmental theory to adult romantic bonds, and was formalized by Brennan, Clark and Shaver's Experiences in Close Relationships questionnaire, later revised as the ECR-R by Fraley, Waller and Brennan. This original educational questionnaire uses the same two-factor structure but is not the validated ECR-R instrument.",
   citation:
     "Fraley, R. C., Waller, N. G., & Brennan, K. A. (2000). An item response theory analysis of self-report measures of adult attachment. Journal of Personality and Social Psychology, 78(2), 350–365.",
-  minutes: "~3 minutes",
+  minutes: "~5 minutes",
   scale: SCALE,
   disclaimer:
     "Attachment style is a tendency, not a life sentence. Styles shift across relationships and can move toward security with awareness and experience.",
@@ -133,6 +133,64 @@ export const ATTACHMENT_TEST: TestDef = {
       text: "I am comfortable depending on others and having them depend on me.",
       dimension: "avoidance",
       reverse: true,
+    },
+    {
+      id: "at19",
+      text: "I can tolerate a partner needing time alone without assuming the bond is weakening.",
+      dimension: "anxiety",
+      reverse: true,
+    },
+    {
+      id: "at20",
+      text: "I can tell a trusted partner when I feel hurt.",
+      dimension: "avoidance",
+      reverse: true,
+    },
+    {
+      id: "at21",
+      text: "After a disagreement, I trust that we can reconnect even before everything is resolved.",
+      dimension: "anxiety",
+      reverse: true,
+    },
+    {
+      id: "at22",
+      text: "I feel comfortable receiving comfort when I am upset.",
+      dimension: "avoidance",
+      reverse: true,
+    },
+    {
+      id: "at23",
+      text: "I can enjoy time apart without needing repeated confirmation that we are okay.",
+      dimension: "anxiety",
+      reverse: true,
+    },
+    {
+      id: "at24",
+      text: "I feel uneasy when a partner wants to know what I am struggling with.",
+      dimension: "avoidance",
+    },
+    {
+      id: "at25",
+      text: "When plans change, I can usually wait for an explanation without fearing rejection.",
+      dimension: "anxiety",
+      reverse: true,
+    },
+    {
+      id: "at26",
+      text: "I can ask a partner for support without feeling that I have surrendered my independence.",
+      dimension: "avoidance",
+      reverse: true,
+    },
+    {
+      id: "at27",
+      text: "I feel worthy of affection even when a partner is disappointed in me.",
+      dimension: "anxiety",
+      reverse: true,
+    },
+    {
+      id: "at28",
+      text: "During a disagreement, I prefer to shut down emotional discussion rather than risk being vulnerable.",
+      dimension: "avoidance",
     },
   ],
   dimensions: [
@@ -236,3 +294,10 @@ export const ATTACHMENT_TEST: TestDef = {
 export function scoreAttachmentTest(answers: Record<string, number>) {
   return scoreDimensions(ATTACHMENT_TEST.items, SCALE, answers);
 }
+
+// Historical result links retain the original items and scoring.
+export const LEGACY_ATTACHMENT_TEST: TestDef = {
+  ...ATTACHMENT_TEST,
+  items: ATTACHMENT_TEST.items.slice(0, 18),
+  minutes: "~3 minutes",
+};
