@@ -70,7 +70,13 @@ export function integratedRead(p: Profile): string {
     ].filter(Boolean);
     if (parts.length) dynamics.push(`Your uncertainty reflection reports ${parts.join(" and ")}, distinguishing the wish for answers from difficulty acting without them.`);
   }
-  if (p.bands.Neuroticism) dynamics.push(`Your ${p.bands.Neuroticism} Neuroticism adds context about reported emotional strain.`);
+  if (p.bands.Neuroticism) {
+    dynamics.push(
+      isBand(p, "Neuroticism", "high") && high(iu?.["predictability"])
+        ? "Elevated Neuroticism gives the desire for predictability an emotional context: uncertainty and reported strain deserve consideration together."
+        : `Your ${p.bands.Neuroticism} Neuroticism adds context about reported emotional strain.`,
+    );
+  }
   if (typeof p.hsp === "number") dynamics.push(`Your ${high(p.hsp) ? "higher" : low(p.hsp) ? "lower" : "moderate"} sensitivity result adds context about responsiveness to stimulation.`);
   const handled = new Set(["mbti", "enneagram", "big-five", "attachment-style", "highly-sensitive-person", "intolerance-of-uncertainty"]);
   if (p.hexaco) {
@@ -83,10 +89,18 @@ export function integratedRead(p: Profile): string {
     const values = results[test.slug];
     if (!values || handled.has(test.slug)) continue;
     const available = test.dimensions.filter((d) => typeof values[d.key] === "number");
-    const first = available[0];
+    const first = available.find((d) => d.key === "managing") ?? available[0];
     if (!first) continue;
-    const band = bandFor(first.bands, values[first.key]!);
-    closing.push(`Your ${test.name} reflection adds ${band.label.toLowerCase()} ${first.label.toLowerCase()} to the picture.`);
+    const band = bandFor(first, values[first.key]!);
+    if (test.slug === "emotional-intelligence") {
+      dynamics.push(
+        high(values["managing"]) && isBand(p, "Neuroticism", "high")
+          ? "Strong reported emotional management alongside elevated emotional strain distinguishes regulation skills from the intensity of feelings."
+          : `Your Emotional Intelligence reflection adds ${band.label.toLowerCase()} ${first.label.toLowerCase()}, a perspective on how emotions are handled.`,
+      );
+    } else {
+      closing.push(`Your ${test.name} reflection adds ${band.label.toLowerCase()} ${first.label.toLowerCase()} to the picture.`);
+    }
   }
   if (!core.length) core.push("Your completed reflections provide a starting point for understanding how you experience everyday demands.");
   if (!dynamics.length) dynamics.push("The available results describe a limited set of preferences; their relationship to daily habits and interpersonal experiences remains open.");
