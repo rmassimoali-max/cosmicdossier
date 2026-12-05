@@ -90,6 +90,15 @@ if (!traumaSlugs.length || traumaSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)
 allUrls.add(`${SITE_URL}/trauma`);
 allUrls.add(`${SITE_URL}/therapy`);
 for (const slug of traumaSlugs) allUrls.add(`${SITE_URL}/trauma/${slug}`);
+const neurodevelopmentalSlugs = getArticleSlugs("src/lib/neurodevelopmental.ts");
+if (new Set(neurodevelopmentalSlugs).size !== 8 || neurodevelopmentalSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+  throw new Error("Invalid neurodevelopmental registry.");
+}
+for (const url of allUrls) {
+  if (url.startsWith(`${SITE_URL}/neurodevelopmental/`)) allUrls.delete(url);
+}
+allUrls.add(`${SITE_URL}/neurodevelopmental`);
+for (const slug of neurodevelopmentalSlugs) allUrls.add(`${SITE_URL}/neurodevelopmental/${slug}`);
 const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
 allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
