@@ -42,8 +42,8 @@ export const UNCERTAINTY_TEST: TestDef = {
     const total = test.items.reduce((sum, item) => sum + answers[item.id]!, 0);
     return { ...scores, overall: Math.round((total - 12) / 48 * 100) };
   },
-  resultLabel: (s) => (s.overall ?? 0) <= 35 ? "Low Uncertainty Sensitivity" : (s.overall ?? 0) <= 65 ? "Moderate Uncertainty Sensitivity" : "Elevated Uncertainty Sensitivity",
-  resultSummary: (s) => `Your overall descriptive score is ${s.overall}/100. A preference for predictability is not a disorder. Higher scores may reflect over-preparing, reassurance-seeking, or difficulty acting without guarantees; context and functional impact matter.`,
+  resultLabel: (s) => (s["overall"] ?? 0) <= 35 ? "Low Uncertainty Sensitivity" : (s["overall"] ?? 0) <= 65 ? "Moderate Uncertainty Sensitivity" : "Elevated Uncertainty Sensitivity",
+  resultSummary: (s) => `Your overall descriptive score is ${s["overall"]}/100. A preference for predictability is not a disorder. Higher scores may reflect over-preparing, reassurance-seeking, or difficulty acting without guarantees; context and functional impact matter.`,
   archetypeNote: () => ({ slugs: [], text: "Consider this reflection alongside your other self-reported traits, without treating it as a diagnosis." }),
   dossierPatch: (scores) => ({ assessmentResults: { "intolerance-of-uncertainty": scores } }),
 };
