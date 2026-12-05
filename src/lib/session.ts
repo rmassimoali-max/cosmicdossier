@@ -34,6 +34,7 @@ export type Dossier = {
 
 export type SessionState = {
   p1: PersonInput;
+  dossierRevision?: number | undefined;
   hasGeneratedDossier?: boolean | undefined;
   p2?: PersonInput | null | undefined;
   charts?: { p1?: NatalChart | undefined; p2?: NatalChart | undefined } | undefined;
@@ -53,6 +54,8 @@ export const emptyPerson = (): PersonInput => ({
   birthPlace: "",
 });
 
+export const DOSSIER_REVISION = 2;
+
 const KEY = "cosmic-dossier-v1";
 const initial: SessionState = { p1: emptyPerson(), p2: null };
 
@@ -65,7 +68,12 @@ function hydrate() {
   hydrated = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...initial, ...(JSON.parse(raw) as SessionState) };
+    if (raw) {
+      state = { ...initial, ...(JSON.parse(raw) as SessionState) };
+      if (state.dossier && state.dossierRevision !== DOSSIER_REVISION) {
+        state = { ...state, hasGeneratedDossier: Boolean(state.dossier.p1 || state.hasGeneratedDossier), dossier: undefined };
+      }
+    }
   } catch {
     /* ignore */
   }
@@ -79,7 +87,12 @@ export function getSession(): SessionState {
 export function setSession(patch: Partial<SessionState> | ((s: SessionState) => SessionState)) {
   hydrate();
   const hadDossier = Boolean(state.dossier?.p1 || state.hasGeneratedDossier);
+  const previous = state;
   state = typeof patch === "function" ? patch(state) : { ...state, ...patch };
+  if (state.dossier === previous.dossier && (state.p1 !== previous.p1 || state.p2 !== previous.p2)) {
+    state = { ...state, dossier: undefined };
+  }
+  if (state.dossier?.p1) state = { ...state, dossierRevision: DOSSIER_REVISION };
   if (hadDossier || state.dossier?.p1) state = { ...state, hasGeneratedDossier: true };
   if (typeof window !== "undefined") {
     try {
