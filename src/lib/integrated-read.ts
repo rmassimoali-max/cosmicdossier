@@ -1,6 +1,4 @@
 import { isBand, isL, type Profile } from "./profile";
-import { TESTS } from "./tests";
-import { bandFor } from "./tests/types";
 
 const boundary =
   "Read this synthesis as an interpretive map across self-report and symbolic frameworks rather than a fixed verdict or clinical diagnosis.";
@@ -50,7 +48,7 @@ export function integratedRead(p: Profile): string {
     core.push(
       (b === "low" && high(x)) || (b === "high" && low(x))
         ? "Big Five and HEXACO Extraversion point in different directions, leaving the balance between social engagement and private recovery open to context."
-        : `Your ${b} Big Five Extraversion adds context about social engagement and recovery.`,
+        : `${b === "low" ? "Private reflection and recovery take precedence over sustained social stimulation" : b === "high" ? "Outward engagement is a prominent source of stimulation" : "Social engagement and private recovery share space in your profile"}.`,
     );
   }
   if (p.chart) {
@@ -64,15 +62,15 @@ export function integratedRead(p: Profile): string {
     dynamics.push(
       structure && b === "low"
         ? "A preference for certainty or settled plans sits beside low Big Five Conscientiousness: wanting structure and sustaining it are distinct capacities."
-        : `Your ${b} Big Five Conscientiousness describes reported organization and follow-through, distinct from the standards you set for yourself.`,
+        : `${b === "high" ? "Reported organization and follow-through give your preferences a practical foundation" : b === "low" ? "Flexible routines and inconsistent follow-through deserve attention when translating intentions into action" : "Your reported approach to organization balances structure with flexibility"}.`,
     );
   }
   if (p.attachment) {
     const style = p.attachment.style;
     dynamics.push(
       style === "Fearful-Avoidant"
-        ? "Fearful-avoidant attachment brings closeness and self-protection into the same relational picture."
-        : `Your ${style.toLowerCase()} attachment result adds a relational lens on closeness and independence.`,
+        ? "Fearful-avoidant attachment places the desire for meaningful connection in tension with the need to protect personal space."
+        : `Your ${style.toLowerCase()} attachment result frames how you negotiate closeness, reassurance and independence.`,
     );
   }
   if (iu) {
@@ -93,50 +91,74 @@ export function integratedRead(p: Profile): string {
     dynamics.push(
       isBand(p, "Neuroticism", "high") && high(iu?.["predictability"])
         ? "Elevated Neuroticism gives the desire for predictability an emotional context: uncertainty and reported strain deserve consideration together."
-        : `Your ${p.bands.Neuroticism} Neuroticism adds context about reported emotional strain.`,
+        : `${isBand(p, "Neuroticism", "high") ? "Elevated Neuroticism gives emotional strain a prominent role in this profile" : isBand(p, "Neuroticism", "low") ? "Lower Neuroticism suggests a relatively steady emotional baseline" : "Moderate Neuroticism reflects a balance between emotional responsiveness and steadiness"}.`,
     );
   }
-  if (typeof p.hsp === "number")
+  const ei = results["emotional-intelligence"];
+  const love = results["love-styles"];
+  const dark = results["dark-triad"];
+  const aq = results["autism-quotient"];
+  const adhd = results["adhd-traits"];
+  const resilience = results["resilience"];
+  if (high(p.hsp) || high(p.hexaco?.E)) {
     dynamics.push(
-      `Your ${high(p.hsp) ? "higher" : low(p.hsp) ? "lower" : "moderate"} sensitivity result adds context about responsiveness to stimulation.`,
+      high(p.hsp) && high(p.hexaco?.E)
+        ? "Elevated sensitivity and HEXACO Emotionality bring responsiveness to stimulation and emotional investment together."
+        : high(p.hsp)
+          ? "Elevated sensitivity makes the demands of stimulating environments an important consideration."
+          : "Higher HEXACO Emotionality emphasizes emotional investment and concern."
     );
-  const handled = new Set([
-    "mbti",
-    "enneagram",
-    "big-five",
-    "attachment-style",
-    "highly-sensitive-person",
-    "intolerance-of-uncertainty",
-  ]);
-  if (p.hexaco) {
-    const c = p.hexaco["C"];
-    if (typeof c === "number")
-      dynamics.push(
-        `HEXACO Conscientiousness is ${high(c) ? "higher" : low(c) ? "lower" : "moderate"}, a separate perspective on organization.`,
-      );
-    if (high(p.hexaco["E"]))
-      dynamics.push("Higher HEXACO Emotionality adds a perspective on emotional responsiveness.");
+  } else if (typeof p.hsp === "number") {
+    dynamics.push(low(p.hsp) ? "Lower reported sensitivity suggests less susceptibility to environmental stimulation." : "Moderate sensitivity places environmental demands in a contextual rather than dominant role.");
   }
-  handled.add("hexaco");
-  for (const test of TESTS) {
-    const values = results[test.slug];
-    if (!values || handled.has(test.slug)) continue;
-    const available = test.dimensions.filter((d) => typeof values[d.key] === "number");
-    const first = available.find((d) => d.key === "managing") ?? available[0];
-    if (!first) continue;
-    const band = bandFor(first, values[first.key]!);
-    if (test.slug === "emotional-intelligence") {
-      dynamics.push(
-        high(values["managing"]) && isBand(p, "Neuroticism", "high")
-          ? "Strong reported emotional management alongside elevated emotional strain distinguishes regulation skills from the intensity of feelings."
-          : `Your Emotional Intelligence reflection adds ${band.label.toLowerCase()} ${first.label.toLowerCase()}, a perspective on how emotions are handled.`,
-      );
-    } else {
-      closing.push(
-        `Your ${test.name} reflection adds ${band.label.toLowerCase()} ${first.label.toLowerCase()} to the picture.`,
-      );
-    }
+  if (ei && typeof ei.managing === "number") {
+    dynamics.push(
+      high(ei.understanding) && !high(ei.managing)
+        ? "Strong reported emotional understanding alongside less pronounced emotional management distinguishes interpreting feelings from regulating them."
+        : high(ei.managing)
+          ? "Strong perceived emotional management offers a resource for navigating emotional demands."
+          : "Reported emotional management identifies regulation as a useful area for reflection."
+    );
   }
+  if (love) {
+    const labels: Record<string, string> = { words: "affirmation", time: "focused attention", gifts: "thoughtful gifts", service: "practical help", touch: "physical affection" };
+    const preferred = Object.keys(labels).filter((k) => high(love[k])).map((k) => labels[k]);
+    if (preferred.length) dynamics.push(
+      `Your preference for ${preferred.join(", ")}${low(love.touch) ? ", rather than physical affection," : ""} gives connection a more specific interpersonal meaning.`
+    );
+    else if (low(love.touch)) dynamics.push("Lower preference for physical affection distinguishes connection from physical proximity.");
+    else dynamics.push("Your love-style results invite attention to how affection is communicated rather than assuming one universal expression of care.");
+  }
+  if (dark && typeof dark.machiavellianism === "number") {
+    closing.push(
+      high(dark.machiavellianism) && (high(p.hexaco?.H) || isBand(p, "Agreeableness", "high"))
+        ? "Elevated Machiavellianism alongside cooperative or fairness-oriented traits highlights a tension between interpersonal strategy and stated values."
+        : high(dark.machiavellianism)
+          ? "Elevated Machiavellianism makes the use of interpersonal strategy and its consequences for trust worth examining."
+          : "Your Dark Triad results provide a lens on interpersonal strategy without defining your motives or character."
+    );
+  }
+  if (aq && typeof aq.overall === "number") {
+    closing.push(low(aq.overall) && high(aq.social)
+      ? "Reported social difficulty despite fewer overall autism-related traits distinguishes social effort from a broad trait pattern."
+      : high(aq.overall)
+        ? "Elevated autism-related traits invite reflection on social and sensory demands without establishing a clinical explanation."
+        : "Your autism-related trait results provide context for everyday social and cognitive preferences.");
+  }
+  if (adhd && typeof adhd.inattention === "number") {
+    closing.push(low(adhd.inattention) && isBand(p, "Conscientiousness", "high")
+      ? "Lower reported inattention complements the emphasis on follow-through."
+      : high(adhd.inattention)
+        ? "Reported attention difficulties make manageable steps and realistic task demands especially relevant."
+        : "Reported attention patterns offer a practical lens on task demands.");
+  }
+  if (resilience && typeof resilience.resilience === "number") {
+    closing.push(high(resilience.resilience)
+      ? "Reported resilience offers a resource for adapting when circumstances change."
+      : "Your resilience result makes recovery resources and sustainable demands worth prioritizing.");
+  }
+  if (p.hexaco && typeof p.hexaco.C === "number" && !p.bands.Conscientiousness)
+    dynamics.push(high(p.hexaco.C) ? "Higher HEXACO Conscientiousness emphasizes careful follow-through." : "HEXACO Conscientiousness provides a lens on everyday organization.");
   if (p.mbti && p.ennea?.type === 5 && isL(p, "N")) {
     core.push(
       "Pattern-oriented thinking and the Investigator's emphasis on understanding make reflection a natural meeting point between these lenses.",
@@ -161,7 +183,15 @@ export function integratedRead(p: Profile): string {
     );
   else
     closing.push(
-      "The practical value of these findings lies in noticing where reported preferences support everyday choices and where context calls for a different approach.",
+      "A useful direction is to translate reflection into action, making room for flexibility rather than treating every preference as a requirement.",
     );
+  // Keep the narrative selective rather than turning every completed lens into an inventory.
+  const paragraphs = [core, dynamics, closing];
+  const count = () => [...paragraphs.flat(), boundary].join(" ").split(/\s+/).length;
+  while (count() > 280) {
+    const longest = paragraphs.reduce((a, b) => a.length > b.length ? a : b);
+    if (longest.length <= 1) break;
+    longest.splice(longest.length - 2, 1);
+  }
   return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
 }
