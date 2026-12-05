@@ -1,3 +1,4 @@
+import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle, GoldLink } from "@/components/cosmic/ui";
@@ -235,6 +236,7 @@ function TraumaPage() {
             Build My Dossier →
           </GoldLink>
         </section>
+        <NeurodevelopmentalRelated slug={topic.slug} />
         <section className="mt-8">
           <h2 className="font-display text-xl text-gold">More trauma files</h2>
           <div className="mt-4 grid gap-3">
