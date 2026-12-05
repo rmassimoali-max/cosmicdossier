@@ -99,14 +99,14 @@ export const PAIR_RULES: PairRule[] = [
   P(
     "misunderstanding",
     (p) => Boolean(p.a.mbti && p.b.mbti && p.a.mbti.type[0] !== p.b.mbti.type[0]),
-    (p) => communicationInteraction(p.a, p.b),
+    "Different social-energy preferences can make silence or conversation easy to misread.",
     ["personality"],
   ),
   P(
     "friction",
     (p) =>
       Boolean(p.a.attachment && p.b.attachment && p.a.attachment.style !== p.b.attachment.style),
-    (p) => attachmentInteraction(p.a, p.b),
+    "Different attachment needs may create disagreement about the timing of reassurance or personal space.",
     ["attachment"],
   ),
   P(
@@ -293,29 +293,25 @@ function relationshipSynthesis(
   b: Profile,
   matched: Record<PairRule["kind"], string[]>,
 ): string {
-  const communication = communicationInteraction(a, b);
-  const motivation =
-    a.ennea && b.ennea
-      ? `Within the Enneagram framework, ${a.name}'s Type ${a.ennea.type} emphasizes the desire "${a.ennea.coreDesire.replace(/[.!]+$/, "")}", while ${b.name}'s Type ${b.ennea.type} emphasizes "${b.ennea.coreDesire.replace(/[.!]+$/, "")}". Discussing what each person hopes to protect or achieve can clarify why the same situation carries different meaning.`
-      : "";
-  const attachment = attachmentInteraction(a, b);
-  const symbolic = a.chart && b.chart ? elementMix(a.chart, b.chart) : "";
   const first = [
-    communication,
-    motivation,
-    !communication && a.bigFive && b.bigFive ? bigFiveGap(a, b) : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const second = [attachment, symbolic, !attachment ? matched.friction[0] : ""]
-    .filter(Boolean)
-    .join(" ");
-  const third = [
-    matched.misunderstanding[0] || matched.complement[0] || "",
-    "A useful relationship practice is to state needs explicitly, check interpretations against each person's actual experience, and agree on how to return to difficult conversations. Neither person should be expected to carry the entire responsibility for repair.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    a.mbti && b.mbti
+      ? `For ${a.name} and ${b.name}, the ${a.mbti.type} and ${b.mbti.type} preferences offer a way to examine how each reaches an understanding of a shared experience. ${a.mbti.type[0] !== b.mbti.type[0] ? "The timing of a conversation may matter as much as its content: one person may be ready to discuss an issue before the other has formed a response." : "Even similar preferences leave room for different limits on attention and social energy."}`
+      : "",
+    a.ennea && b.ennea
+      ? `Their Type ${a.ennea.type} and Type ${b.ennea.type} motivations add another question: whether a proposed solution addresses what each person values, rather than merely ending a disagreement.`
+      : "",
+    !a.mbti && a.bigFive && b.bigFive ? bigFiveGap(a, b) : "",
+  ].filter(Boolean).join(" ");
+  const second = [
+    a.attachment && b.attachment
+      ? `The ${a.attachment.style} and ${b.attachment.style} patterns invite attention to the difference between intention and impact. A gesture intended to protect the relationship may not be experienced that way by the other person. Understanding this distinction can make it easier to discuss boundaries without treating them as a measure of affection.`
+      : "",
+    a.chart && b.chart
+      ? "The symbolic chart comparison provides a separate vocabulary for exploring differences in emotional expression; it does not confirm the psychological observations."
+      : "",
+    !a.attachment && matched.friction.length ? "The reported differences are best explored through specific examples of everyday interactions." : "",
+  ].filter(Boolean).join(" ");
+  const third = "A useful shared practice is to agree on what a successful conversation looks like before attempting to solve a difficult issue. Each person can name a need, reflect back what they heard, and propose a next step that respects both perspectives. Over time, actual experiences of follow-through offer more useful information about the relationship than agreement between personality labels.";
   return [
     first ||
       `The shared profile information for ${a.name} and ${b.name} provides a starting point for discussing their individual preferences.`,
@@ -346,7 +342,7 @@ function aspectInterpretation(a: string, b: string, type: string): string {
     trine: "symbolizes possible ease and mutual recognition",
     sextile: "symbolizes opportunities for cooperation",
   };
-  return `In traditional astrological symbolism, this aspect ${readings[type] ?? "invites reflection"} around ${themes}. It is not evidence of actual relationship behavior.`;
+  return `In traditional astrological symbolism, this aspect ${readings[type] ?? "invites reflection"} around ${themes}.`;
 }
 
 const CROSS_PAIRS = ["Sun", "Moon", "Venus", "Mars", "Mercury", "Saturn"];
@@ -424,8 +420,9 @@ export function generateSynastry(a: Profile, b: Profile): Report {
         : evidence.level === "partial"
           ? "Only partial shared assessment data is available, so the observations below are limited examples rather than a comprehensive dynamic."
           : [
-              communicationInteraction(a, b) ||
-                attachmentInteraction(a, b) ||
+              a.mbti && b.mbti && a.attachment && b.attachment
+                ? `${a.name} and ${b.name} bring together personality preferences and different ways of navigating closeness. Shared interests do not necessarily imply shared needs for connection or recovery.`
+                :
                 (a.bigFive && b.bigFive
                   ? bigFiveGap(a, b)
                   : `${a.name} and ${b.name} report different or shared personality preferences that provide topics for discussion.`),
@@ -466,7 +463,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
       ? [
           a.bigFive && b.bigFive ? bigFiveGap(a, b) : "",
           a.ennea && b.ennea
-            ? `Motivationally, a Type ${a.ennea.type} and a Type ${b.ennea.type} may want different things from the same situation: ${lower(a.ennea.coreDesire)} versus ${lower(b.ennea.coreDesire)} This is an interpretive possibility, not a compatibility verdict.`
+            ? `Motivationally, a Type ${a.ennea.type} and a Type ${b.ennea.type} may want different things from the same situation: ${lower(a.ennea.coreDesire).replace(/[.!]+$/, "")} versus ${lower(b.ennea.coreDesire).replace(/[.!]+$/, "")}. This is an interpretive possibility, not a compatibility verdict.`
             : "",
         ]
           .filter(Boolean)
@@ -483,7 +480,11 @@ export function generateSynastry(a: Profile, b: Profile): Report {
       evidence.level === "insufficient"
         ? "Insufficient evidence: no relationship-specific conflict pattern can be established from the data provided."
         : evidence.attachment || evidence.personality
-          ? matched.friction.join(" ") ||
+          ? (evidence.attachment
+            ? "During disagreement, separate the issue being discussed from the need to regulate distress. Agree on a time to resume a paused conversation, and distinguish a request for space from ending the discussion."
+            : matched.friction.length
+              ? "When expectations differ, identify the specific disagreement before interpreting it as a personal failing. Agree on a concrete next step and revisit whether it helped."
+              : "") ||
             "No supported structural conflict pattern was identified. This does not establish compatibility or incompatibility."
           : "Insufficient evidence: the shared data do not support a conflict interpretation.",
     premium: true,
@@ -496,10 +497,10 @@ export function generateSynastry(a: Profile, b: Profile): Report {
       evidence.attachment || evidence.astrology
         ? [
             evidence.attachment && a.attachment
-              ? `${a.name} in closeness: ${lower(a.attachment.intimacy)}`
+              ? `${a.name} may experience intimacy through ${ATTACHMENT_NEEDS[a.attachment.style] ?? "individual preferences for connection"}.`
               : "",
             evidence.attachment && b.attachment
-              ? `${b.name} in closeness: ${lower(b.attachment.intimacy)}`
+              ? `For ${b.name}, closeness may involve ${ATTACHMENT_NEEDS[b.attachment.style] ?? "individual preferences for connection"}.`
               : "",
             evidence.astrology && a.chart && b.chart
               ? venusMars(a.chart, b.chart, a.name, b.name)
@@ -564,7 +565,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
       body: [
         elementMix(a.chart, b.chart),
         modalityNote(a.chart, b.chart),
-        "Read symbolically: cross-aspects between two charts are images for how two temperaments meet, not causes.",
+        "All cross-aspect interpretations below are traditional astrological symbolism, not evidence of actual relationship behavior or causes of conflict.",
       ]
         .filter(Boolean)
         .join(" "),
@@ -678,7 +679,7 @@ function modalityNote(a: NatalChart, b: NatalChart) {
   const topB = Object.entries(b.modalities).sort((x, y) => y[1] - x[1])[0]?.[0];
   if (!topA || !topB) return "";
   return topA === topB
-    ? `Both charts lean ${topA}, so you tend to approach change at a similar tempo.`
+    ? `Both charts lean ${topA}, which traditionally symbolizes a similar approach to change.`
     : `One chart leans ${topA} and the other ${topB}, which traditionally reads as different relationships to change and commitment.`;
 }
 
@@ -687,8 +688,8 @@ function letterCompare(a: Profile, b: Profile, i: number, domain: string) {
   const lb = b.mbti?.type[i];
   if (!la || !lb) return "";
   return la === lb
-    ? `You share ${la} on ${domain}, which removes a common source of translation work.`
-    : `You differ on ${domain} (${la} vs ${lb}) — a real complement when explicit, a recurring irritation when assumed.`;
+    ? `You share ${la} on ${domain}, which may offer a shared starting point.`
+    : `You differ on ${domain} (${la} vs ${lb}) — a difference worth discussing rather than assuming it causes conflict.`;
 }
 
 function pairHeadline(m: Record<PairRule["kind"], string[]>) {
