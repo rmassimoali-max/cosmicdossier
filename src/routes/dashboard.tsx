@@ -219,7 +219,13 @@ function DashboardPage() {
                 {item.description}
               </p>
               <Link
-                to={item.title === "My Dossiers" && (session.dossier?.p1 || (session.hasGeneratedDossier && canGenerateDossier(session))) ? "/report" : item.to}
+                to={
+                  item.title === "My Dossiers" &&
+                  (session.dossier?.p1 ||
+                    (session.hasGeneratedDossier && canGenerateDossier(session)))
+                    ? "/report"
+                    : item.to
+                }
                 className="mt-5 inline-block text-sm text-primary"
               >
                 {item.title === "My Dossiers"
@@ -229,17 +235,33 @@ function DashboardPage() {
                       ? "View Updated Dossier"
                       : session.p1.name.trim()
                         ? "Continue Building"
-                      : "Build My Dossier"
-                  : item.action} →
+                        : "Build My Dossier"
+                  : item.action}{" "}
+                →
               </Link>
               {item.title === "My Dossiers" && unlocked && session.dossier?.p1 ? (
-                <button type="button" className="mt-3 text-left text-sm text-primary" onClick={() => {
-                  const dossier = session.dossier?.p1;
-                  if (dossier) void downloadDossierPdf({ person: session.p1, chart: session.charts?.p1, dossier, synastry: session.dossier?.synastry, partner: session.p2 });
-                }}>Download PDF</button>
+                <button
+                  type="button"
+                  className="mt-3 text-left text-sm text-primary"
+                  onClick={() => {
+                    const dossier = session.dossier?.p1;
+                    if (dossier)
+                      void downloadDossierPdf({
+                        person: session.p1,
+                        chart: session.charts?.p1,
+                        dossier,
+                        synastry: session.dossier?.synastry,
+                        partner: session.p2,
+                      });
+                  }}
+                >
+                  Download PDF
+                </button>
               ) : null}
               {item.title === "My Dossiers" && session.p1.name.trim() ? (
-                <Link to="/input" className="mt-3 text-sm text-muted-foreground">Edit details</Link>
+                <Link to="/input" className="mt-3 text-sm text-muted-foreground">
+                  Edit details
+                </Link>
               ) : null}
             </article>
           ))}

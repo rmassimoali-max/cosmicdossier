@@ -192,7 +192,9 @@ function SavedAssessmentsPage() {
               {addedId === item.id ? (
                 <div className="mt-4 flex flex-wrap gap-4 text-sm text-primary" role="status">
                   <Link to={canGenerateDossier(session) ? "/report" : "/input"}>
-                    {canGenerateDossier(session) ? "View Updated Dossier" : "Complete profile details"}
+                    {canGenerateDossier(session)
+                      ? "View Updated Dossier"
+                      : "Complete profile details"}
                   </Link>
                   <Link to="/tests">Continue Exploring Assessments</Link>
                 </div>

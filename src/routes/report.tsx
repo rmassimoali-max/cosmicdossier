@@ -316,7 +316,6 @@ function ReportPage() {
             })
           : undefined;
 
-
       setStep(2);
       const d1 = buildDossier(s.p1, chart1);
       const d2 = s.p2 ? buildDossier(s.p2, chart2) : undefined;
@@ -332,7 +331,10 @@ function ReportPage() {
         setStatus("error");
         return;
       }
-      setSession({ charts: { p1: chart1, p2: chart2 }, dossier: { p1: d1, p2: d2, synastry: syn } });
+      setSession({
+        charts: { p1: chart1, p2: chart2 },
+        dossier: { p1: d1, p2: d2, synastry: syn },
+      });
       setStatus("done");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong generating your dossier.");

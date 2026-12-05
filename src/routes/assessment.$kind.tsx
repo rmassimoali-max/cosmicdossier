@@ -15,7 +15,13 @@ import {
   scoreMbti,
   type Estimate,
 } from "@/lib/assessments";
-import { canGenerateDossier, getSession, setSession, useSession, type PersonInput } from "@/lib/session";
+import {
+  canGenerateDossier,
+  getSession,
+  setSession,
+  useSession,
+  type PersonInput,
+} from "@/lib/session";
 
 type Kind = "mbti" | "enneagram" | "attachment" | "bigfive";
 
@@ -225,13 +231,28 @@ function AssessmentPage() {
               </CButton>
               {added ? (
                 <>
-                  <CButton variant="outline" onClick={() => navigate({ to: canGenerateDossier(session) ? "/report" : "/input" })}>
-                    {canGenerateDossier(session) ? "View Updated Dossier" : "Complete profile details"}
+                  <CButton
+                    variant="outline"
+                    onClick={() =>
+                      navigate({ to: canGenerateDossier(session) ? "/report" : "/input" })
+                    }
+                  >
+                    {canGenerateDossier(session)
+                      ? "View Updated Dossier"
+                      : "Complete profile details"}
                   </CButton>
-                  <CButton variant="ghost" onClick={() => navigate({ to: "/tests" })}>Continue Exploring Assessments</CButton>
+                  <CButton variant="ghost" onClick={() => navigate({ to: "/tests" })}>
+                    Continue Exploring Assessments
+                  </CButton>
                 </>
               ) : null}
-              <CButton variant="outline" onClick={() => { setAdded(false); setResult(null); }}>
+              <CButton
+                variant="outline"
+                onClick={() => {
+                  setAdded(false);
+                  setResult(null);
+                }}
+              >
                 Revise answers
               </CButton>
             </div>

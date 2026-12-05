@@ -737,10 +737,15 @@ function Results({
           </CButton>
           {added ? (
             <>
-              <Link to={canGenerateDossier(session) ? "/report" : "/input"} className="text-sm text-primary">
+              <Link
+                to={canGenerateDossier(session) ? "/report" : "/input"}
+                className="text-sm text-primary"
+              >
                 {canGenerateDossier(session) ? "View Updated Dossier" : "Complete profile details"}
               </Link>
-              <Link to="/tests" className="text-sm text-primary">Continue Exploring Assessments</Link>
+              <Link to="/tests" className="text-sm text-primary">
+                Continue Exploring Assessments
+              </Link>
             </>
           ) : null}
         </div>
