@@ -71,7 +71,8 @@ export const topics = [
     label: "Neurodevelopmental Conditions & Traits",
     guide: "Neurodevelopmental Conditions & Traits",
     href: "/neurodevelopmental",
-    description: "Explore ADHD, autism, learning, communication, motor and tic disorders, alongside overlapping neurodivergent experiences.",
+    description:
+      "Explore ADHD, autism, learning, communication, motor and tic disorders, alongside overlapping neurodivergent experiences.",
   },
 ] as const;
 

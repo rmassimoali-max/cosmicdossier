@@ -21,7 +21,10 @@ const schema = {
       "@type": "ListItem",
       position: index + 1,
       name: topic.label,
-      url: topic.id === "neurodevelopmental-conditions" ? "https://www.cosmicdossier.com" + topic.href : url + "/" + topic.id,
+      url:
+        topic.id === "neurodevelopmental-conditions"
+          ? "https://www.cosmicdossier.com" + topic.href
+          : url + "/" + topic.id,
     })),
   },
 };
@@ -83,13 +86,19 @@ function ArticlesIndex() {
         {terms.length === 0 ? (
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {topics.map((topic) => {
-              const count = topic.id === "neurodevelopmental-conditions" ? 9 :
-                searchIndex.filter((entry) => entry.topic === topic.id).length +
-                (topic.guide ? 1 : 0);
+              const count =
+                topic.id === "neurodevelopmental-conditions"
+                  ? 9
+                  : searchIndex.filter((entry) => entry.topic === topic.id).length +
+                    (topic.guide ? 1 : 0);
               return (
                 <a
                   key={topic.id}
-                  href={topic.id === "neurodevelopmental-conditions" ? topic.href : "/articles/" + topic.id}
+                  href={
+                    topic.id === "neurodevelopmental-conditions"
+                      ? topic.href
+                      : "/articles/" + topic.id
+                  }
                   className="panel group flex min-w-0 flex-col p-6"
                 >
                   <h2 className="font-display text-2xl text-gold">{topic.label}</h2>

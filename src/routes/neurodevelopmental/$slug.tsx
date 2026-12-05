@@ -7,10 +7,20 @@ import { neurodevelopmentalGuides } from "@/lib/neurodevelopmental-guides";
 
 const base = "https://www.cosmicdossier.com";
 const conditionNames: Record<string, string[]> = {
-  "tic-disorders-and-tourette-syndrome": ["Tourette syndrome", "Persistent motor or vocal tic disorder", "Provisional tic disorder"],
-  "communication-and-motor-disorders": ["Language disorder", "Childhood-onset fluency disorder", "Developmental coordination disorder"],
+  "tic-disorders-and-tourette-syndrome": [
+    "Tourette syndrome",
+    "Persistent motor or vocal tic disorder",
+    "Provisional tic disorder",
+  ],
+  "communication-and-motor-disorders": [
+    "Language disorder",
+    "Childhood-onset fluency disorder",
+    "Developmental coordination disorder",
+  ],
 };
-const diagnoses = new Set<string>(neurodevelopmentalTopics.filter((topic) => topic.group === "clinical").map((topic) => topic.slug));
+const diagnoses = new Set<string>(
+  neurodevelopmentalTopics.filter((topic) => topic.group === "clinical").map((topic) => topic.slug),
+);
 
 export const Route = createFileRoute("/neurodevelopmental/$slug")({
   loader: ({ params }) => {
@@ -33,7 +43,12 @@ export const Route = createFileRoute("/neurodevelopmental/$slug")({
         url,
         mainEntityOfPage: url,
         ...(diagnoses.has(topic.slug)
-          ? { about: (conditionNames[topic.slug] ?? [topic.name]).map((name) => ({ "@type": "MedicalCondition", name })) }
+          ? {
+              about: (conditionNames[topic.slug] ?? [topic.name]).map((name) => ({
+                "@type": "MedicalCondition",
+                name,
+              })),
+            }
           : {}),
       },
       {
@@ -50,7 +65,12 @@ export const Route = createFileRoute("/neurodevelopmental/$slug")({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: base + "/" },
-          { "@type": "ListItem", position: 2, name: "Neurodevelopmental", item: base + "/neurodevelopmental" },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Neurodevelopmental",
+            item: base + "/neurodevelopmental",
+          },
           { "@type": "ListItem", position: 3, name: topic.name, item: url },
         ],
       },
@@ -85,7 +105,10 @@ function NeurodevelopmentalPage() {
           ← All neurodevelopmental guides
         </a>
         <header className="mt-8">
-          <NeurodevelopmentalArt slug={topic.slug} className="mb-8 h-48 w-full rounded-2xl sm:h-64" />
+          <NeurodevelopmentalArt
+            slug={topic.slug}
+            className="mb-8 h-48 w-full rounded-2xl sm:h-64"
+          />
           <p className="tracking-cosmic text-xs text-primary/80">{topic.classification}</p>
           <SectionTitle as="h1">{topic.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">
@@ -243,7 +266,10 @@ function NeurodevelopmentalPage() {
                 href={"/neurodevelopmental/" + entry.slug}
                 className="panel flex items-center gap-3 p-4 text-primary hover:border-primary/40"
               >
-                <NeurodevelopmentalArt slug={entry.slug} className="h-12 w-12 shrink-0 rounded-lg" />
+                <NeurodevelopmentalArt
+                  slug={entry.slug}
+                  className="h-12 w-12 shrink-0 rounded-lg"
+                />
                 {entry.name} →
               </a>
             ))}

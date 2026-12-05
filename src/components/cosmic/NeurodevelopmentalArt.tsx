@@ -2,7 +2,7 @@ import { useId } from "react";
 import type { NeurodevelopmentalSlug } from "@/lib/neurodevelopmental";
 
 const motifs: Record<NeurodevelopmentalSlug, { color: string; path: string }> = {
-  "adhd": {
+  adhd: {
     color: "#d5b58b",
     path: "M20 100 Q60 20 100 100 T180 100 M20 125 Q60 45 100 125 T180 125",
   },
@@ -36,7 +36,13 @@ const motifs: Record<NeurodevelopmentalSlug, { color: string; path: string }> = 
   },
 };
 
-export function NeurodevelopmentalArt({ slug, className }: { slug: NeurodevelopmentalSlug; className?: string }) {
+export function NeurodevelopmentalArt({
+  slug,
+  className,
+}: {
+  slug: NeurodevelopmentalSlug;
+  className?: string;
+}) {
   const id = useId();
   const { color, path } = motifs[slug];
   return (

@@ -91,7 +91,10 @@ allUrls.add(`${SITE_URL}/trauma`);
 allUrls.add(`${SITE_URL}/therapy`);
 for (const slug of traumaSlugs) allUrls.add(`${SITE_URL}/trauma/${slug}`);
 const neurodevelopmentalSlugs = getArticleSlugs("src/lib/neurodevelopmental.ts");
-if (new Set(neurodevelopmentalSlugs).size !== 8 || neurodevelopmentalSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+if (
+  new Set(neurodevelopmentalSlugs).size !== 8 ||
+  neurodevelopmentalSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+) {
   throw new Error("Invalid neurodevelopmental registry.");
 }
 for (const url of allUrls) {

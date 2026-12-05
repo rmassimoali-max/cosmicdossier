@@ -72,19 +72,37 @@ function NeurodevelopmentalLanding() {
             Neurodevelopmental Conditions &amp; Traits
           </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Neurodevelopmental conditions involve differences in development that can affect attention, communication, learning, movement and daily functioning. Strengths, challenges and support needs vary widely between individuals.
+            Neurodevelopmental conditions involve differences in development that can affect
+            attention, communication, learning, movement and daily functioning. Strengths,
+            challenges and support needs vary widely between individuals.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Neurodiversity recognizes variation in human development. Clinical diagnosis considers developmental history, specific criteria and functional impact, not whether someone relates to a list of traits.
+            Neurodiversity recognizes variation in human development. Clinical diagnosis considers
+            developmental history, specific criteria and functional impact, not whether someone
+            relates to a list of traits.
           </p>
         </header>
         <section className="panel mt-8 p-6 sm:p-8">
-          <h2 className="font-display text-2xl text-gold">Understanding developmental differences</h2>
+          <h2 className="font-display text-2xl text-gold">
+            Understanding developmental differences
+          </h2>
           {[
-            ["Developmental history", "Patterns begin during development, although recognition may occur much later. Assessment considers childhood history and current functioning."],
-            ["Individual variation", "People with the same diagnosis may have different strengths, communication preferences and support needs."],
-            ["Environment and accommodations", "Accessible environments, predictable expectations and individualized accommodations can reduce barriers without requiring people to conceal their differences."],
-            ["Clinical overlap", "Anxiety, trauma, sleep difficulties and other conditions can overlap with developmental traits. A comprehensive assessment considers multiple explanations."],
+            [
+              "Developmental history",
+              "Patterns begin during development, although recognition may occur much later. Assessment considers childhood history and current functioning.",
+            ],
+            [
+              "Individual variation",
+              "People with the same diagnosis may have different strengths, communication preferences and support needs.",
+            ],
+            [
+              "Environment and accommodations",
+              "Accessible environments, predictable expectations and individualized accommodations can reduce barriers without requiring people to conceal their differences.",
+            ],
+            [
+              "Clinical overlap",
+              "Anxiety, trauma, sleep difficulties and other conditions can overlap with developmental traits. A comprehensive assessment considers multiple explanations.",
+            ],
           ].map(([heading, body]) => (
             <div key={heading} className="mt-5">
               <h3 className="font-display text-lg text-foreground">{heading}</h3>
@@ -100,7 +118,9 @@ function NeurodevelopmentalLanding() {
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Therapy &amp; Treatment Approaches</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            Support may include accommodations, skills-based interventions, communication support and medication when clinically indicated. Goals should reflect individual needs and preferences.
+            Support may include accommodations, skills-based interventions, communication support
+            and medication when clinically indicated. Goals should reflect individual needs and
+            preferences.
           </p>
           <a href="/therapy" className="mt-4 inline-block text-primary underline">
             Explore therapy guides →
@@ -124,7 +144,10 @@ function NeurodevelopmentalLanding() {
                     href={"/neurodevelopmental/" + topic.slug}
                     className="panel flex items-center gap-4 p-4 hover:border-primary/40"
                   >
-                    <NeurodevelopmentalArt slug={topic.slug} className="h-16 w-16 shrink-0 rounded-lg" />
+                    <NeurodevelopmentalArt
+                      slug={topic.slug}
+                      className="h-16 w-16 shrink-0 rounded-lg"
+                    />
                     <div>
                       <h3 className="font-display text-lg text-foreground">{topic.name}</h3>
                       <p className="mt-1 text-xs text-primary/80">{topic.classification}</p>
@@ -141,7 +164,9 @@ function NeurodevelopmentalLanding() {
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Explore related frameworks</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            Developmental differences can overlap with anxiety, trauma responses and personality-related patterns. Similar experiences do not establish a shared diagnosis or cause.
+            Developmental differences can overlap with anxiety, trauma responses and
+            personality-related patterns. Similar experiences do not establish a shared diagnosis or
+            cause.
           </p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm text-primary">
             <a className="underline" href="/anxiety-disorders">
@@ -173,10 +198,7 @@ function NeurodevelopmentalLanding() {
               </a>
             </li>
             <li>
-              <a
-                className="text-primary underline"
-                href="https://www.nice.org.uk/guidance/cg142"
-              >
+              <a className="text-primary underline" href="https://www.nice.org.uk/guidance/cg142">
                 NICE: Autism spectrum disorder in adults
               </a>
             </li>
