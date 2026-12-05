@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { deleteSavedAssessment, listSavedAssessments } from "@/lib/saved-assessments.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
-import { setSession } from "@/lib/session";
+import { canGenerateDossier, getSession, setSession } from "@/lib/session";
 import { testBySlug } from "@/lib/tests";
 import { saveAssessmentSchema } from "@/lib/saved-assessments-validation";
 
@@ -92,7 +92,7 @@ function SavedAssessmentsPage() {
       },
       dossier: undefined,
     }));
-    void navigate({ to: "/input" });
+    void navigate({ to: canGenerateDossier(getSession()) ? "/report" : "/input" });
   };
 
   const deleteItem = async (item: SavedAssessment) => {
