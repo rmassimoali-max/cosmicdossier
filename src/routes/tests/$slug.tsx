@@ -11,7 +11,8 @@ import { articleBySlug } from "@/lib/articles";
 import { setSession } from "@/lib/session";
 import { TESTS, testBySlug } from "@/lib/tests";
 import { LEGACY_MBTI_TEST } from "@/lib/tests/mbti";
-import { attachmentQuadrant } from "@/lib/tests/attachment-style";
+import { LEGACY_ENNEAGRAM_TEST } from "@/lib/tests/enneagram";
+import { attachmentQuadrant, LEGACY_ATTACHMENT_TEST } from "@/lib/tests/attachment-style";
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
 export const Route = createFileRoute("/tests/$slug")({
@@ -52,7 +53,7 @@ export const Route = createFileRoute("/tests/$slug")({
                 : test.slug === "big-five"
                   ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
                   : test.slug === "attachment-style"
-                    ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier"
+                    ? "Free Adult Attachment Style Test (28 Questions) | Cosmic Dossier"
                     : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
@@ -76,9 +77,12 @@ function TestPage() {
   const test = testBySlug(slug);
   if (!test) throw notFound();
   const { r, person } = Route.useSearch();
+  const legacyTest = [LEGACY_MBTI_TEST, LEGACY_ATTACHMENT_TEST, LEGACY_ENNEAGRAM_TEST].find(
+    (candidate) => candidate.slug === slug,
+  );
   const activeTest =
-    slug === "mbti" && r && decodeAnswers(LEGACY_MBTI_TEST.items, r, LEGACY_MBTI_TEST.scale)
-      ? LEGACY_MBTI_TEST
+    legacyTest && r && decodeAnswers(legacyTest.items, r, legacyTest.scale)
+      ? legacyTest
       : test;
   return (
     <TestFlow
@@ -881,12 +885,12 @@ const attachmentFaqs = [
   {
     question: "Is this adult attachment style test free?",
     answer:
-      "Yes. The 18-question Adult Attachment Style Test is free to take, and you can read your anxiety and avoidance scores, attachment quadrant, and personalized interpretation without paying. You can also add the result to your Cosmic Dossier. Creating an account is optional for taking the test; account saving is a separate feature.",
+      "Yes. The 28-question Adult Attachment Style Test is free to take, and you can read your anxiety and avoidance scores, attachment quadrant, and personalized interpretation without paying. You can also add the result to your Cosmic Dossier. Creating an account is optional for taking the test; account saving is a separate feature.",
   },
   {
-    question: "How accurate is an 18-question attachment test?",
+    question: "How accurate is an 28-question attachment test?",
     answer:
-      "A short questionnaire can offer a useful snapshot of how you describe closeness, distance, and reassurance, but it cannot match the depth or established validation of longer research instruments. This 18-item ECR-inspired assessment has not been established as a validated clinical scale. Treat scores as reflection prompts, especially when they fall near the midpoint.",
+      "A short questionnaire can offer a useful snapshot of how you describe closeness, distance, and reassurance, but it cannot match the depth or established validation of longer research instruments. This 28-item ECR-inspired assessment has not been established as a validated clinical scale. Treat scores as reflection prompts, especially when they fall near the midpoint.",
   },
   {
     question: "Can you score high in both attachment anxiety and avoidance?",
@@ -1111,7 +1115,7 @@ function AttachmentEducation() {
           How the Adult Attachment Style Assessment Works
         </h2>
         <p>
-          This free adult attachment style test asks 18 questions about how you respond to
+          This free adult attachment style test asks 28 questions about how you respond to
           closeness, reassurance, emotional vulnerability, and distance in relationships. Each
           statement uses a seven-point agreement scale. Answer based on what you tend to do, rather
           than what you think a healthy relationship should look like. There are no right answers
