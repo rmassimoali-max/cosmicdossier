@@ -146,6 +146,7 @@ function SocialMetadataFallbacks() {
   };
   const title = find("property", "og:title") ?? find("title");
   const description = find("property", "og:description") ?? find("name", "description");
+  const image = find("property", "og:image") ?? canonicalUrl("/social-card.png");
   return (
     <>
       {title && !find("property", "og:title") && <meta property="og:title" content={title} />}
@@ -156,6 +157,8 @@ function SocialMetadataFallbacks() {
       {description && !find("name", "twitter:description") && (
         <meta name="twitter:description" content={description} />
       )}
+      {!find("property", "og:image") && <meta property="og:image" content={image} />}
+      {!find("name", "twitter:image") && <meta name="twitter:image" content={image} />}
       {!find("property", "og:site_name") && <meta property="og:site_name" content="Cosmic Dossier" />}
     </>
   );
