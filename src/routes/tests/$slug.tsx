@@ -359,7 +359,8 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             <h2 className="font-display text-xl text-gold">Understand the clinical context</h2>
             <p className="text-sm text-muted-foreground">
               This self-reflection assessment cannot establish or rule out a diagnosis. Professional
-              assessment considers developmental history, functional impact, and alternative explanations.
+              assessment considers developmental history, functional impact, and alternative
+              explanations.
             </p>
             <a
               className="text-primary underline"
