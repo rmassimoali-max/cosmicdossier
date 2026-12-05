@@ -230,14 +230,12 @@ const faq = [
 
 export const Route = createFileRoute("/guides/astrology-and-synastry")({
   head: () => ({
-    links: [{ rel: "canonical", href: canonical }],
     meta: [
       { title: article.seoTitle + " | Cosmic Dossier" },
       { name: "description", content: article.excerpt },
       { property: "og:title", content: article.title },
       { property: "og:description", content: article.excerpt },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: canonical },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
@@ -294,7 +292,7 @@ function GuidePage() {
           <p className="tracking-cosmic text-xs text-primary/80">
             CORNERSTONE GUIDE · {article.category}
           </p>
-          <SectionTitle>{article.title}</SectionTitle>
+          <SectionTitle as="h1">{article.title}</SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{article.excerpt}</p>
           <p className="mt-4 text-xs text-muted-foreground">
             {article.readTime} · Cosmic Dossier Editorial
