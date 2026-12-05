@@ -14,6 +14,7 @@ import { buildUnlockOffer } from "@/lib/unlock-offer";
 import type { UnlockOffer } from "@/lib/unlock-offer";
 import {
   ageFrom,
+  canGenerateDossier,
   getSession,
   setSession,
   useSession,
@@ -292,6 +293,11 @@ function ReportPage() {
 
   const run = useCallback(async () => {
     const s = getSession();
+    if (!canGenerateDossier(s)) {
+      setError("Complete the required profile details before generating your dossier.");
+      setStatus("error");
+      return;
+    }
     setStatus("running");
     setError(null);
     try {
@@ -309,7 +315,7 @@ function ReportPage() {
               data: { date: s.p2.dob, time: s.p2.birthTime, place: s.p2.birthPlace },
             })
           : undefined;
-      setSession((prev) => ({ ...prev, charts: { p1: chart1, p2: chart2 } }));
+
 
       setStep(2);
       const d1 = buildDossier(s.p1, chart1);
@@ -321,7 +327,12 @@ function ReportPage() {
         syn = buildSynastry(s.p1, chart1, s.p2, chart2);
       }
       setStep(4);
-      setSession((prev) => ({ ...prev, dossier: { p1: d1, p2: d2, synastry: syn } }));
+      if (getSession().p1 !== s.p1 || getSession().p2 !== s.p2) {
+        setError("Profile details changed. Please regenerate the dossier.");
+        setStatus("error");
+        return;
+      }
+      setSession({ charts: { p1: chart1, p2: chart2 }, dossier: { p1: d1, p2: d2, synastry: syn } });
       setStatus("done");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong generating your dossier.");
