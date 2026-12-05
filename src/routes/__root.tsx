@@ -195,6 +195,9 @@ function RootComponent() {
           <a href="/trauma" className="hover:text-primary">
             Trauma &amp; stressor-related patterns
           </a>
+          <a href="/neurodevelopmental" className="hover:text-primary">
+            Neurodevelopmental conditions
+          </a>
           <a href="/therapy" className="hover:text-primary">
             Therapy &amp; treatment
           </a>
