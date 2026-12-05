@@ -164,7 +164,7 @@ function MbtiLanding() {
         </Link>
 
         <div className="mt-10 max-w-3xl">
-          <SectionTitle kicker="The Dossier Files">
+          <SectionTitle as="h1" kicker="The Dossier Files">
             The 16 MBTI Personality Types Explained
           </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
