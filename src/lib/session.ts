@@ -34,6 +34,7 @@ export type Dossier = {
 
 export type SessionState = {
   p1: PersonInput;
+  hasGeneratedDossier?: boolean | undefined;
   p2?: PersonInput | null | undefined;
   charts?: { p1?: NatalChart | undefined; p2?: NatalChart | undefined } | undefined;
   dossier?:
@@ -77,7 +78,9 @@ export function getSession(): SessionState {
 
 export function setSession(patch: Partial<SessionState> | ((s: SessionState) => SessionState)) {
   hydrate();
+  const hadDossier = Boolean(state.dossier?.p1 || state.hasGeneratedDossier);
   state = typeof patch === "function" ? patch(state) : { ...state, ...patch };
+  if (hadDossier || state.dossier?.p1) state = { ...state, hasGeneratedDossier: true };
   if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem(KEY, JSON.stringify(state));
@@ -122,4 +125,9 @@ export function ageFrom(dob: string) {
   const m = now.getMonth() - d.getMonth();
   if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age -= 1;
   return age;
+}
+
+export function canGenerateDossier(s: SessionState): boolean {
+  const valid = (p: PersonInput) => Boolean(p.dob) === Boolean(p.birthPlace.trim());
+  return Boolean(s.p1.name.trim()) && valid(s.p1) && (!s.p2 || valid(s.p2));
 }
