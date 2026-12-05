@@ -9,18 +9,19 @@ export type AssessmentEntry = {
   completed: boolean;
   detail?: string | undefined;
   legacy: boolean;
+  manual?: boolean | undefined;
 };
 
 const CORE_EQUIVALENTS = new Set(["mbti", "enneagram", "attachment-style", "big-five"]);
 
 function legacyDetail(person: PersonInput, slug: string): string | undefined {
-  if (slug === "mbti") return person.mbtiEstimates?.length ? person.mbti : undefined;
+  if (slug === "mbti") return person.mbti;
   if (slug === "enneagram") {
-    if (!person.enneagramEstimates?.length) return undefined;
+    if (!person.enneagramType) return undefined;
     return `${person.enneagramType ?? ""}${person.enneagramWing ? `w${person.enneagramWing}` : ""}`;
   }
   if (slug === "attachment") {
-    return person.attachmentEstimates?.length ? person.attachment : undefined;
+    return person.attachment;
   }
   if (slug === "bigfive") return person.bigFive ? "Scored" : undefined;
   return undefined;
@@ -33,6 +34,7 @@ export function getAssessmentEntries(person: PersonInput): AssessmentEntry[] {
       label: "MBTI",
       category: "Personality",
       completed: Boolean(person.mbtiEstimates?.length),
+      manual: Boolean(person.mbti && !person.mbtiEstimates?.length),
       detail: legacyDetail(person, "mbti"),
       legacy: true,
     },
@@ -41,6 +43,7 @@ export function getAssessmentEntries(person: PersonInput): AssessmentEntry[] {
       label: "Enneagram",
       category: "Personality",
       completed: Boolean(person.enneagramEstimates?.length),
+      manual: Boolean(person.enneagramType && !person.enneagramEstimates?.length),
       detail: legacyDetail(person, "enneagram"),
       legacy: true,
     },
@@ -49,6 +52,7 @@ export function getAssessmentEntries(person: PersonInput): AssessmentEntry[] {
       label: "Attachment Style",
       category: "Relationships & Attachment",
       completed: Boolean(person.attachmentEstimates?.length),
+      manual: Boolean(person.attachment && !person.attachmentEstimates?.length),
       detail: legacyDetail(person, "attachment"),
       legacy: true,
     },
