@@ -1,4 +1,10 @@
-import { ENNEAGRAM_QUESTIONS, LEGACY_ENNEAGRAM_QUESTIONS, ENNEAGRAM_NAMES, LIKERT, scoreEnneagram } from "../assessments";
+import {
+  ENNEAGRAM_QUESTIONS,
+  LEGACY_ENNEAGRAM_QUESTIONS,
+  ENNEAGRAM_NAMES,
+  LIKERT,
+  scoreEnneagram,
+} from "../assessments";
 import { ENNEAGRAM_LIBRARY } from "../interpret/enneagram";
 import { ARCHETYPES } from "../archetypes";
 import type { TestDef } from "./types";
