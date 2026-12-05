@@ -8,13 +8,13 @@ export const Route = createFileRoute("/tests/")({
   loader: () => assessmentAvailability(),
   head: () => ({
     meta: [
-      { title: "The Test Library — Cosmic Dossier" },
+      { title: "Free Personality, Attachment & Trait Tests | Cosmic Dossier" },
       {
         name: "description",
         content:
           "Free, anonymous psychological assessments — Big Five, attachment style, Dark Triad, sensory sensitivity and more. Instant results, no account, scored privately in your browser.",
       },
-      { property: "og:title", content: "The Test Library — Cosmic Dossier" },
+      { property: "og:title", content: "Free Personality, Attachment & Trait Tests | Cosmic Dossier" },
       {
         property: "og:description",
         content:
@@ -33,7 +33,7 @@ function TestsHub() {
     <main className="relative min-h-screen">
       <StarField count={45} />
       <div className="relative mx-auto max-w-4xl px-5 py-16 sm:py-20">
-        <SectionTitle kicker="THE TEST LIBRARY">Know the instrument.</SectionTitle>
+        <SectionTitle as="h1" kicker="THE TEST LIBRARY">Know the instrument.</SectionTitle>
         {available && (
           <section className="panel mt-6 border border-primary/40 p-6 sm:p-8">
             <p className="tracking-cosmic text-xs text-primary">PREMIUM ASSESSMENT</p>
