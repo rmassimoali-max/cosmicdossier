@@ -462,7 +462,7 @@ export function scoreEnneagram(answers: Record<string, number>, questions = ENNE
   const totals: Record<number, number> = {};
   for (const q of questions) {
     const raw = answers[q.id];
-    const value = Number.isFinite(raw) && raw >= 1 && raw <= 5 ? raw : 3;
+    const value = typeof raw === "number" && Number.isFinite(raw) && raw >= 1 && raw <= 5 ? raw : 3;
     totals[q.type] = (totals[q.type] ?? 0) + value;
   }
   const ranked = Object.entries(totals)
