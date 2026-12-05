@@ -1,3 +1,4 @@
+import { ReadingRouter, type ReadingOption } from "@/components/cosmic/ReadingRouter";
 import { createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
@@ -5,6 +6,92 @@ import { TraumaArt } from "@/components/cosmic/TraumaArt";
 import { traumaGroups, traumaTopics } from "@/lib/trauma";
 
 const url = "https://www.cosmicdossier.com/trauma";
+const readingOptions = [
+  {
+    label: "Lingering threat reactions, flashbacks, or hypervigilance after danger",
+    guides: [
+      {
+        title: "Post-Traumatic Stress Disorder (PTSD)",
+        href: "/trauma/post-traumatic-stress-disorder",
+        summary:
+          "Explores trauma-related symptoms lasting more than one month under DSM-5-TR criteria.",
+      },
+      {
+        title: "Acute Stress Disorder (ASD)",
+        href: "/trauma/acute-stress-disorder",
+        summary:
+          "Examines qualifying post-trauma symptoms lasting from three days to one month under DSM-5-TR criteria.",
+      },
+    ],
+  },
+  {
+    label: "Long-term impacts of repeated or inescapable adversity on identity and relationships",
+    guides: [
+      {
+        title: "Complex PTSD (CPTSD)",
+        href: "/trauma/complex-ptsd",
+        summary:
+          "Explores the ICD-11 diagnosis combining PTSD symptoms with disturbances in self-organization.",
+      },
+      {
+        title: "Attachment & Developmental Trauma",
+        href: "/trauma/attachment-trauma",
+        summary:
+          "Examines developmental and relational frameworks that are not standalone diagnoses.",
+      },
+    ],
+  },
+  {
+    label: "Heavy distress or overwhelm following a major life change or upheaval",
+    guides: [
+      {
+        title: "Adjustment Disorders",
+        href: "/trauma/adjustment-disorders",
+        summary:
+          "Explores clinically significant responses to identifiable stressors, including non-traumatic life changes.",
+      },
+      {
+        title: "Post-Traumatic Stress Disorder (PTSD)",
+        href: "/trauma/post-traumatic-stress-disorder",
+        summary: "Examines a distinct symptom pattern following qualifying traumatic exposure.",
+      },
+    ],
+  },
+  {
+    label: "Feeling detached from your body, surroundings, or automatic survival reactions",
+    guides: [
+      {
+        title: "Dissociation, Depersonalization & Derealization",
+        href: "/trauma/dissociation-and-dissociative-responses",
+        summary:
+          "Explores disruptions in the experience of self, surroundings, or continuity of awareness.",
+      },
+      {
+        title: "Fight, Flight, Freeze & Fawn Responses",
+        href: "/trauma/nervous-system-and-trauma-responses",
+        summary: "Examines broad defensive response patterns rather than diagnostic categories.",
+      },
+    ],
+  },
+  {
+    label: "Relational harm, gaslighting, or invalidation from someone you depended on",
+    guides: [
+      {
+        title: "Betrayal Trauma & Chronic Invalidation",
+        href: "/trauma/betrayal-and-relational-trauma",
+        summary:
+          "Explores relational harm and the effects of violated trust or persistent invalidation.",
+      },
+      {
+        title: "Attachment & Developmental Trauma",
+        href: "/trauma/attachment-trauma",
+        summary:
+          "Examines how early caregiving adversity may shape relational expectations and regulation.",
+      },
+    ],
+  },
+] satisfies readonly ReadingOption[];
+
 const title = "Understanding Trauma & Stressor-Related Patterns | Cosmic Dossier";
 const description =
   "Explore PTSD, complex PTSD, acute stress, adjustment disorders, dissociation and relational trauma through clinically grounded educational guides.";
@@ -125,6 +212,12 @@ function TraumaLanding() {
             Explore therapy guides →
           </a>
         </section>
+        <ReadingRouter
+          id="trauma-reading-router"
+          title="Explore Trauma &amp; Stress Guides by Focus"
+          prompt="What area are you looking to understand?"
+          options={readingOptions}
+        />
         {traumaGroups.map((group) => (
           <section key={group.id} className="mt-12">
             <div className="flex items-center gap-3 text-xs text-primary/80">
