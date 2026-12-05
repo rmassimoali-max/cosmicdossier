@@ -214,9 +214,15 @@ function AnxietyPage() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Explore personality and attachment patterns for reflection, not clinical diagnosis.
           </p>
-          {["generalized-anxiety-disorder", "obsessive-compulsive-disorder"].includes(disorder.slug) && (
+          {["generalized-anxiety-disorder", "obsessive-compulsive-disorder"].includes(
+            disorder.slug,
+          ) && (
             <p className="mt-4 text-sm text-muted-foreground">
-              Explore how you respond to unknown outcomes with the <a href="/tests/intolerance-of-uncertainty" className="text-primary underline">Intolerance of Uncertainty reflection</a>. It cannot diagnose or rule out a disorder.
+              Explore how you respond to unknown outcomes with the{" "}
+              <a href="/tests/intolerance-of-uncertainty" className="text-primary underline">
+                Intolerance of Uncertainty reflection
+              </a>
+              . It cannot diagnose or rule out a disorder.
             </p>
           )}
           <GoldLink to="/input" className="mt-5 inline-flex">

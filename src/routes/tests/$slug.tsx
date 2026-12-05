@@ -48,12 +48,12 @@ export const Route = createFileRoute("/tests/$slug")({
             test.slug === "intolerance-of-uncertainty"
               ? "Intolerance of Uncertainty Test (IUS-12) | Cosmic Dossier"
               : test.slug === "dark-triad"
-              ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
-              : test.slug === "big-five"
-                ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
-                : test.slug === "attachment-style"
-                  ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier"
-                  : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
+                ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
+                : test.slug === "big-five"
+                  ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
+                  : test.slug === "attachment-style"
+                    ? "Free Adult Attachment Style Test (18 Questions) | Cosmic Dossier"
+                    : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {
@@ -137,8 +137,13 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     try {
       const stored = window.localStorage.getItem(storageKey);
       const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
-      if (restored) { setAnswers(restored); setPhase("results"); }
-    } catch { /* Results remain usable without storage. */ }
+      if (restored) {
+        setAnswers(restored);
+        setPhase("results");
+      }
+    } catch {
+      /* Results remain usable without storage. */
+    }
   }, [privateResult, storageKey, test]);
 
   const answered = test.items.filter((q) => answers[q.id] != null).length;
@@ -152,7 +157,11 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     if (!complete) return;
     const encoded = encodeAnswers(test.items, answers);
     if (privateResult) {
-      try { window.localStorage.setItem(storageKey, encoded); } catch { /* optional storage */ }
+      try {
+        window.localStorage.setItem(storageKey, encoded);
+      } catch {
+        /* optional storage */
+      }
       setPhase("results");
       return;
     }
@@ -334,7 +343,11 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             onSave={() => void saveToAccount()}
             onRetake={() => {
               if (privateResult) {
-                try { window.localStorage.removeItem(storageKey); } catch { /* optional storage */ }
+                try {
+                  window.localStorage.removeItem(storageKey);
+                } catch {
+                  /* optional storage */
+                }
               }
               setSaveStatus("idle");
               setCopied(false);
@@ -376,14 +389,32 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
         {privateResult ? (
           <section className="panel mt-8 space-y-3 p-6">
             <h2 className="font-display text-xl text-gold">Explore uncertainty in context</h2>
-            <p className="text-sm text-muted-foreground">Uncertainty sensitivity can occur with or without a clinical condition. These guides are educational, not explanations of your individual score.</p>
+            <p className="text-sm text-muted-foreground">
+              Uncertainty sensitivity can occur with or without a clinical condition. These guides
+              are educational, not explanations of your individual score.
+            </p>
             <div className="flex flex-wrap gap-3 text-sm text-primary underline">
-              <a href="/anxiety-disorders/generalized-anxiety-disorder">Generalized anxiety disorder</a>
-              <a href="/anxiety-disorders/obsessive-compulsive-disorder">Obsessive-compulsive disorder</a>
+              <a href="/anxiety-disorders/generalized-anxiety-disorder">
+                Generalized anxiety disorder
+              </a>
+              <a href="/anxiety-disorders/obsessive-compulsive-disorder">
+                Obsessive-compulsive disorder
+              </a>
               <a href="/neurodevelopmental/autism-spectrum-disorder">Autism spectrum disorder</a>
               <a href="/guides/personality-development">Personality development</a>
             </div>
-            <p className="text-sm text-muted-foreground">If distress interferes with daily life, consider a qualified clinician. In the US, call or text <a className="text-primary underline" href="https://988lifeline.org/">988</a> for crisis support, text HOME to 741741 through <a className="text-primary underline" href="https://www.crisistextline.org/">Crisis Text Line</a>, or call 911 for immediate danger or a medical emergency.</p>
+            <p className="text-sm text-muted-foreground">
+              If distress interferes with daily life, consider a qualified clinician. In the US,
+              call or text{" "}
+              <a className="text-primary underline" href="https://988lifeline.org/">
+                988
+              </a>{" "}
+              for crisis support, text HOME to 741741 through{" "}
+              <a className="text-primary underline" href="https://www.crisistextline.org/">
+                Crisis Text Line
+              </a>
+              , or call 911 for immediate danger or a medical emergency.
+            </p>
           </section>
         ) : null}
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
@@ -416,7 +447,9 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
 function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
   return (
     <div className="mt-10">
-      <SectionTitle as="h1" kicker={test.category.toUpperCase()}>{test.name}</SectionTitle>
+      <SectionTitle as="h1" kicker={test.category.toUpperCase()}>
+        {test.name}
+      </SectionTitle>
       <p className="text-lg italic leading-relaxed text-foreground/80">{test.tagline}</p>
 
       <div className="panel mt-8 space-y-6 p-6 sm:p-8">
