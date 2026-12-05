@@ -1,0 +1,227 @@
+import { isBand, isL, type Profile } from "./profile";
+
+const boundary =
+  "Read this synthesis as an interpretive map across self-report and symbolic frameworks rather than a fixed verdict or clinical diagnosis.";
+
+export function integratedRead(p: Profile): string {
+  const core: string[] = [];
+  const dynamics: string[] = [];
+  const closing: string[] = [];
+  const results = p.assessmentResults ?? {};
+  const iu = results["intolerance-of-uncertainty"];
+  const high = (v: number | undefined) => typeof v === "number" && v >= 66;
+  const low = (v: number | undefined) => typeof v === "number" && v <= 35;
+
+  if (!p.psychometricDomainCount) {
+    return p.chart
+      ? `This dossier currently contains a symbolic natal-chart interpretation for ${p.name}, not a psychological personality profile. The ${p.chart.sun} Sun, ${p.chart.moon} Moon and ${p.chart.rising} Rising offer imagery for reflection.\n\n${boundary}`
+      : `No assessment evidence is available yet for ${p.name}. Complete an assessment to begin building an individual interpretation.\n\n${boundary}`;
+  }
+
+  if (p.mbti && p.ennea) {
+    core.push(
+      `Your ${p.mbti.type} preferences and Enneagram ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} connect your preferred way of processing experience with a motivational theme: ${p.ennea.coreDesire.toLowerCase().replace(/\.$/, "")}.`,
+    );
+  } else if (p.mbti) {
+    core.push(
+      `Your ${p.mbti.type} preferences describe an orientation toward ${isL(p, "I") ? "private reflection" : "outward engagement"} and ${isL(p, "N") ? "patterns and possibilities" : "concrete experience"}.`,
+    );
+  } else if (p.ennea) {
+    core.push(
+      `Your Enneagram ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} offers a motivational lens centered on ${p.ennea.coreDesire.toLowerCase().replace(/\.$/, "")}.`,
+    );
+  }
+  if (isBand(p, "Openness", "high")) {
+    core.push(
+      high(p.hexaco?.["O"])
+        ? "Elevated Openness in both trait frameworks gives intellectual exploration a prominent place in your reported preferences."
+        : "High Big Five Openness adds an appetite for exploration and unfamiliar ideas.",
+    );
+  } else if (p.bands.Openness) {
+    core.push(
+      `Your ${p.bands.Openness} Big Five Openness describes your reported appetite for novelty and exploration.`,
+    );
+  }
+  if (p.bands.Extraversion) {
+    const b = p.bands.Extraversion;
+    const x = p.hexaco?.["X"];
+    core.push(
+      (b === "low" && high(x)) || (b === "high" && low(x))
+        ? "Big Five and HEXACO Extraversion point in different directions, leaving the balance between social engagement and private recovery open to context."
+        : `${b === "low" ? "Private reflection and recovery take precedence over sustained social stimulation" : b === "high" ? "Outward engagement is a prominent source of stimulation" : "Social engagement and private recovery share space in your profile"}.`,
+    );
+  }
+  if (p.chart) {
+    core.push(
+      `Separately, the ${p.chart.sun} Sun, ${p.chart.moon} Moon and ${p.chart.rising} Rising supply symbolic imagery, not independent evidence of those traits.`,
+    );
+  }
+  if (p.bands.Conscientiousness) {
+    const b = p.bands.Conscientiousness;
+    const structure = isL(p, "J") || high(iu?.["predictability"]) || p.ennea?.type === 1;
+    dynamics.push(
+      structure && b === "low"
+        ? "A preference for certainty or settled plans sits beside low Big Five Conscientiousness: wanting structure and sustaining it are distinct capacities."
+        : `${b === "high" ? "Reported organization and follow-through give your preferences a practical foundation" : b === "low" ? "Flexible routines and inconsistent follow-through deserve attention when translating intentions into action" : "Your reported approach to organization balances structure with flexibility"}.`,
+    );
+  }
+  if (p.attachment) {
+    const style = p.attachment.style;
+    dynamics.push(
+      style === "Fearful-Avoidant"
+        ? "Fearful-avoidant attachment places the desire for meaningful connection in tension with the need to protect personal space."
+        : `Your ${style.toLowerCase()} attachment result frames how you negotiate closeness, reassurance and independence.`,
+    );
+  }
+  if (iu) {
+    const parts = [
+      typeof iu["predictability"] === "number"
+        ? `${high(iu["predictability"]) ? "elevated" : low(iu["predictability"]) ? "low" : "moderate"} Desire for Predictability`
+        : "",
+      typeof iu["paralysis"] === "number"
+        ? `${high(iu["paralysis"]) ? "elevated" : low(iu["paralysis"]) ? "low" : "moderate"} Uncertainty Paralysis`
+        : "",
+    ].filter(Boolean);
+    if (parts.length)
+      dynamics.push(
+        `Your uncertainty reflection reports ${parts.join(" and ")}, distinguishing the wish for answers from difficulty acting without them.`,
+      );
+  }
+  if (p.bands.Neuroticism) {
+    dynamics.push(
+      isBand(p, "Neuroticism", "high") && high(iu?.["predictability"])
+        ? "Elevated Neuroticism gives the desire for predictability an emotional context: uncertainty and reported strain deserve consideration together."
+        : `${isBand(p, "Neuroticism", "high") ? "Elevated Neuroticism gives emotional strain a prominent role in this profile" : isBand(p, "Neuroticism", "low") ? "Lower Neuroticism suggests a relatively steady emotional baseline" : "Moderate Neuroticism reflects a balance between emotional responsiveness and steadiness"}.`,
+    );
+  }
+  const ei = results["emotional-intelligence"];
+  const love = results["love-styles"];
+  const dark = results["dark-triad"];
+  const aq = results["autism-quotient"];
+  const adhd = results["adhd-traits"];
+  const resilience = results["resilience"];
+  if (high(p.hsp) || high(p.hexaco?.["E"])) {
+    dynamics.push(
+      high(p.hsp) && high(p.hexaco?.["E"])
+        ? "Elevated sensitivity and HEXACO Emotionality bring responsiveness to stimulation and emotional investment together."
+        : high(p.hsp)
+          ? "Elevated sensitivity makes the demands of stimulating environments an important consideration."
+          : "Higher HEXACO Emotionality emphasizes emotional investment and concern.",
+    );
+  } else if (typeof p.hsp === "number") {
+    dynamics.push(
+      low(p.hsp)
+        ? "Lower reported sensitivity suggests less susceptibility to environmental stimulation."
+        : "Moderate sensitivity places environmental demands in a contextual rather than dominant role.",
+    );
+  }
+  if (ei && typeof ei["managing"] === "number") {
+    dynamics.push(
+      high(ei["understanding"]) && !high(ei["managing"])
+        ? "Strong reported emotional understanding alongside less pronounced emotional management distinguishes interpreting feelings from regulating them."
+        : high(ei["managing"])
+          ? "Strong perceived emotional management offers a resource for navigating emotional demands."
+          : "Reported emotional management identifies regulation as a useful area for reflection.",
+    );
+  }
+  if (love) {
+    const labels: Record<string, string> = {
+      words: "affirmation",
+      time: "focused attention",
+      gifts: "thoughtful gifts",
+      service: "practical help",
+      touch: "physical affection",
+    };
+    const preferred = Object.keys(labels)
+      .filter((k) => high(love[k]))
+      .map((k) => labels[k]);
+    if (preferred.length)
+      dynamics.push(
+        `Your preference for ${preferred.join(", ")}${low(love["touch"]) ? ", rather than physical affection," : ""} gives connection a more specific interpersonal meaning.`,
+      );
+    else if (low(love["touch"]))
+      dynamics.push(
+        "Lower preference for physical affection distinguishes connection from physical proximity.",
+      );
+    else
+      dynamics.push(
+        "Your love-style results invite attention to how affection is communicated rather than assuming one universal expression of care.",
+      );
+  }
+  if (dark && typeof dark["machiavellianism"] === "number") {
+    closing.push(
+      high(dark["machiavellianism"]) &&
+        (high(p.hexaco?.["H"]) || isBand(p, "Agreeableness", "high"))
+        ? "Elevated Machiavellianism alongside cooperative or fairness-oriented traits highlights a tension between interpersonal strategy and stated values."
+        : high(dark["machiavellianism"])
+          ? "Elevated Machiavellianism makes the use of interpersonal strategy and its consequences for trust worth examining."
+          : "Your Dark Triad results provide a lens on interpersonal strategy without defining your motives or character.",
+    );
+  }
+  if (aq && typeof aq["overall"] === "number") {
+    closing.push(
+      low(aq["overall"]) && high(aq["social"])
+        ? "Reported social difficulty despite fewer overall autism-related traits distinguishes social effort from a broad trait pattern."
+        : high(aq["overall"])
+          ? "Elevated autism-related traits invite reflection on social and sensory demands without establishing a clinical explanation."
+          : "Your autism-related trait results provide context for everyday social and cognitive preferences.",
+    );
+  }
+  if (adhd && typeof adhd["inattention"] === "number") {
+    closing.push(
+      low(adhd["inattention"]) && isBand(p, "Conscientiousness", "high")
+        ? "Lower reported inattention complements the emphasis on follow-through."
+        : high(adhd["inattention"])
+          ? "Reported attention difficulties make manageable steps and realistic task demands especially relevant."
+          : "Reported attention patterns offer a practical lens on task demands.",
+    );
+  }
+  if (resilience && typeof resilience["resilience"] === "number") {
+    closing.push(
+      high(resilience["resilience"])
+        ? "Reported resilience offers a resource for adapting when circumstances change."
+        : "Your resilience result makes recovery resources and sustainable demands worth prioritizing.",
+    );
+  }
+  if (p.hexaco && typeof p.hexaco["C"] === "number" && !p.bands.Conscientiousness)
+    dynamics.push(
+      high(p.hexaco["C"])
+        ? "Higher HEXACO Conscientiousness emphasizes careful follow-through."
+        : "HEXACO Conscientiousness provides a lens on everyday organization.",
+    );
+  if (p.mbti && p.ennea?.type === 5 && isL(p, "N")) {
+    core.push(
+      "Pattern-oriented thinking and the Investigator's emphasis on understanding make reflection a natural meeting point between these lenses.",
+    );
+  }
+  if (p.attachment && high(iu?.["predictability"])) {
+    dynamics.push(
+      "In relationships, the distinction between a need for clarity and the availability of clear answers is especially worth exploring.",
+    );
+  }
+  if (!core.length)
+    core.push(
+      "Your completed reflections provide a starting point for understanding how you experience everyday demands.",
+    );
+  if (!dynamics.length)
+    dynamics.push(
+      "The available results describe a limited set of preferences; their relationship to daily habits and interpersonal experiences remains open.",
+    );
+  if (high(iu?.["paralysis"]))
+    closing.push(
+      "A useful practical question is how to translate reflection into manageable action without waiting for complete certainty.",
+    );
+  else
+    closing.push(
+      "A useful direction is to translate reflection into action, making room for flexibility rather than treating every preference as a requirement.",
+    );
+  // Keep the narrative selective rather than turning every completed lens into an inventory.
+  const paragraphs = [core, dynamics, closing];
+  const count = () => [...paragraphs.flat(), boundary].join(" ").split(/\s+/).length;
+  while (count() > 280) {
+    const longest = paragraphs.reduce((a, b) => (a.length > b.length ? a : b));
+    if (longest.length <= 1) break;
+    longest.splice(longest.length - 2, 1);
+  }
+  return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
+}
