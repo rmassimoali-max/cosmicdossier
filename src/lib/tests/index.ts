@@ -8,6 +8,7 @@ import { MBTI_TEST } from "./mbti";
 import { ENNEAGRAM_TEST } from "./enneagram";
 import { EI_TEST } from "./emotional-intelligence";
 import { LOVE_STYLES_TEST } from "./love-styles";
+import { UNCERTAINTY_TEST } from "./intolerance-of-uncertainty";
 import { RESILIENCE_TEST } from "./resilience";
 import { ADHD_TEST } from "./adhd-traits";
 import { AQ_TEST } from "./autism-quotient";
@@ -32,6 +33,7 @@ export const TESTS: TestDef[] = [
   HSP_TEST,
   EI_TEST,
   RESILIENCE_TEST,
+  UNCERTAINTY_TEST,
   ADHD_TEST,
   AQ_TEST,
 ];
