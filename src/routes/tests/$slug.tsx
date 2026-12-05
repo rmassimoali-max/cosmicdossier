@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import { saveAssessment } from "@/lib/saved-assessments.functions";
@@ -45,7 +45,9 @@ export const Route = createFileRoute("/tests/$slug")({
       meta: [
         {
           title:
-            test.slug === "dark-triad"
+            test.slug === "intolerance-of-uncertainty"
+              ? "Intolerance of Uncertainty Test (IUS-12) | Cosmic Dossier"
+              : test.slug === "dark-triad"
               ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
               : test.slug === "big-five"
                 ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
@@ -118,15 +120,26 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     }
   };
 
+  const privateResult = test.slug === "intolerance-of-uncertainty";
+  const storageKey = `cosmic-uncertainty-v1:${person}`;
   const sharedAnswers = useMemo(
-    () => (r ? decodeAnswers(test.items, r, test.scale) : null),
-    [test, r],
+    () => (!privateResult && r ? decodeAnswers(test.items, r, test.scale) : null),
+    [test, r, privateResult],
   );
 
   const [phase, setPhase] = useState<Phase>(sharedAnswers ? "results" : "intro");
   const [answers, setAnswers] = useState<Record<string, number>>(sharedAnswers ?? {});
   const [copied, setCopied] = useState(false);
   const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    if (!privateResult) return;
+    try {
+      const stored = window.localStorage.getItem(storageKey);
+      const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
+      if (restored) { setAnswers(restored); setPhase("results"); }
+    } catch { /* Results remain usable without storage. */ }
+  }, [privateResult, storageKey, test]);
 
   const answered = test.items.filter((q) => answers[q.id] != null).length;
   const complete = answered === test.items.length;
@@ -138,6 +151,11 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
   const finish = () => {
     if (!complete) return;
     const encoded = encodeAnswers(test.items, answers);
+    if (privateResult) {
+      try { window.localStorage.setItem(storageKey, encoded); } catch { /* optional storage */ }
+      setPhase("results");
+      return;
+    }
     void navigate({
       to: "/tests/$slug",
       params: { slug: test.slug },
@@ -225,7 +243,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
         {phase === "quiz" ? (
           <>
             <div className="mt-8">
-              <SectionTitle kicker={`${test.items.length} items · ${test.minutes}`}>
+              <SectionTitle as="h1" kicker={`${test.items.length} items · ${test.minutes}`}>
                 {test.name}
               </SectionTitle>
               <p className="-mt-2 mb-8 text-sm text-muted-foreground">
@@ -315,6 +333,9 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             saveStatus={saveStatus}
             onSave={() => void saveToAccount()}
             onRetake={() => {
+              if (privateResult) {
+                try { window.localStorage.removeItem(storageKey); } catch { /* optional storage */ }
+              }
               setSaveStatus("idle");
               setCopied(false);
               setAdded(false);
@@ -352,6 +373,19 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             </div>
           </>
         ) : null}
+        {privateResult ? (
+          <section className="panel mt-8 space-y-3 p-6">
+            <h2 className="font-display text-xl text-gold">Explore uncertainty in context</h2>
+            <p className="text-sm text-muted-foreground">Uncertainty sensitivity can occur with or without a clinical condition. These guides are educational, not explanations of your individual score.</p>
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              <a href="/anxiety-disorders/generalized-anxiety-disorder">Generalized anxiety disorder</a>
+              <a href="/anxiety-disorders/obsessive-compulsive-disorder">Obsessive-compulsive disorder</a>
+              <a href="/neurodevelopmental/autism-spectrum-disorder">Autism spectrum disorder</a>
+              <a href="/guides/personality-development">Personality development</a>
+            </div>
+            <p className="text-sm text-muted-foreground">If distress interferes with daily life, consider a qualified clinician. In the US, call or text <a className="text-primary underline" href="https://988lifeline.org/">988</a> for crisis support, text HOME to 741741 through <a className="text-primary underline" href="https://www.crisistextline.org/">Crisis Text Line</a>, or call 911 for immediate danger or a medical emergency.</p>
+          </section>
+        ) : null}
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
         {test.slug === "adhd-traits" || test.slug === "autism-quotient" ? (
@@ -382,7 +416,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
 function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
   return (
     <div className="mt-10">
-      <SectionTitle kicker={test.category.toUpperCase()}>{test.name}</SectionTitle>
+      <SectionTitle as="h1" kicker={test.category.toUpperCase()}>{test.name}</SectionTitle>
       <p className="text-lg italic leading-relaxed text-foreground/80">{test.tagline}</p>
 
       <div className="panel mt-8 space-y-6 p-6 sm:p-8">
@@ -672,9 +706,11 @@ function Results({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <CButton variant="outline" onClick={onShare}>
-          {copied ? "Link copied" : "Share my result"}
-        </CButton>
+        {test.slug !== "intolerance-of-uncertainty" ? (
+          <CButton variant="outline" onClick={onShare}>
+            {copied ? "Link copied" : "Share my result"}
+          </CButton>
+        ) : null}
         <CButton variant="ghost" onClick={onRetake}>
           Take it again
         </CButton>
