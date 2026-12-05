@@ -37,7 +37,7 @@ function PDLanding() {
         </Link>
 
         <div className="mt-10 max-w-3xl">
-          <SectionTitle kicker="The Dossier Files">
+          <SectionTitle as="h1" kicker="The Dossier Files">
             Understanding Personality Disorders
           </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
