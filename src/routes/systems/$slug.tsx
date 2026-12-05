@@ -121,7 +121,7 @@ function SystemPage() {
 
         <header className="mt-8">
           <p className="text-4xl">{system.glyph}</p>
-          <SectionTitle>{system.name}</SectionTitle>
+          <SectionTitle as="h1">{system.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">{system.tagline}</p>
         </header>
 
