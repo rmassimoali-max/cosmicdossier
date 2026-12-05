@@ -139,8 +139,8 @@ function SocialMetadataFallbacks() {
     for (const entry of entries) {
       if (!entry || typeof entry !== "object") continue;
       const meta = entry as Record<string, unknown>;
-      if (key === "title" && typeof meta.title === "string") return meta.title;
-      if (meta[key] === value && typeof meta.content === "string") return meta.content;
+      if (key === "title" && typeof meta["title"] === "string") return meta["title"];
+      if (meta[key] === value && typeof meta["content"] === "string") return meta["content"];
     }
     return undefined;
   };
@@ -159,7 +159,9 @@ function SocialMetadataFallbacks() {
       )}
       {!find("property", "og:image") && <meta property="og:image" content={image} />}
       {!find("name", "twitter:image") && <meta name="twitter:image" content={image} />}
-      {!find("property", "og:site_name") && <meta property="og:site_name" content="Cosmic Dossier" />}
+      {!find("property", "og:site_name") && (
+        <meta property="og:site_name" content="Cosmic Dossier" />
+      )}
     </>
   );
 }
