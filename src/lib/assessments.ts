@@ -445,15 +445,58 @@ export const ENNEAGRAM_QUESTIONS: EnneaQuestion[] = [
 
 export const LEGACY_ENNEAGRAM_QUESTIONS = ENNEAGRAM_QUESTIONS.slice();
 ENNEAGRAM_QUESTIONS.push(
-  { id: "e19", prompt: "When I make a mistake, I feel compelled to correct it before I can relax.", type: 1 },
-  { id: "e20", prompt: "When I feel unappreciated, I tend to give more rather than ask directly for recognition.", type: 2 },
-  { id: "e21", prompt: "When I struggle, I focus on appearing capable rather than showing how discouraged I feel.", type: 3 },
-  { id: "e22", prompt: "When I feel misunderstood, I dwell on what makes my experience different from others'.", type: 4 },
-  { id: "e23", prompt: "When demands overwhelm me, I retreat into private thought to regain a sense of competence.", type: 5 },
-  { id: "e24", prompt: "When I am uncertain, I seek dependable guidance while questioning whether it can be trusted.", type: 6 },
-  { id: "e25", prompt: "When I feel trapped by a difficult situation, I imagine alternatives that restore my sense of freedom.", type: 7 },
-  { id: "e26", prompt: "When I feel vulnerable, I try to regain control rather than reveal how exposed I feel.", type: 8 },
-  { id: "e27", prompt: "When tension rises, I put my priorities aside to avoid disrupting the connection.", type: 9 },
+  {
+    id: "e19",
+    prompt: "When I make a mistake, I feel compelled to correct it before I can relax.",
+    type: 1,
+  },
+  {
+    id: "e20",
+    prompt:
+      "When I feel unappreciated, I tend to give more rather than ask directly for recognition.",
+    type: 2,
+  },
+  {
+    id: "e21",
+    prompt:
+      "When I struggle, I focus on appearing capable rather than showing how discouraged I feel.",
+    type: 3,
+  },
+  {
+    id: "e22",
+    prompt:
+      "When I feel misunderstood, I dwell on what makes my experience different from others'.",
+    type: 4,
+  },
+  {
+    id: "e23",
+    prompt:
+      "When demands overwhelm me, I retreat into private thought to regain a sense of competence.",
+    type: 5,
+  },
+  {
+    id: "e24",
+    prompt:
+      "When I am uncertain, I seek dependable guidance while questioning whether it can be trusted.",
+    type: 6,
+  },
+  {
+    id: "e25",
+    prompt:
+      "When I feel trapped by a difficult situation, I imagine alternatives that restore my sense of freedom.",
+    type: 7,
+  },
+  {
+    id: "e26",
+    prompt:
+      "When I feel vulnerable, I try to regain control rather than reveal how exposed I feel.",
+    type: 8,
+  },
+  {
+    id: "e27",
+    prompt: "When tension rises, I put my priorities aside to avoid disrupting the connection.",
+    type: 9,
+  },
 );
 
 export const INSTINCTS = ["Self-Preservation", "Social", "Sexual / One-to-One"] as const;
