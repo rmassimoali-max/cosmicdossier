@@ -81,9 +81,7 @@ function TestPage() {
     (candidate) => candidate.slug === slug,
   );
   const activeTest =
-    legacyTest && r && decodeAnswers(legacyTest.items, r, legacyTest.scale)
-      ? legacyTest
-      : test;
+    legacyTest && r && decodeAnswers(legacyTest.items, r, legacyTest.scale) ? legacyTest : test;
   return (
     <TestFlow
       key={`${slug}:${r ?? ""}:${person ?? 1}`}
