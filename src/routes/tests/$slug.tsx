@@ -8,7 +8,7 @@ import { Bar, CButton, SectionTitle } from "@/components/cosmic/ui";
 import { Button } from "@/components/ui/button";
 import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
-import { setSession } from "@/lib/session";
+import { canGenerateDossier, getSession, setSession, useSession } from "@/lib/session";
 import { TESTS, testBySlug } from "@/lib/tests";
 import { LEGACY_MBTI_TEST } from "@/lib/tests/mbti";
 import { LEGACY_ENNEAGRAM_TEST } from "@/lib/tests/enneagram";
@@ -187,6 +187,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
   };
 
   const addToDossier = () => {
+    if (person === 2 && !getSession().p2) return;
     if (test.dossierPatch && scores) {
       const patch = test.dossierPatch(scores);
       const sourceName =
@@ -238,7 +239,6 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
       );
       setAdded(true);
     }
-    void navigate({ to: "/input" });
   };
 
   return (
@@ -533,6 +533,7 @@ function Results({
   saveStatus: "idle" | "saving" | "saved" | "error" | "sign-in";
   onSave: () => void;
 }) {
+  const session = useSession();
   const label = test.resultLabel?.(scores);
   const summary = test.resultSummary?.(scores);
   const note = test.archetypeNote(scores);
@@ -731,11 +732,21 @@ function Results({
           </>
         ) : null}
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <CButton onClick={onAdd}>
-            {test.slug === "big-five" ? "Build My Dossier" : "Add this result to my Cosmic Dossier"}
+          <CButton onClick={onAdd} disabled={added || (person === 2 && !session.p2)}>
+            {added ? "Added to Dossier ✓" : "Add this result to my Cosmic Dossier"}
           </CButton>
           {added ? (
-            <span className="text-xs text-muted-foreground">Saved to your dossier.</span>
+            <>
+              <Link
+                to={canGenerateDossier(session) ? "/report" : "/input"}
+                className="text-sm text-primary"
+              >
+                {canGenerateDossier(session) ? "View Updated Dossier" : "Complete profile details"}
+              </Link>
+              <Link to="/tests" className="text-sm text-primary">
+                Continue Exploring Assessments
+              </Link>
+            </>
           ) : null}
         </div>
       </div>

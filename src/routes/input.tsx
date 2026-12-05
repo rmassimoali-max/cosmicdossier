@@ -47,7 +47,19 @@ function PersonCard({
   onChange: (p: PersonInput) => void;
 }) {
   const [showAdditional, setShowAdditional] = useState(false);
-  const set = (patch: Partial<PersonInput>) => onChange({ ...person, ...patch });
+  const set = (patch: Partial<PersonInput>) => {
+    const sources = { ...person.assessmentSources };
+    if ("mbti" in patch) delete sources["mbti"];
+    if ("enneagramType" in patch || "enneagramWing" in patch) {
+      delete sources["enneagram"];
+      patch = { ...patch, enneagramEstimates: undefined };
+    }
+    if ("attachment" in patch) {
+      delete sources["attachment"];
+      delete sources["attachment-style"];
+    }
+    onChange({ ...person, ...patch, assessmentSources: sources });
+  };
 
   const assessments = getAssessmentEntries(person);
   const core = assessments.filter((assessment) => assessment.legacy);
@@ -196,7 +208,9 @@ function PersonCard({
               >
                 {assessment.completed
                   ? `✓ Completed${assessment.detail ? ` · ${assessment.detail}` : ""}`
-                  : "· Not yet taken"}
+                  : assessment.manual
+                    ? `· Manually entered${assessment.detail ? ` · ${assessment.detail}` : ""}`
+                    : "· Not yet taken"}
               </span>
             </Link>
           ))}
@@ -315,14 +329,29 @@ function InputPage() {
               <CButton
                 variant="ghost"
                 className="mt-3 text-xs"
-                onClick={() => setSession((s) => ({ ...s, p2: null }))}
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      "Remove Person 2 and their local relationship report? Account-saved assessments and purchases are unaffected.",
+                    )
+                  ) {
+                    setSession((s) => ({ ...s, p2: null, charts: undefined, dossier: undefined }));
+                  }
+                }}
               >
                 Remove Person 2
               </CButton>
             </>
           ) : (
             <button
-              onClick={() => setSession((s) => ({ ...s, p2: emptyPerson() }))}
+              onClick={() =>
+                setSession((s) => ({
+                  ...s,
+                  p2: emptyPerson(),
+                  dossier: undefined,
+                  charts: undefined,
+                }))
+              }
               className="panel w-full px-6 py-10 text-center font-display text-xl text-muted-foreground transition-colors hover:text-primary"
             >
               + Add a second person to unlock the synastry report

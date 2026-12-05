@@ -1,9 +1,9 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { deleteSavedAssessment, listSavedAssessments } from "@/lib/saved-assessments.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
-import { setSession } from "@/lib/session";
+import { canGenerateDossier, setSession, useSession } from "@/lib/session";
 import { testBySlug } from "@/lib/tests";
 import { saveAssessmentSchema } from "@/lib/saved-assessments-validation";
 
@@ -27,7 +27,8 @@ function darkTriadSource(item: SavedAssessment) {
 }
 
 function SavedAssessmentsPage() {
-  const navigate = useNavigate();
+  const session = useSession();
+  const [addedId, setAddedId] = useState<string | null>(null);
   const load = useServerFn(listSavedAssessments);
   const remove = useServerFn(deleteSavedAssessment);
   const getAccount = useServerFn(getCurrentAccount);
@@ -92,7 +93,8 @@ function SavedAssessmentsPage() {
       },
       dossier: undefined,
     }));
-    void navigate({ to: "/input" });
+    setError("");
+    setAddedId(item.id);
   };
 
   const deleteItem = async (item: SavedAssessment) => {
@@ -176,7 +178,7 @@ function SavedAssessmentsPage() {
                   onClick={() => restore(item)}
                   className="rounded-full border border-primary px-5 py-2 text-sm text-primary disabled:opacity-50"
                 >
-                  Add to Dossier
+                  {addedId === item.id ? "Added to Dossier ✓" : "Add to Dossier"}
                 </button>
                 <button
                   type="button"
@@ -187,6 +189,16 @@ function SavedAssessmentsPage() {
                   {busyId === item.id ? "Deleting…" : "Delete"}
                 </button>
               </div>
+              {addedId === item.id ? (
+                <div className="mt-4 flex flex-wrap gap-4 text-sm text-primary" role="status">
+                  <Link to={canGenerateDossier(session) ? "/report" : "/input"}>
+                    {canGenerateDossier(session)
+                      ? "View Updated Dossier"
+                      : "Complete profile details"}
+                  </Link>
+                  <Link to="/tests">Continue Exploring Assessments</Link>
+                </div>
+              ) : null}
             </article>
           ))}
         </div>

@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
+import { canGenerateDossier, useSession } from "@/lib/session";
+import { useUnlocked } from "@/lib/unlock";
+import { downloadDossierPdf } from "@/lib/pdf";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import {
   assessmentAvailability,
@@ -47,6 +50,8 @@ const destinations = [
 ] as const;
 
 function DashboardPage() {
+  const session = useSession();
+  const unlocked = useUnlocked();
   const getAccount = useServerFn(getCurrentAccount);
   const availability = useServerFn(assessmentAvailability);
   const inventoryStatus = useServerFn(assessmentStatus);
@@ -213,9 +218,51 @@ function DashboardPage() {
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {item.description}
               </p>
-              <Link to={item.to} className="mt-5 inline-block text-sm text-primary">
-                {item.action} →
+              <Link
+                to={
+                  item.title === "My Dossiers" &&
+                  (session.dossier?.p1 ||
+                    (session.hasGeneratedDossier && canGenerateDossier(session)))
+                    ? "/report"
+                    : item.to
+                }
+                className="mt-5 inline-block text-sm text-primary"
+              >
+                {item.title === "My Dossiers"
+                  ? session.dossier?.p1
+                    ? "View My Dossier"
+                    : session.hasGeneratedDossier && canGenerateDossier(session)
+                      ? "View Updated Dossier"
+                      : session.p1.name.trim()
+                        ? "Continue Building"
+                        : "Build My Dossier"
+                  : item.action}{" "}
+                →
               </Link>
+              {item.title === "My Dossiers" && unlocked && session.dossier?.p1 ? (
+                <button
+                  type="button"
+                  className="mt-3 text-left text-sm text-primary"
+                  onClick={() => {
+                    const dossier = session.dossier?.p1;
+                    if (dossier)
+                      void downloadDossierPdf({
+                        person: session.p1,
+                        chart: session.charts?.p1,
+                        dossier,
+                        synastry: session.dossier?.synastry,
+                        partner: session.p2,
+                      });
+                  }}
+                >
+                  Download PDF
+                </button>
+              ) : null}
+              {item.title === "My Dossiers" && session.p1.name.trim() ? (
+                <Link to="/input" className="mt-3 text-sm text-muted-foreground">
+                  Edit details
+                </Link>
+              ) : null}
             </article>
           ))}
         </div>
