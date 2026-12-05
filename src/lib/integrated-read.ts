@@ -100,65 +100,95 @@ export function integratedRead(p: Profile): string {
   const aq = results["autism-quotient"];
   const adhd = results["adhd-traits"];
   const resilience = results["resilience"];
-  if (high(p.hsp) || high(p.hexaco?.E)) {
+  if (high(p.hsp) || high(p.hexaco?.["E"])) {
     dynamics.push(
-      high(p.hsp) && high(p.hexaco?.E)
+      high(p.hsp) && high(p.hexaco?.["E"])
         ? "Elevated sensitivity and HEXACO Emotionality bring responsiveness to stimulation and emotional investment together."
         : high(p.hsp)
           ? "Elevated sensitivity makes the demands of stimulating environments an important consideration."
-          : "Higher HEXACO Emotionality emphasizes emotional investment and concern."
+          : "Higher HEXACO Emotionality emphasizes emotional investment and concern.",
     );
   } else if (typeof p.hsp === "number") {
-    dynamics.push(low(p.hsp) ? "Lower reported sensitivity suggests less susceptibility to environmental stimulation." : "Moderate sensitivity places environmental demands in a contextual rather than dominant role.");
-  }
-  if (ei && typeof ei.managing === "number") {
     dynamics.push(
-      high(ei.understanding) && !high(ei.managing)
+      low(p.hsp)
+        ? "Lower reported sensitivity suggests less susceptibility to environmental stimulation."
+        : "Moderate sensitivity places environmental demands in a contextual rather than dominant role.",
+    );
+  }
+  if (ei && typeof ei["managing"] === "number") {
+    dynamics.push(
+      high(ei["understanding"]) && !high(ei["managing"])
         ? "Strong reported emotional understanding alongside less pronounced emotional management distinguishes interpreting feelings from regulating them."
-        : high(ei.managing)
+        : high(ei["managing"])
           ? "Strong perceived emotional management offers a resource for navigating emotional demands."
-          : "Reported emotional management identifies regulation as a useful area for reflection."
+          : "Reported emotional management identifies regulation as a useful area for reflection.",
     );
   }
   if (love) {
-    const labels: Record<string, string> = { words: "affirmation", time: "focused attention", gifts: "thoughtful gifts", service: "practical help", touch: "physical affection" };
-    const preferred = Object.keys(labels).filter((k) => high(love[k])).map((k) => labels[k]);
-    if (preferred.length) dynamics.push(
-      `Your preference for ${preferred.join(", ")}${low(love.touch) ? ", rather than physical affection," : ""} gives connection a more specific interpersonal meaning.`
-    );
-    else if (low(love.touch)) dynamics.push("Lower preference for physical affection distinguishes connection from physical proximity.");
-    else dynamics.push("Your love-style results invite attention to how affection is communicated rather than assuming one universal expression of care.");
+    const labels: Record<string, string> = {
+      words: "affirmation",
+      time: "focused attention",
+      gifts: "thoughtful gifts",
+      service: "practical help",
+      touch: "physical affection",
+    };
+    const preferred = Object.keys(labels)
+      .filter((k) => high(love[k]))
+      .map((k) => labels[k]);
+    if (preferred.length)
+      dynamics.push(
+        `Your preference for ${preferred.join(", ")}${low(love["touch"]) ? ", rather than physical affection," : ""} gives connection a more specific interpersonal meaning.`,
+      );
+    else if (low(love["touch"]))
+      dynamics.push(
+        "Lower preference for physical affection distinguishes connection from physical proximity.",
+      );
+    else
+      dynamics.push(
+        "Your love-style results invite attention to how affection is communicated rather than assuming one universal expression of care.",
+      );
   }
-  if (dark && typeof dark.machiavellianism === "number") {
+  if (dark && typeof dark["machiavellianism"] === "number") {
     closing.push(
-      high(dark.machiavellianism) && (high(p.hexaco?.H) || isBand(p, "Agreeableness", "high"))
+      high(dark["machiavellianism"]) &&
+        (high(p.hexaco?.["H"]) || isBand(p, "Agreeableness", "high"))
         ? "Elevated Machiavellianism alongside cooperative or fairness-oriented traits highlights a tension between interpersonal strategy and stated values."
-        : high(dark.machiavellianism)
+        : high(dark["machiavellianism"])
           ? "Elevated Machiavellianism makes the use of interpersonal strategy and its consequences for trust worth examining."
-          : "Your Dark Triad results provide a lens on interpersonal strategy without defining your motives or character."
+          : "Your Dark Triad results provide a lens on interpersonal strategy without defining your motives or character.",
     );
   }
-  if (aq && typeof aq.overall === "number") {
-    closing.push(low(aq.overall) && high(aq.social)
-      ? "Reported social difficulty despite fewer overall autism-related traits distinguishes social effort from a broad trait pattern."
-      : high(aq.overall)
-        ? "Elevated autism-related traits invite reflection on social and sensory demands without establishing a clinical explanation."
-        : "Your autism-related trait results provide context for everyday social and cognitive preferences.");
+  if (aq && typeof aq["overall"] === "number") {
+    closing.push(
+      low(aq["overall"]) && high(aq["social"])
+        ? "Reported social difficulty despite fewer overall autism-related traits distinguishes social effort from a broad trait pattern."
+        : high(aq["overall"])
+          ? "Elevated autism-related traits invite reflection on social and sensory demands without establishing a clinical explanation."
+          : "Your autism-related trait results provide context for everyday social and cognitive preferences.",
+    );
   }
-  if (adhd && typeof adhd.inattention === "number") {
-    closing.push(low(adhd.inattention) && isBand(p, "Conscientiousness", "high")
-      ? "Lower reported inattention complements the emphasis on follow-through."
-      : high(adhd.inattention)
-        ? "Reported attention difficulties make manageable steps and realistic task demands especially relevant."
-        : "Reported attention patterns offer a practical lens on task demands.");
+  if (adhd && typeof adhd["inattention"] === "number") {
+    closing.push(
+      low(adhd["inattention"]) && isBand(p, "Conscientiousness", "high")
+        ? "Lower reported inattention complements the emphasis on follow-through."
+        : high(adhd["inattention"])
+          ? "Reported attention difficulties make manageable steps and realistic task demands especially relevant."
+          : "Reported attention patterns offer a practical lens on task demands.",
+    );
   }
-  if (resilience && typeof resilience.resilience === "number") {
-    closing.push(high(resilience.resilience)
-      ? "Reported resilience offers a resource for adapting when circumstances change."
-      : "Your resilience result makes recovery resources and sustainable demands worth prioritizing.");
+  if (resilience && typeof resilience["resilience"] === "number") {
+    closing.push(
+      high(resilience["resilience"])
+        ? "Reported resilience offers a resource for adapting when circumstances change."
+        : "Your resilience result makes recovery resources and sustainable demands worth prioritizing.",
+    );
   }
-  if (p.hexaco && typeof p.hexaco.C === "number" && !p.bands.Conscientiousness)
-    dynamics.push(high(p.hexaco.C) ? "Higher HEXACO Conscientiousness emphasizes careful follow-through." : "HEXACO Conscientiousness provides a lens on everyday organization.");
+  if (p.hexaco && typeof p.hexaco["C"] === "number" && !p.bands.Conscientiousness)
+    dynamics.push(
+      high(p.hexaco["C"])
+        ? "Higher HEXACO Conscientiousness emphasizes careful follow-through."
+        : "HEXACO Conscientiousness provides a lens on everyday organization.",
+    );
   if (p.mbti && p.ennea?.type === 5 && isL(p, "N")) {
     core.push(
       "Pattern-oriented thinking and the Investigator's emphasis on understanding make reflection a natural meeting point between these lenses.",
@@ -189,7 +219,7 @@ export function integratedRead(p: Profile): string {
   const paragraphs = [core, dynamics, closing];
   const count = () => [...paragraphs.flat(), boundary].join(" ").split(/\s+/).length;
   while (count() > 280) {
-    const longest = paragraphs.reduce((a, b) => a.length > b.length ? a : b);
+    const longest = paragraphs.reduce((a, b) => (a.length > b.length ? a : b));
     if (longest.length <= 1) break;
     longest.splice(longest.length - 2, 1);
   }
