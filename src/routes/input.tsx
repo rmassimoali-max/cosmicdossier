@@ -47,7 +47,19 @@ function PersonCard({
   onChange: (p: PersonInput) => void;
 }) {
   const [showAdditional, setShowAdditional] = useState(false);
-  const set = (patch: Partial<PersonInput>) => onChange({ ...person, ...patch });
+  const set = (patch: Partial<PersonInput>) => {
+    const sources = { ...person.assessmentSources };
+    if ("mbti" in patch) delete sources["mbti"];
+    if ("enneagramType" in patch || "enneagramWing" in patch) {
+      delete sources["enneagram"];
+      patch = { ...patch, enneagramEstimates: undefined };
+    }
+    if ("attachment" in patch) {
+      delete sources["attachment"];
+      delete sources["attachment-style"];
+    }
+    onChange({ ...person, ...patch, assessmentSources: sources });
+  };
 
   const assessments = getAssessmentEntries(person);
   const core = assessments.filter((assessment) => assessment.legacy);
