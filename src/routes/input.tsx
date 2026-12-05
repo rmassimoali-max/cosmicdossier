@@ -196,7 +196,9 @@ function PersonCard({
               >
                 {assessment.completed
                   ? `✓ Completed${assessment.detail ? ` · ${assessment.detail}` : ""}`
-                  : "· Not yet taken"}
+                  : assessment.manual
+                    ? `· Manually entered${assessment.detail ? ` · ${assessment.detail}` : ""}`
+                    : "· Not yet taken"}
               </span>
             </Link>
           ))}
@@ -315,14 +317,18 @@ function InputPage() {
               <CButton
                 variant="ghost"
                 className="mt-3 text-xs"
-                onClick={() => setSession((s) => ({ ...s, p2: null }))}
+                onClick={() => {
+                  if (window.confirm("Remove Person 2 and their local relationship report? Account-saved assessments and purchases are unaffected.")) {
+                    setSession((s) => ({ ...s, p2: null, charts: undefined, dossier: undefined }));
+                  }
+                }}
               >
                 Remove Person 2
               </CButton>
             </>
           ) : (
             <button
-              onClick={() => setSession((s) => ({ ...s, p2: emptyPerson() }))}
+              onClick={() => setSession((s) => ({ ...s, p2: emptyPerson(), dossier: undefined, charts: undefined }))}
               className="panel w-full px-6 py-10 text-center font-display text-xl text-muted-foreground transition-colors hover:text-primary"
             >
               + Add a second person to unlock the synastry report
