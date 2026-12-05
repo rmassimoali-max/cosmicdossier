@@ -131,6 +131,7 @@ export const adhdGuide = defineGuide({
     { label: "CDC: Diagnosing ADHD", href: "https://www.cdc.gov/adhd/diagnosis/index.html" },
   ],
   related: [
+    { label: "ADHD traits self-reflection (not diagnostic)", href: "/tests/adhd-traits" },
     {
       label: "Generalized Anxiety Disorder",
       href: "/anxiety-disorders/generalized-anxiety-disorder",
