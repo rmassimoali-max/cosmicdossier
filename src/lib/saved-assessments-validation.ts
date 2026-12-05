@@ -24,6 +24,8 @@ export const saveAssessmentSchema = z
     // Some scoring engines (MBTI and Enneagram) produce dynamic result keys
     // rather than the display dimensions used by the other tests.
     const expectedKeys = test.dimensions.map((dimension) => dimension.key).sort();
+    if (data.assessmentSlug === "intolerance-of-uncertainty") expectedKeys.push("overall");
+    expectedKeys.sort();
     const matchesDimensions =
       expectedKeys.length > 0 &&
       actualKeys.length === expectedKeys.length &&
