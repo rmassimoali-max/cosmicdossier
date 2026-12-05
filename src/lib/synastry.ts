@@ -2,7 +2,6 @@
 import { GROUPS, type Report, type ReportSection } from "./report";
 import { isBand, isL, type Profile } from "./profile";
 import { ELEMENT_OF, type NatalChart } from "./astro";
-import { ASPECT_MEANING } from "./interpret/astrology";
 import { BIG_FIVE, band } from "./interpret/bigfive";
 
 type Pair = { a: Profile; b: Profile };
@@ -97,6 +96,18 @@ export function synastryEvidence(a: Profile, b: Profile): SynastryEvidence {
 }
 
 export const PAIR_RULES: PairRule[] = [
+  P(
+    "misunderstanding",
+    (p) => Boolean(p.a.mbti && p.b.mbti && p.a.mbti.type[0] !== p.b.mbti.type[0]),
+    (p) => communicationInteraction(p.a, p.b),
+    ["personality"],
+  ),
+  P(
+    "friction",
+    (p) => Boolean(p.a.attachment && p.b.attachment && p.a.attachment.style !== p.b.attachment.style),
+    (p) => attachmentInteraction(p.a, p.b),
+    ["attachment"],
+  ),
   P(
     "friction",
     (p) => pairMatch(p, isAtt("Anxious"), isAtt("Avoidant")),
@@ -287,6 +298,27 @@ function relationshipSynthesis(a: Profile, b: Profile, matched: Record<PairRule[
 
 /* --------------------------- cross-chart synastry -------------------------- */
 
+const PLANET_THEMES: Record<string, string> = {
+  Sun: "identity and self-expression",
+  Moon: "emotional rhythms and comfort needs",
+  Venus: "affection and personal values",
+  Mars: "initiative, desire, and assertiveness",
+  Mercury: "communication and interpretation",
+  Saturn: "responsibility, limits, and commitment",
+};
+
+function aspectInterpretation(a: string, b: string, type: string): string {
+  const themes = a === b ? PLANET_THEMES[a] : `${PLANET_THEMES[a]} meeting ${PLANET_THEMES[b]}`;
+  const readings: Record<string, string> = {
+    conjunction: "emphasizes shared or intensified themes",
+    opposition: "invites reflection on contrasting needs and perspectives",
+    square: "invites reflection on tension and negotiation",
+    trine: "symbolizes possible ease and mutual recognition",
+    sextile: "symbolizes opportunities for cooperation",
+  };
+  return `In traditional astrological symbolism, this aspect ${readings[type] ?? "invites reflection"} around ${themes}. It is not evidence of actual relationship behavior.`;
+}
+
 const CROSS_PAIRS = ["Sun", "Moon", "Venus", "Mars", "Mercury", "Saturn"];
 const ANGLES: { type: string; angle: number; orb: number }[] = [
   { type: "conjunction", angle: 0, orb: 6 },
@@ -301,7 +333,7 @@ export function crossAspects(a: NatalChart, b: NatalChart) {
   for (const pa of a.placements.filter((x) => CROSS_PAIRS.includes(x.label))) {
     for (const pb of b.placements.filter((x) => CROSS_PAIRS.includes(x.label))) {
       const diff = Math.abs(((pa.longitude - pb.longitude + 540) % 360) - 180);
-      const sep = 180 - diff;
+      const sep = diff;
       for (const asp of ANGLES) {
         const orb = Math.abs(sep - asp.angle);
         if (orb <= asp.orb) out.push({ a: pa.label, b: pb.label, type: asp.type, orb });
@@ -362,7 +394,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
         : evidence.level === "partial"
           ? "Only partial shared assessment data is available, so the observations below are limited examples rather than a comprehensive dynamic."
           : [
-              `${a.name} and ${b.name} bring ${describe(a)} together with ${describe(b)}.`,
+              communicationInteraction(a, b) || attachmentInteraction(a, b) || (a.bigFive && b.bigFive ? bigFiveGap(a, b) : `${a.name} and ${b.name} report different or shared personality preferences that provide topics for discussion.`),
               matched.friction.length
                 ? "Potential friction patterns are listed below as possibilities, not predictions."
                 : "No high-friction structural pattern was surfaced, but this does not establish compatibility.",
@@ -449,7 +481,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
   sections.push({
     group: G.strengths,
     title: "Strengths",
-    body: "Where your structures support each other.",
+    body: "Possible resources for mutual understanding.",
     bullets: [...matched.strength, ...matched.complement].length
       ? [...matched.strength, ...matched.complement]
       : ["Not enough shared data yet to identify structural strengths."],
@@ -468,7 +500,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
   sections.push({
     group: G.strengths,
     title: "Potential Misunderstandings",
-    body: "The most likely places to mistranslate each other.",
+    body: "Possible differences in interpretation to discuss.",
     bullets: matched.misunderstanding.length
       ? matched.misunderstanding
       : ["None flagged from current data."],
@@ -504,7 +536,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
         .join(" "),
       bullets: cross.map(
         (c) =>
-          `${a.name}'s ${c.a} ${c.type} ${b.name}'s ${c.b} (orb ${c.orb.toFixed(1)}°) — these ${ASPECT_MEANING[c.type] ?? "interact"}.`,
+          `${a.name}'s ${c.a} ${c.type} ${b.name}'s ${c.b} (orb ${c.orb.toFixed(1)}°) — ${aspectInterpretation(c.a, c.b, c.type)}`,
       ),
       premium: true,
     });
@@ -587,15 +619,6 @@ export function generateSynastry(a: Profile, b: Profile): Report {
     generatedAt: new Date().toISOString(),
     engine: "deterministic",
   };
-}
-
-function describe(p: Profile) {
-  const bits = [
-    p.mbti ? `${p.mbti.type} wiring` : "",
-    p.ennea ? `a Type ${p.ennea.type} engine` : "",
-    p.attachment ? `${p.attachment.style.toLowerCase()} attachment` : "",
-  ].filter(Boolean);
-  return bits.length ? bits.join(", ") : "limited data so far";
 }
 
 function bigFiveGap(a: Profile, b: Profile) {
