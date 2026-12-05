@@ -154,6 +154,7 @@ export const autismGuide = defineGuide({
     },
   ],
   related: [
+    { label: "Autism traits self-reflection (not diagnostic)", href: "/tests/autism-quotient" },
     { label: "Social Anxiety Disorder", href: "/anxiety-disorders/social-anxiety-disorder" },
     { label: "Schizoid Personality Disorder", href: "/personality-disorders/schizoid" },
     { label: "Avoidant Personality Disorder", href: "/personality-disorders/avoidant" },
