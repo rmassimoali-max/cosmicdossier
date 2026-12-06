@@ -4,7 +4,7 @@ import { SectionTitle } from "@/components/cosmic/ui";
 import { TraumaArt } from "@/components/cosmic/TraumaArt";
 import { traumaTopics } from "@/lib/trauma";
 
-const title = "Trauma & Stressor-Related Disorders | Cosmic Dossier";
+const title = "Trauma & Stress Recovery Articles | Cosmic Dossier";
 const description =
   "Explore clinical trauma diagnoses, developmental trauma, dissociation, and protective responses in the Dossier Library.";
 const url = "https://www.cosmicdossier.com/articles/trauma-and-stressor-disorders";
