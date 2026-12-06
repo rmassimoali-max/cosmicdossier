@@ -125,7 +125,7 @@ export const Route = createFileRoute("/zodiac/$slug")({
         ],
       };
     }
-    const title = `${loaderData.name} Sun Sign: Traits, Strengths & Relationships | Cosmic Dossier`;
+    const title = `${loaderData.name} Sun Sign: Traits & Relationships | Cosmic Dossier`;
     const desc = loaderData.overview.slice(0, 155);
     return {
       meta: [
