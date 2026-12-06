@@ -20,6 +20,53 @@ const imageDimensions: Record<string, { width: number; height: number }> = {
   "loevinger-editorial.webp": { width: 960, height: 982 },
 };
 
+const compactArticleTitles: Record<string, string> = {
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": "Psychopathy, Sociopathy & ASPD",
+  "personality-traits-vs-personality-disorders": "Personality Traits vs. Personality Disorders",
+  "emotional-intelligence-what-it-is-and-isnt": "Emotional Intelligence: What It Really Means",
+  "can-your-mbti-type-change": "Can Your MBTI Type Change?",
+  "the-orchid-hypothesis-sensitivity-as-temperament": "The Orchid Hypothesis: Sensitivity",
+  "carl-jung-theories-explained": "Carl Jung's Theories Explained",
+  "openness-neuroticism-and-the-overthinking-brain": "Openness, Neuroticism & Overthinking",
+  "enfp-vs-infp": "ENFP vs. INFP: Key Differences",
+  "why-some-people-have-extremely-strong-inner-worlds": "Why Some People Have Rich Inner Worlds",
+  "defense-mechanisms-examples": "Defense Mechanisms: Types & Examples",
+  "cultural-dimensions-theory": "Cultural Dimensions Theory Explained",
+  "why-two-people-with-the-same-mbti-type-can-be-completely-different": "Same MBTI Type, Different Personalities",
+  "cognitive-functions-explained": "MBTI Cognitive Functions Explained",
+  "famous-historical-figures-mbti-types": "Historical Figures and MBTI Types",
+  "common-mbti-typing-mistakes": "Common MBTI Typing Mistakes",
+  "intj-vs-infj": "INTJ vs. INFJ: Key Differences",
+  "typology-for-beginners": "Personality Typology for Beginners",
+  "sigmund-freud-theories-explained": "Sigmund Freud's Theories Explained",
+  "is-mbti-scientifically-valid": "Is MBTI Scientifically Valid?",
+  "infj-vs-infp": "INFJ vs. INFP: Key Differences",
+  "cognitive-function-stacks": "MBTI Cognitive Function Stacks",
+  "avoidance-vs-healthy-independence": "Avoidance vs. Healthy Independence",
+  "what-actually-happens-during-an-attachment-trigger": "What Happens During an Attachment Trigger?",
+  "the-two-dimensions-of-attachment": "The Two Dimensions of Attachment",
+  "the-five-love-languages": "The Five Love Languages Explained",
+  "why-anxious-and-avoidant-people-become-addicted-to-each-other": "Anxious-Avoidant Relationship Dynamics",
+  "why-someone-can-love-you-and-still-push-you-away": "Why People Push Away Those They Love",
+  "codependency-vs-anxious-attachment": "Codependency vs. Anxious Attachment",
+  "why-intermittent-reinforcement-makes-relationships-feel-addictive": "Intermittent Reinforcement in Relationships",
+  "love-bombing-trauma-bonding-toxic-relationships": "Love Bombing and Trauma Bonding",
+  "why-avoidant-people-pull-away-when-they-care": "Why Avoidant People Pull Away",
+  "disorganized-fearful-avoidant-attachment": "Disorganized (Fearful-Avoidant) Attachment",
+  "karpman-drama-triangle": "The Karpman Drama Triangle",
+  "saturn-chiron-nodes-synastry": "Saturn, Chiron & Nodes in Synastry",
+  "hard-aspects-in-synastry": "Hard Aspects in Synastry",
+  "synastry-house-overlays": "Synastry House Overlays Explained",
+  "sun-moon-rising-chart-rulers": "Sun, Moon, Rising & Chart Rulers",
+  "synastry-chart-explained": "Synastry Charts Explained",
+  "masterson-developmental-self-object-relations": "James Masterson: The Real Self & Defenses",
+  "elinor-greenberg-personality-adaptations": "Elinor Greenberg: Personality Adaptations",
+  "kernberg-levels-of-personality-organization": "Kernberg: Levels of Personality Organization",
+  "mahler-separation-individuation-theory": "Mahler's Separation-Individuation Theory",
+  "loevinger-stages-of-ego-development": "Loevinger's Stages of Ego Development",
+  "erikson-stages-of-psychosocial-development": "Erikson's Stages of Psychosocial Development",
+};
+
 const therapyCategory = "Therapy & Treatment Approaches";
 const therapyDate = "2026-11-30";
 const allArticles = Array.from(
@@ -646,6 +693,12 @@ export const Route = createFileRoute("/articles/$slug")({
       return { meta: [{ title: "Dossier File not found — Cosmic Dossier" }] };
     }
     const canonical = `https://www.cosmicdossier.com/articles/${loaderData.slug}`;
+    const compactTitle = compactArticleTitles[loaderData.slug];
+    const searchTitle = compactTitle
+      ? `${compactTitle} | Cosmic Dossier`
+      : loaderData.category === therapyCategory
+        ? (loaderData.seoTitle ?? loaderData.title)
+        : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`;
     const structuredArticle = {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -685,12 +738,7 @@ export const Route = createFileRoute("/articles/$slug")({
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
           ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
-          : {
-              title:
-                loaderData.category === therapyCategory
-                  ? (loaderData.seoTitle ?? loaderData.title)
-                  : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
-            },
+          : { title: searchTitle },
         {
           name: "description",
           content:
@@ -703,9 +751,7 @@ export const Route = createFileRoute("/articles/$slug")({
           content:
             loaderData.slug === "understanding-the-dark-triad"
               ? "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier"
-              : loaderData.category === therapyCategory
-                ? (loaderData.seoTitle ?? loaderData.title)
-                : `${loaderData.seoTitle ?? loaderData.title} | Cosmic Dossier`,
+              : searchTitle,
         },
         {
           property: "og:description",
