@@ -1,3 +1,4 @@
+import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle, GoldLink } from "@/components/cosmic/ui";
@@ -275,6 +276,7 @@ function NeurodevelopmentalPage() {
             ))}
           </div>
         </section>
+        <MoodRelated group="neurodevelopmental" slug={topic.slug} />
       </article>
     </main>
   );

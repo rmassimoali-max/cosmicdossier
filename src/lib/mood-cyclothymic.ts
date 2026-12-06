@@ -26,7 +26,7 @@ export const cyclothymicGuide: MoodGuide = {
     {
       heading: "ICD-11: a related but distinct framework",
       paragraphs: [
-        "ICD-11 cyclothymic disorder (6A62) also describes prolonged mood instability, generally for two years or more, with symptoms on the majority of days and no prolonged symptom-free intervals. In children and adolescents a shorter initial period, such as one year, may be appropriate.",
+        "ICD-11 cyclothymic disorder (6A62) also describes prolonged mood instability, generally for two years or more, with symptoms on more days than not and no extended symptom-free periods (for example, two months or longer) since onset. In children and adolescents a shorter initial period, such as one year, may be appropriate.",
         "An important distinction is that ICD-11 permits hypomanic periods that reach full hypomanic episode requirements, unlike DSM-5-TR. It excludes manic and mixed episodes and excludes full depressive episodes during the initial two years. Later depressive episodes require reassessment: if full hypomania has occurred, bipolar II may be appropriate; without hypomania, ICD-11 permits a depressive disorder alongside cyclothymia in certain circumstances.",
         "These differences matter when interpreting records from different health systems. A clinician should apply the relevant classification consistently rather than combining criteria from both systems.",
       ],

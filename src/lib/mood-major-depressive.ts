@@ -27,7 +27,7 @@ export const majorDepressiveGuide: MoodGuide = {
       heading: "Grief, loss and the clinical threshold",
       paragraphs: [
         "Bereavement does not automatically exclude MDD. Grief commonly arrives in waves connected to memories and reminders, and positive emotions may coexist with pain. Depression may involve more pervasive loss of pleasure, global worthlessness or sustained hopelessness. These are tendencies, not a rule that separates every grieving person from every depressed person.",
-        "Prolonged grief disorder centers on persistent yearning or preoccupation with the deceased, associated symptoms, impairment and duration beyond cultural expectations. DSM-5-TR requires at least twelve months after the death in adults and six months in children and adolescents; ICD-11 generally requires at least six months and attention to cultural context. Grief, prolonged grief and depression can coexist. Support is appropriate even when no diagnosis applies.",
+        "Prolonged grief disorder centers on persistent yearning or preoccupation with the deceased, associated symptoms, impairment and duration beyond cultural expectations. DSM-5-TR requires at least twelve months after the death in adults and six months in children and adolescents; ICD-11 generally requires at least six months and attention to cultural context. ICD-11 distinguishes depressive episodes from grief that is consistent with the person's cultural and religious context. A depressive episode can coexist with ordinary bereavement; clinicians consider the persistence and severity of symptoms and the overall pattern. Grief, prolonged grief and depression can coexist. Support is appropriate even when no diagnosis applies.",
       ],
     },
     {
@@ -55,7 +55,7 @@ export const majorDepressiveGuide: MoodGuide = {
     {
       heading: "Medication and monitoring",
       paragraphs: [
-        "Antidepressant options include selective serotonin reuptake inhibitors (SSRIs), serotonin-norepinephrine reuptake inhibitors (SNRIs), bupropion and mirtazapine. Bupropion and mirtazapine are individual antidepressants with different pharmacologic profiles, not SSRI or SNRI subclasses. Selection considers interactions, medical history, prior response, sleep, appetite, sexual adverse effects and patient preference. Bupropion has important seizure-related contraindications; mirtazapine can cause sedation and increased appetite.",
+        "For less severe depression, UK NICE guidance prioritizes shared decision-making and does not routinely recommend antidepressants as initial treatment unless the patient prefers them after an informed discussion. Antidepressant options include selective serotonin reuptake inhibitors (SSRIs), serotonin-norepinephrine reuptake inhibitors (SNRIs), bupropion and mirtazapine. Bupropion and mirtazapine are individual antidepressants with different pharmacologic profiles, not SSRI or SNRI subclasses. Selection considers interactions, medical history, prior response, sleep, appetite, sexual adverse effects and patient preference. Bupropion has important seizure-related contraindications; mirtazapine can cause sedation and increased appetite.",
         "Benefits and adverse effects vary. Early follow-up is important, particularly for younger people and anyone with suicide risk. New agitation, suicidal thoughts or unusually elevated energy after starting or changing treatment require prompt clinical contact. Never abruptly discontinue an antidepressant without consulting the prescriber; withdrawal symptoms and relapse are distinct possibilities, and tapering should be individualized.",
       ],
     },
@@ -168,6 +168,16 @@ export const majorDepressiveGuide: MoodGuide = {
     },
   ],
   related: [
+    { href: "/articles/interpersonal-therapy-ipt", label: "Interpersonal Therapy Ipt" },
+    {
+      href: "/articles/cognitive-behavioral-therapy-cbt",
+      label: "Cognitive Behavioral Therapy Cbt",
+    },
+    {
+      href: "/articles/acceptance-and-commitment-therapy-act",
+      label: "Acceptance And Commitment Therapy Act",
+    },
+    { href: "/articles/psychodynamic-therapy", label: "Psychodynamic Therapy" },
     {
       label: "Persistent depressive disorder",
       href: "/mood-disorders/persistent-depressive-disorder",

@@ -1,3 +1,4 @@
+import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { createFileRoute } from "@tanstack/react-router";
 import { TherapyFocusWidget } from "@/components/cosmic/TherapyFocusWidget";
 import { StarField } from "@/components/cosmic/StarField";
@@ -183,6 +184,7 @@ function TherapyDirectory() {
             </li>
           </ul>
         </section>
+        <MoodRelated group="therapy" />
       </div>
     </main>
   );

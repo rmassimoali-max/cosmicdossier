@@ -1,3 +1,4 @@
+import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { ReadingRouter, type ReadingOption } from "@/components/cosmic/ReadingRouter";
 import { createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -320,6 +321,7 @@ function NeurodevelopmentalLanding() {
             . Call 911 for immediate danger or a medical emergency.
           </p>
         </section>
+        <MoodRelated group="neurodevelopmental" />
       </div>
     </main>
   );

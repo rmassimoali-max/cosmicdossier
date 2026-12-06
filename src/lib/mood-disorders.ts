@@ -1,3 +1,9 @@
+import { seasonalAffectiveGuide } from "./mood-seasonal-affective";
+import { mixedFeaturesGuide } from "./mood-mixed-features";
+import { anhedoniaGuide } from "./mood-anhedonia";
+import { hypomaniaVsManiaGuide } from "./mood-hypomania-vs-mania";
+import { unipolarVsBipolarGuide } from "./mood-unipolar-vs-bipolar";
+import { emotionalDysregulationGuide } from "./mood-emotional-dysregulation";
 import { bipolarIGuide } from "./mood-bipolar-i";
 import { bipolarIIGuide } from "./mood-bipolar-ii";
 import { cyclothymicGuide } from "./mood-cyclothymic";
@@ -111,6 +117,12 @@ export type MoodGuide = {
 
 // Populate only after editorial review. Unpublished guides are not indexed.
 export const moodGuides: Partial<Record<MoodSlug, MoodGuide>> = {
+  "seasonal-affective-disorder": seasonalAffectiveGuide,
+  "mixed-features": mixedFeaturesGuide,
+  "anhedonia-and-emotional-blunting": anhedoniaGuide,
+  "hypomania-vs-mania": hypomaniaVsManiaGuide,
+  "unipolar-vs-bipolar-depression": unipolarVsBipolarGuide,
+  "emotional-dysregulation-vs-mood-episodes": emotionalDysregulationGuide,
   "bipolar-i-disorder": bipolarIGuide,
   "bipolar-ii-disorder": bipolarIIGuide,
   "cyclothymic-disorder": cyclothymicGuide,
