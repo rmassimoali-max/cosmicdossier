@@ -34,7 +34,7 @@ export const mixedFeaturesGuide: MoodGuide = {
       heading: "ICD-11 and mixed episodes",
       paragraphs: [
         "ICD-11 recognizes a mixed episode as a distinct episode type within bipolar disorder. It describes several prominent manic and depressive symptoms occurring simultaneously or alternating very rapidly, generally for at least two weeks unless shortened by treatment. The presentation must satisfy the relevant severity and exclusion requirements.",
-        "This differs from the DSM-5-TR approach of adding a mixed-features specifier to an established episode. A DSM depressive episode with mixed features is not automatically an ICD-11 mixed episode. Clinicians should use the relevant classification consistently and document the actual symptoms and longitudinal course.",
+        "This differs from the DSM-5-TR approach of adding a mixed-features specifier to an established episode. A DSM depressive episode with mixed features is not automatically an ICD-11 mixed episode. Under ICD-11, a qualifying mixed episode in someone previously diagnosed with bipolar II requires reclassification to bipolar I. DSM-5-TR mixed features alone do not require this change. Clinicians should use the relevant classification consistently and document the actual symptoms and longitudinal course.",
         "Research also uses broader definitions of mixed depression that may include irritability or agitation. Such research constructs can be clinically informative, but should not be presented as interchangeable with formal diagnostic criteria.",
       ],
     },
