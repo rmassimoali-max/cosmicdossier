@@ -168,10 +168,16 @@ export const majorDepressiveGuide: MoodGuide = {
     },
   ],
   related: [
-    {"href":"/articles/interpersonal-therapy-ipt","label":"Interpersonal Therapy Ipt"},
-    {"href":"/articles/cognitive-behavioral-therapy-cbt","label":"Cognitive Behavioral Therapy Cbt"},
-    {"href":"/articles/acceptance-and-commitment-therapy-act","label":"Acceptance And Commitment Therapy Act"},
-    {"href":"/articles/psychodynamic-therapy","label":"Psychodynamic Therapy"},
+    { href: "/articles/interpersonal-therapy-ipt", label: "Interpersonal Therapy Ipt" },
+    {
+      href: "/articles/cognitive-behavioral-therapy-cbt",
+      label: "Cognitive Behavioral Therapy Cbt",
+    },
+    {
+      href: "/articles/acceptance-and-commitment-therapy-act",
+      label: "Acceptance And Commitment Therapy Act",
+    },
+    { href: "/articles/psychodynamic-therapy", label: "Psychodynamic Therapy" },
     {
       label: "Persistent depressive disorder",
       href: "/mood-disorders/persistent-depressive-disorder",
