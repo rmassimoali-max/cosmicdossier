@@ -206,6 +206,8 @@ export const emotionalDysregulationGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"href":"/anxiety-disorders/generalized-anxiety-disorder","label":"Generalized Anxiety Disorder"},
+    {"href":"/neurodevelopmental/audhd-co-occurring-autism-and-adhd","label":"Audhd Co Occurring Autism And Adhd"},
     {"label":"Borderline personality disorder","href":"/personality-disorders/borderline"},
     {"label":"Complex PTSD","href":"/trauma/complex-ptsd"},
     {"label":"ADHD","href":"/neurodevelopmental/adhd"},
