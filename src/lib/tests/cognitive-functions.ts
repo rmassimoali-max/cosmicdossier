@@ -123,6 +123,49 @@ const functions = [
   ]
 ] as const;
 
+const narratives: Record<string, readonly [string, string, string]> = {
+  "Ni": [
+    "You report less reliance on synthesizing impressions into a single interpretation. You may prefer explicit evidence or multiple alternatives.",
+    "You sometimes consolidate impressions into a broader theme. Notice when a coherent interpretation helps and when it closes inquiry too early.",
+    "You frequently report seeking underlying meaning and coherent future patterns. Test compelling interpretations against observable evidence and alternatives."
+  ],
+  "Ne": [
+    "Generating many alternatives is less prominent in your responses. This does not imply limited creativity.",
+    "You report exploring possibilities selectively. Consider when brainstorming helps versus when a decision is needed.",
+    "You report readily generating associations and alternatives. Try selecting a promising possibility and testing it before expanding further."
+  ],
+  "Si": [
+    "Remembered details are less prominent as a reported reference point. This is not a memory test.",
+    "You draw on familiar experiences in some contexts. Notice when precedent helps and when circumstances differ.",
+    "You frequently reference remembered details and experiences. Consider which lessons remain applicable and which need updating."
+  ],
+  "Se": [
+    "Immediate sensory engagement is less prominent in your responses. This is not a measure of sensory ability.",
+    "You report attending to present conditions selectively. Notice when direct observation adds information unavailable through reflection.",
+    "You report frequent attention to immediate sensory conditions and direct interaction. Pair real-time observations with reflection on longer-term consequences."
+  ],
+  "Ti": [
+    "Internal logical analysis is less prominent in these responses. This does not measure reasoning ability.",
+    "You examine conceptual consistency in some situations. Notice when clarifying assumptions improves a decision.",
+    "You frequently report examining definitions and internal consistency. Test coherent explanations against external evidence and practical needs."
+  ],
+  "Te": [
+    "Explicit outcome criteria and organization are less prominent in these responses. This does not establish poor executive functioning.",
+    "You report using practical criteria selectively. Consider when clear milestones make a task easier.",
+    "You frequently report organizing around observable outcomes. Check whether efficiency criteria also reflect the values and needs involved."
+  ],
+  "Fi": [
+    "Explicit reflection on personal convictions is less prominent here. This does not imply weak ethics or shallow emotions.",
+    "You report consulting personal values in some contexts. Notice which commitments matter when expectations conflict.",
+    "You frequently report evaluating choices against personal convictions. Consider how to communicate those commitments while remaining open to other perspectives."
+  ],
+  "Fe": [
+    "Shared interpersonal expectations are less prominent here. This does not establish low empathy.",
+    "You report attending to interpersonal context selectively. Notice when shared needs and personal boundaries diverge.",
+    "You frequently report considering shared values and emotional context. Distinguish accommodating others from assuming responsibility for their feelings."
+  ]
+};
+
 export const COGNITIVE_FUNCTIONS_TEST: TestDef = {
   slug: "cognitive-functions",
   name: "Jungian Cognitive Functions",
@@ -156,9 +199,9 @@ export const COGNITIVE_FUNCTIONS_TEST: TestDef = {
     label: `${label} (${key})`,
     blurb,
     bands: [
-      { min: 0, max: 35, label: "Lower endorsement", text: "You report less frequent use of this preference in these items. This does not imply a deficit or inability." },
-      { min: 36, max: 65, label: "Mixed endorsement", text: "Your responses suggest context-dependent use of this preference. Consider situations where it becomes more or less relevant." },
-      { min: 66, max: 100, label: "Higher endorsement", text: "You report frequent use of this preference. Consider how it complements other approaches rather than treating it as a fixed identity." },
+      { min: 0, max: 35, label: "Lower endorsement", text: narratives[key]![0] },
+      { min: 36, max: 65, label: "Mixed endorsement", text: narratives[key]![1] },
+      { min: 66, max: 100, label: "Higher endorsement", text: narratives[key]![2] },
     ],
   })),
   scoreAnswers: (answers) => {
