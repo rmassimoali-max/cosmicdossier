@@ -43,7 +43,7 @@ export const unipolarVsBipolarGuide: MoodGuide = {
       paragraphs: [
         "People often seek treatment during depression rather than hypomania. Elevated periods may be remembered as recovery, productivity or unusually good functioning. Clinicians therefore ask about distinct periods of reduced need for sleep, increased activity, unusually rapid speech, racing thoughts, grandiosity and changes in judgment.",
         "Questions should establish whether symptoms occurred together, represented a change from baseline, lasted long enough and were observable to others. With consent, collateral information and prior records can help reconstruct the course. ADHD, substance effects, trauma-related activation and ordinary enthusiasm require consideration.",
-        "Tools such as the Mood Disorder Questionnaire or Hypomania Checklist can support case finding in appropriate settings, but false positives and false negatives occur. NICE advises against using questionnaires to identify bipolar disorder in primary care. Screening is not a substitute for a diagnostic interview.",
+        "Tools such as the Mood Disorder Questionnaire or Hypomania Checklist can support case finding in appropriate settings, but false positives and false negatives occur. NICE advises against using questionnaires to identify bipolar disorder in primary care. NICE recommends asking adults presenting with depression about past overactivity or disinhibition and considering specialist referral when these periods lasted four days or longer. This is a referral recommendation, not a diagnostic criterion. Screening is not a substitute for a diagnostic interview.",
       ],
     },
     {
