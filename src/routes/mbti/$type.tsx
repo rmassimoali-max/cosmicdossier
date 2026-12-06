@@ -25,7 +25,7 @@ export const Route = createFileRoute("/mbti/$type")({
     if (!loaderData) {
       return { meta: [{ title: "Type not found | Cosmic Dossier" }] };
     }
-    const title = `${loaderData.type} Personality Type (${loaderData.nickname}): Traits, Stack & Relationships | Cosmic Dossier`;
+    const title = `${loaderData.type} Personality Type: Traits & Functions | Cosmic Dossier`;
     const description = `Explore the ${loaderData.type} (${loaderData.nickname}) personality type: cognitive function stack, strengths, blind spots, relationships, career fit, and Big Five research context.`;
     const editorial = MBTI_EDITORIAL[loaderData.type as EditorialType];
     const url = `${SITE}/mbti/${loaderData.type.toLowerCase()}`;
