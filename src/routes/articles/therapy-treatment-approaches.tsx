@@ -34,7 +34,7 @@ const groups = [
 export const Route = createFileRoute("/articles/therapy-treatment-approaches")({
   head: () => ({
     meta: [
-      { title: topic.label + " | Cosmic Dossier" },
+      { title: "Psychotherapy Articles & Guides | Cosmic Dossier" },
       { name: "description", content: topic.description },
     ],
   }),
