@@ -196,6 +196,11 @@ export const anhedoniaGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"label":"Complex PTSD","href":"/trauma/complex-ptsd"},
+    {"label":"Dissociation","href":"/trauma/dissociation-and-dissociative-responses"},
+    {"label":"Schizoid personality disorder","href":"/personality-disorders/schizoid"},
+    {"label":"Avoidant personality disorder","href":"/personality-disorders/avoidant"},
+    {"label":"Acceptance and commitment therapy","href":"/articles/acceptance-and-commitment-therapy-act"},
     {
       "label": "Major depressive disorder",
       "href": "/mood-disorders/major-depressive-disorder"
