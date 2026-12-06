@@ -19,7 +19,7 @@ Date: 2026-12-06. Scope: 12 mood guides, PR #70. AI-assisted editorial inspectio
 
 ## Outstanding
 
-Verify ICD-11 grief wording and any new emotional blunting reference. Complete reference metadata and claim-level audit and independent credentialed clinical review. Do not label content medically reviewed. Re-run formatting, typecheck, lint, build, CI and preview checks after edits.
+Any additional emotional blunting reference requires verification before inclusion. Complete reference metadata and claim-level audit and independent credentialed clinical review. Do not label content medically reviewed. Re-run formatting, typecheck, lint, build, CI and preview checks after edits.
 
 ## Reusable review protocol
 
@@ -37,3 +37,5 @@ Verify ICD-11 grief wording and any new emotional blunting reference. Complete r
 - Mixed features: clarified bipolar II reclassification under ICD-11; CDDR p. 237, also discussed in https://doi.org/10.1177/00048674251356403.
 - SAD: qualified acute antidepressant evidence and added verified 2021 Cochrane citation https://doi.org/10.1002/14651858.CD008591.pub3.
 - US crisis instructions verified against https://988lifeline.org/contact-us/, https://www.crisistextline.org/text-us/ and https://www.samhsa.gov/find-support/in-crisis. Existing wording retained.
+
+- Verified ICD-11 bereavement guidance (WHO CDDR 2024, printed p. 214) and clarified MDD differential. Confirmed SAD Cochrane author, year, title and DOI against PubMed PMID 33661528. Full bibliography verification remains outstanding.
