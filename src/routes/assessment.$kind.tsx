@@ -193,7 +193,9 @@ function AssessmentPage() {
         </button>
 
         <div className="mt-8">
-          <SectionTitle as="h1" kicker={`Person ${person} · ${meta.kicker}`}>{meta.title}</SectionTitle>
+          <SectionTitle as="h1" kicker={`Person ${person} · ${meta.kicker}`}>
+            {meta.title}
+          </SectionTitle>
           <p className="-mt-2 mb-8 text-sm text-muted-foreground">{meta.blurb}</p>
           {k === "bigfive" && (
             <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
