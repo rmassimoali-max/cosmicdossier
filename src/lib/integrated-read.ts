@@ -9,6 +9,7 @@ export function integratedRead(p: Profile): string {
   const closing: string[] = [];
   const results = p.assessmentResults ?? {};
   const iu = results["intolerance-of-uncertainty"];
+  const rs = results["rejection-sensitivity"];
   const high = (v: number | undefined) => typeof v === "number" && v >= 66;
   const low = (v: number | undefined) => typeof v === "number" && v <= 35;
 
@@ -55,6 +56,27 @@ export function integratedRead(p: Profile): string {
     core.push(
       `Separately, the ${p.chart.sun} Sun, ${p.chart.moon} Moon and ${p.chart.rising} Rising supply symbolic imagery, not independent evidence of those traits.`,
     );
+  }
+  if (typeof rs?.["concern"] === "number" && typeof rs["expectancy"] === "number") {
+    const concern = rs["concern"];
+    const expectancy = rs["expectancy"];
+    dynamics.push(
+      high(concern) && high(expectancy)
+        ? "Your rejection reflection combines elevated concern with anticipated rejection, making ambiguous interpersonal signals a useful focus for reflection."
+        : high(expectancy) && low(concern)
+          ? "Anticipated rejection alongside lower reported concern distinguishes interpersonal expectations from emotional distress."
+          : high(concern) && low(expectancy)
+            ? "Elevated concern alongside lower rejection expectancy distinguishes the emotional importance of acceptance from expecting rejection."
+            : "Your rejection reflection distinguishes emotional concern from the expectation of rejection.",
+    );
+    if (high(expectancy) && high(iu?.["predictability"]))
+      dynamics.push(
+        "Alongside the desire for predictability, anticipated rejection invites reflection on how you interpret unclear interpersonal outcomes.",
+      );
+    if (high(concern) && p.attachment?.style === "Fearful-Avoidant")
+      dynamics.push(
+        "Consider how concern about rejection relates to the reported tension between closeness and personal space, without assuming one causes the other.",
+      );
   }
   if (p.bands.Conscientiousness) {
     const b = p.bands.Conscientiousness;
