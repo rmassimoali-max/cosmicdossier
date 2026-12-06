@@ -561,4 +561,436 @@ export const psychoticGuides: Partial<Record<PsychoticSlug, PsychoticGuide>> = {
       { label: "schizoaffective disorder", href: "/psychotic-disorders/schizoaffective-disorder" },
     ],
   },
+  "brief-psychotic-disorder": {
+    seoTitle: "Brief Psychotic Disorder: Guide | Cosmic Dossier",
+    description:
+      "Understand sudden psychotic episodes, diagnostic duration, medical assessment and recovery support.",
+    illustrativeQuote:
+      "For several days I struggled to make sense of what was happening around me. I needed support even after the experience passed.",
+    sections: [
+      {
+        heading: "Core symptoms and lived experience",
+        paragraphs: [
+          "Brief psychotic disorder describes an episode of psychosis that resolves within a short period. Experiences can include hearing voices, developing fixed beliefs, disorganized communication or markedly disorganized behavior. Distress and functional disruption may be substantial even when the episode is short.",
+          "A major stressor may precede an episode, but stress is neither necessary nor sufficient for diagnosis. A person may need help rebuilding confidence, relationships and daily routines after symptoms resolve.",
+        ],
+      },
+      {
+        heading: "DSM-5-TR and ICD-11 diagnostic overview",
+        paragraphs: [
+          "DSM-5-TR requires at least one of delusions, hallucinations, disorganized speech or grossly disorganized or catatonic behavior. At least one symptom must be delusions, hallucinations or disorganized speech. The episode lasts at least one day but less than one month, with eventual full return to premorbid functioning. Culturally sanctioned experiences do not count as symptoms.",
+          "The presentation must not be better explained by a mood disorder with psychotic features, another psychotic disorder, substances or a medical condition. DSM specifiers include with marked stressor, without marked stressor and with postpartum onset (during pregnancy or within four weeks after delivery); catatonia may also be specified.",
+          "ICD-11 acute and transient psychotic disorder is not an exact equivalent. It emphasizes acute onset, rapidly changing symptoms, and a duration not exceeding three months, most commonly days to one month. Diagnostic classification requires the complete clinical picture rather than duration alone.",
+        ],
+      },
+      {
+        heading: "Differential diagnosis and urgent assessment",
+        paragraphs: [
+          "New psychosis warrants prompt assessment even if symptoms appear to be resolving. Clinicians review onset, sleep, mood, medications, substance exposure, neurological symptoms and prior functioning. Delirium involves disturbed attention and awareness, often with fluctuating cognition, and requires urgent medical evaluation.",
+          "Postpartum psychosis is a psychiatric emergency, particularly when severe insomnia, confusion, mania or psychotic symptoms emerge after childbirth. Immediate assessment and practical support for parent and infant safety are essential. Do not wait for the one-month diagnostic boundary.",
+        ],
+      },
+      {
+        heading: "Treatment and follow-up",
+        paragraphs: [
+          "Care may include a safe supportive environment, antipsychotic medication when indicated, sleep restoration and treatment of coexisting conditions. Hospital care may be necessary when safety or basic needs cannot be maintained. Medication duration is individualized; evidence specific to brief psychotic disorder is limited.",
+          "Early psychosis services, family education, psychological support and longitudinal follow-up can help identify recurrence or a developing mood or psychotic disorder. A short episode does not guarantee either recurrence or permanent recovery.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Everyday experience vs. clinical threshold",
+        columns: ["Pattern", "Everyday experience", "Clinical context"],
+        rows: [
+          [
+            "Unusual perception",
+            "Brief experience around sleep",
+            "Psychotic symptom assessed in context",
+          ],
+          [
+            "Stress response",
+            "Temporary distress after a major event",
+            "Psychotic syndrome, not stress alone",
+          ],
+          [
+            "Duration",
+            "Momentary or isolated experience",
+            "At least one day and under one month with recovery",
+          ],
+        ],
+      },
+      {
+        heading: "Differential diagnosis at a glance",
+        columns: ["Condition", "Key distinction", "Assessment focus"],
+        rows: [
+          ["Schizophreniform disorder", "One to under six months in DSM", "Track total duration"],
+          ["Schizophrenia", "At least six months in DSM", "Assess full syndrome and functioning"],
+          [
+            "Mood disorder with psychotic features",
+            "Psychosis confined to mood episodes",
+            "Map mood symptoms",
+          ],
+          ["Delirium", "Disturbed attention and awareness", "Urgent medical evaluation"],
+          [
+            "Substance-induced psychosis",
+            "Causal relationship to exposure",
+            "Review substances and medications",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Can stress cause brief psychotic disorder?",
+        answer: "A marked stressor may precede it, but other explanations must be assessed.",
+      },
+      {
+        question: "Does it always resolve?",
+        answer:
+          "Full return to prior functioning within the diagnostic time frame is required; later recurrence is possible.",
+      },
+      {
+        question: "Is one hallucination enough?",
+        answer: "Not by itself. Duration, context and exclusions matter.",
+      },
+      {
+        question: "Is postpartum psychosis an emergency?",
+        answer: "Yes. Seek immediate professional assessment.",
+      },
+      {
+        question: "Should I wait to see if symptoms resolve?",
+        answer: "No. New psychosis warrants prompt assessment.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NIMH. Schizophrenia.",
+        href: "https://www.nimh.nih.gov/health/topics/schizophrenia",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label: "APA (2020). Practice guideline for the treatment of patients with schizophrenia.",
+        href: "https://doi.org/10.1176/appi.books.9780890424841",
+      },
+      {
+        label:
+          "Kane et al. (2016). Comprehensive versus usual community care for first-episode psychosis. American Journal of Psychiatry.",
+        href: "https://doi.org/10.1176/appi.ajp.2015.15050632",
+      },
+    ],
+    related: [
+      { label: "Mood disorders", href: "/mood-disorders" },
+      { label: "Therapy approaches", href: "/therapy" },
+      { label: "Trauma and stressor-related disorders", href: "/trauma" },
+      { label: "Schizophrenia", href: "/psychotic-disorders/schizophrenia" },
+    ],
+  },
+  "delusional-disorder": {
+    seoTitle: "Delusional Disorder: Symptoms & Care | Cosmic Dossier",
+    description:
+      "Explore persistent delusions, diagnostic boundaries, differential diagnosis and respectful treatment approaches.",
+    illustrativeQuote:
+      "I feel certain something is happening, even when people I trust see it differently. I want to be heard without being dismissed.",
+    sections: [
+      {
+        heading: "Core mechanism and lived experience",
+        paragraphs: [
+          "Delusions are strongly held beliefs that remain fixed despite compelling contrary evidence, assessed within cultural and personal context. Delusional disorder centers on persistent delusions rather than the broader symptom syndrome of schizophrenia. The belief may affect relationships, work or safety even when other areas of functioning remain relatively intact.",
+          "A clinician should listen respectfully without endorsing an unverified belief or dismissing the person's distress. Unusual beliefs, mistrust, religious convictions and actual experiences of discrimination or abuse are not automatically delusions.",
+        ],
+      },
+      {
+        heading: "DSM-5-TR and ICD-11 diagnostic overview",
+        paragraphs: [
+          "DSM-5-TR requires one or more delusions for at least one month. Schizophrenia Criterion A has never been met. Hallucinations, if present, are not prominent and relate to the delusional theme. Apart from the impact of the delusion or its consequences, functioning is not markedly impaired and behavior is not obviously bizarre or odd.",
+          "If manic or major depressive episodes occur, they are brief relative to the delusional periods. Symptoms must not be attributable to substances, medical conditions or another mental disorder such as OCD or body dysmorphic disorder. DSM types include erotomanic, grandiose, jealous, persecutory, somatic, mixed and unspecified; bizarre content can be specified.",
+          "ICD-11 generally requires a delusion or related set of delusions persisting at least three months, without the characteristic broader schizophrenia syndrome. The DSM one-month threshold should not be substituted for ICD-11 requirements.",
+        ],
+      },
+      {
+        heading: "Differential diagnosis and assessment",
+        paragraphs: [
+          "Assessment considers the belief's context, evidence, flexibility, duration, associated symptoms and impact. Clinicians should distinguish actual threats from mistaken interpretations and avoid assuming that disagreement proves illness. Medical and neurological conditions, medications and substance use may contribute, especially with new onset later in life.",
+          "OCD and body dysmorphic disorder can involve absent insight or delusional conviction, but the underlying symptom pattern determines classification. Paranoid personality traits involve pervasive mistrust rather than necessarily fixed delusions. Mood episodes and broader psychotic symptoms may suggest another diagnosis.",
+        ],
+      },
+      {
+        heading: "Treatment and therapeutic alliance",
+        paragraphs: [
+          "Treatment begins with a collaborative relationship and goals that matter to the person, such as sleep, distress, functioning or relationship strain. CBT-informed approaches may help examine interpretations and develop coping strategies without adversarial confrontation.",
+          "Antipsychotic medication may be considered through shared decision-making and appropriate monitoring. Controlled evidence specific to delusional disorder is limited, so treatment is individualized and often informed by broader psychosis research. Family support, practical assistance and assessment of self-harm or interpersonal safety concerns may be appropriate.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Everyday experience vs. clinical threshold",
+        columns: ["Pattern", "Everyday experience", "Clinical context"],
+        rows: [
+          [
+            "Suspicion",
+            "Concern based on plausible evidence",
+            "Persistent fixed belief assessed in context",
+          ],
+          [
+            "Health worries",
+            "Concern that changes with evidence",
+            "Fixed somatic belief requiring differential assessment",
+          ],
+          [
+            "Functioning",
+            "Temporary conflict or distraction",
+            "Impact may be concentrated around the delusion",
+          ],
+        ],
+      },
+      {
+        heading: "Differential diagnosis at a glance",
+        columns: ["Condition", "Key distinction", "Assessment focus"],
+        rows: [
+          [
+            "Schizophrenia",
+            "Broader Criterion A syndrome",
+            "Assess other psychotic and negative symptoms",
+          ],
+          [
+            "OCD or body dysmorphic disorder",
+            "Disorder-specific preoccupations and behaviors",
+            "Assess repetitive behaviors and insight",
+          ],
+          [
+            "Mood disorder with psychotic features",
+            "Psychosis during mood episodes",
+            "Map episode timing",
+          ],
+          [
+            "Paranoid personality disorder",
+            "Enduring mistrust without required delusions",
+            "Assess long-term personality pattern",
+          ],
+          [
+            "Medical or substance-induced psychosis",
+            "Symptoms attributable to another cause",
+            "Review exposures and medical findings",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Must a delusion be bizarre?",
+        answer: "No. DSM permits both bizarre and non-bizarre content.",
+      },
+      {
+        question: "Can someone function well in other areas?",
+        answer: "Yes. Impairment may be concentrated around the belief and its consequences.",
+      },
+      {
+        question: "Is suspicion always a delusion?",
+        answer: "No. Evidence, cultural context and real threats must be considered.",
+      },
+      {
+        question: "Should family argue about the belief?",
+        answer:
+          "Confrontation is often unhelpful. Acknowledge distress without endorsing unverified claims.",
+      },
+      {
+        question: "Can treatment help?",
+        answer:
+          "It may reduce distress and improve functioning, although disorder-specific trial evidence is limited.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NIMH. Schizophrenia.",
+        href: "https://www.nimh.nih.gov/health/topics/schizophrenia",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label: "APA (2020). Practice guideline for the treatment of patients with schizophrenia.",
+        href: "https://doi.org/10.1176/appi.books.9780890424841",
+      },
+      {
+        label:
+          "Kane et al. (2016). Comprehensive versus usual community care for first-episode psychosis. American Journal of Psychiatry.",
+        href: "https://doi.org/10.1176/appi.ajp.2015.15050632",
+      },
+    ],
+    related: [
+      { label: "Mood disorders", href: "/mood-disorders" },
+      { label: "Therapy approaches", href: "/therapy" },
+      { label: "Trauma and stressor-related disorders", href: "/trauma" },
+      { label: "Schizophrenia", href: "/psychotic-disorders/schizophrenia" },
+    ],
+  },
+  "substance-medication-induced-psychotic-disorder": {
+    seoTitle: "Substance-Induced Psychosis: Guide | Cosmic Dossier",
+    description:
+      "Understand substance- and medication-related psychosis, causal assessment, emergency signs and follow-up.",
+    illustrativeQuote:
+      "My perceptions changed after using a substance. I needed medical help to understand whether the symptoms would continue.",
+    sections: [
+      {
+        heading: "Core symptoms and possible causes",
+        paragraphs: [
+          "Substance/medication-induced psychotic disorder involves hallucinations or delusions attributable to a substance or medication. Stimulants, cannabis and certain prescribed medications, including corticosteroids, can be associated with psychotic symptoms. Withdrawal from some substances can also produce perceptual disturbances or psychosis.",
+          "Exposure alone does not establish causation. A primary psychotic disorder can coexist with substance use, and sleep deprivation, medical illness and multiple exposures may complicate the presentation. A nonjudgmental history helps clinicians identify the safest care.",
+        ],
+      },
+      {
+        heading: "DSM-5-TR and ICD-11 diagnostic overview",
+        paragraphs: [
+          "DSM-5-TR requires delusions or hallucinations with evidence that symptoms developed during or soon after intoxication, withdrawal or medication exposure, and that the agent can produce the symptoms. The disturbance causes clinically significant distress or impairment, is not better explained by an independent psychotic disorder and does not occur exclusively during delirium.",
+          "Evidence of an independent disorder may include symptoms preceding exposure, persistence for a substantial period (for example, about one month) after acute withdrawal or severe intoxication ends, or recurrent episodes unrelated to substances. This is not a universal clearance deadline or a reason to delay assessment.",
+          "ICD-11 classifies substance-induced psychotic disorders within substance-specific categories. Symptoms develop during or soon after intoxication or withdrawal and exceed the intensity or duration of psychotic-like disturbances characteristic of ordinary intoxication or withdrawal. An independent disorder must be considered.",
+        ],
+      },
+      {
+        heading: "Differential diagnosis and medical assessment",
+        paragraphs: [
+          "Clinicians assess timing, dose history, prescribed and nonprescribed agents, prior episodes, sleep, vital signs and neurological status. Toxicology testing may assist but cannot alone establish causation or exclude all exposures. Medication-induced symptoms require review with the prescribing clinician.",
+          "Delirium, severe withdrawal, seizures, hyperthermia, chest pain, severe confusion or inability to maintain safety require emergency medical assessment. Alcohol or sedative withdrawal can be life-threatening; abrupt unsupervised discontinuation may be dangerous.",
+        ],
+      },
+      {
+        heading: "Treatment and longitudinal recovery",
+        paragraphs: [
+          "Immediate care focuses on medical stabilization, a safe environment and treatment of intoxication or withdrawal as appropriate. Antipsychotic medication may be indicated under clinical supervision. Prescribed medications should be reviewed rather than stopped abruptly without guidance.",
+          "Integrated substance-use and mental health care can include motivational interviewing, CBT, harm reduction, family support and evidence-based treatment for substance use disorders. Early psychosis services and follow-up are important because some people later meet criteria for a primary psychotic disorder. Persistent symptoms deserve reassessment rather than assumptions about causation.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Everyday experience vs. clinical threshold",
+        columns: ["Pattern", "Everyday experience", "Clinical context"],
+        rows: [
+          [
+            "Perceptual change",
+            "Expected transient intoxication effect",
+            "Clinically significant psychotic symptoms beyond expected effects",
+          ],
+          [
+            "Medication exposure",
+            "A side effect without psychosis",
+            "Hallucinations or delusions plausibly attributable to medication",
+          ],
+          [
+            "Recovery",
+            "Symptoms settle as acute effects resolve",
+            "Persistent or recurrent symptoms require reassessment",
+          ],
+        ],
+      },
+      {
+        heading: "Differential diagnosis at a glance",
+        columns: ["Condition", "Key distinction", "Assessment focus"],
+        rows: [
+          [
+            "Primary psychotic disorder",
+            "Symptoms precede or persist independently of exposure",
+            "Review longitudinal course",
+          ],
+          ["Delirium", "Fluctuating attention and awareness", "Urgent medical assessment"],
+          [
+            "Substance-induced bipolar disorder",
+            "Predominant mood syndrome attributable to exposure",
+            "Assess mania and mood timing",
+          ],
+          [
+            "Psychotic disorder due to another medical condition",
+            "Direct physiological cause other than substance exposure",
+            "Targeted medical evaluation",
+          ],
+          [
+            "Ordinary intoxication or withdrawal",
+            "Expected transient effects without separate psychotic syndrome",
+            "Assess severity and context",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does a positive drug test prove the diagnosis?",
+        answer: "No. Timing, symptoms and alternative causes must be evaluated.",
+      },
+      {
+        question: "Can prescribed medication cause psychosis?",
+        answer: "Yes. Some medications can contribute; contact the prescriber promptly.",
+      },
+      {
+        question: "Will symptoms always disappear after stopping?",
+        answer: "No. Courses vary and persistent symptoms require reassessment.",
+      },
+      {
+        question: "Should I stop my medication immediately?",
+        answer: "Seek medical guidance; abrupt discontinuation can be unsafe.",
+      },
+      {
+        question: "When is emergency care needed?",
+        answer:
+          "Immediate danger, severe confusion, seizures or other serious medical symptoms warrant emergency care.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NIMH. Schizophrenia.",
+        href: "https://www.nimh.nih.gov/health/topics/schizophrenia",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label: "APA (2020). Practice guideline for the treatment of patients with schizophrenia.",
+        href: "https://doi.org/10.1176/appi.books.9780890424841",
+      },
+      {
+        label:
+          "Kane et al. (2016). Comprehensive versus usual community care for first-episode psychosis. American Journal of Psychiatry.",
+        href: "https://doi.org/10.1176/appi.ajp.2015.15050632",
+      },
+    ],
+    related: [
+      { label: "Mood disorders", href: "/mood-disorders" },
+      { label: "Therapy approaches", href: "/therapy" },
+      { label: "Trauma and stressor-related disorders", href: "/trauma" },
+      { label: "Schizophrenia", href: "/psychotic-disorders/schizophrenia" },
+    ],
+  },
 };
