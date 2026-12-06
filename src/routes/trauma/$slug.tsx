@@ -233,6 +233,15 @@ function TraumaPage() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Explore personality and attachment for reflection, not clinical diagnosis.
           </p>
+          {topic.slug === "attachment-trauma" && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Explore concern about rejection and expectations of rejection with the{" "}
+              <a href="/tests/rejection-sensitivity" className="text-primary underline">
+                Rejection Sensitivity reflection
+              </a>
+              . This educational questionnaire cannot diagnose or rule out a disorder.
+            </p>
+          )}
           <GoldLink to="/input" className="mt-5 inline-flex">
             Build My Dossier →
           </GoldLink>
