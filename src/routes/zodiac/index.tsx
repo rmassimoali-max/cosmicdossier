@@ -44,7 +44,9 @@ function ZodiacLanding() {
         </Link>
 
         <div className="mt-10 max-w-3xl">
-          <SectionTitle as="h1" kicker="The Dossier Files">The 12 Zodiac Signs</SectionTitle>
+          <SectionTitle as="h1" kicker="The Dossier Files">
+            The 12 Zodiac Signs
+          </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Your Sun sign is the zodiac sign the Sun occupied on the day you were born. It's the
             placement most people know — but it's only one of many in a full natal chart. Your Moon,
