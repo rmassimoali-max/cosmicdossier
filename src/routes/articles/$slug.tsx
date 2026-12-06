@@ -1,3 +1,4 @@
+import { MoodRelated } from "@/components/cosmic/MoodRelated";
 // Copyright (c) Lovable. All rights reserved.
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -1987,6 +1988,7 @@ function ArticlePage() {
             </p>
           </section>
         )}
+        <MoodRelated group="therapy" slug={article.slug} />
       </article>
     </main>
   );
