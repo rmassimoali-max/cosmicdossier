@@ -754,7 +754,7 @@ function Results({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {test.slug !== "intolerance-of-uncertainty" ? (
+        {!["intolerance-of-uncertainty", "rejection-sensitivity"].includes(test.slug) ? (
           <CButton variant="outline" onClick={onShare}>
             {copied ? "Link copied" : "Share my result"}
           </CButton>
