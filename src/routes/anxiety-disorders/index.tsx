@@ -360,6 +360,21 @@ function AnxietyLanding() {
           </Link>
         </div>
         <MoodRelated group="anxiety" />
+        <section className="panel mt-8 p-6 sm:p-8">
+          <h2 className="font-display text-xl text-gold">Related psychotic spectrum guides</h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">
+            Overlapping experiences require assessment in context; these educational guides do not
+            establish a diagnosis.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm text-primary">
+            <a href="/psychotic-disorders" className="underline">
+              Psychotic disorders library →
+            </a>
+            <a href="/psychotic-disorders/early-psychosis-and-warning-signs" className="underline">
+              Early psychosis and warning signs →
+            </a>
+          </div>
+        </section>
       </div>
     </main>
   );

@@ -1453,4 +1453,471 @@ export const psychoticGuides: Partial<Record<PsychoticSlug, PsychoticGuide>> = {
       },
     ],
   },
+  "early-psychosis-and-warning-signs": {
+    seoTitle: "Early Psychosis & Warning Signs | Cosmic Dossier",
+    description:
+      "Understand possible early psychosis signs, changes from baseline, professional assessment and coordinated specialty care.",
+    illustrativeQuote:
+      "My sleep and concentration changed, and ordinary conversations started to feel unusually significant. I wanted someone to help me understand why.",
+    sections: [
+      {
+        heading: "Recognizing changes without assuming a diagnosis",
+        paragraphs: [
+          "Early psychosis may involve emerging changes in perception, belief formation, speech or behavior. Some people notice a gradual decline in functioning before a first episode; others experience an abrupt onset. Withdrawal, disrupted sleep, reduced motivation and difficulty concentrating are nonspecific and occur in many other conditions.",
+          "A change from the person's usual functioning is more informative than an isolated trait. A lifelong preference for solitude, autistic sensory differences or an unconventional spiritual belief should not be treated as evidence of emerging psychosis.",
+        ],
+      },
+      {
+        heading: "Clinical high risk and diagnostic boundaries",
+        paragraphs: [
+          "Clinical high-risk states are specialist assessment constructs, not predictions that an individual will develop schizophrenia. Attenuated psychotic symptoms may involve unusual experiences with some retained doubt or insight. Brief intermittent psychotic symptoms and certain combinations of vulnerability and functional decline can also prompt specialist evaluation.",
+          "DSM-5-TR places attenuated psychosis syndrome among conditions for further study. It is not equivalent to schizophrenia. ICD-11 schizophrenia has its own symptom and duration requirements; neither classification establishes schizophrenia from a list of warning signs. Many people assessed as high risk do not develop a psychotic disorder, although they may still need support.",
+        ],
+      },
+      {
+        heading: "Assessment and alternative explanations",
+        paragraphs: [
+          "A clinician explores symptom onset, frequency, distress, conviction, functioning, mood, sleep, trauma, medications and substance exposure. Physical and neurological assessment may be needed. With consent, family or other trusted people can help establish the timeline.",
+          "Mania, severe depression, OCD, dissociation, sleep deprivation and substance effects can produce overlapping experiences. Sudden confusion, fever, seizures or fluctuating attention warrant urgent medical evaluation rather than assuming a primary psychiatric disorder.",
+        ],
+      },
+      {
+        heading: "Early intervention and practical support",
+        paragraphs: [
+          "New or worsening psychotic symptoms warrant prompt professional assessment. Coordinated Specialty Care for first-episode psychosis integrates medication management, psychotherapy, family education, case management and supported education or employment. The RAISE trial supports this approach.",
+          "For people considered at increased risk but without established psychosis, NICE recommends individual CBT with or without family intervention, treatment of coexisting conditions and monitoring when indicated. It advises against antipsychotics solely to prevent psychosis in this group. Established psychosis requires a different individualized treatment discussion.",
+          "Supportive conversations acknowledge distress without endorsing or aggressively disputing unusual beliefs. Help the person access care, maintain ordinary routines where possible and identify trusted support. Immediate danger, inability to meet basic needs or a suspected medical emergency requires urgent help.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Changes in context",
+        columns: ["Experience", "Possible alternative context", "Assessment focus"],
+        rows: [
+          [
+            "Social withdrawal",
+            "Depression, anxiety or longstanding preference",
+            "Change from baseline and functional impact",
+          ],
+          [
+            "Unusual perceptions",
+            "Sleep transitions, trauma or sensory differences",
+            "Frequency, context and distress",
+          ],
+          [
+            "Suspiciousness",
+            "Actual threats, anxiety or trauma",
+            "Evidence, flexibility and cultural context",
+          ],
+          [
+            "Disorganized communication",
+            "Developmental differences or acute illness",
+            "New change and accompanying symptoms",
+          ],
+        ],
+      },
+      {
+        heading: "Different levels of clinical concern",
+        columns: ["Pattern", "Meaning", "Response"],
+        rows: [
+          ["Nonspecific changes", "Not diagnostic", "Assess persistent distress or impairment"],
+          ["Attenuated symptoms", "Possible specialist risk assessment", "Timely referral"],
+          [
+            "First-episode psychosis",
+            "Clinical syndrome requiring assessment",
+            "Prompt multidisciplinary care",
+          ],
+          ["Acute confusion or immediate danger", "Possible emergency", "Emergency evaluation"],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Do warning signs mean schizophrenia is inevitable?",
+        answer:
+          "No. They are nonspecific, and even specialist high-risk classifications do not establish an inevitable outcome.",
+      },
+      {
+        question: "Can early psychosis appear suddenly?",
+        answer: "Yes. Onset may be gradual or abrupt.",
+      },
+      {
+        question: "Should everyone at increased risk take antipsychotics?",
+        answer:
+          "No. NICE advises against prescribing them solely to prevent psychosis in people considered at increased risk.",
+      },
+      {
+        question: "What is coordinated specialty care?",
+        answer:
+          "A multidisciplinary approach to first-episode psychosis that combines clinical treatment with practical and family support.",
+      },
+      {
+        question: "When should someone seek help?",
+        answer:
+          "New or worsening psychotic symptoms warrant prompt assessment; immediate danger or medical emergencies require emergency care.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label:
+          "Kane et al. (2016). Comprehensive versus usual community care for first-episode psychosis.",
+        href: "https://doi.org/10.1176/appi.ajp.2015.15050632",
+      },
+      {
+        label: "NIMH. Understanding Psychosis.",
+        href: "https://www.nimh.nih.gov/health/publications/understanding-psychosis",
+      },
+    ],
+    related: [
+      {
+        label: "Understanding psychosis",
+        href: "/psychotic-disorders/understanding-psychosis",
+      },
+      {
+        label: "Schizophrenia",
+        href: "/psychotic-disorders/schizophrenia",
+      },
+      {
+        label: "Mood disorders",
+        href: "/mood-disorders",
+      },
+      {
+        label: "Anxiety disorders",
+        href: "/anxiety-disorders",
+      },
+      {
+        label: "Trauma",
+        href: "/trauma",
+      },
+      {
+        label: "Neurodevelopmental conditions",
+        href: "/neurodevelopmental",
+      },
+      {
+        label: "Personality disorders",
+        href: "/personality-disorders",
+      },
+    ],
+  },
+  "psychosis-vs-dissociation": {
+    seoTitle: "Psychosis vs. Dissociation | Cosmic Dossier",
+    description:
+      "Explore overlapping psychotic and dissociative experiences, reality testing, trauma, differential assessment and treatment.",
+    illustrativeQuote:
+      "Sometimes the world feels unreal, and sometimes I am unsure what to make of what I hear. Describing the difference is difficult.",
+    sections: [
+      {
+        heading: "Two overlapping clinical concepts",
+        paragraphs: [
+          "Psychosis involves disturbances in reality testing that may include delusions, hallucinations and disorganized thinking. Dissociation involves disruptions in the integration of consciousness, memory, identity, perception or experience of the self. Neither term describes one single diagnosis.",
+          "Depersonalization may feel like detachment from one's body or thoughts; derealization may make surroundings feel unreal or distant. Dissociative amnesia involves gaps in autobiographical memory beyond ordinary forgetting. These experiences can be distressing even when a person knows the feeling does not reflect an actual change in the world.",
+        ],
+      },
+      {
+        heading: "Diagnostic boundaries and overlap",
+        paragraphs: [
+          "In DSM-5-TR depersonalization/derealization disorder, reality testing remains intact during the experiences. This requirement should not be generalized to every dissociative presentation. ICD-11 also recognizes depersonalization-derealization disorder and other dissociative disorders as distinct diagnostic categories.",
+          "Voice hearing can occur in dissociative disorders, psychotic disorders and other contexts. The perceived location of a voice, trauma history or degree of insight alone cannot reliably distinguish these conditions. Psychosis and dissociation may coexist; trauma exposure is relevant to both but does not establish either diagnosis.",
+        ],
+      },
+      {
+        heading: "How clinicians investigate the difference",
+        paragraphs: [
+          "Assessment considers the sequence of symptoms, memory discontinuities, identity experiences, thought organization, mood episodes, triggers, cultural context and functional changes. Clinicians explore how the person interprets experiences without treating unusual descriptions as proof of a diagnosis.",
+          "Panic attacks can involve derealization; OCD may involve intrusive thoughts with variable insight. Autism-related sensory experiences, sleep phenomena, medications and neurological conditions can also complicate assessment. New psychotic symptoms or sudden changes in awareness require prompt evaluation.",
+        ],
+      },
+      {
+        heading: "Treatment and recovery",
+        paragraphs: [
+          "Treatment follows the assessed condition and the person's goals. For psychosis, care may include antipsychotic medication, CBT for psychosis and multidisciplinary support. Dissociative symptoms may benefit from psychological treatment emphasizing safety, stabilization and individualized coping skills; treatment of coexisting PTSD may be appropriate.",
+          "Grounding strategies can help some people reconnect with the present, but they are not a diagnostic test or a substitute for care. Trauma-focused treatment should be individualized, especially when symptoms are severe or unstable. Medication may address coexisting conditions; there is no established medication specifically approved to treat dissociation itself.",
+          "A person need not settle the diagnostic distinction before seeking support. Acute confusion, immediate danger or inability to maintain safety requires urgent evaluation.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Common experiences and their interpretation",
+        columns: ["Feature", "Psychosis", "Dissociation"],
+        rows: [
+          [
+            "Reality testing",
+            "May be impaired; insight varies",
+            "Preserved in depersonalization/derealization disorder",
+          ],
+          ["Voice hearing", "Can occur", "Can occur"],
+          ["Memory gaps", "May occur for several reasons", "Can be a central dissociative feature"],
+          [
+            "Unreality",
+            "May involve altered beliefs about the world",
+            "May involve a felt sense of detachment",
+          ],
+          ["Trauma", "May be relevant", "May be relevant"],
+        ],
+      },
+      {
+        heading: "Differential assessment",
+        columns: ["Context", "Potential overlap", "Assessment focus"],
+        rows: [
+          ["PTSD", "Intrusions, voices or detachment", "Trauma symptoms and timeline"],
+          ["Panic", "Derealization and fear", "Panic episodes and bodily symptoms"],
+          ["OCD", "Intrusive thoughts and variable insight", "Obsessions and compulsions"],
+          ["Mood disorders", "Psychosis or detachment", "Relationship to mood episodes"],
+          [
+            "Medical or substance effects",
+            "Altered awareness or perception",
+            "Medical history and exposure timing",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Is dissociation a form of psychosis?",
+        answer: "No. They are distinct concepts that can overlap or coexist.",
+      },
+      {
+        question: "Can someone with dissociation hear voices?",
+        answer: "Yes. Voice hearing is not specific to a single diagnosis.",
+      },
+      {
+        question: "Does intact insight rule out psychosis?",
+        answer: "No. Insight varies, and assessment considers the full clinical picture.",
+      },
+      {
+        question: "Does trauma prove that symptoms are dissociative?",
+        answer: "No. Trauma history alone cannot establish the explanation for symptoms.",
+      },
+      {
+        question: "Can both conditions be treated?",
+        answer:
+          "Yes. Individualized assessment can guide treatment for each symptom pattern and any coexisting conditions.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label: "VA National Center for PTSD. Dissociative subtype of PTSD.",
+        href: "https://www.ptsd.va.gov/professional/treat/essentials/dissociative_subtype.asp",
+      },
+    ],
+    related: [
+      {
+        label: "Understanding psychosis",
+        href: "/psychotic-disorders/understanding-psychosis",
+      },
+      {
+        label: "Schizophrenia",
+        href: "/psychotic-disorders/schizophrenia",
+      },
+      {
+        label: "Mood disorders",
+        href: "/mood-disorders",
+      },
+      {
+        label: "Anxiety disorders",
+        href: "/anxiety-disorders",
+      },
+      {
+        label: "Trauma",
+        href: "/trauma",
+      },
+      {
+        label: "Neurodevelopmental conditions",
+        href: "/neurodevelopmental",
+      },
+      {
+        label: "Personality disorders",
+        href: "/personality-disorders",
+      },
+    ],
+  },
+  "schizotypal-vs-schizophrenia": {
+    seoTitle: "Schizotypal vs. Schizophrenia | Cosmic Dossier",
+    description:
+      "Compare schizotypal personality disorder and schizophrenia, diagnostic classifications, symptom course and individualized care.",
+    illustrativeQuote:
+      "I have always experienced social situations and coincidences differently from others. My clinician wanted to understand what had been lifelong and what had changed.",
+    sections: [
+      {
+        heading: "Enduring patterns and psychotic syndromes",
+        paragraphs: [
+          "Schizotypal personality disorder in DSM-5-TR describes an enduring pattern of interpersonal difficulties, cognitive or perceptual distortions and eccentric behavior. Schizophrenia is a psychotic disorder involving a characteristic symptom syndrome and course. Shared features do not make these diagnoses interchangeable.",
+          "Ideas of reference, unusual perceptual experiences, suspiciousness and unusual speech can occur in schizotypal presentations. An idea of reference may involve interpreting events as personally meaningful without the fixed conviction of a delusion. The distinction depends on context and clinical assessment, not a single belief or behavior.",
+        ],
+      },
+      {
+        heading: "DSM-5-TR and ICD-11 classification",
+        paragraphs: [
+          "DSM-5-TR classifies schizotypal personality disorder within Cluster A personality disorders and recognizes its relationship to the schizophrenia spectrum. It requires a pervasive pattern beginning by early adulthood, across contexts, with at least five of nine specified features. These include ideas of reference, unusual beliefs, unusual perceptual experiences, odd thinking or speech, suspiciousness, constricted or inappropriate affect, eccentric behavior or appearance, lack of close friends and persistent social anxiety associated with paranoid fears.",
+          "DSM schizophrenia requires at least two characteristic active-phase symptoms, including delusions, hallucinations or disorganized speech, with continuous disturbance for at least six months and functional impairment. ICD-11 schizophrenia instead uses a minimum one-month symptom threshold with its own core symptom requirements.",
+          "ICD-11 classifies schizotypal disorder within schizophrenia or other primary psychotic disorders rather than the personality disorder grouping. Its persistent pattern generally lasts at least two years and does not meet schizophrenia requirements. DSM and ICD categories should not be treated as exact equivalents.",
+        ],
+      },
+      {
+        heading: "Differential diagnosis and longitudinal assessment",
+        paragraphs: [
+          "Clinicians examine developmental history, baseline functioning, persistence, severity, cultural context and changes over time. Schizotypal presentations may include transient psychotic experiences, but sustained symptoms warrant reassessment for a psychotic disorder. Schizotypal traits do not inevitably progress to schizophrenia.",
+          "Schizoid personality disorder involves detachment without requiring cognitive-perceptual distortions. Avoidant personality disorder centers on social inhibition and fears of negative evaluation. Autism involves developmental social communication differences and restricted or repetitive patterns. These distinctions require careful assessment rather than assumptions based on isolation or eccentricity.",
+          "Mood episodes, OCD with poor insight, trauma, substances and medical conditions can also contribute to overlapping experiences. Culturally shared spiritual beliefs should not be pathologized solely because they are unfamiliar to an assessor.",
+        ],
+      },
+      {
+        heading: "Treatment and support",
+        paragraphs: [
+          "For schizotypal presentations, individualized psychological support may address distress, social difficulties and practical functioning. Evidence specific to schizotypal personality disorder is more limited than evidence for schizophrenia. Medication may be considered for particular symptoms or coexisting conditions by a qualified prescriber, rather than assumed necessary for everyone.",
+          "Schizophrenia care may include antipsychotic medication, CBT for psychosis, family support and rehabilitation. First-episode services can support education, employment and recovery goals. New or worsening psychotic symptoms warrant prompt assessment regardless of a previous personality disorder diagnosis.",
+          "Neither diagnosis determines a person's character, dangerousness or capacity for meaningful relationships. Care should respect autonomy, preferences and individual strengths.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Diagnostic comparison",
+        columns: ["Feature", "Schizotypal personality disorder (DSM)", "Schizophrenia (DSM)"],
+        rows: [
+          [
+            "Course",
+            "Enduring pattern across contexts",
+            "Characteristic syndrome with longitudinal duration threshold",
+          ],
+          [
+            "Perceptual experiences",
+            "Unusual experiences may occur",
+            "Hallucinations may be prominent",
+          ],
+          ["Beliefs", "Odd beliefs or ideas of reference", "Delusions may occur"],
+          [
+            "Functioning",
+            "Interpersonal and other difficulties",
+            "Substantial decline or failure to achieve expected functioning",
+          ],
+          ["Classification", "Cluster A personality disorder", "Schizophrenia spectrum disorder"],
+        ],
+      },
+      {
+        heading: "Other overlapping presentations",
+        columns: ["Condition", "Distinction", "Assessment focus"],
+        rows: [
+          [
+            "Schizoid personality disorder",
+            "Detachment without required perceptual distortions",
+            "Interpersonal preferences and cognition",
+          ],
+          [
+            "Avoidant personality disorder",
+            "Fear of rejection or negative evaluation",
+            "Motivation for avoidance",
+          ],
+          [
+            "Autism",
+            "Developmental social and behavioral differences",
+            "Early developmental history",
+          ],
+          [
+            "Mood disorder with psychotic features",
+            "Psychosis confined to mood episodes",
+            "Episode timeline",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Are schizotypal personality disorder and schizophrenia the same?",
+        answer: "No. They have different diagnostic requirements despite overlapping features.",
+      },
+      {
+        question: "Does schizotypal personality disorder inevitably become schizophrenia?",
+        answer: "No. Increased vulnerability does not mean inevitable progression.",
+      },
+      {
+        question: "Why does ICD-11 classify schizotypal disorder differently?",
+        answer:
+          "ICD-11 places it in the primary psychotic disorders grouping, whereas DSM uses a personality disorder category.",
+      },
+      {
+        question: "Does eccentricity establish a disorder?",
+        answer:
+          "No. Clinical assessment considers persistence, impairment, cultural context and alternative explanations.",
+      },
+      {
+        question: "Can someone receive support without a schizophrenia diagnosis?",
+        answer:
+          "Yes. Treatment can address distress, functioning and coexisting conditions regardless of whether schizophrenia criteria are met.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+    ],
+    related: [
+      {
+        label: "Understanding psychosis",
+        href: "/psychotic-disorders/understanding-psychosis",
+      },
+      {
+        label: "Schizophrenia",
+        href: "/psychotic-disorders/schizophrenia",
+      },
+      {
+        label: "Mood disorders",
+        href: "/mood-disorders",
+      },
+      {
+        label: "Anxiety disorders",
+        href: "/anxiety-disorders",
+      },
+      {
+        label: "Trauma",
+        href: "/trauma",
+      },
+      {
+        label: "Neurodevelopmental conditions",
+        href: "/neurodevelopmental",
+      },
+      {
+        label: "Personality disorders",
+        href: "/personality-disorders",
+      },
+    ],
+  },
 };
