@@ -737,7 +737,7 @@ export const Route = createFileRoute("/articles/$slug")({
       ],
       meta: [
         loaderData.slug === "understanding-the-dark-triad"
-          ? { title: "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier" }
+          ? { title: "The Dark Triad: Traits & Research | Cosmic Dossier" }
           : { title: searchTitle },
         {
           name: "description",
@@ -750,7 +750,7 @@ export const Route = createFileRoute("/articles/$slug")({
           property: "og:title",
           content:
             loaderData.slug === "understanding-the-dark-triad"
-              ? "The Dark Triad: Traits, Research and Meaning | Cosmic Dossier"
+              ? "The Dark Triad: Traits & Research | Cosmic Dossier"
               : searchTitle,
         },
         {
