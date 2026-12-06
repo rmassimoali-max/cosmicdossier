@@ -7,6 +7,7 @@ import { HSP_TEST } from "./highly-sensitive-person";
 import { MBTI_TEST } from "./mbti";
 import { ENNEAGRAM_TEST } from "./enneagram";
 import { EI_TEST } from "./emotional-intelligence";
+import { REJECTION_SENSITIVITY_TEST } from "./rejection-sensitivity";
 import { LOVE_STYLES_TEST } from "./love-styles";
 import { UNCERTAINTY_TEST } from "./intolerance-of-uncertainty";
 import { RESILIENCE_TEST } from "./resilience";
@@ -29,6 +30,7 @@ export const TESTS: TestDef[] = [
   HEXACO_TEST,
   ATTACHMENT_TEST,
   LOVE_STYLES_TEST,
+  REJECTION_SENSITIVITY_TEST,
   DARK_TRIAD_TEST,
   HSP_TEST,
   EI_TEST,

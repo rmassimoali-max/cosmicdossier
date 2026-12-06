@@ -122,8 +122,11 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     }
   };
 
-  const privateResult = test.slug === "intolerance-of-uncertainty";
-  const storageKey = `cosmic-uncertainty-v1:${person}`;
+  const privateResult = ["intolerance-of-uncertainty", "rejection-sensitivity"].includes(test.slug);
+  const storageKey =
+    test.slug === "intolerance-of-uncertainty"
+      ? `cosmic-uncertainty-v1:${person}`
+      : `cosmic-rejection-sensitivity-v1:${person}`;
   const sharedAnswers = useMemo(
     () => (!privateResult && r ? decodeAnswers(test.items, r, test.scale) : null),
     [test, r, privateResult],
@@ -388,7 +391,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             </div>
           </>
         ) : null}
-        {privateResult ? (
+        {test.slug === "intolerance-of-uncertainty" ? (
           <section className="panel mt-8 space-y-3 p-6">
             <h2 className="font-display text-xl text-gold">Explore uncertainty in context</h2>
             <p className="text-sm text-muted-foreground">
@@ -417,6 +420,21 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
               </a>
               , or call 911 for immediate danger or a medical emergency.
             </p>
+          </section>
+        ) : null}
+        {test.slug === "rejection-sensitivity" ? (
+          <section className="panel mt-8 space-y-3 p-6">
+            <h2 className="font-display text-xl text-gold">Explore rejection in context</h2>
+            <p className="text-sm text-muted-foreground">
+              Rejection sensitivity is not a diagnosis. Actual exclusion, relationship context, and
+              experiences of discrimination matter when interpreting these reflections.
+            </p>
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              <a href="/tests/attachment-style">Adult attachment style</a>
+              <a href="/tests/intolerance-of-uncertainty">Intolerance of uncertainty</a>
+              <a href="/anxiety-disorders/social-anxiety-disorder">Social anxiety</a>
+              <a href="/trauma/attachment-trauma">Attachment trauma</a>
+            </div>
           </section>
         ) : null}
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
@@ -752,7 +770,7 @@ function Results({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {test.slug !== "intolerance-of-uncertainty" ? (
+        {!["intolerance-of-uncertainty", "rejection-sensitivity"].includes(test.slug) ? (
           <CButton variant="outline" onClick={onShare}>
             {copied ? "Link copied" : "Share my result"}
           </CButton>

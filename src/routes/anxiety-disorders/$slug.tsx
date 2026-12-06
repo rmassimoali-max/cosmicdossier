@@ -226,6 +226,15 @@ function AnxietyPage() {
               . It cannot diagnose or rule out a disorder.
             </p>
           )}
+          {disorder.slug === "social-anxiety-disorder" && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Explore concern about rejection and expectations of rejection with the{" "}
+              <a href="/tests/rejection-sensitivity" className="text-primary underline">
+                Rejection Sensitivity reflection
+              </a>
+              . This educational questionnaire cannot diagnose or rule out a disorder.
+            </p>
+          )}
           <GoldLink to="/input" className="mt-5 inline-flex">
             Build My Dossier →
           </GoldLink>

@@ -7,7 +7,7 @@ import { scoreTest } from "./types";
 
 const all = (t, v) => Object.fromEntries(t.items.map((i) => [i.id, v]));
 describe("new tests", () => {
-  test("registry has 13 tests", () => expect(TESTS).toHaveLength(13));
+  test("registry has 14 tests", () => expect(TESTS).toHaveLength(14));
   test("resilience v2 has eight direct and four reverse items", () => {
     expect(RESILIENCE_TEST.items).toHaveLength(12);
     expect(RESILIENCE_TEST.items.filter((item) => item.reverse)).toHaveLength(4);
