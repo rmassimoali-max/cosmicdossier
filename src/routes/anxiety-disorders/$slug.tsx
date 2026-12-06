@@ -1,3 +1,4 @@
+import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
@@ -251,6 +252,7 @@ function AnxietyPage() {
             </div>
           </section>
         )}
+        <MoodRelated group="anxiety" slug={disorder.slug} />
       </article>
     </main>
   );
