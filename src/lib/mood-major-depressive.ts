@@ -27,7 +27,7 @@ export const majorDepressiveGuide: MoodGuide = {
       heading: "Grief, loss and the clinical threshold",
       paragraphs: [
         "Bereavement does not automatically exclude MDD. Grief commonly arrives in waves connected to memories and reminders, and positive emotions may coexist with pain. Depression may involve more pervasive loss of pleasure, global worthlessness or sustained hopelessness. These are tendencies, not a rule that separates every grieving person from every depressed person.",
-        "Prolonged grief disorder centers on persistent yearning or preoccupation with the deceased, associated symptoms, impairment and duration beyond cultural expectations. DSM-5-TR requires at least twelve months after the death in adults and six months in children and adolescents; ICD-11 generally requires at least six months and attention to cultural context. Grief, prolonged grief and depression can coexist. Support is appropriate even when no diagnosis applies.",
+        "Prolonged grief disorder centers on persistent yearning or preoccupation with the deceased, associated symptoms, impairment and duration beyond cultural expectations. DSM-5-TR requires at least twelve months after the death in adults and six months in children and adolescents; ICD-11 generally requires at least six months and attention to cultural context. ICD-11 distinguishes depressive episodes from grief that is consistent with the person's cultural and religious context. A depressive episode can coexist with ordinary bereavement; clinicians consider the persistence and severity of symptoms and the overall pattern. Grief, prolonged grief and depression can coexist. Support is appropriate even when no diagnosis applies.",
       ],
     },
     {
