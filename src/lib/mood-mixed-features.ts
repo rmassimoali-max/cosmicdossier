@@ -19,7 +19,7 @@ export const mixedFeaturesGuide: MoodGuide = {
       paragraphs: [
         "The DSM-5-TR mixed-features specifier can accompany a qualifying manic or hypomanic episode when at least three specified depressive symptoms are present during the majority of days of that episode. These include prominent depressed mood or dysphoria, reduced interest or pleasure, observable psychomotor slowing, fatigue or loss of energy, worthlessness or excessive guilt, and recurrent thoughts of death or suicide.",
         "The underlying manic or hypomanic episode must independently meet its requirements. A person with mania and depressive symptoms does not necessarily meet the criteria for a simultaneous major depressive episode. When full manic and depressive episode criteria are met simultaneously, DSM-5-TR classifies the episode as mania with mixed features.",
-        "Clinicians establish that opposite-polarity symptoms represent a change from usual functioning and are not better attributable to substances or medication effects. Symptoms may vary in intensity throughout an episode. The presence of depressive symptoms does not negate the need to evaluate manic impairment, psychosis or safety.",
+        "Clinicians establish that opposite-polarity symptoms are observable by others, represent a change from usual functioning and are not better attributable to substances or medication effects. Symptoms may vary in intensity throughout an episode. The presence of depressive symptoms does not negate the need to evaluate manic impairment, psychosis or safety.",
       ],
     },
     {
