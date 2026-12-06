@@ -12,7 +12,7 @@ export const Route = createFileRoute("/articles/personality-development-psychody
       },
     ],
     meta: [
-      { title: topic.label + " | Cosmic Dossier" },
+      { title: "Personality Development & Psychodynamics | Cosmic Dossier" },
       { name: "description", content: topic.description },
     ],
   }),
