@@ -139,7 +139,10 @@ function SocialMetadataFallbacks() {
     for (const entry of entries) {
       if (!entry || typeof entry !== "object") continue;
       const meta = entry as Record<string, unknown>;
-      if (key === "title" && typeof meta["title"] === "string") return meta["title"];
+      if (key === "title") {
+        if (typeof meta["title"] === "string") return meta["title"];
+        continue;
+      }
       if (meta[key] === value && typeof meta["content"] === "string") return meta["content"];
     }
     return undefined;
