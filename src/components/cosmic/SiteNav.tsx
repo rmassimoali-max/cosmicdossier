@@ -18,6 +18,7 @@ const SECTIONS: NavLink[] = [
   { label: "Anxiety Disorders", to: "/anxiety-disorders" },
   { label: "Trauma", to: "/trauma" },
   { label: "Neurodevelopmental", to: "/neurodevelopmental" },
+  { label: "Mood Disorders", to: "/mood-disorders" },
   { label: "Therapy", to: "/therapy" },
   { label: "My Dashboard", to: "/dashboard" },
   { label: "Start My Report", to: "/input", prominent: true },

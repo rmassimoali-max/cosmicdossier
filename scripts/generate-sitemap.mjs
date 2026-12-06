@@ -102,6 +102,19 @@ for (const url of allUrls) {
 }
 allUrls.add(`${SITE_URL}/neurodevelopmental`);
 for (const slug of neurodevelopmentalSlugs) allUrls.add(`${SITE_URL}/neurodevelopmental/${slug}`);
+// Only published mood guides belong in the public sitemap.
+for (const url of allUrls) {
+  if (url.startsWith(`${SITE_URL}/mood-disorders/`)) allUrls.delete(url);
+}
+allUrls.add(`${SITE_URL}/mood-disorders`);
+const moodSource = fs.readFileSync("src/lib/mood-disorders.ts", "utf8");
+const moodRegistry = moodSource.match(/export const moodGuides:[^=]+=\s*\{([\s\S]*?)\n?\};/);
+if (!moodRegistry) throw new Error("Published mood registry not found.");
+const knownMoodSlugs = new Set(getArticleSlugs("src/lib/mood-disorders.ts"));
+for (const match of moodRegistry[1].matchAll(/^  "([a-z0-9-]+)":/gm)) {
+  if (!knownMoodSlugs.has(match[1])) throw new Error("Unknown mood guide slug.");
+  allUrls.add(`${SITE_URL}/mood-disorders/${match[1]}`);
+}
 const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
 allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
