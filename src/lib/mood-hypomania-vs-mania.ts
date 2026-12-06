@@ -194,6 +194,7 @@ export const hypomaniaVsManiaGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"label":"ADHD","href":"/neurodevelopmental/adhd"},
     {
       "label": "Bipolar I disorder",
       "href": "/mood-disorders/bipolar-i-disorder"
