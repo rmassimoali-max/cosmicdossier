@@ -993,4 +993,464 @@ export const psychoticGuides: Partial<Record<PsychoticSlug, PsychoticGuide>> = {
       { label: "Schizophrenia", href: "/psychotic-disorders/schizophrenia" },
     ],
   },
+  "understanding-psychosis": {
+    seoTitle: "Understanding Psychosis: Guide | Cosmic Dossier",
+    description:
+      "Understand psychosis, its symptom domains, possible causes, assessment and compassionate support.",
+    illustrativeQuote:
+      "Sometimes what I perceive feels completely real, even when others experience the situation differently.",
+    sections: [
+      {
+        heading: "What psychosis means",
+        paragraphs: [
+          "Psychosis describes a clinical state involving disturbances in reality testing, often expressed through hallucinations, delusions or disorganized thinking and behavior. It is a syndrome, not a diagnosis by itself. Insight can vary across symptoms and over time; someone may recognize that an experience could be a symptom while still finding it compelling.",
+          "Psychosis is not split personality, a moral failing or an automatic indicator of dangerousness. Most people with schizophrenia are not violent. People experiencing psychosis deserve dignity, autonomy and access to care.",
+        ],
+      },
+      {
+        heading: "Symptom domains and mechanisms",
+        paragraphs: [
+          "Positive symptoms are experiences added to ordinary functioning, such as hallucinations and delusions. Negative symptoms involve reductions in motivation, expression or social engagement. Cognitive symptoms involve difficulties with attention, memory and executive functioning. Negative and cognitive symptoms can accompany psychotic disorders but are not themselves proof of psychosis.",
+          "Research implicates interacting biological, developmental and environmental factors. Dopamine signaling, stress sensitivity and altered processing of salient information are useful research frameworks, not universal explanations or diagnostic tests. Trauma, sleep disruption and substance exposure may contribute in some circumstances.",
+        ],
+      },
+      {
+        heading: "Diagnostic context and assessment",
+        paragraphs: [
+          "DSM-5-TR and ICD-11 distinguish primary psychotic disorders from mood disorders with psychotic features, substance-related presentations and psychosis due to medical conditions. Their duration and symptom requirements differ. Psychosis alone cannot establish schizophrenia or another specific disorder.",
+          "Assessment examines onset, duration, mood episodes, functioning, developmental and cultural context, physical health, medications and substance exposure. Delirium, neurological illness and severe withdrawal may require urgent medical evaluation. Experiences around sleep, bereavement or culturally sanctioned practices are not automatically pathological.",
+        ],
+      },
+      {
+        heading: "Support and treatment",
+        paragraphs: [
+          "New or worsening psychotic symptoms warrant prompt assessment. Coordinated Specialty Care combines medication management, psychological support, family education and vocational or educational assistance for first-episode psychosis. Treatment depends on the cause and the person's needs.",
+          "When supporting someone, acknowledge distress without affirming unverified beliefs. Speak calmly, avoid ridicule or confrontation, and ask what would help them feel safe. If immediate danger, severe confusion or inability to meet basic needs is present, seek urgent assistance.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Everyday experience vs. clinical threshold",
+        columns: ["Pattern", "Everyday experience", "Clinical context"],
+        rows: [
+          [
+            "Unusual perception",
+            "Brief experience while falling asleep",
+            "Persistent or distressing perceptions assessed in context",
+          ],
+          [
+            "Unusual belief",
+            "Flexible or culturally shared interpretation",
+            "Fixed conviction assessed with evidence and context",
+          ],
+          [
+            "Disorganized thinking",
+            "Occasional distraction",
+            "Marked disruption of coherent communication",
+          ],
+        ],
+      },
+      {
+        heading: "Differential diagnosis at a glance",
+        columns: ["Condition", "Key distinction", "Assessment focus"],
+        rows: [
+          [
+            "Schizophrenia spectrum",
+            "Psychosis within a broader syndrome",
+            "Assess symptoms and longitudinal course",
+          ],
+          [
+            "Mood disorders",
+            "Psychosis may accompany major mood episodes",
+            "Map mood and psychosis timing",
+          ],
+          [
+            "Substance or medication effects",
+            "Symptoms plausibly attributable to exposure",
+            "Review timing and medical history",
+          ],
+          ["Delirium", "Disturbed attention and awareness", "Urgent medical assessment"],
+          [
+            "Dissociation",
+            "Detachment or altered sense of self or surroundings",
+            "Assess reality testing and trauma context",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Is psychosis a diagnosis?",
+        answer: "It is a syndrome that can occur in several conditions.",
+      },
+      {
+        question: "Does psychosis mean schizophrenia?",
+        answer: "No. Diagnosis requires a broader assessment.",
+      },
+      {
+        question: "Can someone retain insight?",
+        answer: "Yes. Insight varies and can change over time.",
+      },
+      {
+        question: "Can psychosis improve?",
+        answer: "Yes. Outcomes vary, and timely individualized care can help.",
+      },
+      {
+        question: "How can I support someone?",
+        answer:
+          "Listen calmly, acknowledge distress and encourage professional support without endorsing unverified beliefs.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NIMH. Schizophrenia.",
+        href: "https://www.nimh.nih.gov/health/topics/schizophrenia",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label: "APA (2020). Practice guideline for the treatment of patients with schizophrenia.",
+        href: "https://doi.org/10.1176/appi.books.9780890424841",
+      },
+      {
+        label:
+          "Kane et al. (2016). Comprehensive versus usual community care for first-episode psychosis. American Journal of Psychiatry.",
+        href: "https://doi.org/10.1176/appi.ajp.2015.15050632",
+      },
+    ],
+    related: [
+      { label: "Mood disorders", href: "/mood-disorders" },
+      { label: "Therapy approaches", href: "/therapy" },
+      { label: "Trauma and stressor-related disorders", href: "/trauma" },
+      { label: "Schizophrenia", href: "/psychotic-disorders/schizophrenia" },
+      {
+        label: "positive negative cognitive symptoms",
+        href: "/psychotic-disorders/positive-negative-cognitive-symptoms",
+      },
+      {
+        label: "hallucinations and delusions",
+        href: "/psychotic-disorders/hallucinations-and-delusions",
+      },
+    ],
+  },
+  "positive-negative-cognitive-symptoms": {
+    seoTitle: "Psychosis Symptom Domains | Cosmic Dossier",
+    description:
+      "Explore positive, negative and cognitive symptoms, overlapping conditions and recovery-oriented care.",
+    illustrativeQuote:
+      "Even when the voices are quieter, starting tasks and keeping track of conversations can still be difficult.",
+    sections: [
+      {
+        heading: "Three symptom domains",
+        paragraphs: [
+          "Positive, negative and cognitive are descriptive terms, not judgments about a person. Positive symptoms add experiences or behaviors, negative symptoms reduce aspects of ordinary functioning, and cognitive symptoms affect information processing. These domains can overlap and change independently.",
+          "Schizophrenia and related disorders vary considerably. Not everyone experiences all domains, and symptom severity does not determine a person's worth, intelligence or capacity for recovery.",
+        ],
+      },
+      {
+        heading: "Positive symptoms",
+        paragraphs: [
+          "Hallucinations are perception-like experiences without a corresponding external stimulus. Delusions are fixed beliefs assessed in cultural and evidential context. Disorganized speech can reflect disruptions in thought organization, while markedly disorganized or catatonic behavior may affect activity and communication.",
+          "Positive symptoms can occur in mood disorders, substance-related conditions and medical illness. Their presence alone does not establish a primary psychotic disorder. Catatonia can occur outside schizophrenia and may require urgent medical care.",
+        ],
+      },
+      {
+        heading: "Negative symptoms",
+        paragraphs: [
+          "Common domains include avolition (reduced initiation and persistence), anhedonia (reduced pleasure), asociality (reduced social interest), alogia (reduced speech) and diminished emotional expression. Reduced expression does not necessarily mean an absence of emotion.",
+          "Primary negative symptoms must be distinguished from secondary effects of depression, anxiety, medication sedation, movement adverse effects, active psychosis, social exclusion or limited opportunities. A person who avoids social contact because of fear may need different support from someone experiencing reduced social motivation.",
+        ],
+      },
+      {
+        heading: "Cognitive symptoms and diagnostic boundaries",
+        paragraphs: [
+          "Cognitive difficulties may involve processing speed, attention, working memory, learning, executive functioning and social cognition. They can interfere with everyday tasks even when hallucinations or delusions improve. Cognitive testing may help identify support needs but is not a standalone diagnostic test.",
+          "DSM-5-TR includes negative symptoms within schizophrenia Criterion A but requires a qualifying core positive or disorganized speech symptom. Cognitive difficulties are not a standalone Criterion A symptom. ICD-11 describes symptom domains within its own diagnostic framework. ADHD, autism, depression, sleep problems and medical conditions may produce overlapping difficulties.",
+        ],
+      },
+      {
+        heading: "Treatment and functional recovery",
+        paragraphs: [
+          "Antipsychotics can reduce positive symptoms, but effects on primary negative and cognitive symptoms are often more limited. Clinicians assess secondary causes and medication adverse effects before choosing interventions. Cognitive remediation, rehabilitation, supported employment or education and practical accommodations can support functioning.",
+          "CBTp, family education and individualized goals can reduce distress and help people participate in meaningful activities. Support should be collaborative, not based on assumptions that reduced initiation reflects laziness or lack of effort.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Everyday experience vs. clinical threshold",
+        columns: ["Pattern", "Everyday experience", "Clinical context"],
+        rows: [
+          [
+            "Motivation",
+            "Temporary reluctance or fatigue",
+            "Persistent reduction in initiation assessed for causes",
+          ],
+          [
+            "Expression",
+            "Reserved communication style",
+            "Change or sustained reduction in emotional expression",
+          ],
+          [
+            "Attention",
+            "Occasional forgetfulness",
+            "Persistent cognitive difficulties affecting functioning",
+          ],
+        ],
+      },
+      {
+        heading: "Differential diagnosis at a glance",
+        columns: ["Condition", "Key distinction", "Assessment focus"],
+        rows: [
+          [
+            "Depression",
+            "Low mood or loss of pleasure with depressive syndrome",
+            "Assess mood and course",
+          ],
+          [
+            "Medication adverse effects",
+            "Sedation or movement symptoms",
+            "Review medication timing",
+          ],
+          ["ADHD or autism", "Developmental patterns may overlap", "Assess early history"],
+          [
+            "Anxiety or trauma",
+            "Avoidance related to threat or distress",
+            "Assess triggers and context",
+          ],
+          [
+            "Primary negative symptoms",
+            "Persistent reductions not better explained by secondary causes",
+            "Assess longitudinally",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Does positive mean beneficial?",
+        answer: "No. It refers to added experiences or behaviors.",
+      },
+      {
+        question: "Are negative symptoms laziness?",
+        answer: "No. They describe reductions in functioning that require assessment.",
+      },
+      {
+        question: "Can cognitive symptoms occur without psychosis?",
+        answer: "Yes. Many conditions affect cognition.",
+      },
+      {
+        question: "Do all symptoms respond equally to medication?",
+        answer:
+          "No. Positive symptoms often respond more readily than primary negative or cognitive symptoms.",
+      },
+      {
+        question: "Can rehabilitation help?",
+        answer: "Yes. Cognitive remediation and individualized functional supports may help.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NIMH. Schizophrenia.",
+        href: "https://www.nimh.nih.gov/health/topics/schizophrenia",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label: "APA (2020). Practice guideline for the treatment of patients with schizophrenia.",
+        href: "https://doi.org/10.1176/appi.books.9780890424841",
+      },
+      {
+        label:
+          "Kane et al. (2016). Comprehensive versus usual community care for first-episode psychosis. American Journal of Psychiatry.",
+        href: "https://doi.org/10.1176/appi.ajp.2015.15050632",
+      },
+    ],
+    related: [
+      { label: "Mood disorders", href: "/mood-disorders" },
+      { label: "Therapy approaches", href: "/therapy" },
+      { label: "Trauma and stressor-related disorders", href: "/trauma" },
+      { label: "Schizophrenia", href: "/psychotic-disorders/schizophrenia" },
+      { label: "understanding psychosis", href: "/psychotic-disorders/understanding-psychosis" },
+      {
+        label: "hallucinations and delusions",
+        href: "/psychotic-disorders/hallucinations-and-delusions",
+      },
+    ],
+  },
+  "hallucinations-and-delusions": {
+    seoTitle: "Hallucinations & Delusions: Guide | Cosmic Dossier",
+    description:
+      "Learn how hallucinations and delusions differ, why context matters and when to seek support.",
+    illustrativeQuote:
+      "I hear something others do not hear, and sometimes I struggle to decide what it means.",
+    sections: [
+      {
+        heading: "Perception and belief",
+        paragraphs: [
+          "Hallucinations and delusions are distinct experiences that may occur together or separately. Hallucinations are perception-like experiences without a corresponding external stimulus; delusions concern fixed beliefs that are not amenable to change in light of conflicting evidence. Both require careful assessment of context.",
+          "An illusion is a misinterpretation of an actual stimulus, such as mistaking a shadow for an object. Intrusive thoughts are mental events that may be unwanted or distressing. These distinctions are useful but cannot replace professional assessment.",
+        ],
+      },
+      {
+        heading: "Hallucinations and their context",
+        paragraphs: [
+          "Hallucinations may involve hearing, vision, touch, smell or taste. Their content, frequency, distress, insight and functional impact vary. Hearing voices does not automatically mean schizophrenia. Sleep transitions, bereavement, sensory impairment, medications, substances and neurological conditions can involve unusual perceptual experiences.",
+          "New visual or multimodal hallucinations, especially alongside confusion, fever, neurological changes or substance withdrawal, warrant medical assessment. Voices that urge harmful actions require prompt safety assessment; experiencing such a voice does not mean a person will act on it.",
+        ],
+      },
+      {
+        heading: "Delusions and belief formation",
+        paragraphs: [
+          "Clinical assessment considers conviction, flexibility, evidence, cultural context and consequences. Themes may involve persecution, reference, grandiosity, bodily concerns or relationships. The theme alone does not establish a diagnosis, and clinicians must take actual abuse, discrimination and threats seriously.",
+          "Overvalued ideas and obsessions can involve strong conviction. OCD and body dysmorphic disorder can include absent insight, while trauma-related hypervigilance can influence threat interpretations. A clinician examines the broader symptom pattern rather than deciding based on whether a belief sounds unusual.",
+        ],
+      },
+      {
+        heading: "Diagnostic boundaries and compassionate support",
+        paragraphs: [
+          "DSM-5-TR and ICD-11 use hallucinations and delusions within several diagnostic categories, including primary psychotic disorders and mood or substance-related presentations. Duration, associated symptoms, functioning and alternative explanations determine classification. Neither experience is a standalone diagnosis.",
+          "Supportive communication validates feelings without confirming unverified interpretations. Avoid ridicule and prolonged arguments. CBTp may help people explore alternative explanations and coping strategies, while medication and medical treatment may be appropriate depending on the cause. New or worsening symptoms warrant prompt professional assessment.",
+        ],
+      },
+    ],
+    comparisons: [
+      {
+        heading: "Everyday experience vs. clinical threshold",
+        columns: ["Pattern", "Everyday experience", "Clinical context"],
+        rows: [
+          [
+            "Hearing something",
+            "Brief sound around sleep onset",
+            "Recurrent perception assessed for context and impact",
+          ],
+          [
+            "Misinterpreting a stimulus",
+            "Mistaking a shadow for an object",
+            "Distinguish illusion from hallucination",
+          ],
+          [
+            "Strong belief",
+            "Conviction that can change with evidence",
+            "Fixed belief assessed for cultural and clinical context",
+          ],
+        ],
+      },
+      {
+        heading: "Differential diagnosis at a glance",
+        columns: ["Condition", "Key distinction", "Assessment focus"],
+        rows: [
+          [
+            "OCD with absent insight",
+            "Obsession-compulsion pattern",
+            "Assess intrusive thoughts and rituals",
+          ],
+          [
+            "Trauma-related experiences",
+            "Intrusions or threat sensitivity",
+            "Assess triggers and dissociation",
+          ],
+          [
+            "Mood disorder with psychotic features",
+            "Psychosis during mood episodes",
+            "Assess episode timing",
+          ],
+          [
+            "Delirium or neurological illness",
+            "Acute cognitive or neurological changes",
+            "Medical assessment",
+          ],
+          [
+            "Primary psychotic disorder",
+            "Broader psychotic syndrome",
+            "Assess course and other symptoms",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Are hallucinations and delusions the same?",
+        answer: "No. One concerns perception and the other belief.",
+      },
+      {
+        question: "Does hearing voices mean schizophrenia?",
+        answer: "No. Many clinical and nonclinical contexts can involve voices.",
+      },
+      {
+        question: "Can someone know a hallucination is not real?",
+        answer: "Yes. Insight can be preserved or fluctuate.",
+      },
+      {
+        question: "Is every unusual belief a delusion?",
+        answer: "No. Cultural context, evidence and clinical assessment matter.",
+      },
+      {
+        question: "Should I argue with someone about a delusion?",
+        answer: "Avoid confrontation; acknowledge distress and encourage appropriate support.",
+      },
+    ],
+    references: [
+      {
+        label: "American Psychiatric Association (2022). DSM-5-TR.",
+        href: "https://doi.org/10.1176/appi.books.9780890425787",
+      },
+      {
+        label:
+          "World Health Organization (2024). ICD-11 clinical descriptions and diagnostic requirements.",
+        href: "https://www.who.int/publications/i/item/9789240077263",
+      },
+      {
+        label: "NIMH. Schizophrenia.",
+        href: "https://www.nimh.nih.gov/health/topics/schizophrenia",
+      },
+      {
+        label: "NICE. Psychosis and schizophrenia in adults (CG178).",
+        href: "https://www.nice.org.uk/guidance/cg178",
+      },
+      {
+        label: "APA (2020). Practice guideline for the treatment of patients with schizophrenia.",
+        href: "https://doi.org/10.1176/appi.books.9780890424841",
+      },
+      {
+        label:
+          "Kane et al. (2016). Comprehensive versus usual community care for first-episode psychosis. American Journal of Psychiatry.",
+        href: "https://doi.org/10.1176/appi.ajp.2015.15050632",
+      },
+    ],
+    related: [
+      { label: "Mood disorders", href: "/mood-disorders" },
+      { label: "Therapy approaches", href: "/therapy" },
+      { label: "Trauma and stressor-related disorders", href: "/trauma" },
+      { label: "Schizophrenia", href: "/psychotic-disorders/schizophrenia" },
+      { label: "understanding psychosis", href: "/psychotic-disorders/understanding-psychosis" },
+      {
+        label: "positive negative cognitive symptoms",
+        href: "/psychotic-disorders/positive-negative-cognitive-symptoms",
+      },
+    ],
+  },
 };
