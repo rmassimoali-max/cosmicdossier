@@ -190,6 +190,9 @@ export const unipolarVsBipolarGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"label":"Interpersonal therapy","href":"/articles/interpersonal-therapy-ipt"},
+    {"label":"Social anxiety disorder","href":"/anxiety-disorders/social-anxiety-disorder"},
+    {"label":"Avoidant personality disorder","href":"/personality-disorders/avoidant"},
     {
       "label": "Major depressive disorder",
       "href": "/mood-disorders/major-depressive-disorder"
