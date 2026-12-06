@@ -189,6 +189,7 @@ export const seasonalAffectiveGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"label":"Cognitive behavioral therapy","href":"/articles/cognitive-behavioral-therapy-cbt"},
     {
       "label": "Major depressive disorder",
       "href": "/mood-disorders/major-depressive-disorder"
