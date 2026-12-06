@@ -102,6 +102,11 @@ for (const url of allUrls) {
 }
 allUrls.add(`${SITE_URL}/neurodevelopmental`);
 for (const slug of neurodevelopmentalSlugs) allUrls.add(`${SITE_URL}/neurodevelopmental/${slug}`);
+// Only published mood guides belong in the public sitemap.
+for (const url of allUrls) {
+  if (url.startsWith(`${SITE_URL}/mood-disorders/`)) allUrls.delete(url);
+}
+allUrls.add(`${SITE_URL}/mood-disorders`);
 const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
 allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
