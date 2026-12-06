@@ -121,7 +121,9 @@ for (const url of allUrls) {
 }
 allUrls.add(`${SITE_URL}/psychotic-disorders`);
 const psychoticSource = fs.readFileSync("src/lib/psychotic-disorders.ts", "utf8");
-const psychoticRegistry = psychoticSource.match(/export const psychoticGuides:[^=]+=\s*\{([\s\S]*?)\n?\};/);
+const psychoticRegistry = psychoticSource.match(
+  /export const psychoticGuides:[^=]+=\s*\{([\s\S]*?)\n?\};/,
+);
 if (!psychoticRegistry) throw new Error("Published psychotic registry not found.");
 const knownPsychoticSlugs = new Set(getArticleSlugs("src/lib/psychotic-disorders.ts"));
 for (const match of psychoticRegistry[1].matchAll(/^  "([a-z0-9-]+)":/gm)) {
