@@ -122,8 +122,10 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     }
   };
 
-  const privateResult = test.slug === "intolerance-of-uncertainty";
-  const storageKey = `cosmic-uncertainty-v1:${person}`;
+  const privateResult = ["intolerance-of-uncertainty", "rejection-sensitivity"].includes(test.slug);
+  const storageKey = test.slug === "intolerance-of-uncertainty"
+    ? `cosmic-uncertainty-v1:${person}`
+    : `cosmic-rejection-sensitivity-v1:${person}`;
   const sharedAnswers = useMemo(
     () => (!privateResult && r ? decodeAnswers(test.items, r, test.scale) : null),
     [test, r, privateResult],
@@ -388,7 +390,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             </div>
           </>
         ) : null}
-        {privateResult ? (
+        {test.slug === "intolerance-of-uncertainty" ? (
           <section className="panel mt-8 space-y-3 p-6">
             <h2 className="font-display text-xl text-gold">Explore uncertainty in context</h2>
             <p className="text-sm text-muted-foreground">
