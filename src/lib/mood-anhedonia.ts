@@ -196,6 +196,7 @@ export const anhedoniaGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"href":"/trauma/post-traumatic-stress-disorder","label":"Post Traumatic Stress Disorder"},
     {"label":"Complex PTSD","href":"/trauma/complex-ptsd"},
     {"label":"Dissociation","href":"/trauma/dissociation-and-dissociative-responses"},
     {"label":"Schizoid personality disorder","href":"/personality-disorders/schizoid"},
