@@ -7,7 +7,7 @@ import { assessmentAvailability } from "@/lib/assessments/comprehensive-psy5/ass
 import type { scoreAssessment } from "@/lib/assessments/comprehensive-psy5/scoringEngine";
 
 const title =
-  "Comprehensive 216-Item Personality & Trait Assessment (PSY-5 / CAT-PD-SF) | Cosmic Dossier";
+  "PSY-5 Personality Assessment (216 Items) | Cosmic Dossier";
 const description =
   "Take the full 216-item scientific personality assessment across 33 traits and 5 core psychological domains. Includes response validity checks and detailed visual trait breakdowns.";
 const url = "https://www.cosmicdossier.com/assessments/comprehensive-psy5-personality-inventory";
