@@ -5,7 +5,7 @@ export type ReadingOption = {
   guides: readonly [ReadingGuide, ReadingGuide, ReadingGuide?];
 };
 
-type ReadingGuide = { title: string; href: string; summary: string };
+type ReadingGuide = { title: string; href: string; summary: string; upcoming?: boolean };
 
 export function ReadingRouter({
   id,
@@ -67,6 +67,9 @@ export function ReadingRouter({
                     >
                       <h3 className="font-display text-xl text-gold">{guide.title}</h3>
                       <p className="text-sm leading-relaxed">{guide.summary}</p>
+                      {guide.upcoming ? (
+                        <p className="text-xs text-muted-foreground">Guide in development</p>
+                      ) : (
                       <a
                         href={guide.href}
                         className="inline-flex rounded-lg border border-primary/50 bg-primary/10 px-4 py-3 text-sm font-medium text-gold hover:bg-primary/20"
@@ -74,6 +77,7 @@ export function ReadingRouter({
                       >
                         Read guide →
                       </a>
+                      )}
                     </div>
                   ),
               )}
