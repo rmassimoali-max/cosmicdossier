@@ -6,8 +6,8 @@ import type { Article } from "@/lib/articles";
 
 const article: Article = {
   slug: "personality-development",
-  seoTitle: "Personality Development: Stages, Structures & Adaptations",
-  title: "The Complete Guide to Personality Development: Stages, Structures & Adaptations",
+  seoTitle: "Personality Development: Stages & Structures",
+  title: "The Complete Guide to Personality Development: Stages & Structures",
   category: "Personality Development & Psychodynamic Theory",
   excerpt:
     "How does personality develop? Explore Erikson, Mahler, Kernberg, Greenberg, and Loevinger, and how each theory explains stages, structure, and change.",
