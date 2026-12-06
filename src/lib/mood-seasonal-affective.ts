@@ -131,7 +131,8 @@ export const seasonalAffectiveGuide: MoodGuide = {
   ],
   references: [
     {
-      label: "Nussbaumer-Streit et al. (2021). Second-generation antidepressants for treatment of seasonal affective disorder. Cochrane Database of Systematic Reviews.",
+      label:
+        "Nussbaumer-Streit et al. (2021). Second-generation antidepressants for treatment of seasonal affective disorder. Cochrane Database of Systematic Reviews.",
       href: "https://doi.org/10.1002/14651858.CD008591.pub3",
     },
     {
