@@ -1,3 +1,4 @@
+import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -458,6 +459,7 @@ function PDPage() {
             </div>
           </section>
         ) : null}
+        <MoodRelated group="personality" slug={pd.slug} />
       </article>
     </main>
   );
