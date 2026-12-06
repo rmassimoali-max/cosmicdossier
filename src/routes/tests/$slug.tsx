@@ -426,8 +426,8 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
           <section className="panel mt-8 space-y-3 p-6">
             <h2 className="font-display text-xl text-gold">Explore rejection in context</h2>
             <p className="text-sm text-muted-foreground">
-              Rejection sensitivity is not a diagnosis. Actual exclusion, relationship context,
-              and experiences of discrimination matter when interpreting these reflections.
+              Rejection sensitivity is not a diagnosis. Actual exclusion, relationship context, and
+              experiences of discrimination matter when interpreting these reflections.
             </p>
             <div className="flex flex-wrap gap-3 text-sm text-primary underline">
               <a href="/tests/attachment-style">Adult attachment style</a>
