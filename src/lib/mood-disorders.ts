@@ -1,7 +1,11 @@
+import { majorDepressiveGuide } from "./mood-major-depressive";
+import { persistentDepressiveGuide } from "./mood-persistent-depressive";
+import { premenstrualDysphoricGuide } from "./mood-premenstrual-dysphoric";
+
 export const moodTopics = [
   {
     slug: "major-depressive-disorder",
-    name: "Major Depressive Disorder",
+    name: "Major Depressive Disorder (MDD)",
     classification: "Depressive disorder",
     summary: "Persistent low mood or loss of interest with associated symptoms and impairment.",
     group: "clinical",
@@ -36,7 +40,7 @@ export const moodTopics = [
   },
   {
     slug: "premenstrual-dysphoric-disorder",
-    name: "Premenstrual Dysphoric Disorder",
+    name: "Premenstrual Dysphoric Disorder (PMDD)",
     classification: "Depressive disorder",
     summary: "Cyclical symptoms associated with the menstrual cycle.",
     group: "clinical",
@@ -103,4 +107,8 @@ export type MoodGuide = {
 };
 
 // Populate only after editorial review. Unpublished guides are not indexed.
-export const moodGuides: Partial<Record<MoodSlug, MoodGuide>> = {};
+export const moodGuides: Partial<Record<MoodSlug, MoodGuide>> = {
+  "major-depressive-disorder": majorDepressiveGuide,
+  "persistent-depressive-disorder": persistentDepressiveGuide,
+  "premenstrual-dysphoric-disorder": premenstrualDysphoricGuide,
+};
