@@ -1,3 +1,4 @@
+import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { ReadingRouter, type ReadingOption } from "@/components/cosmic/ReadingRouter";
 import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -358,6 +359,7 @@ function AnxietyLanding() {
             Start My Report →
           </Link>
         </div>
+        <MoodRelated group="anxiety" />
       </div>
     </main>
   );
