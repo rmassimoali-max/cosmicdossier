@@ -181,6 +181,9 @@ export const mixedFeaturesGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"label":"Generalized anxiety disorder","href":"/anxiety-disorders/generalized-anxiety-disorder"},
+    {"label":"Panic disorder","href":"/anxiety-disorders/panic-disorder"},
+    {"label":"Borderline personality disorder","href":"/personality-disorders/borderline"},
     {
       "label": "Bipolar I disorder",
       "href": "/mood-disorders/bipolar-i-disorder"
