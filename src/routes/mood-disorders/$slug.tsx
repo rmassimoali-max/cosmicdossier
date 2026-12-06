@@ -83,8 +83,22 @@ export const Route = createFileRoute("/mood-disorders/$slug")({
 
 function MoodPage() {
   const { topic, guide } = Route.useLoaderData();
-  const related = moodTopics.filter((entry) => entry.slug !== topic.slug && Boolean(moodGuides[entry.slug]));
-  const links = [...new Map(guide.related.filter((link) => !link.href.startsWith('/mood-disorders/') || moodTopics.some((entry) => link.href === '/mood-disorders/' + entry.slug && moodGuides[entry.slug])).map((link) => [link.href, link])).values()];
+  const related = moodTopics.filter(
+    (entry) => entry.slug !== topic.slug && Boolean(moodGuides[entry.slug]),
+  );
+  const links = [
+    ...new Map(
+      guide.related
+        .filter(
+          (link) =>
+            !link.href.startsWith("/mood-disorders/") ||
+            moodTopics.some(
+              (entry) => link.href === "/mood-disorders/" + entry.slug && moodGuides[entry.slug],
+            ),
+        )
+        .map((link) => [link.href, link]),
+    ).values(),
+  ];
   return (
     <main className="relative min-h-screen">
       <StarField count={35} />

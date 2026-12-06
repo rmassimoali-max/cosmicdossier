@@ -42,8 +42,8 @@ import { Route as GuidesPersonalityDevelopmentRouteImport } from './routes/guide
 import { Route as MbtiIndexRouteImport } from './routes/mbti/index'
 import { Route as MbtiTypeRouteImport } from './routes/mbti/$type'
 import { Route as MoodDisordersIndexRouteImport } from './routes/mood-disorders/index'
-import { Route as NeurodevelopmentalIndexRouteImport } from './routes/neurodevelopmental/index'
 import { Route as MoodDisordersSlugRouteImport } from './routes/mood-disorders/$slug'
+import { Route as NeurodevelopmentalIndexRouteImport } from './routes/neurodevelopmental/index'
 import { Route as NeurodevelopmentalSlugRouteImport } from './routes/neurodevelopmental/$slug'
 import { Route as PersonalityDisordersIndexRouteImport } from './routes/personality-disorders/index'
 import { Route as PersonalityDisordersSlugRouteImport } from './routes/personality-disorders/$slug'
@@ -233,14 +233,14 @@ const MoodDisordersIndexRoute = MoodDisordersIndexRouteImport.update({
   path: '/mood-disorders/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NeurodevelopmentalIndexRoute = NeurodevelopmentalIndexRouteImport.update({
-  id: '/neurodevelopmental/',
-  path: '/neurodevelopmental/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MoodDisordersSlugRoute = MoodDisordersSlugRouteImport.update({
   id: '/mood-disorders/$slug',
   path: '/mood-disorders/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeurodevelopmentalIndexRoute = NeurodevelopmentalIndexRouteImport.update({
+  id: '/neurodevelopmental/',
+  path: '/neurodevelopmental/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NeurodevelopmentalSlugRoute = NeurodevelopmentalSlugRouteImport.update({
@@ -887,18 +887,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoodDisordersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/neurodevelopmental/': {
-      id: '/neurodevelopmental/'
-      path: '/neurodevelopmental'
-      fullPath: '/neurodevelopmental/'
-      preLoaderRoute: typeof NeurodevelopmentalIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/mood-disorders/$slug': {
       id: '/mood-disorders/$slug'
       path: '/mood-disorders/$slug'
       fullPath: '/mood-disorders/$slug'
       preLoaderRoute: typeof MoodDisordersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neurodevelopmental/': {
+      id: '/neurodevelopmental/'
+      path: '/neurodevelopmental'
+      fullPath: '/neurodevelopmental/'
+      preLoaderRoute: typeof NeurodevelopmentalIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/neurodevelopmental/$slug': {

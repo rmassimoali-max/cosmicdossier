@@ -70,13 +70,13 @@ export function ReadingRouter({
                       {guide.upcoming ? (
                         <p className="text-xs text-muted-foreground">Guide in development</p>
                       ) : (
-                      <a
-                        href={guide.href}
-                        className="inline-flex rounded-lg border border-primary/50 bg-primary/10 px-4 py-3 text-sm font-medium text-gold hover:bg-primary/20"
-                        aria-label={`Read guide: ${guide.title}`}
-                      >
-                        Read guide →
-                      </a>
+                        <a
+                          href={guide.href}
+                          className="inline-flex rounded-lg border border-primary/50 bg-primary/10 px-4 py-3 text-sm font-medium text-gold hover:bg-primary/20"
+                          aria-label={`Read guide: ${guide.title}`}
+                        >
+                          Read guide →
+                        </a>
                       )}
                     </div>
                   ),
