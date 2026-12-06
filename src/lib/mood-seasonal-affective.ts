@@ -58,7 +58,7 @@ export const seasonalAffectiveGuide: MoodGuide = {
       heading: "CBT-SAD and medication options",
       paragraphs: [
         "Cognitive behavioral therapy adapted for SAD (CBT-SAD) combines behavioral activation with work on season-related thoughts and relapse prevention. Randomized research supports its effectiveness for winter depression, with follow-up evidence suggesting durable benefits for some patients. Treatment can address avoidance, reduced activity and the expectation that an entire season will be unmanageable.",
-        "SSRIs may be considered for seasonal unipolar depression according to severity, previous response and patient preferences. Bupropion extended release has evidence and US approval for prevention of seasonal major depressive episodes in people with an established history. Preventive and acute treatment decisions are distinct.",
+        "SSRIs may be considered for seasonal unipolar depression according to severity, previous response and patient preferences. Bupropion extended release has evidence and US approval for prevention of seasonal major depressive episodes in people with an established history. Preventive and acute treatment decisions are distinct. A 2021 Cochrane review found limited direct evidence for antidepressants in acute winter depression, with low or very low certainty in the available comparisons. Treatment decisions also consider broader depression evidence and individual circumstances.",
         "Antidepressant monotherapy is not recommended for bipolar I depression. Suspected bipolarity requires assessment before medication selection. Do not independently start, stop or adjust psychiatric medication. A clinician can help balance treatment benefits, adverse effects and recurrence risk.",
       ],
     },
@@ -130,6 +130,10 @@ export const seasonalAffectiveGuide: MoodGuide = {
     },
   ],
   references: [
+    {
+      label: "Nussbaumer-Streit et al. (2021). Second-generation antidepressants for treatment of seasonal affective disorder. Cochrane Database of Systematic Reviews.",
+      href: "https://doi.org/10.1002/14651858.CD008591.pub3",
+    },
     {
       label: "American Psychiatric Association (2022). DSM-5-TR.",
       href: "https://doi.org/10.1176/appi.books.9780890425787",
