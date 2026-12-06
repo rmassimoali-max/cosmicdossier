@@ -126,7 +126,7 @@ const psychoticRegistry = psychoticSource.match(
 );
 if (!psychoticRegistry) throw new Error("Published psychotic registry not found.");
 const knownPsychoticSlugs = new Set(getArticleSlugs("src/lib/psychotic-disorders.ts"));
-for (const match of psychoticRegistry[1].matchAll(/^  "([a-z0-9-]+)":/gm)) {
+for (const match of psychoticRegistry[1].matchAll(/^  "?([a-z0-9-]+)"?:/gm)) {
   if (!knownPsychoticSlugs.has(match[1])) throw new Error("Unknown psychotic guide slug.");
   allUrls.add(`${SITE_URL}/psychotic-disorders/${match[1]}`);
 }
