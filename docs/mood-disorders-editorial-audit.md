@@ -19,7 +19,7 @@ Date: 2026-12-06. Scope: 12 mood guides, PR #70. AI-assisted editorial inspectio
 
 ## Outstanding
 
-Verify remaining proposed refinements against primary sources: ICD-11 grief and cyclothymia continuity requirements, mixed episode reclassification, SAD-specific antidepressant evidence, and any new emotional blunting reference. Complete reference metadata and claim-level audit, crisis resource verification, and independent credentialed clinical review. Do not label content medically reviewed. Re-run formatting, typecheck, lint, build, CI and preview checks after edits.
+Verify ICD-11 grief wording and any new emotional blunting reference. Complete reference metadata and claim-level audit and independent credentialed clinical review. Do not label content medically reviewed. Re-run formatting, typecheck, lint, build, CI and preview checks after edits.
 
 ## Reusable review protocol
 
@@ -30,3 +30,10 @@ Verify remaining proposed refinements against primary sources: ICD-11 grief and 
 5. Record findings, source, severity, correction and unresolved uncertainty.
 6. Obtain independent professional review where feasible; record reviewer and date only after actual review.
 7. Run technical checks and preview smoke tests before release.
+
+## Follow-up corrections
+
+- Cyclothymia: clarified continuity using final WHO CDDR (2024), p. 240.
+- Mixed features: clarified bipolar II reclassification under ICD-11; CDDR p. 237, also discussed in https://doi.org/10.1177/00048674251356403.
+- SAD: qualified acute antidepressant evidence and added verified 2021 Cochrane citation https://doi.org/10.1002/14651858.CD008591.pub3.
+- US crisis instructions verified against https://988lifeline.org/contact-us/, https://www.crisistextline.org/text-us/ and https://www.samhsa.gov/find-support/in-crisis. Existing wording retained.
