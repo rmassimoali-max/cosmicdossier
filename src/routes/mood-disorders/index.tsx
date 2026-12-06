@@ -237,6 +237,9 @@ function MoodLanding() {
             <a href="/neurodevelopmental" className="underline">
               Neurodevelopmental →
             </a>
+            <a href="/therapy" className="underline">
+              Therapy &amp; Treatment Approaches →
+            </a>
             <a href="/personality-disorders" className="underline">
               Personality Disorders →
             </a>
