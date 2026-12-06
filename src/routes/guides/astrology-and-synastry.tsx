@@ -4,7 +4,7 @@ import { SectionTitle } from "@/components/cosmic/ui";
 
 const article = {
   slug: "astrology-and-synastry",
-  seoTitle: "Natal Charts & Synastry: A Complete Guide to Chart Reading",
+  seoTitle: "Natal Charts & Synastry: A Complete Guide",
   title: "How Natal Charts & Synastry Work: Reading Symbolic Architecture Without Fluff",
   category: "Astrology & Synastry",
   excerpt:
