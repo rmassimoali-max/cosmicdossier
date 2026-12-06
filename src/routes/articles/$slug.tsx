@@ -1573,11 +1573,13 @@ function ArticlePage() {
                 if (paragraph === "[[cognitive-function-assessment-cta]]") {
                   return (
                     <aside key={index} className="panel p-4 text-sm leading-relaxed">
-                      <p className="font-medium text-gold">Find your own function stack</p>
+                      <p className="font-medium text-gold">Explore your cognitive preferences</p>
                       <p className="mt-2 text-muted-foreground">
-                        Take the free MBTI assessment to explore your four-letter type, then use the
-                        table above to find its proposed function stack.
+                        Explore eight independent cognitive preferences with our original reflection, or compare your four-letter MBTI type with the theoretical stack above.
                       </p>
+                      <a href="/tests/cognitive-functions" className="mt-3 block text-primary underline">
+                        Take the free Cognitive Functions assessment
+                      </a>
                       <a href="/tests/mbti" className="mt-3 inline-block text-primary underline">
                         Take the free MBTI assessment →
                       </a>
@@ -1910,6 +1912,13 @@ function ArticlePage() {
           </p>
         )}
 
+        {["cognitive-functions-explained", "cognitive-function-stacks"].includes(article.slug) && (
+          <aside className="panel mt-8 space-y-2 p-6">
+            <h2 className="font-display text-xl text-gold">Explore all eight cognitive preferences</h2>
+            <p className="text-sm text-muted-foreground">Our original 64-item reflection scores each preference independently, without assigning a fixed type or claiming psychometric validation.</p>
+            <a href="/tests/cognitive-functions" className="text-sm text-primary underline">Take the free Cognitive Functions assessment</a>
+          </aside>
+        )}
         <div className="panel mt-8 p-6 sm:p-8">
           <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
           <h2 className="mt-2 font-display text-2xl text-gold">See the pattern in context.</h2>
