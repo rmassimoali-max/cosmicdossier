@@ -6,6 +6,7 @@ import { saveAssessment } from "@/lib/saved-assessments.functions";
 import { StarField } from "@/components/cosmic/StarField";
 import { Bar, CButton, SectionTitle } from "@/components/cosmic/ui";
 import { Button } from "@/components/ui/button";
+import { cognitiveFunctionReflection } from "@/lib/cognitive-function-reflection";
 import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
 import { canGenerateDossier, getSession, setSession, useSession } from "@/lib/session";
@@ -122,11 +123,11 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     }
   };
 
-  const privateResult = ["intolerance-of-uncertainty", "rejection-sensitivity"].includes(test.slug);
+  const privateResult = ["intolerance-of-uncertainty", "rejection-sensitivity", "cognitive-functions"].includes(test.slug);
   const storageKey =
     test.slug === "intolerance-of-uncertainty"
       ? `cosmic-uncertainty-v1:${person}`
-      : `cosmic-rejection-sensitivity-v1:${person}`;
+      : `cosmic-${test.slug}-v1:${person}`;
   const sharedAnswers = useMemo(
     () => (!privateResult && r ? decodeAnswers(test.items, r, test.scale) : null),
     [test, r, privateResult],
@@ -437,6 +438,21 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
             </div>
           </section>
         ) : null}
+        {test.slug === "cognitive-functions" ? (
+          <section className="panel mt-8 space-y-3 p-6">
+            <h2 className="font-display text-xl text-foreground">Understanding cognitive preferences</h2>
+            <p className="text-sm text-muted-foreground">
+              Eight independent scores describe your responses, not cognitive abilities or a fixed hierarchy.
+              Reverse-keyed items are scored as six minus the response. Each function's eight adjusted
+              responses are averaged and mapped to the possible 0–100 range.
+            </p>
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              <a href="/articles/cognitive-functions-explained">Cognitive functions explained</a>
+              <a href="/articles/cognitive-function-stacks">Cognitive function stacks</a>
+              <a href="/tests/mbti">MBTI questionnaire</a>
+            </div>
+          </section>
+        ) : null}
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
         {test.slug === "adhd-traits" || test.slug === "autism-quotient" ? (
@@ -596,7 +612,9 @@ function Results({
               />
             </div>
           ))}
-          {test.dimensions.map((dim) => {
+          {(test.slug === "cognitive-functions"
+            ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
+            : test.dimensions).map((dim) => {
             const score = scores[dim.key] ?? 0;
             const band = bandFor(dim, score);
             return (
@@ -608,7 +626,7 @@ function Results({
                 caption={
                   test.slug === "dark-triad"
                     ? `${sd3Mean(test, answers, dim.key).toFixed(2)}/5 · ${score}% · ${band.label}`
-                    : `${score}${test.slug === "big-five" ? "/100" : "%"} · ${band.label}`
+                    : `${score}${["big-five", "cognitive-functions"].includes(test.slug) ? "/100" : "%"} · ${band.label}`
                 }
                 tone="primary"
               />
@@ -638,6 +656,17 @@ function Results({
             </div>
           </div>
         </>
+      ) : null}
+      {test.slug === "cognitive-functions" ? (
+        <section className="panel space-y-3 p-6">
+          <h3 className="font-display text-xl text-foreground">Compare with your MBTI reflection</h3>
+          <p className="text-sm text-muted-foreground">
+            {cognitiveFunctionReflection(scores, (person === 2 ? session.p2 : session.p1)?.mbti)}
+          </p>
+          <Link to="/tests/$slug" params={{ slug: "mbti" }} search={{ r: undefined, person }} className="text-sm text-primary underline">
+            Explore the MBTI questionnaire
+          </Link>
+        </section>
       ) : null}
       {test.slug === "big-five" ? <BigFiveInsights scores={scores} /> : null}
       {test.slug === "dark-triad" ? <DarkTriadInsights test={test} scores={scores} /> : null}
@@ -770,7 +799,7 @@ function Results({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {!["intolerance-of-uncertainty", "rejection-sensitivity"].includes(test.slug) ? (
+        {!["intolerance-of-uncertainty", "rejection-sensitivity", "cognitive-functions"].includes(test.slug) ? (
           <CButton variant="outline" onClick={onShare}>
             {copied ? "Link copied" : "Share my result"}
           </CButton>
