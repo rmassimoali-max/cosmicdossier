@@ -229,8 +229,8 @@ function PsychoticPage() {
         <section className="panel mt-6 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">When to seek support</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            New or worsening psychotic symptoms warrant prompt professional assessment. In the US, call or
-            text{" "}
+            New or worsening psychotic symptoms warrant prompt professional assessment. In the US,
+            call or text{" "}
             <a className="text-primary underline" href="https://988lifeline.org/">
               988
             </a>{" "}
