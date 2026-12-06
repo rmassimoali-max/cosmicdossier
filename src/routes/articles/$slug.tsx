@@ -7,6 +7,19 @@ import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
 import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
+const imageDimensions: Record<string, { width: number; height: number }> = {
+  "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.png": { width: 397, height: 462 },
+  "1d506ddb-0db9-4396-91e8-22f26b306009.png": { width: 1774, height: 887 },
+  "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.png": { width: 1312, height: 1199 },
+  "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg": { width: 1200, height: 800 },
+  "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.png": { width: 1312, height: 1199 },
+  "230f8e75-5d45-4a68-9c59-b27b227121cc.png": { width: 1312, height: 1199 },
+  "masterson-editorial.webp": { width: 960, height: 1050 },
+  "greenberg-editorial.webp": { width: 960, height: 1020 },
+  "mahler-editorial.webp": { width: 960, height: 1048 },
+  "loevinger-editorial.webp": { width: 960, height: 982 },
+};
+
 const therapyCategory = "Therapy & Treatment Approaches";
 const therapyDate = "2026-11-30";
 const allArticles = Array.from(
@@ -817,6 +830,7 @@ function ArticlePage() {
                       : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`
                   }
                   alt={photo.alt}
+                  {...imageDimensions[photo.file]}
                   className="mx-auto max-h-80 w-full rounded object-contain"
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -893,6 +907,7 @@ function ArticlePage() {
                   : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(portrait.file)}?width=640`
               }
               alt={portrait.alt}
+              {...imageDimensions[portrait.file]}
               className="mx-auto max-h-96 w-full rounded object-contain"
               loading="lazy"
               referrerPolicy="no-referrer"
