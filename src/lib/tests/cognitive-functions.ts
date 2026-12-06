@@ -222,5 +222,6 @@ export const COGNITIVE_FUNCTIONS_TEST: TestDef = {
     slugs: [],
     text: "Compare these preferences with your MBTI reflection without assuming that either result must match a conventional function stack.",
   }),
+  articleSlugs: ["cognitive-functions-explained", "cognitive-function-stacks"],
   dossierPatch: (scores) => ({ assessmentResults: { "cognitive-functions": scores } }),
 };
