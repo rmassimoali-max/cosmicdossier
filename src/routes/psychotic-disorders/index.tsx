@@ -37,10 +37,7 @@ const readingOptions = [
   },
   {
     label: "Psychotic symptoms alongside major mood episodes (depression or mania)",
-    guides: [
-      readingGuide("schizoaffective-disorder"),
-      readingGuide("understanding-psychosis"),
-    ],
+    guides: [readingGuide("schizoaffective-disorder"), readingGuide("understanding-psychosis")],
   },
   {
     label: "Early warning signs, subtle perceptual shifts, or eccentric personality traits",
@@ -124,14 +121,21 @@ function PsychoticLanding() {
             Schizophrenia Spectrum &amp; Psychotic Disorders
           </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Psychosis describes disruptions in reality testing, perception, belief formation and thought organization. Motivation and cognition may also change in schizophrenia spectrum disorders. Psychosis is not a split personality and does not inherently make a person dangerous.
+            Psychosis describes disruptions in reality testing, perception, belief formation and
+            thought organization. Motivation and cognition may also change in schizophrenia spectrum
+            disorders. Psychosis is not a split personality and does not inherently make a person
+            dangerous.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Clinical assessment considers the longitudinal course, functional changes, mood episodes, cultural context and medical or substance-related causes. Early assessment and individualized support can help recovery.
+            Clinical assessment considers the longitudinal course, functional changes, mood
+            episodes, cultural context and medical or substance-related causes. Early assessment and
+            individualized support can help recovery.
           </p>
         </header>
         <section className="panel mt-8 p-6 sm:p-8">
-          <h2 className="font-display text-2xl text-gold">Understanding psychotic spectrum patterns</h2>
+          <h2 className="font-display text-2xl text-gold">
+            Understanding psychotic spectrum patterns
+          </h2>
           {[
             [
               "Course over time",
@@ -159,7 +163,9 @@ function PsychoticLanding() {
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Therapy &amp; Treatment Approaches</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            Care may include coordinated specialty care, medication, psychological interventions, family support and rehabilitation. Treatment is individualized with a qualified clinician.
+            Care may include coordinated specialty care, medication, psychological interventions,
+            family support and rehabilitation. Treatment is individualized with a qualified
+            clinician.
           </p>
           <a href="/therapy" className="mt-4 inline-block text-primary underline">
             Explore therapy guides →
@@ -243,9 +249,18 @@ function PsychoticLanding() {
             {[
               ["WHO: ICD-11", "https://icd.who.int/"],
               ["NIMH: Schizophrenia", "https://www.nimh.nih.gov/health/topics/schizophrenia"],
-              ["NIMH: RAISE Early Psychosis", "https://www.nimh.nih.gov/health/topics/schizophrenia/raise"],
-              ["NICE CG178: Psychosis and schizophrenia in adults", "https://www.nice.org.uk/guidance/cg178"],
-              ["APA Practice Guideline for Schizophrenia", "https://doi.org/10.1176/appi.books.9780890424841"],
+              [
+                "NIMH: RAISE Early Psychosis",
+                "https://www.nimh.nih.gov/health/topics/schizophrenia/raise",
+              ],
+              [
+                "NICE CG178: Psychosis and schizophrenia in adults",
+                "https://www.nice.org.uk/guidance/cg178",
+              ],
+              [
+                "APA Practice Guideline for Schizophrenia",
+                "https://doi.org/10.1176/appi.books.9780890424841",
+              ],
             ].map(([label, href]) => (
               <li key={href}>
                 <a href={href} className="text-primary underline">
@@ -258,7 +273,8 @@ function PsychoticLanding() {
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">When to seek support</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            Seek professional support for persistent distress or changes in functioning. New or worsening psychotic symptoms warrant prompt assessment. In the US, call or text{" "}
+            Seek professional support for persistent distress or changes in functioning. New or
+            worsening psychotic symptoms warrant prompt assessment. In the US, call or text{" "}
             <a href="https://988lifeline.org/" className="text-primary underline">
               988
             </a>{" "}
