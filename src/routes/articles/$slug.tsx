@@ -8,12 +8,12 @@ import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 const imageDimensions: Record<string, { width: number; height: number }> = {
-  "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.png": { width: 397, height: 462 },
-  "1d506ddb-0db9-4396-91e8-22f26b306009.png": { width: 1774, height: 887 },
-  "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.png": { width: 1312, height: 1199 },
+  "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.webp": { width: 397, height: 462 },
+  "1d506ddb-0db9-4396-91e8-22f26b306009.webp": { width: 1774, height: 887 },
+  "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.webp": { width: 1312, height: 1199 },
   "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg": { width: 1200, height: 800 },
-  "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.png": { width: 1312, height: 1199 },
-  "230f8e75-5d45-4a68-9c59-b27b227121cc.png": { width: 1312, height: 1199 },
+  "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.webp": { width: 1312, height: 1199 },
+  "230f8e75-5d45-4a68-9c59-b27b227121cc.webp": { width: 1312, height: 1199 },
   "masterson-editorial.webp": { width: 960, height: 1050 },
   "greenberg-editorial.webp": { width: 960, height: 1020 },
   "mahler-editorial.webp": { width: 960, height: 1048 },
@@ -32,7 +32,8 @@ const compactArticleTitles: Record<string, string> = {
   "why-some-people-have-extremely-strong-inner-worlds": "Why Some People Have Rich Inner Worlds",
   "defense-mechanisms-examples": "Defense Mechanisms: Types & Examples",
   "cultural-dimensions-theory": "Cultural Dimensions Theory Explained",
-  "why-two-people-with-the-same-mbti-type-can-be-completely-different": "Same MBTI Type, Different Personalities",
+  "why-two-people-with-the-same-mbti-type-can-be-completely-different":
+    "Same MBTI Type, Different Personalities",
   "cognitive-functions-explained": "MBTI Cognitive Functions Explained",
   "famous-historical-figures-mbti-types": "Historical Figures and MBTI Types",
   "common-mbti-typing-mistakes": "Common MBTI Typing Mistakes",
@@ -43,13 +44,16 @@ const compactArticleTitles: Record<string, string> = {
   "infj-vs-infp": "INFJ vs. INFP: Key Differences",
   "cognitive-function-stacks": "MBTI Cognitive Function Stacks",
   "avoidance-vs-healthy-independence": "Avoidance vs. Healthy Independence",
-  "what-actually-happens-during-an-attachment-trigger": "What Happens During an Attachment Trigger?",
+  "what-actually-happens-during-an-attachment-trigger":
+    "What Happens During an Attachment Trigger?",
   "the-two-dimensions-of-attachment": "The Two Dimensions of Attachment",
   "the-five-love-languages": "The Five Love Languages Explained",
-  "why-anxious-and-avoidant-people-become-addicted-to-each-other": "Anxious-Avoidant Relationship Dynamics",
+  "why-anxious-and-avoidant-people-become-addicted-to-each-other":
+    "Anxious-Avoidant Relationship Dynamics",
   "why-someone-can-love-you-and-still-push-you-away": "Why People Push Away Those They Love",
   "codependency-vs-anxious-attachment": "Codependency vs. Anxious Attachment",
-  "why-intermittent-reinforcement-makes-relationships-feel-addictive": "Intermittent Reinforcement in Relationships",
+  "why-intermittent-reinforcement-makes-relationships-feel-addictive":
+    "Intermittent Reinforcement in Relationships",
   "love-bombing-trauma-bonding-toxic-relationships": "Love Bombing and Trauma Bonding",
   "why-avoidant-people-pull-away-when-they-care": "Why Avoidant People Pull Away",
   "disorganized-fearful-avoidant-attachment": "Disorganized (Fearful-Avoidant) Attachment",
@@ -394,7 +398,7 @@ type TherapyPortrait = {
 const therapyPortraits: Record<string, TherapyPortrait[]> = {
   "somatic-experiencing-therapy": [
     {
-      file: "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.png",
+      file: "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.webp",
       caption:
         "Peter A. Levine. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Peter A. Levine",
@@ -403,7 +407,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "internal-family-systems-ifs-therapy": [
     {
-      file: "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.png",
+      file: "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.webp",
       caption:
         "Richard C. Schwartz, PhD, Creator of the Internal Family Systems model and Founder of the Internal Family Systems Institute. Official media kit; photo credit: Meagan Shuptar.",
       alt: "Portrait of Richard Schwartz",
@@ -413,7 +417,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "emotionally-focused-therapy-eft": [
     {
-      file: "1d506ddb-0db9-4396-91e8-22f26b306009.png",
+      file: "1d506ddb-0db9-4396-91e8-22f26b306009.webp",
       caption:
         "Sue Johnson and Leslie (Les) Greenberg. AI-generated editorial illustrations commissioned by Cosmic Dossier; not archival photographs.",
       alt: "Two-panel AI-generated editorial illustration of Sue Johnson and Les Greenberg",
@@ -422,7 +426,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "emdr-therapy": [
     {
-      file: "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.png",
+      file: "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.webp",
       caption:
         "Francine Shapiro. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Francine Shapiro",
@@ -496,7 +500,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "dialectical-behavior-therapy-dbt": [
     {
-      file: "230f8e75-5d45-4a68-9c59-b27b227121cc.png",
+      file: "230f8e75-5d45-4a68-9c59-b27b227121cc.webp",
       caption:
         "Marsha Linehan. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
       alt: "AI-generated editorial illustration of Marsha Linehan",
