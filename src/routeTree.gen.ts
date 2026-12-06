@@ -42,7 +42,9 @@ import { Route as GuidesPersonalityDevelopmentRouteImport } from './routes/guide
 import { Route as MbtiIndexRouteImport } from './routes/mbti/index'
 import { Route as MbtiTypeRouteImport } from './routes/mbti/$type'
 import { Route as MoodDisordersIndexRouteImport } from './routes/mood-disorders/index'
+import { Route as PsychoticDisordersIndexRouteImport } from './routes/psychotic-disorders/index'
 import { Route as MoodDisordersSlugRouteImport } from './routes/mood-disorders/$slug'
+import { Route as PsychoticDisordersSlugRouteImport } from './routes/psychotic-disorders/$slug'
 import { Route as NeurodevelopmentalIndexRouteImport } from './routes/neurodevelopmental/index'
 import { Route as NeurodevelopmentalSlugRouteImport } from './routes/neurodevelopmental/$slug'
 import { Route as PersonalityDisordersIndexRouteImport } from './routes/personality-disorders/index'
@@ -233,9 +235,19 @@ const MoodDisordersIndexRoute = MoodDisordersIndexRouteImport.update({
   path: '/mood-disorders/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PsychoticDisordersIndexRoute = PsychoticDisordersIndexRouteImport.update({
+  id: '/psychotic-disorders/',
+  path: '/psychotic-disorders/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoodDisordersSlugRoute = MoodDisordersSlugRouteImport.update({
   id: '/mood-disorders/$slug',
   path: '/mood-disorders/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PsychoticDisordersSlugRoute = PsychoticDisordersSlugRouteImport.update({
+  id: '/psychotic-disorders/$slug',
+  path: '/psychotic-disorders/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NeurodevelopmentalIndexRoute = NeurodevelopmentalIndexRouteImport.update({
@@ -336,6 +348,7 @@ export interface FileRoutesByFullPath {
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
+  '/psychotic-disorders/$slug': typeof PsychoticDisordersSlugRoute
   '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
@@ -348,6 +361,7 @@ export interface FileRoutesByFullPath {
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
   '/mood-disorders/': typeof MoodDisordersIndexRoute
+  '/psychotic-disorders/': typeof PsychoticDisordersIndexRoute
   '/neurodevelopmental/': typeof NeurodevelopmentalIndexRoute
   '/personality-disorders/': typeof PersonalityDisordersIndexRoute
   '/tests/': typeof TestsIndexRoute
@@ -385,6 +399,7 @@ export interface FileRoutesByTo {
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
+  '/psychotic-disorders/$slug': typeof PsychoticDisordersSlugRoute
   '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
@@ -397,6 +412,7 @@ export interface FileRoutesByTo {
   '/attachment': typeof AttachmentIndexRoute
   '/mbti': typeof MbtiIndexRoute
   '/mood-disorders': typeof MoodDisordersIndexRoute
+  '/psychotic-disorders': typeof PsychoticDisordersIndexRoute
   '/neurodevelopmental': typeof NeurodevelopmentalIndexRoute
   '/personality-disorders': typeof PersonalityDisordersIndexRoute
   '/tests': typeof TestsIndexRoute
@@ -435,6 +451,7 @@ export interface FileRoutesById {
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
+  '/psychotic-disorders/$slug': typeof PsychoticDisordersSlugRoute
   '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/systems/$slug': typeof SystemsSlugRoute
@@ -447,6 +464,7 @@ export interface FileRoutesById {
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
   '/mood-disorders/': typeof MoodDisordersIndexRoute
+  '/psychotic-disorders/': typeof PsychoticDisordersIndexRoute
   '/neurodevelopmental/': typeof NeurodevelopmentalIndexRoute
   '/personality-disorders/': typeof PersonalityDisordersIndexRoute
   '/tests/': typeof TestsIndexRoute
@@ -486,6 +504,7 @@ export interface FileRouteTypes {
     | '/guides/personality-development'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
+    | '/psychotic-disorders/$slug'
     | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
@@ -498,6 +517,7 @@ export interface FileRouteTypes {
     | '/attachment/'
     | '/mbti/'
     | '/mood-disorders/'
+    | '/psychotic-disorders/'
     | '/neurodevelopmental/'
     | '/personality-disorders/'
     | '/tests/'
@@ -535,6 +555,7 @@ export interface FileRouteTypes {
     | '/guides/personality-development'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
+    | '/psychotic-disorders/$slug'
     | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
@@ -547,6 +568,7 @@ export interface FileRouteTypes {
     | '/attachment'
     | '/mbti'
     | '/mood-disorders'
+    | '/psychotic-disorders'
     | '/neurodevelopmental'
     | '/personality-disorders'
     | '/tests'
@@ -584,6 +606,7 @@ export interface FileRouteTypes {
     | '/guides/personality-development'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
+    | '/psychotic-disorders/$slug'
     | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/systems/$slug'
@@ -596,6 +619,7 @@ export interface FileRouteTypes {
     | '/attachment/'
     | '/mbti/'
     | '/mood-disorders/'
+    | '/psychotic-disorders/'
     | '/neurodevelopmental/'
     | '/personality-disorders/'
     | '/tests/'
@@ -634,6 +658,7 @@ export interface RootRouteChildren {
   GuidesPersonalityDevelopmentRoute: typeof GuidesPersonalityDevelopmentRoute
   MbtiTypeRoute: typeof MbtiTypeRoute
   MoodDisordersSlugRoute: typeof MoodDisordersSlugRoute
+  PsychoticDisordersSlugRoute: typeof PsychoticDisordersSlugRoute
   NeurodevelopmentalSlugRoute: typeof NeurodevelopmentalSlugRoute
   PersonalityDisordersSlugRoute: typeof PersonalityDisordersSlugRoute
   SystemsSlugRoute: typeof SystemsSlugRoute
@@ -646,6 +671,7 @@ export interface RootRouteChildren {
   AttachmentIndexRoute: typeof AttachmentIndexRoute
   MbtiIndexRoute: typeof MbtiIndexRoute
   MoodDisordersIndexRoute: typeof MoodDisordersIndexRoute
+  PsychoticDisordersIndexRoute: typeof PsychoticDisordersIndexRoute
   NeurodevelopmentalIndexRoute: typeof NeurodevelopmentalIndexRoute
   PersonalityDisordersIndexRoute: typeof PersonalityDisordersIndexRoute
   TestsIndexRoute: typeof TestsIndexRoute
@@ -887,11 +913,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoodDisordersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/psychotic-disorders/': {
+      id: '/psychotic-disorders/'
+      path: '/psychotic-disorders'
+      fullPath: '/psychotic-disorders/'
+      preLoaderRoute: typeof PsychoticDisordersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mood-disorders/$slug': {
       id: '/mood-disorders/$slug'
       path: '/mood-disorders/$slug'
       fullPath: '/mood-disorders/$slug'
       preLoaderRoute: typeof MoodDisordersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psychotic-disorders/$slug': {
+      id: '/psychotic-disorders/$slug'
+      path: '/psychotic-disorders/$slug'
+      fullPath: '/psychotic-disorders/$slug'
+      preLoaderRoute: typeof PsychoticDisordersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/neurodevelopmental/': {
@@ -1023,6 +1063,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesPersonalityDevelopmentRoute: GuidesPersonalityDevelopmentRoute,
   MbtiTypeRoute: MbtiTypeRoute,
   MoodDisordersSlugRoute: MoodDisordersSlugRoute,
+  PsychoticDisordersSlugRoute: PsychoticDisordersSlugRoute,
   NeurodevelopmentalSlugRoute: NeurodevelopmentalSlugRoute,
   PersonalityDisordersSlugRoute: PersonalityDisordersSlugRoute,
   SystemsSlugRoute: SystemsSlugRoute,
@@ -1035,6 +1076,7 @@ const rootRouteChildren: RootRouteChildren = {
   AttachmentIndexRoute: AttachmentIndexRoute,
   MbtiIndexRoute: MbtiIndexRoute,
   MoodDisordersIndexRoute: MoodDisordersIndexRoute,
+  PsychoticDisordersIndexRoute: PsychoticDisordersIndexRoute,
   NeurodevelopmentalIndexRoute: NeurodevelopmentalIndexRoute,
   PersonalityDisordersIndexRoute: PersonalityDisordersIndexRoute,
   TestsIndexRoute: TestsIndexRoute,

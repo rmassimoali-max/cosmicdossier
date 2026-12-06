@@ -233,6 +233,9 @@ function RootComponent() {
           <a href="/mood-disorders" className="hover:text-primary">
             Mood Disorders
           </a>
+          <a href="/psychotic-disorders" className="hover:text-primary">
+            Psychotic Disorders
+          </a>
           <a href="/therapy" className="hover:text-primary">
             Therapy &amp; treatment
           </a>
