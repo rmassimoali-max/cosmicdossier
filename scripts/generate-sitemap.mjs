@@ -115,6 +115,19 @@ for (const match of moodRegistry[1].matchAll(/^  "([a-z0-9-]+)":/gm)) {
   if (!knownMoodSlugs.has(match[1])) throw new Error("Unknown mood guide slug.");
   allUrls.add(`${SITE_URL}/mood-disorders/${match[1]}`);
 }
+// Only published psychotic guides belong in the public sitemap.
+for (const url of allUrls) {
+  if (url.startsWith(`${SITE_URL}/psychotic-disorders/`)) allUrls.delete(url);
+}
+allUrls.add(`${SITE_URL}/psychotic-disorders`);
+const psychoticSource = fs.readFileSync("src/lib/psychotic-disorders.ts", "utf8");
+const psychoticRegistry = psychoticSource.match(/export const psychoticGuides:[^=]+=\s*\{([\s\S]*?)\n?\};/);
+if (!psychoticRegistry) throw new Error("Published psychotic registry not found.");
+const knownPsychoticSlugs = new Set(getArticleSlugs("src/lib/psychotic-disorders.ts"));
+for (const match of psychoticRegistry[1].matchAll(/^  "([a-z0-9-]+)":/gm)) {
+  if (!knownPsychoticSlugs.has(match[1])) throw new Error("Unknown psychotic guide slug.");
+  allUrls.add(`${SITE_URL}/psychotic-disorders/${match[1]}`);
+}
 const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
 allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
