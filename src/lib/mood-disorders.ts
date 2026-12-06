@@ -1,3 +1,6 @@
+import { bipolarIGuide } from "./mood-bipolar-i";
+import { bipolarIIGuide } from "./mood-bipolar-ii";
+import { cyclothymicGuide } from "./mood-cyclothymic";
 import { majorDepressiveGuide } from "./mood-major-depressive";
 import { persistentDepressiveGuide } from "./mood-persistent-depressive";
 import { premenstrualDysphoricGuide } from "./mood-premenstrual-dysphoric";
@@ -108,6 +111,9 @@ export type MoodGuide = {
 
 // Populate only after editorial review. Unpublished guides are not indexed.
 export const moodGuides: Partial<Record<MoodSlug, MoodGuide>> = {
+  "bipolar-i-disorder": bipolarIGuide,
+  "bipolar-ii-disorder": bipolarIIGuide,
+  "cyclothymic-disorder": cyclothymicGuide,
   "major-depressive-disorder": majorDepressiveGuide,
   "persistent-depressive-disorder": persistentDepressiveGuide,
   "premenstrual-dysphoric-disorder": premenstrualDysphoricGuide,
