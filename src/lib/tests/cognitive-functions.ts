@@ -13,8 +13,8 @@ const functions = [
       "I often arrive at an interpretation before I can articulate each step.",
       "I enjoy distilling complex ideas into a single underlying insight.",
       "I rarely try to integrate separate observations into a broader meaning.",
-      "I tend to leave impressions unconnected rather than form an overarching interpretation."
-    ]
+      "I tend to leave impressions unconnected rather than form an overarching interpretation.",
+    ],
   ],
   [
     "Ne",
@@ -28,8 +28,8 @@ const functions = [
       "I notice potential connections between ideas from different fields.",
       "I enjoy generating alternatives before selecting an approach.",
       "I rarely explore alternative possibilities once I have an initial idea.",
-      "I seldom find myself imagining unexpected combinations of ideas."
-    ]
+      "I seldom find myself imagining unexpected combinations of ideas.",
+    ],
   ],
   [
     "Si",
@@ -43,8 +43,8 @@ const functions = [
       "I use past experiences as reference points when evaluating new information.",
       "I often recall the particular details that made an experience distinctive.",
       "I rarely consult remembered experiences when evaluating a new situation.",
-      "I seldom notice differences between a current experience and a familiar one."
-    ]
+      "I seldom notice differences between a current experience and a familiar one.",
+    ],
   ],
   [
     "Se",
@@ -58,8 +58,8 @@ const functions = [
       "I readily adapt my physical actions to changes in the environment.",
       "I enjoy exploring the immediate qualities of a place or activity.",
       "I rarely attend closely to what is happening in my physical surroundings.",
-      "I seldom explore a situation through direct sensory experience."
-    ]
+      "I seldom explore a situation through direct sensory experience.",
+    ],
   ],
   [
     "Ti",
@@ -73,8 +73,8 @@ const functions = [
       "I like understanding why a rule works rather than merely applying it.",
       "I refine my conceptual models when I discover logical inconsistencies.",
       "I rarely examine the internal logic of explanations I encounter.",
-      "I seldom question whether the assumptions of an argument fit together."
-    ]
+      "I seldom question whether the assumptions of an argument fit together.",
+    ],
   ],
   [
     "Te",
@@ -88,8 +88,8 @@ const functions = [
       "I look for ways to make a process more effective.",
       "I prefer to clarify responsibilities when coordinating a task.",
       "I rarely define measurable outcomes when organizing a project.",
-      "I seldom compare methods using practical evidence of their effectiveness."
-    ]
+      "I seldom compare methods using practical evidence of their effectiveness.",
+    ],
   ],
   [
     "Fi",
@@ -103,8 +103,8 @@ const functions = [
       "I take time to clarify what feels personally meaningful.",
       "I evaluate difficult choices against my own ethical commitments.",
       "I rarely consider my personal values when evaluating a choice.",
-      "I seldom reflect on whether my actions express my own convictions."
-    ]
+      "I seldom reflect on whether my actions express my own convictions.",
+    ],
   ],
   [
     "Fe",
@@ -118,52 +118,52 @@ const functions = [
       "I consider interpersonal needs when coordinating a shared decision.",
       "I look for ways to communicate disagreement while respecting relationships.",
       "I rarely consider the emotional impact of my words on a group.",
-      "I seldom take shared interpersonal values into account when making a joint decision."
-    ]
-  ]
+      "I seldom take shared interpersonal values into account when making a joint decision.",
+    ],
+  ],
 ] as const;
 
 const narratives: Record<string, readonly [string, string, string]> = {
-  "Ni": [
+  Ni: [
     "You report less reliance on synthesizing impressions into a single interpretation. You may prefer explicit evidence or multiple alternatives.",
     "You sometimes consolidate impressions into a broader theme. Notice when a coherent interpretation helps and when it closes inquiry too early.",
-    "You frequently report seeking underlying meaning and coherent future patterns. Test compelling interpretations against observable evidence and alternatives."
+    "You frequently report seeking underlying meaning and coherent future patterns. Test compelling interpretations against observable evidence and alternatives.",
   ],
-  "Ne": [
+  Ne: [
     "Generating many alternatives is less prominent in your responses. This does not imply limited creativity.",
     "You report exploring possibilities selectively. Consider when brainstorming helps versus when a decision is needed.",
-    "You report readily generating associations and alternatives. Try selecting a promising possibility and testing it before expanding further."
+    "You report readily generating associations and alternatives. Try selecting a promising possibility and testing it before expanding further.",
   ],
-  "Si": [
+  Si: [
     "Remembered details are less prominent as a reported reference point. This is not a memory test.",
     "You draw on familiar experiences in some contexts. Notice when precedent helps and when circumstances differ.",
-    "You frequently reference remembered details and experiences. Consider which lessons remain applicable and which need updating."
+    "You frequently reference remembered details and experiences. Consider which lessons remain applicable and which need updating.",
   ],
-  "Se": [
+  Se: [
     "Immediate sensory engagement is less prominent in your responses. This is not a measure of sensory ability.",
     "You report attending to present conditions selectively. Notice when direct observation adds information unavailable through reflection.",
-    "You report frequent attention to immediate sensory conditions and direct interaction. Pair real-time observations with reflection on longer-term consequences."
+    "You report frequent attention to immediate sensory conditions and direct interaction. Pair real-time observations with reflection on longer-term consequences.",
   ],
-  "Ti": [
+  Ti: [
     "Internal logical analysis is less prominent in these responses. This does not measure reasoning ability.",
     "You examine conceptual consistency in some situations. Notice when clarifying assumptions improves a decision.",
-    "You frequently report examining definitions and internal consistency. Test coherent explanations against external evidence and practical needs."
+    "You frequently report examining definitions and internal consistency. Test coherent explanations against external evidence and practical needs.",
   ],
-  "Te": [
+  Te: [
     "Explicit outcome criteria and organization are less prominent in these responses. This does not establish poor executive functioning.",
     "You report using practical criteria selectively. Consider when clear milestones make a task easier.",
-    "You frequently report organizing around observable outcomes. Check whether efficiency criteria also reflect the values and needs involved."
+    "You frequently report organizing around observable outcomes. Check whether efficiency criteria also reflect the values and needs involved.",
   ],
-  "Fi": [
+  Fi: [
     "Explicit reflection on personal convictions is less prominent here. This does not imply weak ethics or shallow emotions.",
     "You report consulting personal values in some contexts. Notice which commitments matter when expectations conflict.",
-    "You frequently report evaluating choices against personal convictions. Consider how to communicate those commitments while remaining open to other perspectives."
+    "You frequently report evaluating choices against personal convictions. Consider how to communicate those commitments while remaining open to other perspectives.",
   ],
-  "Fe": [
+  Fe: [
     "Shared interpersonal expectations are less prominent here. This does not establish low empathy.",
     "You report attending to interpersonal context selectively. Notice when shared needs and personal boundaries diverge.",
-    "You frequently report considering shared values and emotional context. Distinguish accommodating others from assuming responsibility for their feelings."
-  ]
+    "You frequently report considering shared values and emotional context. Distinguish accommodating others from assuming responsibility for their feelings.",
+  ],
 };
 
 export const COGNITIVE_FUNCTIONS_TEST: TestDef = {
@@ -177,7 +177,8 @@ export const COGNITIVE_FUNCTIONS_TEST: TestDef = {
     "Self-reported preferences for eight Jungian-inspired ways of perceiving and evaluating experience.",
   background:
     "Inspired by Carl Jung's psychological types and later eight-function interpretations. These are theoretical constructs, not established independent cognitive abilities. This original questionnaire is not an official MBTI instrument.",
-  citation: "Jung, C. G. (1971). Psychological Types. Collected Works, Vol. 6. Princeton University Press. (Original work published 1921.)",
+  citation:
+    "Jung, C. G. (1971). Psychological Types. Collected Works, Vol. 6. Princeton University Press. (Original work published 1921.)",
   minutes: "~10–12 minutes",
   disclaimer:
     "Educational reflection only. This questionnaire has not been psychometrically validated. Scores are descriptive, not percentiles, abilities, diagnoses or evidence of a fixed function stack.",
@@ -206,7 +207,12 @@ export const COGNITIVE_FUNCTIONS_TEST: TestDef = {
   })),
   scoreAnswers: (answers) => {
     const test = COGNITIVE_FUNCTIONS_TEST;
-    if (test.items.some(({ id }) => !Number.isInteger(answers[id]) || answers[id]! < 1 || answers[id]! > 5)) return {};
+    if (
+      test.items.some(
+        ({ id }) => !Number.isInteger(answers[id]) || answers[id]! < 1 || answers[id]! > 5,
+      )
+    )
+      return {};
     return scoreDimensions(test.items, test.scale, answers);
   },
   resultDetails: (scores) =>

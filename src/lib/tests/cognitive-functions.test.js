@@ -21,7 +21,11 @@ describe("cognitive functions", () => {
     }
   });
   test("independent endpoints and midpoint", () => {
-    for (const [value, expected] of [[1, 0], [3, 50], [5, 100]]) {
+    for (const [value, expected] of [
+      [1, 0],
+      [3, 50],
+      [5, 100],
+    ]) {
       expect(Object.values(scoreTest(instrument, answers(value)))).toEqual(Array(8).fill(expected));
     }
     const input = answers(1);
@@ -36,20 +40,35 @@ describe("cognitive functions", () => {
   });
   test("local encoding and account score validation", () => {
     const input = answers(3);
-    expect(decodeAnswers(instrument.items, encodeAnswers(instrument.items, input), instrument.scale)).toEqual(input);
-    expect(saveAssessmentSchema.safeParse({ assessmentSlug: instrument.slug, scores: scoreTest(instrument, input) }).success).toBe(true);
-    expect(saveAssessmentSchema.safeParse({ assessmentSlug: instrument.slug, scores: { Ni: 50 } }).success).toBe(false);
+    expect(
+      decodeAnswers(instrument.items, encodeAnswers(instrument.items, input), instrument.scale),
+    ).toEqual(input);
+    expect(
+      saveAssessmentSchema.safeParse({
+        assessmentSlug: instrument.slug,
+        scores: scoreTest(instrument, input),
+      }).success,
+    ).toBe(true);
+    expect(
+      saveAssessmentSchema.safeParse({ assessmentSlug: instrument.slug, scores: { Ni: 50 } })
+        .success,
+    ).toBe(false);
   });
   test("type comparison never changes independent scores", () => {
     const scores = scoreTest(instrument, answers(5));
     expect(cognitiveFunctionReflection(scores, "INFJ")).toContain("Ni, Fe, Ti, Se");
-    expect(cognitiveFunctionReflection(scores, "INFJ")).toContain("neither confirms nor invalidates");
+    expect(cognitiveFunctionReflection(scores, "INFJ")).toContain(
+      "neither confirms nor invalidates",
+    );
     expect(cognitiveFunctionReflection(scores, "UNKNOWN")).not.toContain("conventional model");
     expect(cognitiveFunctionReflection({ Ni: 100 }, "INFJ")).toBeUndefined();
     expect(Object.values(scores)).toEqual(Array(8).fill(100));
   });
   test("standalone evidence enters dossier synthesis", () => {
-    const profile = buildProfile({ name: "Example", assessmentResults: { [instrument.slug]: scoreTest(instrument, answers(5)) } });
+    const profile = buildProfile({
+      name: "Example",
+      assessmentResults: { [instrument.slug]: scoreTest(instrument, answers(5)) },
+    });
     expect(profile.psychometricDomainCount).toBe(1);
     expect(integratedRead(profile)).toContain("broad endorsement across all eight preferences");
   });

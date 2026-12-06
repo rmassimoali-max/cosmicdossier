@@ -123,7 +123,11 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     }
   };
 
-  const privateResult = ["intolerance-of-uncertainty", "rejection-sensitivity", "cognitive-functions"].includes(test.slug);
+  const privateResult = [
+    "intolerance-of-uncertainty",
+    "rejection-sensitivity",
+    "cognitive-functions",
+  ].includes(test.slug);
   const storageKey =
     test.slug === "intolerance-of-uncertainty"
       ? `cosmic-uncertainty-v1:${person}`
@@ -440,11 +444,13 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
         ) : null}
         {test.slug === "cognitive-functions" ? (
           <section className="panel mt-8 space-y-3 p-6">
-            <h2 className="font-display text-xl text-foreground">Understanding cognitive preferences</h2>
+            <h2 className="font-display text-xl text-foreground">
+              Understanding cognitive preferences
+            </h2>
             <p className="text-sm text-muted-foreground">
-              Eight independent scores describe your responses, not cognitive abilities or a fixed hierarchy.
-              Reverse-keyed items are scored as six minus the response. Each function's eight adjusted
-              responses are averaged and mapped to the possible 0–100 range.
+              Eight independent scores describe your responses, not cognitive abilities or a fixed
+              hierarchy. Reverse-keyed items are scored as six minus the response. Each function's
+              eight adjusted responses are averaged and mapped to the possible 0–100 range.
             </p>
             <div className="flex flex-wrap gap-3 text-sm text-primary underline">
               <a href="/articles/cognitive-functions-explained">Cognitive functions explained</a>
@@ -614,7 +620,8 @@ function Results({
           ))}
           {(test.slug === "cognitive-functions"
             ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
-            : test.dimensions).map((dim) => {
+            : test.dimensions
+          ).map((dim) => {
             const score = scores[dim.key] ?? 0;
             const band = bandFor(dim, score);
             return (
@@ -659,11 +666,18 @@ function Results({
       ) : null}
       {test.slug === "cognitive-functions" ? (
         <section className="panel space-y-3 p-6">
-          <h3 className="font-display text-xl text-foreground">Compare with your MBTI reflection</h3>
+          <h3 className="font-display text-xl text-foreground">
+            Compare with your MBTI reflection
+          </h3>
           <p className="text-sm text-muted-foreground">
             {cognitiveFunctionReflection(scores, (person === 2 ? session.p2 : session.p1)?.mbti)}
           </p>
-          <Link to="/tests/$slug" params={{ slug: "mbti" }} search={{ r: undefined, person }} className="text-sm text-primary underline">
+          <Link
+            to="/tests/$slug"
+            params={{ slug: "mbti" }}
+            search={{ r: undefined, person }}
+            className="text-sm text-primary underline"
+          >
             Explore the MBTI questionnaire
           </Link>
         </section>
@@ -799,7 +813,9 @@ function Results({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {!["intolerance-of-uncertainty", "rejection-sensitivity", "cognitive-functions"].includes(test.slug) ? (
+        {!["intolerance-of-uncertainty", "rejection-sensitivity", "cognitive-functions"].includes(
+          test.slug,
+        ) ? (
           <CButton variant="outline" onClick={onShare}>
             {copied ? "Link copied" : "Share my result"}
           </CButton>
