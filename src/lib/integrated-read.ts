@@ -1,3 +1,4 @@
+import { cognitiveFunctionReflection } from "./cognitive-function-reflection";
 import { isBand, isL, type Profile } from "./profile";
 
 const boundary =
@@ -32,6 +33,8 @@ export function integratedRead(p: Profile): string {
       `Your Enneagram ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} offers a motivational lens centered on ${p.ennea.coreDesire.toLowerCase().replace(/\.$/, "")}.`,
     );
   }
+  const cognitive = cognitiveFunctionReflection(results["cognitive-functions"], p.mbti?.type);
+  if (cognitive) core.unshift(cognitive);
   if (isBand(p, "Openness", "high")) {
     core.push(
       high(p.hexaco?.["O"])
