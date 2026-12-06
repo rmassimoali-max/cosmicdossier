@@ -206,6 +206,11 @@ export const emotionalDysregulationGuide: MoodGuide = {
     }
   ],
   "related": [
+    {"label":"Borderline personality disorder","href":"/personality-disorders/borderline"},
+    {"label":"Complex PTSD","href":"/trauma/complex-ptsd"},
+    {"label":"ADHD","href":"/neurodevelopmental/adhd"},
+    {"label":"Attachment trauma","href":"/trauma/attachment-trauma"},
+    {"label":"Psychodynamic therapy","href":"/articles/psychodynamic-therapy"},
     {
       "label": "Hypomania vs. mania",
       "href": "/mood-disorders/hypomania-vs-mania"
