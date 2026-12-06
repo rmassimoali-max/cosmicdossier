@@ -6,8 +6,7 @@ import { ResultsPage } from "@/components/cosmic/psy5/ResultsPage";
 import { assessmentAvailability } from "@/lib/assessments/comprehensive-psy5/assessment.functions";
 import type { scoreAssessment } from "@/lib/assessments/comprehensive-psy5/scoringEngine";
 
-const title =
-  "Comprehensive 216-Item Personality & Trait Assessment (PSY-5 / CAT-PD-SF) | Cosmic Dossier";
+const title = "PSY-5 Personality Assessment (216 Items) | Cosmic Dossier";
 const description =
   "Take the full 216-item scientific personality assessment across 33 traits and 5 core psychological domains. Includes response validity checks and detailed visual trait breakdowns.";
 const url = "https://www.cosmicdossier.com/assessments/comprehensive-psy5-personality-inventory";
@@ -19,14 +18,12 @@ export const Route = createFileRoute("/assessments/comprehensive-psy5-personalit
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: url },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       ...(!loaderData?.indexable ? [{ name: "robots", content: "noindex,nofollow" }] : []),
     ],
-    links: [{ rel: "canonical", href: url }],
   }),
   component: InventoryRoute,
 });

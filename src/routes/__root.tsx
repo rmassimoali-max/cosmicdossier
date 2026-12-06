@@ -90,12 +90,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Astrology, MBTI, Enneagram, attachment style and Big Five woven into one personality dossier.",
       },
-      { property: "og:title", content: "Cosmic Dossier" },
-      {
-        property: "og:description",
-        content:
-          "Astrology, MBTI, Enneagram, attachment style and Big Five woven into one personality dossier.",
-      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -128,12 +122,49 @@ function CanonicalTags() {
       ),
     }),
   });
-  if (isNotFound || !pathname) return null;
+  if (isNotFound || !pathname || pathname.startsWith("/assessment/")) return null;
   const url = canonicalUrl(pathname);
   return (
     <>
       <link rel="canonical" href={url} />
       <meta property="og:url" content={url} />
+    </>
+  );
+}
+
+function SocialMetadataFallbacks() {
+  const matches = useRouterState({ select: (state) => state.matches });
+  const entries = matches.flatMap((match) => match.meta ?? []).reverse();
+  const find = (key: "name" | "property" | "title", value?: string) => {
+    for (const entry of entries) {
+      if (!entry || typeof entry !== "object") continue;
+      const meta = entry as Record<string, unknown>;
+      if (key === "title") {
+        if (typeof meta["title"] === "string") return meta["title"];
+        continue;
+      }
+      if (meta[key] === value && typeof meta["content"] === "string") return meta["content"];
+    }
+    return undefined;
+  };
+  const title = find("property", "og:title") ?? find("title");
+  const description = find("property", "og:description") ?? find("name", "description");
+  const image = find("property", "og:image") ?? canonicalUrl("/social-card.png");
+  return (
+    <>
+      {title && !find("property", "og:title") && <meta property="og:title" content={title} />}
+      {description && !find("property", "og:description") && (
+        <meta property="og:description" content={description} />
+      )}
+      {title && !find("name", "twitter:title") && <meta name="twitter:title" content={title} />}
+      {description && !find("name", "twitter:description") && (
+        <meta name="twitter:description" content={description} />
+      )}
+      {!find("property", "og:image") && <meta property="og:image" content={image} />}
+      {!find("name", "twitter:image") && <meta name="twitter:image" content={image} />}
+      {!find("property", "og:site_name") && (
+        <meta property="og:site_name" content="Cosmic Dossier" />
+      )}
     </>
   );
 }
@@ -144,6 +175,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <CanonicalTags />
+        <SocialMetadataFallbacks />
       </head>
       <body>
         {children}

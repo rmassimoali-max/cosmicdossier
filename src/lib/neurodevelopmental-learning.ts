@@ -164,7 +164,7 @@ export const learningGuide = defineGuide({
     },
     {
       label: "U.S. Department of Education: Office for Civil Rights",
-      href: "https://www.ed.gov/laws-and-policy/civil-rights-laws",
+      href: "https://www.ed.gov/laws-and-policy/civil-rights-laws/disability-discrimination",
     },
   ],
   related: [

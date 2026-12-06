@@ -139,7 +139,9 @@ function AttachmentLanding() {
         </Link>
 
         <div className="mt-10 max-w-3xl">
-          <SectionTitle kicker="The Dossier Files">Attachment Theory</SectionTitle>
+          <SectionTitle as="h1" kicker="The Dossier Files">
+            Attachment Theory
+          </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Attachment theory describes the patterns we develop, starting in early childhood, for
             seeking closeness and handling its absence — patterns that carry forward, often

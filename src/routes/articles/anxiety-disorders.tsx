@@ -6,6 +6,10 @@ import { topics, searchIndex } from "@/lib/articleTopics";
 import { anxietyDisorders, anxietyGroups, publishedAnxietySlugs } from "@/lib/anxiety-disorders";
 
 const topic = topics[6];
+const guidePath = (slug: string) =>
+  slug === "post-traumatic-stress-disorder"
+    ? "/trauma/post-traumatic-stress-disorder"
+    : "/anxiety-disorders/" + slug;
 const title = "Anxiety & Anxiety Disorders: Guides | Cosmic Dossier";
 const description =
   "Explore clinical guides to anxiety, panic, phobias, and avoidance, with evidence-based treatment information and historical context for OCD and PTSD.";
@@ -42,7 +46,7 @@ export const Route = createFileRoute("/articles/anxiety-disorders")({
                 "@type": "ListItem",
                 position: i + 1,
                 name: d.name,
-                url: "https://www.cosmicdossier.com/anxiety-disorders/" + d.slug,
+                url: "https://www.cosmicdossier.com" + guidePath(d.slug),
               })),
           },
         }),
@@ -105,7 +109,7 @@ function AnxietyTopicPage() {
                 .map((d) => (
                   <a
                     key={d.slug}
-                    href={"/anxiety-disorders/" + d.slug}
+                    href={guidePath(d.slug)}
                     className="panel group block min-w-0 p-5"
                   >
                     <AnxietyArt slug={d.slug} className="mb-4 h-24 w-full rounded-lg" />

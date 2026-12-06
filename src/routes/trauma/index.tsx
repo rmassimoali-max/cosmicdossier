@@ -92,7 +92,7 @@ const readingOptions = [
   },
 ] satisfies readonly ReadingOption[];
 
-const title = "Understanding Trauma & Stressor-Related Patterns | Cosmic Dossier";
+const title = "Trauma & Stressor-Related Disorders | Cosmic Dossier";
 const description =
   "Explore PTSD, complex PTSD, acute stress, adjustment disorders, dissociation and relational trauma through clinically grounded educational guides.";
 

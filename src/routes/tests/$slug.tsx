@@ -53,8 +53,8 @@ export const Route = createFileRoute("/tests/$slug")({
                 : test.slug === "big-five"
                   ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
                   : test.slug === "attachment-style"
-                    ? "Free Adult Attachment Style Test (28 Questions) | Cosmic Dossier"
-                    : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
+                    ? "Free Adult Attachment Style Test | Cosmic Dossier"
+                    : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {

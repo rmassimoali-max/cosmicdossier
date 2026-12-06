@@ -88,7 +88,7 @@ function AttachmentStylePage() {
         </Link>
 
         <header className="mt-8">
-          <SectionTitle>{style.name}</SectionTitle>
+          <SectionTitle as="h1">{style.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">{style.tagline}</p>
         </header>
 

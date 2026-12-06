@@ -45,7 +45,7 @@ function TraumaTopic() {
           ← The Dossier Library
         </a>
         <div className="mt-8">
-          <SectionTitle kicker="THE DOSSIER LIBRARY">
+          <SectionTitle as="h1" kicker="THE DOSSIER LIBRARY">
             Trauma &amp; Stressor-Related Disorders
           </SectionTitle>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">

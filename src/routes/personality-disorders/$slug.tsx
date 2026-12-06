@@ -139,7 +139,7 @@ function PDPage() {
           <p className="tracking-cosmic text-xs text-primary/80">
             {pd.cluster === "other" ? CLUSTER_INFO.other.label : CLUSTER_INFO[pd.cluster].label}
           </p>
-          <SectionTitle>{pd.name}</SectionTitle>
+          <SectionTitle as="h1">{pd.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">"{pd.tagline}"</p>
         </header>
 

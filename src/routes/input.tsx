@@ -308,6 +308,8 @@ function InputPage() {
           ← Cosmic Dossier
         </Link>
 
+        <h1 className="sr-only">Create your Cosmic Dossier</h1>
+
         <div className="mt-8 animate-drift-in">
           <SectionTitle kicker="Step one">Person 1</SectionTitle>
           <PersonCard

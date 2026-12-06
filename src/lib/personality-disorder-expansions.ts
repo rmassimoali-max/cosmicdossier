@@ -337,8 +337,8 @@ export const PD_EXPANSIONS: Record<string, ClinicalBase> = {
       ...sharedRefs,
       {
         title:
-          "Diedrich, A., & Voderholzer, U. (2015). The diagnosis of and treatment recommendations for obsessive-compulsive personality disorder. Deutsches Ärzteblatt International, 112(41), 706–713. https://doi.org/10.3238/arztebl.2015.0706",
-        href: "https://doi.org/10.3238/arztebl.2015.0706",
+          "Diedrich, A., & Voderholzer, U. (2015). Obsessive-compulsive personality disorder: A current review. Current Psychiatry Reports, 17(2), 2. https://doi.org/10.1007/s11920-014-0547-8",
+        href: "https://doi.org/10.1007/s11920-014-0547-8",
       },
     ],
   },
