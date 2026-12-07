@@ -6,7 +6,10 @@ import { saveAssessment } from "@/lib/saved-assessments.functions";
 import { StarField } from "@/components/cosmic/StarField";
 import { Bar, CButton, SectionTitle } from "@/components/cosmic/ui";
 import { Button } from "@/components/ui/button";
-import { cognitiveFunctionReflection } from "@/lib/cognitive-function-reflection";
+import {
+  leadingCognitiveComparisons,
+  cognitiveFunctionReflection,
+} from "@/lib/cognitive-function-reflection";
 import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
 import { canGenerateDossier, getSession, setSession, useSession } from "@/lib/session";
@@ -624,6 +627,31 @@ function Results({
           ).map((dim) => {
             const score = scores[dim.key] ?? 0;
             const band = bandFor(dim, score);
+            if (test.slug === "cognitive-functions") {
+              return (
+                <div key={dim.key} className="space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span className="text-sm text-foreground">{dim.label}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {score}/100 · {band.label}
+                    </span>
+                  </div>
+                  <div
+                    className="h-2 overflow-hidden rounded-full bg-muted"
+                    role="meter"
+                    aria-label={dim.label}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={score}
+                  >
+                    <div
+                      className="h-full rounded-full bg-primary"
+                      style={{ width: `${score}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            }
             return (
               <Bar
                 key={dim.key}
@@ -671,6 +699,56 @@ function Results({
           </h3>
           <p className="text-sm text-muted-foreground">
             {cognitiveFunctionReflection(scores, (person === 2 ? session.p2 : session.p1)?.mbti)}
+          </p>
+          <h3 className="font-display text-xl text-gold">Explore theoretical type similarities</h3>
+          <p className="text-sm text-muted-foreground">
+            These leading comparisons (including ties) use an illustrative ordering heuristic, not a
+            validated typing algorithm or probability. Similar scores may produce different
+            ordering; no type is assigned.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {leadingCognitiveComparisons(scores).map((candidate) => (
+              <div key={candidate.type} className="rounded-lg border border-border p-4 space-y-3">
+                <Link
+                  to="/mbti/$type"
+                  params={{ type: candidate.type.toLowerCase() }}
+                  className="font-display text-xl text-gold"
+                >
+                  {candidate.type}
+                </Link>
+                {candidate.stack.map((key, index) => (
+                  <div key={key} className="text-xs">
+                    <div className="flex justify-between gap-2">
+                      <span>
+                        {key} · {["Dominant", "Auxiliary", "Tertiary", "Inferior"][index]}
+                      </span>
+                      <span>{scores[key]}/100</span>
+                    </div>
+                    <div className="mt-1 h-1.5 rounded-full bg-muted">
+                      <div
+                        className="h-full rounded-full bg-primary"
+                        style={{ width: `${scores[key]}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+                <p className="text-xs text-foreground">
+                  Where it fits:{" "}
+                  {candidate.strengths.join(" ") ||
+                    "No leading preference reaches the higher band."}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Where it differs:{" "}
+                  {candidate.differences.join(" ") ||
+                    "No large discrepancy flagged by this heuristic."}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Method: leading, auxiliary and tertiary endorsement receive weights of 40%, 30% and 15%;
+            lower inferior endorsement receives 15%. Ordering reversals and stronger outside
+            preferences reduce the comparison score. These weights are design choices.
           </p>
           <Link
             to="/tests/$slug"
