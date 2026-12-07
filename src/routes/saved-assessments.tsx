@@ -234,12 +234,18 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     scores: item.scores,
   });
   if (!test || item.result_version !== 1 || !validated.success) {
-    return <p className="mt-4 text-sm text-muted-foreground">This saved result is not compatible with the current assessment.</p>;
+    return (
+      <p className="mt-4 text-sm text-muted-foreground">
+        This saved result is not compatible with the current assessment.
+      </p>
+    );
   }
   const scores = validated.data.scores;
   return (
     <section className="mt-5 space-y-3 rounded-lg border border-border p-5">
-      <h3 className="font-display text-2xl text-gold">{test.resultLabel?.(scores) ?? "Saved result"}</h3>
+      <h3 className="font-display text-2xl text-gold">
+        {test.resultLabel?.(scores) ?? "Saved result"}
+      </h3>
       <p className="text-sm text-muted-foreground">{test.resultSummary?.(scores)}</p>
       <dl className="space-y-2">
         {Object.entries(scores).map(([key, score]) => (
@@ -249,7 +255,10 @@ function SavedResult({ item }: { item: SavedAssessment }) {
           </div>
         ))}
       </dl>
-      <p className="text-xs text-muted-foreground">Saved scores only. Original questionnaire responses and answer-level interpretations are not stored here.</p>
+      <p className="text-xs text-muted-foreground">
+        Saved scores only. Original questionnaire responses and answer-level interpretations are not
+        stored here.
+      </p>
       {test.disclaimer ? <p className="text-xs text-muted-foreground">{test.disclaimer}</p> : null}
     </section>
   );

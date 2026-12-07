@@ -375,21 +375,21 @@ function ReportPage() {
           <IdentityStrip person={session.p1} chart={chart1} />
           {status === "done" && d1 && unlocked ? (
             <div className="mt-6 flex flex-wrap items-center gap-3">
-                <CButton
-                  disabled={locked}
-                  title={locked ? "Unlock the full dossier to export a PDF" : undefined}
-                  onClick={() =>
-                    void downloadDossierPdf({
-                      person: session.p1,
-                      chart: chart1,
-                      dossier: d1,
-                      synastry: syn,
-                      partner: session.p2,
-                    })
-                  }
-                >
-                  Download PDF
-                </CButton>
+              <CButton
+                disabled={locked}
+                title={locked ? "Unlock the full dossier to export a PDF" : undefined}
+                onClick={() =>
+                  void downloadDossierPdf({
+                    person: session.p1,
+                    chart: chart1,
+                    dossier: d1,
+                    synastry: syn,
+                    partner: session.p2,
+                  })
+                }
+              >
+                Download PDF
+              </CButton>
             </div>
           ) : null}
         </div>

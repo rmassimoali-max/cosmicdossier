@@ -20,7 +20,9 @@ import { attachmentQuadrant, LEGACY_ATTACHMENT_TEST } from "@/lib/tests/attachme
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
 export const Route = createFileRoute("/tests/$slug")({
-  validateSearch: (search: Record<string, unknown>): { r: string | undefined; person: 1 | 2 | undefined; retake?: boolean } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { r: string | undefined; person: 1 | 2 | undefined; retake?: boolean } => {
     const raw = search["r"];
     // Accept both the JSON-quoted form the app generates and a bare pasted value.
     const r = typeof raw === "string" ? raw : typeof raw === "number" ? String(raw) : undefined;
@@ -101,7 +103,17 @@ function TestPage() {
   );
 }
 
-function TestFlow({ test, r, person, retake }: { test: TestDef; r: string | undefined; person: 1 | 2; retake?: boolean }) {
+function TestFlow({
+  test,
+  r,
+  person,
+  retake,
+}: {
+  test: TestDef;
+  r: string | undefined;
+  person: 1 | 2;
+  retake?: boolean;
+}) {
   const navigate = useNavigate();
   const getAccount = useServerFn(getCurrentAccount);
   const save = useServerFn(saveAssessment);

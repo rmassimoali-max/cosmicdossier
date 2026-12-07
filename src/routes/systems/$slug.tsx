@@ -121,7 +121,13 @@ function SystemPage() {
 
         <header className="mt-8">
           {system.slug === "astrology" ? (
-            <img src="/brand/editorial-emblem.svg" alt="" width={96} height={96} className="h-24 w-24" />
+            <img
+              src="/brand/editorial-emblem.svg"
+              alt=""
+              width={96}
+              height={96}
+              className="h-24 w-24"
+            />
           ) : (
             <p className="text-4xl">{system.glyph}</p>
           )}
