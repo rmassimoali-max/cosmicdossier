@@ -221,7 +221,7 @@ export const ALEXITHYMIA_TEST: TestDef = {
     const test = ALEXITHYMIA_TEST;
     const scores = scoreDimensions(test.items, test.scale, answers);
     const values = Object.values(scores);
-    return { ...scores, overall: values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : 0 };
+    return values.length === test.dimensions.length ? { ...scores, overall: Math.round(values.reduce((a, b) => a + b, 0) / values.length) } : scores;
   },
   resultLabel: (s) => (s["overall"] ?? 0) <= 35 ? "Low Alexithymic Traits" : (s["overall"] ?? 0) <= 65 ? "Moderate Alexithymic Traits" : "Elevated Alexithymic Traits",
   resultSummary: (s) => `Your overall descriptive score is ${s["overall"]}/100. Explore each dimension separately: recognizing feelings, communicating them and directing attention inward are distinct processes. This result does not establish a diagnosis, cause, or level of empathy.`,
