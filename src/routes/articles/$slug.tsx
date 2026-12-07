@@ -16,6 +16,10 @@ const imageDimensions: Record<string, { width: number; height: number }> = {
   "schwartz-editorial.webp": { width: 724, height: 724 },
   "hayes-editorial.webp": { width: 725, height: 724 },
   "foa-editorial.webp": { width: 724, height: 724 },
+  "family-pioneers-editorial.webp": { width: 960, height: 640 },
+  "satir-editorial.webp": { width: 960, height: 960 },
+  "breuer-editorial.webp": { width: 960, height: 1051 },
+  "meyer-editorial.webp": { width: 960, height: 1051 },
   "kernberg-editorial.webp": { width: 960, height: 1051 },
   "erikson-editorial.webp": { width: 960, height: 1058 },
   "freud-editorial.webp": { width: 960, height: 1051 },
@@ -461,30 +465,38 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "family-systems-therapy": [
     {
-      file: "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg",
-      caption: "Braulio Montalvo, Salvador Minuchin, and Jay Haley. James Keim, CC BY-SA 3.0.",
-      alt: "Group photograph of three family therapy pioneers",
+      file: "family-pioneers-editorial.webp",
+      caption:
+        "Braulio Montalvo, Salvador Minuchin, and Jay Haley. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Braulio Montalvo, Salvador Minuchin, and Jay Haley",
+      editorial: true,
     },
     {
-      file: "VirginiaSatir.jpg",
-      caption: "Virginia Satir. William Meyer, released into the public domain.",
-      alt: "Portrait of Virginia Satir",
+      file: "satir-editorial.webp",
+      caption:
+        "Virginia Satir. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Virginia Satir",
+      editorial: true,
     },
   ],
   "psychodynamic-therapy": [
     {
-      file: "Josef Breuer, 1905.jpg",
-      caption: "Josef Breuer, 1905. Unknown photographer; Wikimedia Commons, public domain.",
-      alt: "Historical portrait of Josef Breuer",
+      file: "breuer-editorial.webp",
+      caption:
+        "Josef Breuer. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Josef Breuer",
+      editorial: true,
     },
     portraits["sigmund-freud-theories-explained"],
   ],
   "jungian-therapy": [portraits["carl-jung-theories-explained"]],
   "interpersonal-therapy-ipt": [
     {
-      file: "Adolf Meyer LCCN2010650136.jpg",
-      caption: "Adolf Meyer, 1922. Doris Ulmann; Library of Congress, public domain.",
-      alt: "Historical portrait of Adolf Meyer",
+      file: "meyer-editorial.webp",
+      caption:
+        "Adolf Meyer. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Adolf Meyer",
+      editorial: true,
     },
   ],
   "cognitive-behavioral-therapy-cbt": [
@@ -913,17 +925,6 @@ function ArticlePage() {
                     </a>
                   )}
                   {photo.note && <p className="mt-2">{photo.note}</p>}
-                  {photo.file === "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg" && (
-                    <>
-                      {" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by-sa/3.0/"
-                        className="underline"
-                      >
-                        License
-                      </a>
-                    </>
-                  )}
                   {photo.file === "Skinnerphoto2.jpg" && (
                     <>
                       {" "}
