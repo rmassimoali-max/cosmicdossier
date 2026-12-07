@@ -211,6 +211,19 @@ export function SiteNav() {
         hidden={!open}
         className="panel fixed top-16 left-3 z-40 max-h-[calc(100dvh-5rem)] w-[min(20rem,calc(100vw-1.5rem))] overflow-x-hidden overflow-y-auto overscroll-contain p-4"
       >
+        <Link
+          to="/"
+          onClick={() => setOpen(false)}
+          className="mb-4 block rounded-md p-2 focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <img
+            src="/brand/navigation-logo.svg"
+            alt="Cosmic Dossier home"
+            width={640}
+            height={100}
+            className="h-auto w-full"
+          />
+        </Link>
         {SECTIONS.filter((item) => item.to !== "/dashboard" || accountEmail).map(renderLink)}
       </nav>
     </div>

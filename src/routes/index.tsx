@@ -66,6 +66,13 @@ function Landing() {
     <main className="relative min-h-screen overflow-hidden">
       <StarField />
       <section className="relative mx-auto max-w-4xl px-5 pt-24 pb-12 text-center sm:pt-28">
+        <img
+          src="/brand/full-signature.svg"
+          alt="Cosmic Dossier. The architecture of who you are. Psychology, personality, self-discovery."
+          width={1200}
+          height={430}
+          className="mx-auto mb-8 h-auto w-full max-w-2xl"
+        />
         <h1 className="font-display text-4xl leading-tight text-gold sm:text-6xl">
           Your personality, synthesized into one clear pattern.
         </h1>

@@ -105,6 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Karla:wght@300;400;500;700&family=JetBrains+Mono:wght@400&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/brand/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -149,7 +151,7 @@ function SocialMetadataFallbacks() {
   };
   const title = find("property", "og:title") ?? find("title");
   const description = find("property", "og:description") ?? find("name", "description");
-  const image = find("property", "og:image") ?? canonicalUrl("/social-card.png");
+  const image = find("property", "og:image") ?? canonicalUrl("/brand/social-card.png");
   return (
     <>
       {title && !find("property", "og:title") && <meta property="og:title" content={title} />}
@@ -214,6 +216,19 @@ function RootComponent() {
       <SiteNav />
       <Outlet />
       <footer className="border-t border-primary/15 px-5 py-8 text-center text-sm text-muted-foreground">
+        <Link
+          to="/"
+          className="mx-auto mb-2 block w-fit rounded focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <img
+            src="/brand/navigation-logo.svg"
+            alt="Cosmic Dossier home"
+            width={640}
+            height={100}
+            className="h-auto w-56 max-w-full"
+          />
+        </Link>
+        <p className="mb-6 italic">The architecture of who you are.</p>
         <nav
           aria-label="Clinical education resources"
           className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-3"
