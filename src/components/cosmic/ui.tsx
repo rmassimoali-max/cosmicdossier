@@ -115,7 +115,9 @@ export function Bar({
   const colorVar = tone === "primary" ? "var(--primary)" : `var(--${tone})`;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_minmax(4rem,auto)]">
-      <span className="min-w-0 break-words text-xs leading-relaxed text-muted-foreground">{label}</span>
+      <span className="min-w-0 break-words text-xs leading-relaxed text-muted-foreground">
+        {label}
+      </span>
       <span className="relative col-span-2 row-start-2 h-2 min-w-0 overflow-hidden rounded-full bg-secondary sm:col-span-1 sm:col-start-2 sm:row-start-1">
         <span
           className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-700"
