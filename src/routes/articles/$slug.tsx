@@ -884,7 +884,13 @@ function ArticlePage() {
             {therapyPhotos.map((photo) => (
               <figure
                 key={photo.file}
-                className={therapyPhotos.length === 1 && (imageDimensions[photo.file]?.width ?? 0) > (imageDimensions[photo.file]?.height ?? 0) ? "panel min-w-0 p-4 sm:col-span-2" : "panel min-w-0 p-4"}
+                className={
+                  therapyPhotos.length === 1 &&
+                  (imageDimensions[photo.file]?.width ?? 0) >
+                    (imageDimensions[photo.file]?.height ?? 0)
+                    ? "panel min-w-0 p-4 sm:col-span-2"
+                    : "panel min-w-0 p-4"
+                }
               >
                 <img
                   src={
@@ -894,7 +900,13 @@ function ArticlePage() {
                   }
                   alt={photo.alt}
                   {...imageDimensions[photo.file]}
-                  className={therapyPhotos.length === 1 && (imageDimensions[photo.file]?.width ?? 0) > (imageDimensions[photo.file]?.height ?? 0) ? "mx-auto w-full rounded object-contain" : "mx-auto max-h-80 w-full rounded object-contain"}
+                  className={
+                    therapyPhotos.length === 1 &&
+                    (imageDimensions[photo.file]?.width ?? 0) >
+                      (imageDimensions[photo.file]?.height ?? 0)
+                      ? "mx-auto w-full rounded object-contain"
+                      : "mx-auto max-h-80 w-full rounded object-contain"
+                  }
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -949,19 +961,19 @@ function ArticlePage() {
               )}
               {article.slug === "kernberg-levels-of-personality-organization" &&
                 !portrait.file.endsWith("-editorial.webp") && (
-                <>
-                  {" · "}
-                  <a
-                    href="https://creativecommons.org/licenses/by/4.0/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline"
-                  >
-                    License (CC BY 4.0)
-                  </a>
-                  {" · Resized for display"}
-                </>
-              )}
+                  <>
+                    {" · "}
+                    <a
+                      href="https://creativecommons.org/licenses/by/4.0/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline"
+                    >
+                      License (CC BY 4.0)
+                    </a>
+                    {" · Resized for display"}
+                  </>
+                )}
             </figcaption>
           </figure>
         )}
