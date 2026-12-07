@@ -252,6 +252,8 @@ export function integratedRead(p: Profile): string {
   const flexibility = results["psychological-flexibility"];
   const schemas = results["maladaptive-schemas"];
   const defenses = results["defense-mechanisms"];
+  if (high(social?.["overall"]) && low(alex?.["overall"]) && low(compassion?.["overall"]))
+    wave.push("Reported ease with recognizing and describing emotions coexists with social apprehension and lower self-compassion. Emotional awareness, comfort with interpersonal evaluation and kindness toward oneself are distinct capacities; understanding a feeling does not necessarily make it easier to tolerate.");
   if (high(social?.["evaluation"]) && high(rs?.["expectancy"]))
     wave.push("Concern about social evaluation and anticipated rejection overlap in their focus on interpersonal outcomes; they are not independent confirmation of a disorder.");
   else if (high(social?.["overall"]) && isBand(p, "Extraversion", "low"))
@@ -310,7 +312,10 @@ export function integratedRead(p: Profile): string {
   while (count() > 280) {
     const longest = paragraphs.reduce((a, b) => (a.length > b.length ? a : b));
     if (longest.length <= 1) break;
-    longest.splice(longest.length - 2, 1);
+    const protectedFirst = longest === dynamics && selectedWave.length > 0 || longest === closing && selectedWave.length > 1;
+    const index = longest.length - 2;
+    if (protectedFirst && index === 0) longest.splice(1, 1);
+    else longest.splice(index, 1);
   }
   return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
 }
