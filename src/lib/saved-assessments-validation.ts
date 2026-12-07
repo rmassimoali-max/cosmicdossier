@@ -24,9 +24,20 @@ export const saveAssessmentSchema = z
     // Some scoring engines (MBTI and Enneagram) produce dynamic result keys
     // rather than the display dimensions used by the other tests.
     const expectedKeys = test.dimensions.map((dimension) => dimension.key).sort();
-    if (["intolerance-of-uncertainty","social-anxiety-traits","self-compassion","alexithymia","psychological-flexibility"].includes(data.assessmentSlug)) expectedKeys.push("overall");
-    if (data.assessmentSlug === "defense-mechanisms") expectedKeys.push("mature", "neurotic", "immature");
-    if (data.assessmentSlug === "maladaptive-schemas") expectedKeys.push("disconnection", "autonomy", "limits", "other", "vigilance");
+    if (
+      [
+        "intolerance-of-uncertainty",
+        "social-anxiety-traits",
+        "self-compassion",
+        "alexithymia",
+        "psychological-flexibility",
+      ].includes(data.assessmentSlug)
+    )
+      expectedKeys.push("overall");
+    if (data.assessmentSlug === "defense-mechanisms")
+      expectedKeys.push("mature", "neurotic", "immature");
+    if (data.assessmentSlug === "maladaptive-schemas")
+      expectedKeys.push("disconnection", "autonomy", "limits", "other", "vigilance");
     expectedKeys.sort();
     const matchesDimensions =
       expectedKeys.length > 0 &&

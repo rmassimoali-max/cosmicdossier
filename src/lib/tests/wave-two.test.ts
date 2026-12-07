@@ -26,27 +26,45 @@ for (const [slug, count, dimensions, perDimension, fields] of cases) {
       for (const dim of def.dimensions) {
         expect(def.items.filter((item) => item.dimension === dim.key)).toHaveLength(perDimension);
         for (let score = 0; score <= 100; score++)
-          expect(dim.bands.filter((band) => score >= band.min && score <= band.max)).toHaveLength(1);
+          expect(dim.bands.filter((band) => score >= band.min && score <= band.max)).toHaveLength(
+            1,
+          );
       }
     });
     test("reverse scoring, endpoints, midpoint and score contracts", () => {
-      for (const [raw, expected] of [[1, 0], [3, 50], [5, 100]] as const) {
+      for (const [raw, expected] of [
+        [1, 0],
+        [3, 50],
+        [5, 100],
+      ] as const) {
         const answers = answersAt(def, raw);
         const scores = scoreTest(def, answers);
         expect(Object.keys(scores)).toHaveLength(fields);
         for (const dim of def.dimensions) expect(scores[dim.key]).toBe(expected);
         for (const value of Object.values(scores)) expect(value).toBeGreaterThanOrEqual(0);
         for (const value of Object.values(scores)) expect(value).toBeLessThanOrEqual(100);
-        if (slug !== "self-compassion") expect(Object.values(scores).every((v) => v === expected)).toBe(true);
+        if (slug !== "self-compassion")
+          expect(Object.values(scores).every((v) => v === expected)).toBe(true);
         const input = { assessmentSlug: slug, scores };
         expect(saveAssessmentSchema.safeParse(input).success).toBe(true);
         expect(deriveAssessmentPatch(input).assessmentResults?.[slug]).toEqual(scores);
-        expect(saveAssessmentSchema.safeParse({ ...input, scores: { ...scores, extra: 50 } }).success).toBe(false);
-        expect(saveAssessmentSchema.safeParse({ ...input, scores: { ...scores, [def.dimensions[0]!.key]: 101 } }).success).toBe(false);
+        expect(
+          saveAssessmentSchema.safeParse({ ...input, scores: { ...scores, extra: 50 } }).success,
+        ).toBe(false);
+        expect(
+          saveAssessmentSchema.safeParse({
+            ...input,
+            scores: { ...scores, [def.dimensions[0]!.key]: 101 },
+          }).success,
+        ).toBe(false);
         const incomplete = { ...scores };
         delete incomplete[def.dimensions[0]!.key];
-        expect(saveAssessmentSchema.safeParse({ ...input, scores: incomplete }).success).toBe(false);
-        expect(decodeAnswers(def.items, encodeAnswers(def.items, answers), def.scale)).toEqual(answers);
+        expect(saveAssessmentSchema.safeParse({ ...input, scores: incomplete }).success).toBe(
+          false,
+        );
+        expect(decodeAnswers(def.items, encodeAnswers(def.items, answers), def.scale)).toEqual(
+          answers,
+        );
       }
     });
     test("empty answers do not fabricate scores", () => {
@@ -60,10 +78,12 @@ test("self-compassion composite reverses only negative dimensions", () => {
   const def = testBySlug("self-compassion")!;
   const negative = new Set(["judgment", "isolation", "overidentification"]);
   for (const target of [0, 100]) {
-    const answers = Object.fromEntries(def.items.map((item) => {
-      const value = negative.has(item.dimension) === (target === 100) ? 1 : 5;
-      return [item.id, item.reverse ? 6 - value : value];
-    }));
+    const answers = Object.fromEntries(
+      def.items.map((item) => {
+        const value = negative.has(item.dimension) === (target === 100) ? 1 : 5;
+        return [item.id, item.reverse ? 6 - value : value];
+      }),
+    );
     const scores = scoreTest(def, answers);
     expect(scores["overall"]).toBe(target);
     expect(scores["judgment"]).toBe(100 - target);

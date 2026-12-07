@@ -253,36 +253,74 @@ export function integratedRead(p: Profile): string {
   const schemas = results["maladaptive-schemas"];
   const defenses = results["defense-mechanisms"];
   if (high(social?.["evaluation"]) && high(rs?.["expectancy"]))
-    wave.push("Concern about social evaluation and anticipated rejection overlap in their focus on interpersonal outcomes; they are not independent confirmation of a disorder.");
+    wave.push(
+      "Concern about social evaluation and anticipated rejection overlap in their focus on interpersonal outcomes; they are not independent confirmation of a disorder.",
+    );
   else if (high(social?.["overall"]) && isBand(p, "Extraversion", "low"))
-    wave.push("Reported social anxiety and low Extraversion distinguish apprehension about evaluation from a preference for less social stimulation.");
+    wave.push(
+      "Reported social anxiety and low Extraversion distinguish apprehension about evaluation from a preference for less social stimulation.",
+    );
   if (high(compassion?.["judgment"]) && high(perfectionism?.["doubts"]))
-    wave.push("Self-judgment alongside doubts about completed work invites reflection on whether demanding standards leave room for mistakes and repair.");
+    wave.push(
+      "Self-judgment alongside doubts about completed work invites reflection on whether demanding standards leave room for mistakes and repair.",
+    );
   if (high(alex?.["identifying"]) && high(ei?.["managing"]))
-    wave.push("Difficulty identifying feelings alongside strong perceived emotional management distinguishes recognizing an emotion from responding to it.");
+    wave.push(
+      "Difficulty identifying feelings alongside strong perceived emotional management distinguishes recognizing an emotion from responding to it.",
+    );
   if (high(iu?.["paralysis"]) && high(flexibility?.["action"]))
-    wave.push("Uncertainty-related hesitation alongside reported values-guided action suggests exploring when meaningful action remains possible despite unresolved questions.");
+    wave.push(
+      "Uncertainty-related hesitation alongside reported values-guided action suggests exploring when meaningful action remains possible despite unresolved questions.",
+    );
   else if (high(iu?.["paralysis"]) && low(flexibility?.["action"]))
-    wave.push("Uncertainty-related hesitation and lower reported values-guided action make small, meaningful steps under incomplete certainty worth exploring.");
+    wave.push(
+      "Uncertainty-related hesitation and lower reported values-guided action make small, meaningful steps under incomplete certainty worth exploring.",
+    );
   if (high(schemas?.["abandonment"]) && p.attachment?.style === "Fearful-Avoidant")
-    wave.push("Expectations of relationship instability sit alongside the reported tension between closeness and distance; neither establishes the origin of the other.");
+    wave.push(
+      "Expectations of relationship instability sit alongside the reported tension between closeness and distance; neither establishes the origin of the other.",
+    );
   if (high(schemas?.["mistrust"]) && high(defenses?.["isolation_affect"]))
-    wave.push("Reported mistrust and separation of emotional experience from factual recollection invite reflection on interpersonal safety and emotional processing without inferring unconscious motives.");
+    wave.push(
+      "Reported mistrust and separation of emotional experience from factual recollection invite reflection on interpersonal safety and emotional processing without inferring unconscious motives.",
+    );
   if (high(schemas?.["standards"]) && high(compassion?.["kindness"]))
-    wave.push("Demanding standards and reported self-kindness can coexist; consider when ambition remains supportive rather than costly.");
+    wave.push(
+      "Demanding standards and reported self-kindness can coexist; consider when ambition remains supportive rather than costly.",
+    );
   const standalone: string[] = [];
   if (typeof social?.["overall"] === "number")
-    standalone.push(high(social["overall"]) ? "Reported social apprehension makes the distinction between desired connection and feared evaluation worth exploring." : "Your social anxiety reflection describes reported apprehension across social situations, separately from social preference.");
+    standalone.push(
+      high(social["overall"])
+        ? "Reported social apprehension makes the distinction between desired connection and feared evaluation worth exploring."
+        : "Your social anxiety reflection describes reported apprehension across social situations, separately from social preference.",
+    );
   if (typeof compassion?.["overall"] === "number")
-    standalone.push(high(compassion["overall"]) ? "Reported self-compassion offers a potential resource when responding to mistakes and distress." : "Your self-compassion reflection invites attention to how you respond to personal difficulty.");
+    standalone.push(
+      high(compassion["overall"])
+        ? "Reported self-compassion offers a potential resource when responding to mistakes and distress."
+        : "Your self-compassion reflection invites attention to how you respond to personal difficulty.",
+    );
   if (typeof alex?.["overall"] === "number")
-    standalone.push(high(alex["overall"]) ? "Reported difficulty identifying or describing emotions makes emotional clarity worth exploring, without implying reduced empathy." : "Your alexithymia reflection describes emotional recognition and expression preferences, not empathy or character.");
+    standalone.push(
+      high(alex["overall"])
+        ? "Reported difficulty identifying or describing emotions makes emotional clarity worth exploring, without implying reduced empathy."
+        : "Your alexithymia reflection describes emotional recognition and expression preferences, not empathy or character.",
+    );
   if (typeof flexibility?.["overall"] === "number")
-    standalone.push(high(flexibility["overall"]) ? "Reported psychological flexibility highlights openness to experience and action guided by personal values." : "Your flexibility reflection invites attention to the relationship between difficult experiences and chosen action.");
+    standalone.push(
+      high(flexibility["overall"])
+        ? "Reported psychological flexibility highlights openness to experience and action guided by personal values."
+        : "Your flexibility reflection invites attention to the relationship between difficult experiences and chosen action.",
+    );
   if (schemas && Object.values(schemas).some(Number.isFinite))
-    standalone.push("Your schema reflection offers a lens on recurring expectations, without establishing their developmental origins.");
+    standalone.push(
+      "Your schema reflection offers a lens on recurring expectations, without establishing their developmental origins.",
+    );
   if (defenses && Object.values(defenses).some(Number.isFinite))
-    standalone.push("Your defense reflection describes endorsed protective patterns, not verified unconscious processes.");
+    standalone.push(
+      "Your defense reflection describes endorsed protective patterns, not verified unconscious processes.",
+    );
   const selectedWave = [...wave, ...standalone].slice(0, 2);
   if (selectedWave.length) {
     dynamics.unshift(selectedWave[0]!);

@@ -479,25 +479,55 @@ function lensSections(p: Profile): ReportSection[] {
     for (const test of TESTS) {
       const scores = p.assessmentResults[test.slug];
       if (!scores) continue;
-      const waveTwo = ["social-anxiety-traits", "self-compassion", "alexithymia", "psychological-flexibility", "defense-mechanisms", "maladaptive-schemas"].includes(test.slug);
+      const waveTwo = [
+        "social-anxiety-traits",
+        "self-compassion",
+        "alexithymia",
+        "psychological-flexibility",
+        "defense-mechanisms",
+        "maladaptive-schemas",
+      ].includes(test.slug);
       const grouped = test.slug === "defense-mechanisms" || test.slug === "maladaptive-schemas";
       if (waveTwo) {
-        const available = test.dimensions.filter((dimension) => typeof scores[dimension.key] === "number" && Number.isFinite(scores[dimension.key]));
+        const available = test.dimensions.filter(
+          (dimension) =>
+            typeof scores[dimension.key] === "number" && Number.isFinite(scores[dimension.key]),
+        );
         if (!available.length) continue;
-        const selected = grouped ? [...available].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0)).slice(0, 3) : available;
+        const selected = grouped
+          ? [...available].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0)).slice(0, 3)
+          : available;
         const bullets = selected.map((dimension) => {
           const value = scores[dimension.key]!;
           const band = bandFor(dimension, value);
           return `${dimension.label} (${value}/100): ${band.label}. ${band.text}`;
         });
         if (grouped) {
-          bullets.unshift(...(test.resultDetails?.(scores) ?? []).map((detail) => `${detail.label}: ${detail.text}`));
-          bullets.push("Individual interpretations above describe the three most strongly endorsed patterns, not clinical severity. All recorded individual scores: " + available.map((dimension) => `${dimension.label} ${scores[dimension.key]}/100`).join("; ") + ".");
+          bullets.unshift(
+            ...(test.resultDetails?.(scores) ?? []).map(
+              (detail) => `${detail.label}: ${detail.text}`,
+            ),
+          );
+          bullets.push(
+            "Individual interpretations above describe the three most strongly endorsed patterns, not clinical severity. All recorded individual scores: " +
+              available
+                .map((dimension) => `${dimension.label} ${scores[dimension.key]}/100`)
+                .join("; ") +
+              ".",
+          );
         }
         out.push({
           group: GROUPS.lenses,
           title: `${test.name} — Assessment Lens`,
-          body: [p.assessmentSources?.[test.slug] ? `Source: ${p.assessmentSources[test.slug]}.` : "Source: self-reported assessment.", test.resultSummary?.(scores), test.disclaimer].filter(Boolean).join(" "),
+          body: [
+            p.assessmentSources?.[test.slug]
+              ? `Source: ${p.assessmentSources[test.slug]}.`
+              : "Source: self-reported assessment.",
+            test.resultSummary?.(scores),
+            test.disclaimer,
+          ]
+            .filter(Boolean)
+            .join(" "),
           bullets,
         });
         continue;

@@ -262,7 +262,11 @@ function SavedResult({ item }: { item: SavedAssessment }) {
       <dl className="space-y-2">
         {Object.entries(scores).map(([key, score]) => (
           <div key={key} className="flex justify-between gap-3 text-sm">
-            <dt>{test.dimensions.find((dimension) => dimension.key === key)?.label ?? compositeLabels[key] ?? key}</dt>
+            <dt>
+              {test.dimensions.find((dimension) => dimension.key === key)?.label ??
+                compositeLabels[key] ??
+                key}
+            </dt>
             <dd className="text-primary">{score}</dd>
           </div>
         ))}
