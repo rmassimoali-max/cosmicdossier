@@ -71,7 +71,7 @@ function restore(a: Attempt): Responses {
   }
   return a.responses;
 }
-export function AssessmentPage({ onResult }: { onResult: (result: Result) => void }) {
+export function AssessmentPage({ onResult }: { onResult: (result: Result, synthetic?: boolean) => void }) {
   const availability = useServerFn(assessmentAvailability);
   const status = useServerFn(assessmentStatus);
   const checkout = useServerFn(startAssessmentCheckout);
@@ -263,7 +263,7 @@ export function AssessmentPage({ onResult }: { onResult: (result: Result) => voi
             const values = Object.fromEntries(items.map((item, i) => [
               item.id, "validity" in item ? 1 : 1 + ((Math.floor(i / 6) + i % 2) % 5),
             ]));
-            onResult(scoreFixture(items, pairs, values, 1000, 601000));
+            onResult(scoreFixture(items, pairs, values, 1000, 601000), true);
           }}
         >
           DEV ONLY: Preview synthetic PSY-5 report
