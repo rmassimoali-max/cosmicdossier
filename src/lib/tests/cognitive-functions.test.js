@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { COGNITIVE_FUNCTIONS_TEST as instrument } from "./cognitive-functions";
 import { scoreTest, encodeAnswers, decodeAnswers } from "./types";
-import { cognitiveFunctionReflection } from "../cognitive-function-reflection";
+import { compareCognitiveStacks, cognitiveFunctionReflection } from "../cognitive-function-reflection";
 import { saveAssessmentSchema } from "../saved-assessments-validation";
 import { buildProfile } from "../profile";
 import { integratedRead } from "../integrated-read";
@@ -71,5 +71,28 @@ describe("cognitive functions", () => {
     });
     expect(profile.psychometricDomainCount).toBe(1);
     expect(integratedRead(profile)).toContain("broad endorsement across all eight preferences");
+  });
+});
+
+describe("theoretical stack comparison", () => {
+  const example = { Fi: 97, Fe: 91, Si: 81, Ni: 75, Ne: 75, Ti: 75, Te: 50, Se: 47 };
+  test("compares all sixteen types without changing scores", () => {
+    const original = { ...example };
+    const candidates = compareCognitiveStacks(example);
+    expect(candidates).toHaveLength(16);
+    expect(new Set(candidates.map((candidate) => candidate.type)).size).toBe(16);
+    expect(candidates[0].type).toBe("INFP");
+    expect(candidates.every((candidate, index) => index === 0 || candidate.fit <= candidates[index - 1].fit)).toBe(true);
+    expect(example).toEqual(original);
+  });
+  test("flat profiles tie rather than imply meaningful differences", () => {
+    const candidates = compareCognitiveStacks(Object.fromEntries(Object.keys(example).map((key) => [key, 50])));
+    expect(new Set(candidates.map((candidate) => candidate.fit)).size).toBe(1);
+  });
+  test("invalid or missing scores do not generate comparisons", () => {
+    expect(compareCognitiveStacks(undefined)).toEqual([]);
+    expect(compareCognitiveStacks({ Fi: 97 })).toEqual([]);
+    expect(compareCognitiveStacks({ ...example, Fi: 101 })).toEqual([]);
+    expect(cognitiveFunctionReflection(example, "constructor")).not.toContain("conventional model");
   });
 });
