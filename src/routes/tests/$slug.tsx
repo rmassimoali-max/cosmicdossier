@@ -20,12 +20,16 @@ import { attachmentQuadrant, LEGACY_ATTACHMENT_TEST } from "@/lib/tests/attachme
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
 export const Route = createFileRoute("/tests/$slug")({
-  validateSearch: (search: Record<string, unknown>) => {
+  validateSearch: (search: Record<string, unknown>): { r: string | undefined; person: 1 | 2 | undefined; retake?: boolean } => {
     const raw = search["r"];
     // Accept both the JSON-quoted form the app generates and a bare pasted value.
     const r = typeof raw === "string" ? raw : typeof raw === "number" ? String(raw) : undefined;
     const person = Number(search["person"]) === 2 ? (2 as const) : (1 as const);
-    return { r, person: search["person"] == null ? undefined : person, retake: search["retake"] === true || search["retake"] === "true" ? true : undefined };
+    return {
+      r,
+      person: search["person"] == null ? undefined : person,
+      ...(search["retake"] === true || search["retake"] === "true" ? { retake: true } : {}),
+    };
   },
   loader: ({ params }) => {
     // Only the slug crosses the SSR boundary — the TestDef itself contains
@@ -91,7 +95,7 @@ function TestPage() {
       key={`${slug}:${r ?? ""}:${person ?? 1}:${retake ?? false}`}
       test={activeTest}
       r={r}
-      retake={retake}
+      retake={retake ?? false}
       person={person ?? 1}
     />
   );
