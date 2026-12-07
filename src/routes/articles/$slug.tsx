@@ -9,12 +9,13 @@ import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 const imageDimensions: Record<string, { width: number; height: number }> = {
-  "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.webp": { width: 397, height: 462 },
   "1d506ddb-0db9-4396-91e8-22f26b306009.webp": { width: 1774, height: 887 },
   "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.webp": { width: 1312, height: 1199 },
-  "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg": { width: 1200, height: 800 },
   "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.webp": { width: 1312, height: 1199 },
   "230f8e75-5d45-4a68-9c59-b27b227121cc.webp": { width: 1312, height: 1199 },
+  "schwartz-editorial.webp": { width: 724, height: 724 },
+  "hayes-editorial.webp": { width: 725, height: 724 },
+  "foa-editorial.webp": { width: 724, height: 724 },
   "kernberg-editorial.webp": { width: 960, height: 1051 },
   "erikson-editorial.webp": { width: 960, height: 1058 },
   "freud-editorial.webp": { width: 960, height: 1051 },
@@ -414,12 +415,12 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "internal-family-systems-ifs-therapy": [
     {
-      file: "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.webp",
+      file: "schwartz-editorial.webp",
       caption:
-        "Richard C. Schwartz, PhD, Creator of the Internal Family Systems model and Founder of the Internal Family Systems Institute. Official media kit; photo credit: Meagan Shuptar.",
-      alt: "Portrait of Richard Schwartz",
-      source: "https://richardschwartzphd.com/photo-guidelines/",
-      note: "Images of Dr. Richard Schwartz are used with permission to represent the history and development of the Internal Family Systems model. His appearance does not imply endorsement of specific programs or organizations beyond the IFS Institute.",
+        "Richard C. Schwartz. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Richard C. Schwartz",
+      editorial: true,
+      note: "This illustration does not imply endorsement by Dr. Schwartz or the IFS Institute.",
     },
   ],
   "emotionally-focused-therapy-eft": [
@@ -442,17 +443,20 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "acceptance-and-commitment-therapy-act": [
     {
-      file: "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg",
-      caption: "Steven C. Hayes, 2024. Photo by Seannie Cameras; approved media photograph.",
-      alt: "Portrait of Steven Hayes",
-      source: "https://stevenchayes.com/about/",
+      file: "hayes-editorial.webp",
+      caption:
+        "Steven C. Hayes. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Steven C. Hayes",
+      editorial: true,
     },
   ],
   "exposure-therapy": [
     {
-      file: "Edna Foa David Shankbone 2010.jpg",
-      caption: "Edna Foa at the 2010 Time 100 gala. David Shankbone, CC BY 3.0.",
-      alt: "Portrait of Edna Foa",
+      file: "foa-editorial.webp",
+      caption:
+        "Edna B. Foa. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Edna B. Foa",
+      editorial: true,
     },
   ],
   "family-systems-therapy": [
@@ -916,14 +920,6 @@ function ArticlePage() {
                         href="https://creativecommons.org/licenses/by-sa/3.0/"
                         className="underline"
                       >
-                        License
-                      </a>
-                    </>
-                  )}
-                  {photo.file === "Edna Foa David Shankbone 2010.jpg" && (
-                    <>
-                      {" "}
-                      <a href="https://creativecommons.org/licenses/by/3.0/" className="underline">
                         License
                       </a>
                     </>
