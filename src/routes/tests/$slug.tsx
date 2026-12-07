@@ -292,8 +292,9 @@ function TestFlow({
       try {
         if (retake) {
           window.localStorage.removeItem(storageKey);
-          window.localStorage.removeItem(storageKey + ":draft");
+          window.localStorage.setItem(storageKey + ":draft", "{}");
           setPhase("quiz");
+          void navigate({ to: "/tests/$slug", params: { slug: test.slug }, search: { person }, replace: true });
         } else {
           const stored = window.localStorage.getItem(storageKey);
           const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
@@ -309,7 +310,7 @@ function TestFlow({
                 const value = draft[item.id];
                 if (typeof value === "number" && Number.isInteger(value) && value >= test.scale.min && value <= test.scale.max) valid[item.id] = value;
               }
-              if (Object.keys(valid).length) {
+              if (Object.keys(valid).length || Object.keys(draft).length === 0) {
                 setAnswers(valid);
                 setPhase("quiz");
               }
@@ -331,7 +332,7 @@ function TestFlow({
     } catch {
       /* Results remain usable without storage. */
     }
-  }, [privateResult, storageKey, test, retake, autosave]);
+  }, [privateResult, storageKey, test, retake, autosave, navigate, person]);
 
   useEffect(() => {
     if (!autosave || !storageReady || phase !== "quiz") return;
@@ -392,7 +393,7 @@ function TestFlow({
               ? "Library Attachment · two dimensions"
               : test.slug === "dark-triad"
                 ? "Short Dark Triad (SD3) · 27 items"
-                : test.name;
+                : autosave ? `${test.name} · ${test.items.length} original items` : test.name;
       setSession((s) =>
         person === 2
           ? {
