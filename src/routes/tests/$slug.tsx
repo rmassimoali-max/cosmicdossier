@@ -81,6 +81,8 @@ export const Route = createFileRoute("/tests/$slug")({
 });
 
 type Phase = "intro" | "quiz" | "results";
+const waveTwoPrivate = ["social-anxiety-traits","self-compassion","alexithymia","psychological-flexibility","defense-mechanisms","maladaptive-schemas"];
+
 
 function TestPage() {
   const { slug } = Route.useLoaderData();
@@ -143,7 +145,9 @@ function TestFlow({
     }
   };
 
+  const autosave = waveTwoPrivate.includes(test.slug);
   const privateResult = [
+    ...waveTwoPrivate,
     "intolerance-of-uncertainty",
     "rejection-sensitivity",
     "cognitive-functions",
@@ -160,10 +164,43 @@ function TestFlow({
 
   const [phase, setPhase] = useState<Phase>(sharedAnswers ? "results" : "intro");
   const [answers, setAnswers] = useState<Record<string, number>>(sharedAnswers ?? {});
+  const [storageReady, setStorageReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
+    if (autosave) {
+      try {
+        if (retake) {
+          window.localStorage.removeItem(storageKey);
+          window.localStorage.removeItem(storageKey + ":draft");
+          setPhase("quiz");
+        } else {
+          const stored = window.localStorage.getItem(storageKey);
+          const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
+          if (restored) {
+            setAnswers(restored);
+            setPhase("results");
+          } else {
+            const raw: unknown = JSON.parse(window.localStorage.getItem(storageKey + ":draft") ?? "null");
+            if (raw && typeof raw === "object") {
+              const draft = raw as Record<string, unknown>;
+              const valid: Record<string, number> = {};
+              for (const item of test.items) {
+                const value = draft[item.id];
+                if (typeof value === "number" && Number.isInteger(value) && value >= test.scale.min && value <= test.scale.max) valid[item.id] = value;
+              }
+              if (Object.keys(valid).length) {
+                setAnswers(valid);
+                setPhase("quiz");
+              }
+            }
+          }
+        }
+      } catch { /* optional local storage */ }
+      setStorageReady(true);
+      return;
+    }
     if (!privateResult || retake) return;
     try {
       const stored = window.localStorage.getItem(storageKey);
@@ -175,7 +212,14 @@ function TestFlow({
     } catch {
       /* Results remain usable without storage. */
     }
-  }, [privateResult, storageKey, test, retake]);
+  }, [privateResult, storageKey, test, retake, autosave]);
+
+  useEffect(() => {
+    if (!autosave || !storageReady || phase !== "quiz") return;
+    try {
+      window.localStorage.setItem(storageKey + ":draft", JSON.stringify(answers));
+    } catch { /* optional local storage */ }
+  }, [autosave, storageReady, phase, storageKey, answers]);
 
   const answered = test.items.filter((q) => answers[q.id] != null).length;
   const complete = answered === test.items.length;
@@ -190,6 +234,7 @@ function TestFlow({
     if (privateResult) {
       try {
         window.localStorage.setItem(storageKey, encoded);
+        if (autosave) window.localStorage.removeItem(storageKey + ":draft");
       } catch {
         /* optional storage */
       }
@@ -376,6 +421,7 @@ function TestFlow({
               if (privateResult) {
                 try {
                   window.localStorage.removeItem(storageKey);
+                  if (autosave) window.localStorage.removeItem(storageKey + ":draft");
                 } catch {
                   /* optional storage */
                 }
@@ -1077,6 +1123,7 @@ function Results({
 
       <div className="flex flex-wrap items-center gap-3">
         {![
+          ...waveTwoPrivate,
           "intolerance-of-uncertainty",
           "rejection-sensitivity",
           "cognitive-functions",
