@@ -1,7 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { COGNITIVE_FUNCTIONS_TEST as instrument } from "./cognitive-functions";
 import { scoreTest, encodeAnswers, decodeAnswers } from "./types";
-import { compareCognitiveStacks, cognitiveFunctionReflection, leadingCognitiveComparisons } from "../cognitive-function-reflection";
+import {
+  compareCognitiveStacks,
+  cognitiveFunctionReflection,
+  leadingCognitiveComparisons,
+} from "../cognitive-function-reflection";
 import { saveAssessmentSchema } from "../saved-assessments-validation";
 import { buildProfile } from "../profile";
 import { integratedRead } from "../integrated-read";
@@ -82,14 +86,25 @@ describe("theoretical stack comparison", () => {
     expect(candidates).toHaveLength(16);
     expect(new Set(candidates.map((candidate) => candidate.type)).size).toBe(16);
     expect(candidates[0].type).toBe("INFP");
-    expect(candidates.every((candidate, index) => index === 0 || candidate.fit <= candidates[index - 1].fit)).toBe(true);
+    expect(
+      candidates.every(
+        (candidate, index) => index === 0 || candidate.fit <= candidates[index - 1].fit,
+      ),
+    ).toBe(true);
     expect(example).toEqual(original);
   });
   test("near ties at the cutoff remain visible", () => {
-    expect(leadingCognitiveComparisons(example).map((candidate) => candidate.type)).toEqual(["INFP", "ESFJ", "ISFJ", "INFJ"]);
+    expect(leadingCognitiveComparisons(example).map((candidate) => candidate.type)).toEqual([
+      "INFP",
+      "ESFJ",
+      "ISFJ",
+      "INFJ",
+    ]);
   });
   test("flat profiles tie rather than imply meaningful differences", () => {
-    const candidates = compareCognitiveStacks(Object.fromEntries(Object.keys(example).map((key) => [key, 50])));
+    const candidates = compareCognitiveStacks(
+      Object.fromEntries(Object.keys(example).map((key) => [key, 50])),
+    );
     expect(new Set(candidates.map((candidate) => candidate.fit)).size).toBe(1);
   });
   test("invalid or missing scores do not generate comparisons", () => {

@@ -63,7 +63,10 @@ export function compareCognitiveStacks(
   scores: Record<string, number> | undefined,
 ): CognitiveStackComparison[] {
   const keys = ["Ni", "Ne", "Si", "Se", "Ti", "Te", "Fi", "Fe"];
-  if (!scores || !keys.every((key) => Number.isFinite(scores[key]) && scores[key]! >= 0 && scores[key]! <= 100))
+  if (
+    !scores ||
+    !keys.every((key) => Number.isFinite(scores[key]) && scores[key]! >= 0 && scores[key]! <= 100)
+  )
     return [];
   const value = (key: string) => scores[key]!;
   return Object.entries(stacks)
@@ -72,12 +75,20 @@ export function compareCognitiveStacks(
       const outside = keys.filter((key) => !stack.includes(key));
       const reversal = Math.max(0, a - d) + Math.max(0, t - a) + Math.max(0, i - t);
       const outsideLead = Math.max(0, ...outside.map((key) => value(key) - d));
-      const fit = 0.4 * d + 0.3 * a + 0.15 * t + 0.15 * (100 - i) - 0.2 * reversal - 0.15 * outsideLead;
-      const strengths = stack.slice(0, 2).filter((key) => value(key) >= 66).map((key) => `${key} (${value(key)}/100) is highly endorsed.`);
+      const fit =
+        0.4 * d + 0.3 * a + 0.15 * t + 0.15 * (100 - i) - 0.2 * reversal - 0.15 * outsideLead;
+      const strengths = stack
+        .slice(0, 2)
+        .filter((key) => value(key) >= 66)
+        .map((key) => `${key} (${value(key)}/100) is highly endorsed.`);
       if (i <= 65) strengths.push(`${stack[3]} (${i}/100) is not in the higher band.`);
-      const differences = outside.filter((key) => value(key) > d + 6).map((key) => `${key} (${value(key)}/100) exceeds the proposed leading preference.`);
-      if (a > d + 6) differences.push("The proposed auxiliary preference exceeds the dominant preference.");
-      if (t > a + 6) differences.push("The proposed tertiary preference exceeds the auxiliary preference.");
+      const differences = outside
+        .filter((key) => value(key) > d + 6)
+        .map((key) => `${key} (${value(key)}/100) exceeds the proposed leading preference.`);
+      if (a > d + 6)
+        differences.push("The proposed auxiliary preference exceeds the dominant preference.");
+      if (t > a + 6)
+        differences.push("The proposed tertiary preference exceeds the auxiliary preference.");
       if (i > 65) differences.push("The proposed inferior preference is also highly endorsed.");
       return { type, stack, fit, strengths, differences };
     })

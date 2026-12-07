@@ -1,4 +1,7 @@
-import { leadingCognitiveComparisons, cognitiveFunctionReflection } from "./cognitive-function-reflection";
+import {
+  leadingCognitiveComparisons,
+  cognitiveFunctionReflection,
+} from "./cognitive-function-reflection";
 import { isBand, isL, type Profile } from "./profile";
 
 const boundary =
@@ -37,7 +40,11 @@ export function integratedRead(p: Profile): string {
   if (cognitive) {
     const comparisons = leadingCognitiveComparisons(results["cognitive-functions"]);
     const candidates = comparisons.map((candidate) => candidate.type);
-    core.unshift(candidates.length ? `${cognitive} An illustrative ordering heuristic suggests exploring ${candidates.join(", ")} as theoretical comparisons, not assigned types.` : cognitive);
+    core.unshift(
+      candidates.length
+        ? `${cognitive} An illustrative ordering heuristic suggests exploring ${candidates.join(", ")} as theoretical comparisons, not assigned types.`
+        : cognitive,
+    );
   }
   if (isBand(p, "Openness", "high")) {
     core.push(

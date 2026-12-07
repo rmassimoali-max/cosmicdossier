@@ -491,9 +491,13 @@ function lensSections(p: Profile): ReportSection[] {
       if (cognitive) {
         const comparisons = leadingCognitiveComparisons(scores);
         if (comparisons.length) {
-          bullets.push("Theoretical type comparisons (illustrative heuristic, not type probabilities or a validated typing method):");
+          bullets.push(
+            "Theoretical type comparisons (illustrative heuristic, not type probabilities or a validated typing method):",
+          );
           for (const candidate of comparisons) {
-            bullets.push(`${candidate.type}: ${candidate.stack.map((key) => `${key} ${scores[key]}/100`).join(", ")}. Where it fits: ${candidate.strengths.join(" ") || "No leading preference reaches the higher band."} Where it differs: ${candidate.differences.join(" ") || "No large discrepancy flagged by this heuristic."}`);
+            bullets.push(
+              `${candidate.type}: ${candidate.stack.map((key) => `${key} ${scores[key]}/100`).join(", ")}. Where it fits: ${candidate.strengths.join(" ") || "No leading preference reaches the higher band."} Where it differs: ${candidate.differences.join(" ") || "No large discrepancy flagged by this heuristic."}`,
+            );
           }
         }
       }
