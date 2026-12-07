@@ -31,7 +31,7 @@ export async function downloadDossierPdf(args: {
   const write = (text: string, size: number, style: "normal" | "bold" | "italic", gap = 10) => {
     doc.setFont("times", style);
     doc.setFontSize(size);
-    const lineHeight = size * 1.45;
+    const lineHeight = size * 1.4;
     const paragraphs = text.split(/\n+/).filter((paragraph) => paragraph.trim());
     for (const [index, paragraph] of paragraphs.entries()) {
       // Strip only an actual bullet marker; keep every character of the text.
@@ -39,7 +39,10 @@ export async function downloadDossierPdf(args: {
       const body = bullet ? paragraph.slice(bullet[0].length) : paragraph;
       const indent = bullet ? 14 : 0;
       const lines = doc.splitTextToSize(body, width - indent) as string[];
+      // Keep short paragraphs together and avoid isolated final lines.
+      if (lines.length <= 3) ensure(lines.length * lineHeight);
       for (const [lineIndex, line] of lines.entries()) {
+        if (lines.length - lineIndex === 2) ensure(2 * lineHeight);
         if (!line.trim()) continue;
         ensure(lineHeight);
         if (bullet && lineIndex === 0) {
@@ -55,7 +58,7 @@ export async function downloadDossierPdf(args: {
   };
 
   const sectionHeading = (heading: string) => {
-    ensure(54);
+    ensure(68);
     y += 9;
     doc.setTextColor(112, 83, 37);
     write(heading, 14, "bold", 7);
@@ -200,7 +203,7 @@ export async function downloadDossierPdf(args: {
     }
     for (const s of args.dossier.sections) {
       sectionHeading(s.title);
-      write(s.body, 11, "normal", 10);
+      write(s.body, 11, "normal", 8);
     }
   }
 
@@ -218,7 +221,7 @@ export async function downloadDossierPdf(args: {
     write(args.synastry.synthesis, 11, "normal", 10);
     for (const s of args.synastry.sections) {
       sectionHeading(s.title);
-      write(s.body, 11, "normal", 10);
+      write(s.body, 11, "normal", 8);
     }
   }
 
