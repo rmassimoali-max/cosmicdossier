@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { canGenerateDossier, useSession } from "@/lib/session";
 import { useUnlocked } from "@/lib/unlock";
 import { downloadDossierPdf } from "@/lib/pdf";
+import { listSavedAssessments } from "@/lib/saved-assessments.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import {
   assessmentAvailability,
@@ -53,6 +54,9 @@ function DashboardPage() {
   const session = useSession();
   const unlocked = useUnlocked();
   const getAccount = useServerFn(getCurrentAccount);
+  const loadSaved = useServerFn(listSavedAssessments);
+  const [saved, setSaved] = useState<Awaited<ReturnType<typeof listSavedAssessments>>>([]);
+  const [savedError, setSavedError] = useState(false);
   const availability = useServerFn(assessmentAvailability);
   const inventoryStatus = useServerFn(assessmentStatus);
   const [inventory, setInventory] = useState<
@@ -106,6 +110,21 @@ function DashboardPage() {
       active = false;
     };
   }, [status, availability, inventoryStatus]);
+
+  useEffect(() => {
+    if (status !== "signed-in") return;
+    let active = true;
+    void loadSaved()
+      .then((rows) => {
+        if (active) setSaved(rows);
+      })
+      .catch(() => {
+        if (active) setSavedError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [status, loadSaved]);
 
   if (status !== "signed-in") {
     return (
@@ -200,6 +219,38 @@ function DashboardPage() {
                       : "Explore assessment ($4.00)"}
             </a>
           )}
+        </section>
+      )}
+
+      {(saved.length > 0 || savedError) && (
+        <section className="panel mt-8 p-6" aria-labelledby="dashboard-saved">
+          <h2 id="dashboard-saved" className="font-display text-2xl text-gold">
+            Saved Assessments
+          </h2>
+          {savedError ? (
+            <p className="mt-3 text-sm text-muted-foreground">Could not load saved assessments.</p>
+          ) : null}
+          <div className="mt-4 space-y-4">
+            {saved.map((item) => (
+              <article key={item.id} className="rounded-lg border border-border p-4">
+                <h3 className="font-display text-xl">
+                  {item.display_label ?? item.assessment_slug}
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-4 text-sm text-primary">
+                  <Link to="/saved-assessments" hash={`saved-${item.id}`}>
+                    View Results
+                  </Link>
+                  <Link
+                    to="/tests/$slug"
+                    params={{ slug: item.assessment_slug }}
+                    search={{ r: undefined, person: undefined, retake: true }}
+                  >
+                    Retake
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
       )}
 

@@ -20,12 +20,18 @@ import { attachmentQuadrant, LEGACY_ATTACHMENT_TEST } from "@/lib/tests/attachme
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
 export const Route = createFileRoute("/tests/$slug")({
-  validateSearch: (search: Record<string, unknown>) => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { r: string | undefined; person: 1 | 2 | undefined; retake?: boolean } => {
     const raw = search["r"];
     // Accept both the JSON-quoted form the app generates and a bare pasted value.
     const r = typeof raw === "string" ? raw : typeof raw === "number" ? String(raw) : undefined;
     const person = Number(search["person"]) === 2 ? (2 as const) : (1 as const);
-    return { r, person: search["person"] == null ? undefined : person };
+    return {
+      r,
+      person: search["person"] == null ? undefined : person,
+      ...(search["retake"] === true || search["retake"] === "true" ? { retake: true } : {}),
+    };
   },
   loader: ({ params }) => {
     // Only the slug crosses the SSR boundary — the TestDef itself contains
@@ -80,7 +86,7 @@ function TestPage() {
   const { slug } = Route.useLoaderData();
   const test = testBySlug(slug);
   if (!test) throw notFound();
-  const { r, person } = Route.useSearch();
+  const { r, person, retake } = Route.useSearch();
   const legacyTest = [LEGACY_MBTI_TEST, LEGACY_ATTACHMENT_TEST, LEGACY_ENNEAGRAM_TEST].find(
     (candidate) => candidate.slug === slug,
   );
@@ -88,15 +94,26 @@ function TestPage() {
     legacyTest && r && decodeAnswers(legacyTest.items, r, legacyTest.scale) ? legacyTest : test;
   return (
     <TestFlow
-      key={`${slug}:${r ?? ""}:${person ?? 1}`}
+      key={`${slug}:${r ?? ""}:${person ?? 1}:${retake ?? false}`}
       test={activeTest}
       r={r}
+      retake={retake ?? false}
       person={person ?? 1}
     />
   );
 }
 
-function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; person: 1 | 2 }) {
+function TestFlow({
+  test,
+  r,
+  person,
+  retake,
+}: {
+  test: TestDef;
+  r: string | undefined;
+  person: 1 | 2;
+  retake?: boolean;
+}) {
   const navigate = useNavigate();
   const getAccount = useServerFn(getCurrentAccount);
   const save = useServerFn(saveAssessment);
@@ -147,7 +164,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
-    if (!privateResult) return;
+    if (!privateResult || retake) return;
     try {
       const stored = window.localStorage.getItem(storageKey);
       const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
@@ -158,7 +175,7 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
     } catch {
       /* Results remain usable without storage. */
     }
-  }, [privateResult, storageKey, test]);
+  }, [privateResult, storageKey, test, retake]);
 
   const answered = test.items.filter((q) => answers[q.id] != null).length;
   const complete = answered === test.items.length;

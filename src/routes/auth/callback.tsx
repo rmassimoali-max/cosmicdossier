@@ -31,6 +31,7 @@ function AuthCallback() {
       .then(() => {
         setSuccess(true);
         setStatus("You're signed in. Welcome back!");
+        window.location.replace("/dashboard");
       })
       .catch(() => setStatus("This sign-in link could not be verified. Please request a new one."));
   }, [complete]);
@@ -42,8 +43,8 @@ function AuthCallback() {
         <p role="status" className="mt-4 text-muted-foreground">
           {status}
         </p>
-        <Link to={success ? "/account" : "/sign-in"} className="mt-6 inline-block text-primary">
-          {success ? "Go to my account" : "Back to sign-in"}
+        <Link to={success ? "/dashboard" : "/sign-in"} className="mt-6 inline-block text-primary">
+          {success ? "Go to my dashboard" : "Back to sign-in"}
         </Link>
       </div>
     </main>

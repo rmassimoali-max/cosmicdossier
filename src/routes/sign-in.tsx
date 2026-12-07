@@ -30,7 +30,7 @@ function SignInPage() {
       if (mode === "register") {
         const result = await register({ data: { email, password } });
         if (result.signedIn) {
-          window.location.assign("/account");
+          window.location.assign("/dashboard");
           return;
         }
         setMessage(
@@ -39,7 +39,7 @@ function SignInPage() {
         setMode("sign-in");
       } else {
         await signIn({ data: { email, password } });
-        window.location.assign("/account");
+        window.location.assign("/dashboard");
       }
     } catch {
       setError(
