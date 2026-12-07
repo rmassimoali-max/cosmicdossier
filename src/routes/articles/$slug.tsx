@@ -882,7 +882,7 @@ function ArticlePage() {
               <figure key={photo.file} className="panel min-w-0 p-4">
                 <img
                   src={
-                    photo.editorial || photo.source
+                    photo.editorial || photo.file.endsWith("-editorial.webp") || photo.source
                       ? `/${photo.file}`
                       : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`
                   }
@@ -893,7 +893,7 @@ function ArticlePage() {
                   referrerPolicy="no-referrer"
                 />
                 <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-                  {photo.editorial ? (
+                  {photo.editorial || photo.file.endsWith("-editorial.webp") ? (
                     <span>{photo.caption}</span>
                   ) : (
                     <a
@@ -982,7 +982,8 @@ function ArticlePage() {
                   {portrait.caption}
                 </a>
               )}
-              {article.slug === "kernberg-levels-of-personality-organization" && (
+              {article.slug === "kernberg-levels-of-personality-organization" &&
+                !portrait.file.endsWith("-editorial.webp") && (
                 <>
                   {" · "}
                   <a
