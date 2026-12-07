@@ -26,7 +26,7 @@ import type { PersonInput } from "./session";
 import { TESTS } from "./tests";
 import { bandFor } from "./tests/types";
 import { integratedRead } from "./integrated-read";
-import { compareCognitiveStacks } from "./cognitive-function-reflection";
+import { leadingCognitiveComparisons } from "./cognitive-function-reflection";
 
 /* ------------------------------- rule engine ------------------------------ */
 
@@ -489,7 +489,7 @@ function lensSections(p: Profile): ReportSection[] {
         return `${dimension.label}${cognitive ? ` (${value}/100)` : ""} — ${band.label}: ${band.text}`;
       });
       if (cognitive) {
-        const comparisons = compareCognitiveStacks(scores).slice(0, 3);
+        const comparisons = leadingCognitiveComparisons(scores);
         if (comparisons.length) {
           bullets.push("Theoretical type comparisons (illustrative heuristic, not type probabilities or a validated typing method):");
           for (const candidate of comparisons) {
