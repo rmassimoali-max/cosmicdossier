@@ -6,7 +6,7 @@ import { saveAssessment } from "@/lib/saved-assessments.functions";
 import { StarField } from "@/components/cosmic/StarField";
 import { Bar, CButton, SectionTitle } from "@/components/cosmic/ui";
 import { Button } from "@/components/ui/button";
-import { compareCognitiveStacks, cognitiveFunctionReflection } from "@/lib/cognitive-function-reflection";
+import { leadingCognitiveComparisons, cognitiveFunctionReflection } from "@/lib/cognitive-function-reflection";
 import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
 import { canGenerateDossier, getSession, setSession, useSession } from "@/lib/session";
@@ -686,9 +686,9 @@ function Results({
             {cognitiveFunctionReflection(scores, (person === 2 ? session.p2 : session.p1)?.mbti)}
           </p>
           <h3 className="font-display text-xl text-gold">Explore theoretical type similarities</h3>
-          <p className="text-sm text-muted-foreground">These three comparisons use an illustrative ordering heuristic, not a validated typing algorithm or probability. Similar scores may produce different ordering; no type is assigned.</p>
+          <p className="text-sm text-muted-foreground">These leading comparisons (including ties) use an illustrative ordering heuristic, not a validated typing algorithm or probability. Similar scores may produce different ordering; no type is assigned.</p>
           <div className="grid gap-3 sm:grid-cols-3">
-            {compareCognitiveStacks(scores).slice(0, 3).map((candidate) => (
+            {leadingCognitiveComparisons(scores).map((candidate) => (
               <div key={candidate.type} className="rounded-lg border border-border p-4 space-y-3">
                 <Link to="/mbti/$type" params={{ type: candidate.type.toLowerCase() }} className="font-display text-xl text-gold">{candidate.type}</Link>
                 {candidate.stack.map((key, index) => (
