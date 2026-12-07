@@ -879,11 +879,14 @@ function ArticlePage() {
 
         {therapyPhotos && (
           <section
-            aria-label="Therapy pioneer photographs"
+            aria-label="Therapy pioneer portraits"
             className="mt-8 grid gap-4 sm:grid-cols-2"
           >
             {therapyPhotos.map((photo) => (
-              <figure key={photo.file} className="panel min-w-0 p-4">
+              <figure
+                key={photo.file}
+                className={photo.file === "cbt-pioneers-editorial.webp" ? "panel min-w-0 p-4 sm:col-span-2" : "panel min-w-0 p-4"}
+              >
                 <img
                   src={
                     photo.editorial || photo.file.endsWith("-editorial.webp") || photo.source
@@ -892,7 +895,7 @@ function ArticlePage() {
                   }
                   alt={photo.alt}
                   {...imageDimensions[photo.file]}
-                  className="mx-auto max-h-80 w-full rounded object-contain"
+                  className={photo.file === "cbt-pioneers-editorial.webp" ? "mx-auto w-full rounded object-contain" : "mx-auto max-h-80 w-full rounded object-contain"}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
