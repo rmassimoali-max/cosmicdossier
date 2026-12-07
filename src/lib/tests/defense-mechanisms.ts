@@ -822,16 +822,16 @@ export const DEFENSE_MECHANISMS_TEST: TestDef = {
     const groups = {"mature":["sublimation","humor","anticipation","suppression"],"neurotic":["undoing","pseudo_altruism","idealization","reaction_formation"],"immature":["projection","passive_aggression","acting_out","isolation_affect","devaluation","autistic_fantasy","denial","displacement","dissociation","splitting","rationalization","somatization"]} as const;
     for (const [group, keys] of Object.entries(groups)) {
       const values = keys.map((key) => scores[key]).filter((value): value is number => value !== undefined);
-      if (values.length) scores[group] = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+      if (values.length === keys.length) scores[group] = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
     }
     return scores;
   },
   resultLabel: () => "Your Defense Pattern Profile",
   resultSummary: () => "Explore individual patterns and their context rather than a single overall score. Endorsement does not prove unconscious motives, personality pathology or a fixed defense style. Different protective responses may coexist.",
   resultDetails: (scores) => [
-    { label: "Mature style (traditional grouping)", text: `${scores["mature"] ?? 0}/100 descriptive mean across four patterns.` },
-    { label: "Neurotic style (traditional grouping)", text: `${scores["neurotic"] ?? 0}/100 descriptive mean across four patterns.` },
-    { label: "Immature style (traditional grouping)", text: `${scores["immature"] ?? 0}/100 descriptive mean across twelve patterns. These historical terms are not judgments of personal worth.` },
+    { label: "Mature style (traditional grouping)", text: `${typeof scores["mature"] === "number" ? `${scores["mature"]}/100` : "Not available"} descriptive mean across four patterns.` },
+    { label: "Neurotic style (traditional grouping)", text: `${typeof scores["neurotic"] === "number" ? `${scores["neurotic"]}/100` : "Not available"} descriptive mean across four patterns.` },
+    { label: "Immature style (traditional grouping)", text: `${typeof scores["immature"] === "number" ? `${scores["immature"]}/100` : "Not available"} descriptive mean across twelve patterns. These historical terms are not judgments of personal worth.` },
   ],
   archetypeNote: () => ({ slugs: [], text: "Consider protective responses alongside other self-reported experiences without inferring unconscious motives or diagnoses." }),
   dossierPatch: (scores) => ({ assessmentResults: { "defense-mechanisms": scores } }),
