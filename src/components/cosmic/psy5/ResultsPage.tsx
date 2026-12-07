@@ -76,8 +76,18 @@ export function ResultsPage({
       .psy5-report .panel { background: white !important; border: 1px solid #aaa !important; }
       .psy5-trait, .psy5-validity, .psy5-domain { break-inside: avoid; }
       .psy5-report [role=meter] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .psy5-report h2 { break-after: avoid; }
+      .psy5-report h2 { break-after: avoid; color: #705325 !important; }
+      .psy5-brand { display: block !important; break-inside: avoid; background: #0B0D14 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .psy5-footer { border-color: #C8A45D !important; }
+      .psy5-report [role=meter] { border-color: #aaa !important; }
     }`}</style>
+      <div className="psy5-brand mb-6 hidden rounded-lg bg-[#0B0D14] p-4">
+        <img
+          src="/brand/full-signature.svg"
+          alt="Cosmic Dossier: The architecture of who you are."
+          className="mx-auto h-40 w-full object-contain"
+        />
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-4xl text-gold">
           Your Comprehensive Personality &amp; Trait Profile
@@ -212,6 +222,7 @@ export function ResultsPage({
         ))}
       </section>
       <footer className="psy5-footer mt-10 space-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
+        <p className="font-semibold">Cosmic Dossier · cosmicdossier.com</p>
         <p>{attribution}</p>
         <p>{disclaimer}</p>
       </footer>
