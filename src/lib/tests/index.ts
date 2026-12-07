@@ -4,6 +4,7 @@ import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
 import { DARK_TRIAD_TEST } from "./dark-triad";
 import { HSP_TEST } from "./highly-sensitive-person";
+import { COGNITIVE_FUNCTIONS_TEST } from "./cognitive-functions";
 import { MBTI_TEST } from "./mbti";
 import { ENNEAGRAM_TEST } from "./enneagram";
 import { EI_TEST } from "./emotional-intelligence";
@@ -26,6 +27,7 @@ export const TEST_CATEGORIES = [
 export const TESTS: TestDef[] = [
   BIG_FIVE_TEST,
   MBTI_TEST,
+  COGNITIVE_FUNCTIONS_TEST,
   ENNEAGRAM_TEST,
   HEXACO_TEST,
   ATTACHMENT_TEST,
