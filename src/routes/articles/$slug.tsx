@@ -9,12 +9,25 @@ import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 const imageDimensions: Record<string, { width: number; height: number }> = {
-  "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.webp": { width: 397, height: 462 },
   "1d506ddb-0db9-4396-91e8-22f26b306009.webp": { width: 1774, height: 887 },
   "2fc240fc-ed35-46d3-b232-dc8c9f3a834a.webp": { width: 1312, height: 1199 },
-  "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg": { width: 1200, height: 800 },
   "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.webp": { width: 1312, height: 1199 },
   "230f8e75-5d45-4a68-9c59-b27b227121cc.webp": { width: 1312, height: 1199 },
+  "schwartz-editorial.webp": { width: 724, height: 724 },
+  "hayes-editorial.webp": { width: 725, height: 724 },
+  "foa-editorial.webp": { width: 724, height: 724 },
+  "family-pioneers-editorial.webp": { width: 960, height: 640 },
+  "satir-editorial.webp": { width: 960, height: 960 },
+  "breuer-editorial.webp": { width: 960, height: 1051 },
+  "meyer-editorial.webp": { width: 960, height: 1051 },
+  "cbt-pioneers-editorial.webp": { width: 1440, height: 960 },
+  "rogers-editorial.webp": { width: 1448, height: 1086 },
+  "existential-pioneers-editorial.webp": { width: 1448, height: 1086 },
+  "gestalt-pioneers-editorial.webp": { width: 1448, height: 1086 },
+  "kernberg-editorial.webp": { width: 960, height: 1051 },
+  "erikson-editorial.webp": { width: 960, height: 1058 },
+  "freud-editorial.webp": { width: 960, height: 1051 },
+  "jung-editorial.webp": { width: 960, height: 1051 },
   "masterson-editorial.webp": { width: 960, height: 1050 },
   "greenberg-editorial.webp": { width: 960, height: 1020 },
   "mahler-editorial.webp": { width: 960, height: 1048 },
@@ -364,26 +377,28 @@ const portraits = {
     alt: "AI-generated editorial illustration of Jane Loevinger",
   },
   "kernberg-levels-of-personality-organization": {
-    file: "Otto Kernberg (creator of TFP – Transference-Focused Psychotherapy). B&W Digital photo by David L. Lopez. 01.jpg",
-    caption: "Otto Kernberg. David L. Lopez / AcademiadeMedicina, Wikimedia Commons, CC BY 4.0.",
-    alt: "Portrait of Otto Kernberg",
+    file: "kernberg-editorial.webp",
+    caption:
+      "Otto Kernberg. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Otto Kernberg",
   },
   "erikson-stages-of-psychosocial-development": {
-    file: "Erik Erikson.jpg",
+    file: "erikson-editorial.webp",
     caption:
-      "Erik Erikson. Unknown photographer, via WP Clipart and Wikimedia Commons; public domain in the United States.",
-    alt: "Historical portrait of Erik Erikson",
+      "Erik Erikson. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Erik Erikson",
   },
   "sigmund-freud-theories-explained": {
-    file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
+    file: "freud-editorial.webp",
     caption:
-      "Sigmund Freud (1921). Photograph by Max Halberstadt. Wikimedia Commons, public domain.",
-    alt: "Historical portrait of Sigmund Freud",
+      "Sigmund Freud. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Sigmund Freud",
   },
   "carl-jung-theories-explained": {
-    file: "Jung_1910-crop.jpg",
-    caption: "Carl Gustav Jung (circa 1910). Historical photograph, Wikimedia Commons.",
-    alt: "Historical portrait of Carl Gustav Jung",
+    file: "jung-editorial.webp",
+    caption:
+      "Carl Gustav Jung. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Carl Gustav Jung",
   },
 } satisfies Record<string, { file: string; caption: string; alt: string }>;
 
@@ -408,12 +423,12 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "internal-family-systems-ifs-therapy": [
     {
-      file: "2360dcbf-aa53-4e3a-b0c8-d44b46b4b28e.webp",
+      file: "schwartz-editorial.webp",
       caption:
-        "Richard C. Schwartz, PhD, Creator of the Internal Family Systems model and Founder of the Internal Family Systems Institute. Official media kit; photo credit: Meagan Shuptar.",
-      alt: "Portrait of Richard Schwartz",
-      source: "https://richardschwartzphd.com/photo-guidelines/",
-      note: "Images of Dr. Richard Schwartz are used with permission to represent the history and development of the Internal Family Systems model. His appearance does not imply endorsement of specific programs or organizations beyond the IFS Institute.",
+        "Richard C. Schwartz. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Richard C. Schwartz",
+      editorial: true,
+      note: "This illustration does not imply endorsement by Dr. Schwartz or the IFS Institute.",
     },
   ],
   "emotionally-focused-therapy-eft": [
@@ -436,67 +451,65 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "acceptance-and-commitment-therapy-act": [
     {
-      file: "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg",
-      caption: "Steven C. Hayes, 2024. Photo by Seannie Cameras; approved media photograph.",
-      alt: "Portrait of Steven Hayes",
-      source: "https://stevenchayes.com/about/",
+      file: "hayes-editorial.webp",
+      caption:
+        "Steven C. Hayes. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Steven C. Hayes",
+      editorial: true,
     },
   ],
   "exposure-therapy": [
     {
-      file: "Edna Foa David Shankbone 2010.jpg",
-      caption: "Edna Foa at the 2010 Time 100 gala. David Shankbone, CC BY 3.0.",
-      alt: "Portrait of Edna Foa",
+      file: "foa-editorial.webp",
+      caption:
+        "Edna B. Foa. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Edna B. Foa",
+      editorial: true,
     },
   ],
   "family-systems-therapy": [
     {
-      file: "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg",
-      caption: "Braulio Montalvo, Salvador Minuchin, and Jay Haley. James Keim, CC BY-SA 3.0.",
-      alt: "Group photograph of three family therapy pioneers",
+      file: "family-pioneers-editorial.webp",
+      caption:
+        "Braulio Montalvo, Salvador Minuchin, and Jay Haley. AI-generated editorial illustration commissioned by Cosmic Dossier; an imagined gathering, not a historical event or archival photograph.",
+      alt: "AI-generated editorial illustration of Braulio Montalvo, Salvador Minuchin, and Jay Haley",
+      editorial: true,
     },
     {
-      file: "VirginiaSatir.jpg",
-      caption: "Virginia Satir. William Meyer, released into the public domain.",
-      alt: "Portrait of Virginia Satir",
+      file: "satir-editorial.webp",
+      caption:
+        "Virginia Satir. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Virginia Satir",
+      editorial: true,
     },
   ],
   "psychodynamic-therapy": [
     {
-      file: "Josef Breuer, 1905.jpg",
-      caption: "Josef Breuer, 1905. Unknown photographer; Wikimedia Commons, public domain.",
-      alt: "Historical portrait of Josef Breuer",
+      file: "breuer-editorial.webp",
+      caption:
+        "Josef Breuer. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Josef Breuer",
+      editorial: true,
     },
     portraits["sigmund-freud-theories-explained"],
   ],
   "jungian-therapy": [portraits["carl-jung-theories-explained"]],
   "interpersonal-therapy-ipt": [
     {
-      file: "Adolf Meyer LCCN2010650136.jpg",
-      caption: "Adolf Meyer, 1922. Doris Ulmann; Library of Congress, public domain.",
-      alt: "Historical portrait of Adolf Meyer",
+      file: "meyer-editorial.webp",
+      caption:
+        "Adolf Meyer. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Adolf Meyer",
+      editorial: true,
     },
   ],
   "cognitive-behavioral-therapy-cbt": [
     {
-      file: "Ivan Pavlov LIFE.jpg",
-      caption: "Ivan Pavlov, 1920. Unknown photographer; LIFE archive, public domain in the US.",
-      alt: "Historical portrait of Ivan Pavlov",
-    },
-    {
-      file: "John Broadus Watson.JPG",
-      caption: "John B. Watson at Johns Hopkins, circa 1908–1921. US public domain.",
-      alt: "Historical portrait of John B. Watson",
-    },
-    {
-      file: "Skinnerphoto2.jpg",
-      caption: "B. F. Skinner in the 1970s. Javier Virués Ortega, CC BY-SA 4.0.",
-      alt: "Portrait of B. F. Skinner",
-    },
-    {
-      file: "Aaron T. Beck, 1939.jpg",
-      caption: "Aaron Beck, Blue and White yearbook, 1939. US public domain.",
-      alt: "Yearbook portrait of Aaron Beck",
+      file: "cbt-pioneers-editorial.webp",
+      caption:
+        "Ivan Pavlov, John B. Watson, B. F. Skinner and Aaron T. Beck. AI-generated editorial illustration commissioned by Cosmic Dossier. An imagined gathering representing the intellectual foundations of cognitive behavioral therapy, not a historical event or archival photograph.",
+      alt: "Imagined editorial group portrait of Pavlov, Watson, Skinner and Beck",
+      editorial: true,
     },
   ],
   "dialectical-behavior-therapy-dbt": [
@@ -510,33 +523,29 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "gestalt-therapy": [
     {
-      file: "Fritz Perls.jpg",
-      caption: "Fritz Perls, 1923. Unknown photographer; public domain.",
-      alt: "Historical portrait of Fritz Perls",
-    },
-    {
-      file: "Paul Goodman, 1959.jpg",
-      caption: "Paul Goodman, 1959. Len Gittleman; US public domain.",
-      alt: "Portrait of Paul Goodman",
+      file: "gestalt-pioneers-editorial.webp",
+      caption:
+        "Fritz Perls and Paul Goodman. AI-generated editorial illustration commissioned by Cosmic Dossier; an imagined gathering, not a historical event or archival photograph.",
+      alt: "AI-generated editorial illustration of Fritz Perls and Paul Goodman",
+      editorial: true,
     },
   ],
   "existential-therapy": [
     {
-      file: "Ludwig Binswanger (1911).jpg",
-      caption: "Ludwig Binswanger, Weimar congress, 1911. Franz Vältl; public domain.",
-      alt: "Historical portrait of Ludwig Binswanger",
-    },
-    {
-      file: "Viktor Frankl2.jpg",
-      caption: "Viktor Frankl, 1965. Prof. Dr. Franz Vesely, CC BY-SA 3.0 Germany.",
-      alt: "Portrait of Viktor Frankl",
+      file: "existential-pioneers-editorial.webp",
+      caption:
+        "Ludwig Binswanger and Viktor Frankl. AI-generated editorial illustration commissioned by Cosmic Dossier; an imagined gathering, not a historical event or archival photograph.",
+      alt: "AI-generated editorial illustration of Ludwig Binswanger and Viktor Frankl",
+      editorial: true,
     },
   ],
   "person-centered-therapy-rogerian": [
     {
-      file: "Carl Rogers, 1947 president of the APA.jpg",
-      caption: "Carl Rogers, 1947. Wikimedia Commons, CC0 1.0.",
-      alt: "Historical portrait of Carl Rogers",
+      file: "rogers-editorial.webp",
+      caption:
+        "Carl Rogers. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Carl Rogers",
+      editorial: true,
     },
   ],
 };
@@ -869,25 +878,40 @@ function ArticlePage() {
 
         {therapyPhotos && (
           <section
-            aria-label="Therapy pioneer photographs"
+            aria-label="Therapy pioneer portraits"
             className="mt-8 grid gap-4 sm:grid-cols-2"
           >
             {therapyPhotos.map((photo) => (
-              <figure key={photo.file} className="panel min-w-0 p-4">
+              <figure
+                key={photo.file}
+                className={
+                  therapyPhotos.length === 1 &&
+                  (imageDimensions[photo.file]?.width ?? 0) >
+                    (imageDimensions[photo.file]?.height ?? 0)
+                    ? "panel min-w-0 p-4 sm:col-span-2"
+                    : "panel min-w-0 p-4"
+                }
+              >
                 <img
                   src={
-                    photo.editorial || photo.source
+                    photo.editorial || photo.file.endsWith("-editorial.webp") || photo.source
                       ? `/${photo.file}`
                       : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo.file)}?width=640`
                   }
                   alt={photo.alt}
                   {...imageDimensions[photo.file]}
-                  className="mx-auto max-h-80 w-full rounded object-contain"
+                  className={
+                    therapyPhotos.length === 1 &&
+                    (imageDimensions[photo.file]?.width ?? 0) >
+                      (imageDimensions[photo.file]?.height ?? 0)
+                      ? "mx-auto w-full rounded object-contain"
+                      : "mx-auto max-h-80 w-full rounded object-contain"
+                  }
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
                 <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-                  {photo.editorial ? (
+                  {photo.editorial || photo.file.endsWith("-editorial.webp") ? (
                     <span>{photo.caption}</span>
                   ) : (
                     <a
@@ -903,47 +927,6 @@ function ArticlePage() {
                     </a>
                   )}
                   {photo.note && <p className="mt-2">{photo.note}</p>}
-                  {photo.file === "Braulio Montalvo, Salvador Minuchin, and Jay Haley.jpg" && (
-                    <>
-                      {" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by-sa/3.0/"
-                        className="underline"
-                      >
-                        License
-                      </a>
-                    </>
-                  )}
-                  {photo.file === "Edna Foa David Shankbone 2010.jpg" && (
-                    <>
-                      {" "}
-                      <a href="https://creativecommons.org/licenses/by/3.0/" className="underline">
-                        License
-                      </a>
-                    </>
-                  )}
-                  {photo.file === "Skinnerphoto2.jpg" && (
-                    <>
-                      {" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by-sa/4.0/"
-                        className="underline"
-                      >
-                        License
-                      </a>
-                    </>
-                  )}
-                  {photo.file === "Viktor Frankl2.jpg" && (
-                    <>
-                      {" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by-sa/3.0/de/"
-                        className="underline"
-                      >
-                        License
-                      </a>
-                    </>
-                  )}
                 </figcaption>
               </figure>
             ))}
@@ -976,20 +959,21 @@ function ArticlePage() {
                   {portrait.caption}
                 </a>
               )}
-              {article.slug === "kernberg-levels-of-personality-organization" && (
-                <>
-                  {" · "}
-                  <a
-                    href="https://creativecommons.org/licenses/by/4.0/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline"
-                  >
-                    License (CC BY 4.0)
-                  </a>
-                  {" · Resized for display"}
-                </>
-              )}
+              {article.slug === "kernberg-levels-of-personality-organization" &&
+                !portrait.file.endsWith("-editorial.webp") && (
+                  <>
+                    {" · "}
+                    <a
+                      href="https://creativecommons.org/licenses/by/4.0/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline"
+                    >
+                      License (CC BY 4.0)
+                    </a>
+                    {" · Resized for display"}
+                  </>
+                )}
             </figcaption>
           </figure>
         )}
