@@ -81,6 +81,62 @@ export const Route = createFileRoute("/tests/$slug")({
 });
 
 type Phase = "intro" | "quiz" | "results";
+const waveTwoPrivate = [
+  "social-anxiety-traits",
+  "self-compassion",
+  "alexithymia",
+  "psychological-flexibility",
+  "defense-mechanisms",
+  "maladaptive-schemas",
+];
+
+const waveReading: Record<string, [string, string][]> = {
+  "social-anxiety-traits": [
+    ["/anxiety-disorders/social-anxiety-disorder", "Social anxiety disorder"],
+    ["/articles/introversion-vs-social-anxiety", "Introversion versus social anxiety"],
+    ["/tests/rejection-sensitivity", "Rejection sensitivity"],
+  ],
+  "self-compassion": [
+    ["/articles/schema-therapy", "Schema therapy"],
+    ["/tests/perfectionism", "Perfectionism"],
+    ["/tests/resilience", "Resilience"],
+  ],
+  alexithymia: [
+    [
+      "/articles/emotional-intelligence-what-it-is-and-isnt",
+      "Understanding emotional intelligence",
+    ],
+    ["/tests/emotional-intelligence", "Emotional intelligence"],
+    ["/articles/psychodynamic-therapy", "Psychodynamic therapy"],
+  ],
+  "psychological-flexibility": [
+    ["/articles/acceptance-and-commitment-therapy-act", "Acceptance and commitment therapy"],
+    ["/tests/intolerance-of-uncertainty", "Intolerance of uncertainty"],
+    ["/tests/resilience", "Resilience"],
+  ],
+  "defense-mechanisms": [
+    ["/articles/psychodynamic-therapy", "Psychodynamic therapy"],
+    ["/guides/personality-development", "Personality development"],
+    ["/tests/maladaptive-schemas", "Maladaptive schemas"],
+  ],
+  "maladaptive-schemas": [
+    ["/articles/schema-therapy", "Schema therapy"],
+    ["/trauma/attachment-trauma", "Attachment and developmental trauma"],
+    ["/tests/defense-mechanisms", "Defense mechanisms"],
+  ],
+};
+const waveRelated: Record<string, string[]> = {
+  "social-anxiety-traits": [
+    "rejection-sensitivity",
+    "attachment-style",
+    "intolerance-of-uncertainty",
+  ],
+  "self-compassion": ["perfectionism", "resilience", "maladaptive-schemas"],
+  alexithymia: ["emotional-intelligence", "defense-mechanisms", "psychological-flexibility"],
+  "psychological-flexibility": ["intolerance-of-uncertainty", "self-compassion", "resilience"],
+  "defense-mechanisms": ["maladaptive-schemas", "attachment-style", "alexithymia"],
+  "maladaptive-schemas": ["defense-mechanisms", "attachment-style", "self-compassion"],
+};
 
 function TestPage() {
   const { slug } = Route.useLoaderData();
@@ -143,7 +199,9 @@ function TestFlow({
     }
   };
 
+  const autosave = waveTwoPrivate.includes(test.slug);
   const privateResult = [
+    ...waveTwoPrivate,
     "intolerance-of-uncertainty",
     "rejection-sensitivity",
     "cognitive-functions",
@@ -160,10 +218,59 @@ function TestFlow({
 
   const [phase, setPhase] = useState<Phase>(sharedAnswers ? "results" : "intro");
   const [answers, setAnswers] = useState<Record<string, number>>(sharedAnswers ?? {});
+  const [storageReady, setStorageReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
+    if (autosave) {
+      try {
+        if (retake) {
+          window.localStorage.removeItem(storageKey);
+          window.localStorage.setItem(storageKey + ":draft", "{}");
+          setPhase("quiz");
+          void navigate({
+            to: "/tests/$slug",
+            params: { slug: test.slug },
+            search: { r: undefined, person },
+            replace: true,
+          });
+        } else {
+          const stored = window.localStorage.getItem(storageKey);
+          const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
+          if (restored) {
+            setAnswers(restored);
+            setPhase("results");
+          } else {
+            const raw: unknown = JSON.parse(
+              window.localStorage.getItem(storageKey + ":draft") ?? "null",
+            );
+            if (raw && typeof raw === "object") {
+              const draft = raw as Record<string, unknown>;
+              const valid: Record<string, number> = {};
+              for (const item of test.items) {
+                const value = draft[item.id];
+                if (
+                  typeof value === "number" &&
+                  Number.isInteger(value) &&
+                  value >= test.scale.min &&
+                  value <= test.scale.max
+                )
+                  valid[item.id] = value;
+              }
+              if (Object.keys(valid).length || Object.keys(draft).length === 0) {
+                setAnswers(valid);
+                setPhase("quiz");
+              }
+            }
+          }
+        }
+      } catch {
+        /* optional local storage */
+      }
+      setStorageReady(true);
+      return;
+    }
     if (!privateResult || retake) return;
     try {
       const stored = window.localStorage.getItem(storageKey);
@@ -175,7 +282,16 @@ function TestFlow({
     } catch {
       /* Results remain usable without storage. */
     }
-  }, [privateResult, storageKey, test, retake]);
+  }, [privateResult, storageKey, test, retake, autosave, navigate, person]);
+
+  useEffect(() => {
+    if (!autosave || !storageReady || phase !== "quiz") return;
+    try {
+      window.localStorage.setItem(storageKey + ":draft", JSON.stringify(answers));
+    } catch {
+      /* optional local storage */
+    }
+  }, [autosave, storageReady, phase, storageKey, answers]);
 
   const answered = test.items.filter((q) => answers[q.id] != null).length;
   const complete = answered === test.items.length;
@@ -190,6 +306,7 @@ function TestFlow({
     if (privateResult) {
       try {
         window.localStorage.setItem(storageKey, encoded);
+        if (autosave) window.localStorage.removeItem(storageKey + ":draft");
       } catch {
         /* optional storage */
       }
@@ -228,7 +345,9 @@ function TestFlow({
               ? "Library Attachment · two dimensions"
               : test.slug === "dark-triad"
                 ? "Short Dark Triad (SD3) · 27 items"
-                : test.name;
+                : autosave
+                  ? `${test.name} · ${test.items.length} original items`
+                  : test.name;
       setSession((s) =>
         person === 2
           ? {
@@ -376,6 +495,7 @@ function TestFlow({
               if (privateResult) {
                 try {
                   window.localStorage.removeItem(storageKey);
+                  if (autosave) window.localStorage.removeItem(storageKey + ":draft");
                 } catch {
                   /* optional storage */
                 }
@@ -416,6 +536,22 @@ function TestFlow({
               </div>
             </div>
           </>
+        ) : null}
+        {waveReading[test.slug] ? (
+          <section className="panel mt-8 space-y-3 p-6">
+            <h2 className="font-display text-xl text-gold">Explore this reflection in context</h2>
+            <p className="text-sm text-muted-foreground">
+              These resources explore related concepts, not diagnoses or explanations of your
+              individual scores.
+            </p>
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              {waveReading[test.slug]?.map(([href, label]) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ))}
+            </div>
+          </section>
         ) : null}
         {test.slug === "intolerance-of-uncertainty" ? (
           <section className="panel mt-8 space-y-3 p-6">
@@ -600,6 +736,94 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
   );
 }
 
+const groupedProfiles: Record<string, [string, string, string[]][]> = {
+  "defense-mechanisms": [
+    ["mature", "Mature defense style", ["sublimation", "humor", "anticipation", "suppression"]],
+    [
+      "neurotic",
+      "Neurotic defense style",
+      ["undoing", "pseudo_altruism", "idealization", "reaction_formation"],
+    ],
+    [
+      "immature",
+      "Immature defense style",
+      [
+        "projection",
+        "passive_aggression",
+        "acting_out",
+        "isolation_affect",
+        "devaluation",
+        "autistic_fantasy",
+        "denial",
+        "displacement",
+        "dissociation",
+        "splitting",
+        "rationalization",
+        "somatization",
+      ],
+    ],
+  ],
+  "maladaptive-schemas": [
+    [
+      "disconnection",
+      "Disconnection & Rejection",
+      ["abandonment", "mistrust", "deprivation", "defectiveness", "isolation"],
+    ],
+    [
+      "autonomy",
+      "Impaired Autonomy & Performance",
+      ["dependence", "vulnerability", "enmeshment", "failure"],
+    ],
+    ["limits", "Impaired Limits", ["entitlement", "self_control"]],
+    ["other", "Other-Directedness", ["subjugation", "self_sacrifice", "approval"]],
+    [
+      "vigilance",
+      "Overvigilance & Inhibition",
+      ["negativity", "inhibition", "standards", "punitiveness"],
+    ],
+  ],
+};
+
+function GroupedProfile({ test, scores }: { test: TestDef; scores: Record<string, number> }) {
+  const groups = groupedProfiles[test.slug] ?? [];
+  return (
+    <section className="panel space-y-5 p-6 sm:p-8">
+      <h3 className="font-display text-2xl text-gold">Explore your profile</h3>
+      <p className="text-sm text-muted-foreground">
+        Scores are descriptive positions on the possible response range, not percentiles. Expand
+        each group to explore every individual pattern and its interpretation.
+      </p>
+      {groups.map(([key, label, keys]) => (
+        <details key={key} className="rounded-lg border border-border p-4">
+          <summary className="cursor-pointer font-display text-lg text-foreground">
+            {label} · {scores[key] ?? 0}/100
+          </summary>
+          <div className="mt-4 space-y-5">
+            {keys.map((id) => {
+              const dim = test.dimensions.find((candidate) => candidate.key === id);
+              if (!dim) return null;
+              const score = scores[id] ?? 0;
+              const band = bandFor(dim, score);
+              return (
+                <div key={id} className="space-y-2">
+                  <Bar
+                    label={dim.label}
+                    value={score}
+                    max={100}
+                    caption={`${score}/100 · ${band.label}`}
+                  />
+                  <p className="text-xs text-muted-foreground">{dim.blurb}</p>
+                  <p className="text-sm leading-relaxed text-foreground/85">{band.text}</p>
+                </div>
+              );
+            })}
+          </div>
+        </details>
+      ))}
+    </section>
+  );
+}
+
 function Results({
   test,
   scores,
@@ -636,9 +860,12 @@ function Results({
     .map(articleBySlug)
     .filter((article) => article != null);
   const estimates = test.resultEstimates?.(scores);
-  const details = test.resultDetails?.(scores);
+  const grouped = groupedProfiles[test.slug];
+  const details = grouped ? undefined : test.resultDetails?.(scores);
   const profileType = test.resultProfileType?.(scores);
-  const related = TESTS.filter((t) => t.slug !== test.slug).slice(0, 3);
+  const related = waveRelated[test.slug]
+    ? waveRelated[test.slug]!.map(testBySlug).filter((t): t is TestDef => t != null)
+    : TESTS.filter((t) => t.slug !== test.slug).slice(0, 3);
 
   return (
     <div className="mt-10 space-y-8">
@@ -670,9 +897,34 @@ function Results({
               />
             </div>
           ))}
-          {(test.slug === "cognitive-functions"
-            ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
-            : test.dimensions
+          {grouped?.map(([key, label]) => (
+            <Bar
+              key={key}
+              label={label}
+              value={scores[key] ?? 0}
+              max={100}
+              caption={`${scores[key] ?? 0}/100`}
+            />
+          ))}
+          {typeof scores["overall"] === "number" &&
+          [
+            "social-anxiety-traits",
+            "self-compassion",
+            "alexithymia",
+            "psychological-flexibility",
+          ].includes(test.slug) ? (
+            <Bar
+              label="Overall descriptive score"
+              value={scores["overall"]}
+              max={100}
+              caption={`${scores["overall"]}/100`}
+            />
+          ) : null}
+          {(grouped
+            ? []
+            : test.slug === "cognitive-functions"
+              ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
+              : test.dimensions
           ).map((dim) => {
             const score = scores[dim.key] ?? 0;
             const band = bandFor(dim, score);
@@ -840,7 +1092,8 @@ function Results({
         </Link>
       ) : null}
 
-      {test.dimensions.length > 0 || details?.length ? (
+      {grouped ? <GroupedProfile test={test} scores={scores} /> : null}
+      {!grouped && (test.dimensions.length > 0 || details?.length) ? (
         <div className="panel p-6 sm:p-8">
           <p className="tracking-cosmic text-[0.65rem] text-primary/80">READING THE RESULT</p>
           <div className="mt-4 space-y-6">
@@ -941,6 +1194,7 @@ function Results({
 
       <div className="flex flex-wrap items-center gap-3">
         {![
+          ...waveTwoPrivate,
           "intolerance-of-uncertainty",
           "rejection-sensitivity",
           "cognitive-functions",

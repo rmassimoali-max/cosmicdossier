@@ -228,7 +228,11 @@ function AnxietyPage() {
           )}
           {disorder.slug === "social-anxiety-disorder" && (
             <p className="mt-4 text-sm text-muted-foreground">
-              Explore concern about rejection and expectations of rejection with the{" "}
+              Explore apprehension about social evaluation with the{" "}
+              <a href="/tests/social-anxiety-traits" className="text-primary underline">
+                Social Anxiety Traits reflection
+              </a>
+              . Explore concern about rejection and expectations of rejection with the{" "}
               <a href="/tests/rejection-sensitivity" className="text-primary underline">
                 Rejection Sensitivity reflection
               </a>
