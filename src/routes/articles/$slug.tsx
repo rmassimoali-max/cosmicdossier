@@ -15,6 +15,10 @@ const imageDimensions: Record<string, { width: number; height: number }> = {
   "be94cc4e-caa8-4b39-b671-00d6716e9168.jpg": { width: 1200, height: 800 },
   "bdcc1a88-6f5b-4d0d-b247-fefb698e1842.webp": { width: 1312, height: 1199 },
   "230f8e75-5d45-4a68-9c59-b27b227121cc.webp": { width: 1312, height: 1199 },
+  "kernberg-editorial.webp": { width: 960, height: 1051 },
+  "erikson-editorial.webp": { width: 960, height: 1058 },
+  "freud-editorial.webp": { width: 960, height: 1051 },
+  "jung-editorial.webp": { width: 960, height: 1051 },
   "masterson-editorial.webp": { width: 960, height: 1050 },
   "greenberg-editorial.webp": { width: 960, height: 1020 },
   "mahler-editorial.webp": { width: 960, height: 1048 },
@@ -364,26 +368,28 @@ const portraits = {
     alt: "AI-generated editorial illustration of Jane Loevinger",
   },
   "kernberg-levels-of-personality-organization": {
-    file: "Otto Kernberg (creator of TFP – Transference-Focused Psychotherapy). B&W Digital photo by David L. Lopez. 01.jpg",
-    caption: "Otto Kernberg. David L. Lopez / AcademiadeMedicina, Wikimedia Commons, CC BY 4.0.",
-    alt: "Portrait of Otto Kernberg",
+    file: "kernberg-editorial.webp",
+    caption:
+      "Otto Kernberg. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Otto Kernberg",
   },
   "erikson-stages-of-psychosocial-development": {
-    file: "Erik Erikson.jpg",
+    file: "erikson-editorial.webp",
     caption:
-      "Erik Erikson. Unknown photographer, via WP Clipart and Wikimedia Commons; public domain in the United States.",
-    alt: "Historical portrait of Erik Erikson",
+      "Erik Erikson. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Erik Erikson",
   },
   "sigmund-freud-theories-explained": {
-    file: "Sigmund_Freud,_by_Max_Halberstadt.jpg",
+    file: "freud-editorial.webp",
     caption:
-      "Sigmund Freud (1921). Photograph by Max Halberstadt. Wikimedia Commons, public domain.",
-    alt: "Historical portrait of Sigmund Freud",
+      "Sigmund Freud. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Sigmund Freud",
   },
   "carl-jung-theories-explained": {
-    file: "Jung_1910-crop.jpg",
-    caption: "Carl Gustav Jung (circa 1910). Historical photograph, Wikimedia Commons.",
-    alt: "Historical portrait of Carl Gustav Jung",
+    file: "jung-editorial.webp",
+    caption:
+      "Carl Gustav Jung. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+    alt: "AI-generated editorial illustration of Carl Gustav Jung",
   },
 } satisfies Record<string, { file: string; caption: string; alt: string }>;
 
