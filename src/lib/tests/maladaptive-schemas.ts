@@ -922,18 +922,18 @@ export const MALADAPTIVE_SCHEMAS_TEST: TestDef = {
     const groups = {"disconnection":["abandonment","mistrust","deprivation","defectiveness","isolation"],"autonomy":["dependence","vulnerability","enmeshment","failure"],"limits":["entitlement","self_control"],"other":["subjugation","self_sacrifice","approval"],"vigilance":["negativity","inhibition","standards","punitiveness"]} as const;
     for (const [group, keys] of Object.entries(groups)) {
       const values = keys.map((key) => scores[key]).filter((value): value is number => value !== undefined);
-      if (values.length) scores[group] = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+      if (values.length === keys.length) scores[group] = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
     }
     return scores;
   },
   resultLabel: () => "Your Schema Pattern Profile",
   resultSummary: () => "Explore the individual expectations and five descriptive domain means rather than a single overall score. Strong endorsement does not establish a diagnosis, childhood origin or fixed personality structure.",
   resultDetails: (scores) => [
-    { label: "Disconnection & Rejection", text: `${scores["disconnection"] ?? 0}/100 descriptive mean across five patterns.` },
-    { label: "Impaired Autonomy & Performance", text: `${scores["autonomy"] ?? 0}/100 descriptive mean across four patterns.` },
-    { label: "Impaired Limits", text: `${scores["limits"] ?? 0}/100 descriptive mean across two patterns.` },
-    { label: "Other-Directedness", text: `${scores["other"] ?? 0}/100 descriptive mean across three patterns.` },
-    { label: "Overvigilance & Inhibition", text: `${scores["vigilance"] ?? 0}/100 descriptive mean across four patterns.` },
+    { label: "Disconnection & Rejection", text: `${typeof scores["disconnection"] === "number" ? `${scores["disconnection"]}/100` : "Not available"} descriptive mean across five patterns.` },
+    { label: "Impaired Autonomy & Performance", text: `${typeof scores["autonomy"] === "number" ? `${scores["autonomy"]}/100` : "Not available"} descriptive mean across four patterns.` },
+    { label: "Impaired Limits", text: `${typeof scores["limits"] === "number" ? `${scores["limits"]}/100` : "Not available"} descriptive mean across two patterns.` },
+    { label: "Other-Directedness", text: `${typeof scores["other"] === "number" ? `${scores["other"]}/100` : "Not available"} descriptive mean across three patterns.` },
+    { label: "Overvigilance & Inhibition", text: `${typeof scores["vigilance"] === "number" ? `${scores["vigilance"]}/100` : "Not available"} descriptive mean across four patterns.` },
   ],
   archetypeNote: () => ({ slugs: [], text: "Consider recurring expectations alongside other self-reported patterns without inferring their causes or treating them as fixed identities." }),
   articleSlug: "schema-therapy",
