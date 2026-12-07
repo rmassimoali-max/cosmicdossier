@@ -40,7 +40,7 @@ function InventoryRoute() {
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "4.00", priceCurrency: "USD" },
   };
-  if (!available)
+  if (!available && !import.meta.env.DEV)
     return (
       <main className="mx-auto max-w-3xl px-6 py-24">
         <h1>Assessment unavailable</h1>
