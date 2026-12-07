@@ -18,11 +18,19 @@ import { HEXACO_TEST } from "./hexaco";
 
 import { PERFECTIONISM_TEST } from "./perfectionism";
 
+import { SOCIAL_ANXIETY_TEST } from "./social-anxiety-traits";
+import { SELF_COMPASSION_TEST } from "./self-compassion";
+import { ALEXITHYMIA_TEST } from "./alexithymia";
+import { PSYCHOLOGICAL_FLEXIBILITY_TEST } from "./psychological-flexibility";
+import { DEFENSE_MECHANISMS_TEST } from "./defense-mechanisms";
+import { MALADAPTIVE_SCHEMAS_TEST } from "./maladaptive-schemas";
+
 export const TEST_CATEGORIES = [
   "Personality",
   "Relationships & Attachment",
   "Dark Traits",
   "Sensitivity & Emotional Style",
+  "Schemas & Defense Patterns",
   "Neurodiversity",
 ] as const;
 
@@ -41,6 +49,12 @@ export const TESTS: TestDef[] = [
   RESILIENCE_TEST,
   UNCERTAINTY_TEST,
   PERFECTIONISM_TEST,
+  SOCIAL_ANXIETY_TEST,
+  SELF_COMPASSION_TEST,
+  ALEXITHYMIA_TEST,
+  PSYCHOLOGICAL_FLEXIBILITY_TEST,
+  DEFENSE_MECHANISMS_TEST,
+  MALADAPTIVE_SCHEMAS_TEST,
   ADHD_TEST,
   AQ_TEST,
 ];
