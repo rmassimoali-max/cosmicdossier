@@ -471,7 +471,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
     {
       file: "family-pioneers-editorial.webp",
       caption:
-        "Braulio Montalvo, Salvador Minuchin, and Jay Haley. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+        "Braulio Montalvo, Salvador Minuchin, and Jay Haley. AI-generated editorial illustration commissioned by Cosmic Dossier; an imagined gathering, not a historical event or archival photograph.",
       alt: "AI-generated editorial illustration of Braulio Montalvo, Salvador Minuchin, and Jay Haley",
       editorial: true,
     },
