@@ -362,7 +362,7 @@ export const PSYCHOLOGICAL_FLEXIBILITY_TEST: TestDef = {
     const test = PSYCHOLOGICAL_FLEXIBILITY_TEST;
     const scores = scoreDimensions(test.items, test.scale, answers);
     const values = Object.values(scores);
-    return { ...scores, overall: values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : 0 };
+    return values.length === test.dimensions.length ? { ...scores, overall: Math.round(values.reduce((a, b) => a + b, 0) / values.length) } : scores;
   },
   resultLabel: (s) => (s["overall"] ?? 0) <= 35 ? "Lower Psychological Flexibility" : (s["overall"] ?? 0) <= 65 ? "Moderate Psychological Flexibility" : "Higher Psychological Flexibility",
   resultSummary: (s) => `Your overall descriptive score is ${s["overall"]}/100. Consider the six processes separately: willingness, perspective, attention, values and action may vary independently. Flexibility does not require eliminating distress or ignoring real-world constraints.`,
