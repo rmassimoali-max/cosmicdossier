@@ -45,6 +45,8 @@ function SavedAssessmentsPage() {
       .then((rows) => {
         if (!active) return;
         setItems(rows);
+        const target = rows.find((row) => window.location.hash === `#saved-${row.id}`);
+        if (target) setViewId(target.id);
         setStatus("ready");
       })
       .catch(async () => {
@@ -162,7 +164,7 @@ function SavedAssessmentsPage() {
       ) : (
         <div className="mt-8 space-y-4">
           {items.map((item) => (
-            <article key={item.id} className="panel p-6">
+            <article key={item.id} id={`saved-${item.id}`} className="panel scroll-mt-24 p-6">
               <h2 className="font-display text-2xl text-foreground">
                 {darkTriadSource(item) ??
                   item.display_label ??
