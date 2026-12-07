@@ -28,6 +28,7 @@ function darkTriadSource(item: SavedAssessment) {
 
 function SavedAssessmentsPage() {
   const session = useSession();
+  const [viewId, setViewId] = useState<string | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
   const load = useServerFn(listSavedAssessments);
   const remove = useServerFn(deleteSavedAssessment);
@@ -174,6 +175,22 @@ function SavedAssessmentsPage() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <button
                   type="button"
+                  aria-expanded={viewId === item.id}
+                  onClick={() => setViewId(viewId === item.id ? null : item.id)}
+                  className="rounded-full border border-primary px-5 py-2 text-sm text-primary"
+                >
+                  {viewId === item.id ? "Hide Results" : "View Results"}
+                </button>
+                <Link
+                  to="/tests/$slug"
+                  params={{ slug: item.assessment_slug }}
+                  search={{ r: undefined, person: undefined, retake: true }}
+                  className="rounded-full border border-border px-5 py-2 text-sm text-primary"
+                >
+                  Retake
+                </Link>
+                <button
+                  type="button"
                   disabled={busyId !== null}
                   onClick={() => restore(item)}
                   className="rounded-full border border-primary px-5 py-2 text-sm text-primary disabled:opacity-50"
@@ -189,6 +206,7 @@ function SavedAssessmentsPage() {
                   {busyId === item.id ? "Deleting…" : "Delete"}
                 </button>
               </div>
+              {viewId === item.id ? <SavedResult item={item} /> : null}
               {addedId === item.id ? (
                 <div className="mt-4 flex flex-wrap gap-4 text-sm text-primary" role="status">
                   <Link to={canGenerateDossier(session) ? "/report" : "/input"}>
@@ -204,5 +222,33 @@ function SavedAssessmentsPage() {
         </div>
       )}
     </main>
+  );
+}
+
+function SavedResult({ item }: { item: SavedAssessment }) {
+  const test = testBySlug(item.assessment_slug);
+  const validated = saveAssessmentSchema.safeParse({
+    assessmentSlug: item.assessment_slug,
+    scores: item.scores,
+  });
+  if (!test || item.result_version !== 1 || !validated.success) {
+    return <p className="mt-4 text-sm text-muted-foreground">This saved result is not compatible with the current assessment.</p>;
+  }
+  const scores = validated.data.scores;
+  return (
+    <section className="mt-5 space-y-3 rounded-lg border border-border p-5">
+      <h3 className="font-display text-2xl text-gold">{test.resultLabel?.(scores) ?? "Saved result"}</h3>
+      <p className="text-sm text-muted-foreground">{test.resultSummary?.(scores)}</p>
+      <dl className="space-y-2">
+        {Object.entries(scores).map(([key, score]) => (
+          <div key={key} className="flex justify-between gap-3 text-sm">
+            <dt>{test.dimensions.find((dimension) => dimension.key === key)?.label ?? key}</dt>
+            <dd className="text-primary">{score}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-xs text-muted-foreground">Saved scores only. Original questionnaire responses and answer-level interpretations are not stored here.</p>
+      {test.disclaimer ? <p className="text-xs text-muted-foreground">{test.disclaimer}</p> : null}
+    </section>
   );
 }
