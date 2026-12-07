@@ -120,7 +120,11 @@ function SystemPage() {
         </Link>
 
         <header className="mt-8">
-          <p className="text-4xl">{system.glyph}</p>
+          {system.slug === "astrology" ? (
+            <img src="/brand/editorial-emblem.svg" alt="" width={96} height={96} className="h-24 w-24" />
+          ) : (
+            <p className="text-4xl">{system.glyph}</p>
+          )}
           <SectionTitle as="h1">{system.name}</SectionTitle>
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">{system.tagline}</p>
         </header>
