@@ -600,6 +600,134 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
   );
 }
 
+const groupedProfiles: Record<string, [string, string, string[]][]> = {
+  "defense-mechanisms": [
+    [
+      "mature",
+      "Mature defense style",
+      [
+        "sublimation",
+        "humor",
+        "anticipation",
+        "suppression"
+      ]
+    ],
+    [
+      "neurotic",
+      "Neurotic defense style",
+      [
+        "undoing",
+        "pseudo_altruism",
+        "idealization",
+        "reaction_formation"
+      ]
+    ],
+    [
+      "immature",
+      "Immature defense style",
+      [
+        "projection",
+        "passive_aggression",
+        "acting_out",
+        "isolation_affect",
+        "devaluation",
+        "autistic_fantasy",
+        "denial",
+        "displacement",
+        "dissociation",
+        "splitting",
+        "rationalization",
+        "somatization"
+      ]
+    ]
+  ],
+  "maladaptive-schemas": [
+    [
+      "disconnection",
+      "Disconnection & Rejection",
+      [
+        "abandonment",
+        "mistrust",
+        "deprivation",
+        "defectiveness",
+        "isolation"
+      ]
+    ],
+    [
+      "autonomy",
+      "Impaired Autonomy & Performance",
+      [
+        "dependence",
+        "vulnerability",
+        "enmeshment",
+        "failure"
+      ]
+    ],
+    [
+      "limits",
+      "Impaired Limits",
+      [
+        "entitlement",
+        "self_control"
+      ]
+    ],
+    [
+      "other",
+      "Other-Directedness",
+      [
+        "subjugation",
+        "self_sacrifice",
+        "approval"
+      ]
+    ],
+    [
+      "vigilance",
+      "Overvigilance & Inhibition",
+      [
+        "negativity",
+        "inhibition",
+        "standards",
+        "punitiveness"
+      ]
+    ]
+  ]
+};
+
+function GroupedProfile({ test, scores }: { test: TestDef; scores: Record<string, number> }) {
+  const groups = groupedProfiles[test.slug] ?? [];
+  return (
+    <section className="panel space-y-5 p-6 sm:p-8">
+      <h3 className="font-display text-2xl text-gold">Explore your profile</h3>
+      <p className="text-sm text-muted-foreground">
+        Scores are descriptive positions on the possible response range, not percentiles.
+        Expand each group to explore every individual pattern and its interpretation.
+      </p>
+      {groups.map(([key, label, keys]) => (
+        <details key={key} className="rounded-lg border border-border p-4">
+          <summary className="cursor-pointer font-display text-lg text-foreground">
+            {label} · {scores[key] ?? 0}/100
+          </summary>
+          <div className="mt-4 space-y-5">
+            {keys.map((id) => {
+              const dim = test.dimensions.find((candidate) => candidate.key === id);
+              if (!dim) return null;
+              const score = scores[id] ?? 0;
+              const band = bandFor(dim, score);
+              return (
+                <div key={id} className="space-y-2">
+                  <Bar label={dim.label} value={score} max={100} caption={`${score}/100 · ${band.label}`} />
+                  <p className="text-xs text-muted-foreground">{dim.blurb}</p>
+                  <p className="text-sm leading-relaxed text-foreground/85">{band.text}</p>
+                </div>
+              );
+            })}
+          </div>
+        </details>
+      ))}
+    </section>
+  );
+}
+
 function Results({
   test,
   scores,
@@ -636,7 +764,8 @@ function Results({
     .map(articleBySlug)
     .filter((article) => article != null);
   const estimates = test.resultEstimates?.(scores);
-  const details = test.resultDetails?.(scores);
+  const grouped = groupedProfiles[test.slug];
+  const details = grouped ? undefined : test.resultDetails?.(scores);
   const profileType = test.resultProfileType?.(scores);
   const related = TESTS.filter((t) => t.slug !== test.slug).slice(0, 3);
 
@@ -670,7 +799,13 @@ function Results({
               />
             </div>
           ))}
-          {(test.slug === "cognitive-functions"
+          {grouped?.map(([key, label]) => (
+            <Bar key={key} label={label} value={scores[key] ?? 0} max={100} caption={`${scores[key] ?? 0}/100`} />
+          ))}
+          {typeof scores["overall"] === "number" && ["social-anxiety-traits", "self-compassion", "alexithymia", "psychological-flexibility"].includes(test.slug) ? (
+            <Bar label="Overall descriptive score" value={scores["overall"]} max={100} caption={`${scores["overall"]}/100`} />
+          ) : null}
+          {(grouped ? [] : test.slug === "cognitive-functions"
             ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
             : test.dimensions
           ).map((dim) => {
@@ -840,7 +975,8 @@ function Results({
         </Link>
       ) : null}
 
-      {test.dimensions.length > 0 || details?.length ? (
+      {grouped ? <GroupedProfile test={test} scores={scores} /> : null}
+      {!grouped && (test.dimensions.length > 0 || details?.length) ? (
         <div className="panel p-6 sm:p-8">
           <p className="tracking-cosmic text-[0.65rem] text-primary/80">READING THE RESULT</p>
           <div className="mt-4 space-y-6">
