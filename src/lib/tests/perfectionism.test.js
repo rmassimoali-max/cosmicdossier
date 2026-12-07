@@ -14,14 +14,21 @@ describe("perfectionism", () => {
     }
   });
   test("reverse scoring and independent dimensions", () => {
-    const answers = Object.fromEntries(assessment.items.map((i) => [i.id, i.dimension === "standards" ? (i.reverse ? 1 : 5) : (i.reverse ? 5 : 1)]));
+    const answers = Object.fromEntries(
+      assessment.items.map((i) => [
+        i.id,
+        i.dimension === "standards" ? (i.reverse ? 1 : 5) : i.reverse ? 5 : 1,
+      ]),
+    );
     const scores = scoreTest(assessment, answers);
     expect(scores.standards).toBe(100);
     expect(scores.mistakes).toBe(0);
     expect(scores.doubts).toBe(0);
     expect(Object.keys(scores)).toHaveLength(6);
     expect(perfectionismReflection(scores)).toContain("flexible striving");
-    expect(saveAssessmentSchema.safeParse({ assessmentSlug: "perfectionism", scores }).success).toBe(true);
+    expect(
+      saveAssessmentSchema.safeParse({ assessmentSlug: "perfectionism", scores }).success,
+    ).toBe(true);
     expect(assessment.dossierPatch(scores).assessmentResults.perfectionism).toEqual(scores);
   });
   test("incomplete answers are rejected", () => {

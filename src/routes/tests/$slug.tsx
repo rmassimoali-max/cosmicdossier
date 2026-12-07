@@ -434,8 +434,32 @@ function TestFlow({ test, r, person }: { test: TestDef; r: string | undefined; p
         {test.slug === "perfectionism" ? (
           <section className="space-y-3">
             <h2 className="font-display text-xl text-gold">Striving versus distress</h2>
-            <p>Scores describe six separate tendencies, not a diagnosis or a population percentile. High standards and organization alone do not imply distress. Caregiver ratings reflect remembered experiences.</p>
-            <p>Explore related but distinct constructs: <a className="text-primary underline" href="/tests/intolerance-of-uncertainty">Intolerance of uncertainty</a>, <a className="text-primary underline" href="/anxiety-disorders/generalized-anxiety-disorder">generalized anxiety</a> and <a className="text-primary underline" href="/anxiety-disorders/obsessive-compulsive-disorder">OCD</a>. Perfectionism alone does not establish either disorder.</p>
+            <p>
+              Scores describe six separate tendencies, not a diagnosis or a population percentile.
+              High standards and organization alone do not imply distress. Caregiver ratings reflect
+              remembered experiences.
+            </p>
+            <p>
+              Explore related but distinct constructs:{" "}
+              <a className="text-primary underline" href="/tests/intolerance-of-uncertainty">
+                Intolerance of uncertainty
+              </a>
+              ,{" "}
+              <a
+                className="text-primary underline"
+                href="/anxiety-disorders/generalized-anxiety-disorder"
+              >
+                generalized anxiety
+              </a>{" "}
+              and{" "}
+              <a
+                className="text-primary underline"
+                href="/anxiety-disorders/obsessive-compulsive-disorder"
+              >
+                OCD
+              </a>
+              . Perfectionism alone does not establish either disorder.
+            </p>
           </section>
         ) : null}
         {test.slug === "rejection-sensitivity" ? (
@@ -899,9 +923,12 @@ function Results({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {!["intolerance-of-uncertainty", "rejection-sensitivity", "cognitive-functions", "perfectionism"].includes(
-          test.slug,
-        ) ? (
+        {![
+          "intolerance-of-uncertainty",
+          "rejection-sensitivity",
+          "cognitive-functions",
+          "perfectionism",
+        ].includes(test.slug) ? (
           <CButton variant="outline" onClick={onShare}>
             {copied ? "Link copied" : "Share my result"}
           </CButton>

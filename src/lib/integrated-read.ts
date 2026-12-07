@@ -97,7 +97,9 @@ export function integratedRead(p: Profile): string {
   if (perfectionism) {
     dynamics.unshift(perfectionismReflection(perfectionism));
     if (high(perfectionism["doubts"]) && high(iu?.["paralysis"]))
-      dynamics.push("Reported doubts about completed work and uncertainty paralysis invite reflection on when further checking helps and when it delays action.");
+      dynamics.push(
+        "Reported doubts about completed work and uncertainty paralysis invite reflection on when further checking helps and when it delays action.",
+      );
   }
   if (p.bands.Conscientiousness) {
     const b = p.bands.Conscientiousness;

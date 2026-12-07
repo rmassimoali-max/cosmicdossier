@@ -239,8 +239,17 @@ function AnxietyPage() {
             Build My Dossier →
           </GoldLink>
         </div>
-        {["generalized-anxiety-disorder", "obsessive-compulsive-disorder"].includes(disorder.slug) ? (
-          <p>Explore <a href="/tests/perfectionism" className="text-primary underline">Multidimensional Perfectionism</a>, an educational reflection on standards, doubts and reactions to errors, not a diagnostic screen.</p>
+        {["generalized-anxiety-disorder", "obsessive-compulsive-disorder"].includes(
+          disorder.slug,
+        ) ? (
+          <p>
+            Explore{" "}
+            <a href="/tests/perfectionism" className="text-primary underline">
+              Multidimensional Perfectionism
+            </a>
+            , an educational reflection on standards, doubts and reactions to errors, not a
+            diagnostic screen.
+          </p>
         ) : null}
         <NeurodevelopmentalRelated slug={disorder.slug} />
         {related.length > 0 && (
