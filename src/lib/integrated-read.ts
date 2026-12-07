@@ -1,3 +1,4 @@
+import { perfectionismReflection } from "./tests/perfectionism";
 import {
   leadingCognitiveComparisons,
   cognitiveFunctionReflection,
@@ -91,6 +92,12 @@ export function integratedRead(p: Profile): string {
       dynamics.push(
         "Consider how concern about rejection relates to the reported tension between closeness and personal space, without assuming one causes the other.",
       );
+  }
+  const perfectionism = results["perfectionism"];
+  if (perfectionism) {
+    dynamics.unshift(perfectionismReflection(perfectionism));
+    if (high(perfectionism["doubts"]) && high(iu?.["paralysis"]))
+      dynamics.push("Reported doubts about completed work and uncertainty paralysis invite reflection on when further checking helps and when it delays action.");
   }
   if (p.bands.Conscientiousness) {
     const b = p.bands.Conscientiousness;
