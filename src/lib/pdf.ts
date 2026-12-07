@@ -57,22 +57,67 @@ export async function downloadDossierPdf(args: {
   const sectionHeading = (heading: string) => {
     ensure(54);
     y += 9;
-    doc.setTextColor(90, 70, 110);
+    doc.setTextColor(112, 83, 37);
     write(heading, 14, "bold", 7);
     doc.setTextColor(0, 0, 0);
   };
 
   const rule = () => {
     ensure(18);
-    doc.setDrawColor(150, 130, 90);
+    doc.setDrawColor(200, 164, 93);
     doc.line(margin, y, pageW - margin, y);
     y += 18;
   };
 
+  // Rasterize the approved SVG locally; keep report text selectable.
+  const loadBrand = async (): Promise<string | undefined> => {
+    try {
+      const response = await fetch("/brand/full-signature.svg");
+      if (!response.ok) return undefined;
+      const url = URL.createObjectURL(await response.blob());
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = 1200;
+        canvas.height = Math.round((1200 * image.naturalHeight) / image.naturalWidth);
+        const context = canvas.getContext("2d");
+        if (!context) return undefined;
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/png");
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    } catch {
+      return undefined;
+    }
+  };
+
+  const brand = await loadBrand();
   const p = args.person;
   const age = ageFrom(p.dob);
 
-  write("COSMIC DOSSIER", 26, "bold", 6);
+  doc.setFillColor(11, 13, 20);
+  doc.rect(margin, y - 16, width, 148, "F");
+  if (brand) {
+    const dimensions = doc.getImageProperties(brand);
+    const scale = Math.min((width - 32) / dimensions.width, 132 / dimensions.height);
+    const w = dimensions.width * scale;
+    const h = dimensions.height * scale;
+    doc.addImage(brand, "PNG", (pageW - w) / 2, y - 16 + (148 - h) / 2, w, h);
+  } else {
+    doc.setFont("times", "bold");
+    doc.setFontSize(26);
+    doc.setTextColor(200, 164, 93);
+    doc.text("COSMIC DOSSIER", pageW / 2, y + 40, { align: "center" });
+    doc.setFont("times", "italic");
+    doc.setFontSize(12);
+    doc.setTextColor(232, 223, 205);
+    doc.text("The architecture of who you are.", pageW / 2, y + 64, { align: "center" });
+  }
+  y += 154;
+  doc.setTextColor(11, 13, 20);
   write(p.name || "Anonymous", 18, "italic", 4);
   if (args.dossier?.headline) write(args.dossier.headline, 13, "italic", 8);
   rule();
@@ -172,7 +217,7 @@ export async function downloadDossierPdf(args: {
     rule();
     write(args.synastry.synthesis, 11, "normal", 10);
     for (const s of args.synastry.sections) {
-      write(s.title, 14, "bold", 4);
+      sectionHeading(s.title);
       write(s.body, 11, "normal", 10);
     }
   }
@@ -180,6 +225,23 @@ export async function downloadDossierPdf(args: {
   // A spacing-only overflow must not leave a blank trailing page.
   while (doc.getNumberOfPages() > lastContentPage) {
     doc.deletePage(doc.getNumberOfPages());
+  }
+
+  const totalPages = doc.getNumberOfPages();
+  for (let page = 1; page <= totalPages; page++) {
+    doc.setPage(page);
+    doc.setDrawColor(200, 164, 93);
+    doc.setLineWidth(0.5);
+    doc.line(margin, pageH - 40, pageW - margin, pageH - 40);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(112, 83, 37);
+    doc.text("COSMIC DOSSIER  |  cosmicdossier.com", margin, pageH - 27);
+    doc.text(`${page} / ${totalPages}`, pageW - margin, pageH - 27, { align: "right" });
+    if (page > 1) {
+      doc.text("COSMIC DOSSIER", margin, 29);
+      doc.line(margin, 36, pageW - margin, 36);
+    }
   }
 
   doc.save(`cosmic-dossier-${(p.name || "report").toLowerCase().replace(/\s+/g, "-")}.pdf`);
