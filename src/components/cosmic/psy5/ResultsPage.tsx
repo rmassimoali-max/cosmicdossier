@@ -61,9 +61,11 @@ function TraitBar({
 export function ResultsPage({
   result,
   reliability,
+  synthetic = false,
 }: {
   result: Result;
   reliability?: Reliability;
+  synthetic?: boolean;
 }) {
   return (
     <main className="psy5-report mx-auto max-w-5xl px-5 py-24">
@@ -93,6 +95,11 @@ export function ResultsPage({
           className="mx-auto h-40 w-full object-contain"
         />
       </div>
+      {synthetic && (
+        <p role="note" className="mb-4 rounded border-2 border-current p-3 text-center font-bold">
+          SYNTHETIC TEST DATA — NOT A REAL ASSESSMENT
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-4xl text-gold">
           Your Comprehensive Personality &amp; Trait Profile
