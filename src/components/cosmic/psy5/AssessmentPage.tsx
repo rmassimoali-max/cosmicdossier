@@ -18,7 +18,12 @@ import type {
   scoreAssessment,
 } from "@/lib/assessments/comprehensive-psy5/scoringEngine";
 
-import { domains, scoreAssessment as scoreFixture, type Item, type Pair } from "@/lib/assessments/comprehensive-psy5/scoringEngine";
+import {
+  domains,
+  scoreAssessment as scoreFixture,
+  type Item,
+  type Pair,
+} from "@/lib/assessments/comprehensive-psy5/scoringEngine";
 
 export const attribution =
   "Scientific Attribution: This assessment utilizes items from the public-domain International Personality Item Pool (IPIP) CAT-PD-SF v1.1 (Simms et al., 2011; Goldberg, 1999; Goldberg et al., 2006), organized within the Personality Psychopathology Five (PSY-5) dimensional trait framework (Harkness & McNulty, 1994).";
@@ -71,7 +76,11 @@ function restore(a: Attempt): Responses {
   }
   return a.responses;
 }
-export function AssessmentPage({ onResult }: { onResult: (result: Result, synthetic?: boolean) => void }) {
+export function AssessmentPage({
+  onResult,
+}: {
+  onResult: (result: Result, synthetic?: boolean) => void;
+}) {
   const availability = useServerFn(assessmentAvailability);
   const status = useServerFn(assessmentStatus);
   const checkout = useServerFn(startAssessmentCheckout);
@@ -251,18 +260,25 @@ export function AssessmentPage({ onResult }: { onResult: (result: Result, synthe
             const items: Item[] = Object.values(domains).flatMap((group) =>
               Object.entries(group).flatMap(([scale, count]) =>
                 Array.from({ length: count }, (_, i): Item => ({
-                  id: scale + "-" + i, scale, key: "+",
+                  id: scale + "-" + i,
+                  scale,
+                  key: "+",
                 })),
               ),
             );
             const pairs: Pair[] = Array.from({ length: 8 }, (_, i) => ({
-              a: items[i * 2]!.id, b: items[i * 2 + 1]!.id,
-              reverseA: false, reverseB: false,
+              a: items[i * 2]!.id,
+              b: items[i * 2 + 1]!.id,
+              reverseA: false,
+              reverseB: false,
             }));
             for (let i = 0; i < 4; i++) items.push({ id: "fixture-validity-" + i, validity: true });
-            const values = Object.fromEntries(items.map((item, i) => [
-              item.id, "validity" in item ? 1 : 1 + ((Math.floor(i / 6) + i % 2) % 5),
-            ]));
+            const values = Object.fromEntries(
+              items.map((item, i) => [
+                item.id,
+                "validity" in item ? 1 : 1 + ((Math.floor(i / 6) + (i % 2)) % 5),
+              ]),
+            );
             onResult(scoreFixture(items, pairs, values, 1000, 601000), true);
           }}
         >
