@@ -3,7 +3,7 @@ import { scoreDimensions, type TestDef } from "./types";
 export const MALADAPTIVE_SCHEMAS_TEST: TestDef = {
   slug: "maladaptive-schemas",
   name: "Maladaptive Schemas",
-  category: "Sensitivity & Emotional Style",
+  category: "Schemas & Defense Patterns",
   tagline: "Explore recurring expectations about yourself, others and relationships.",
   metaDescription: "Explore 18 schema-related patterns across five traditional domains with a free, original 90-item educational reflection.",
   whatItMeasures: "Self-reported expectations related to the 18 early maladaptive schemas in Young's traditional five-domain model. Scores describe endorsement, not clinical schema identification.",
