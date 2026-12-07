@@ -248,7 +248,7 @@ export const SOCIAL_ANXIETY_TEST: TestDef = {
     const test = SOCIAL_ANXIETY_TEST;
     const scores = scoreDimensions(test.items, test.scale, answers);
     const values = Object.values(scores);
-    return { ...scores, overall: values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : 0 };
+    return values.length === test.dimensions.length ? { ...scores, overall: Math.round(values.reduce((a, b) => a + b, 0) / values.length) } : scores;
   },
   resultLabel: (s) => (s["overall"] ?? 0) <= 35 ? "Low Social Anxiety Traits" : (s["overall"] ?? 0) <= 65 ? "Moderate Social Anxiety Traits" : "Elevated Social Anxiety Traits",
   resultSummary: (s) => `Your overall descriptive score is ${s["overall"]}/100. Explore the four dimensions individually; this score does not establish social anxiety disorder or distinguish its possible causes.`,
