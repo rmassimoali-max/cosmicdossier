@@ -84,6 +84,125 @@ type Phase = "intro" | "quiz" | "results";
 const waveTwoPrivate = ["social-anxiety-traits","self-compassion","alexithymia","psychological-flexibility","defense-mechanisms","maladaptive-schemas"];
 
 
+const waveReading: Record<string, [string, string][]> = {
+  "social-anxiety-traits": [
+    [
+      "/anxiety-disorders/social-anxiety-disorder",
+      "Social anxiety disorder"
+    ],
+    [
+      "/articles/introversion-vs-social-anxiety",
+      "Introversion versus social anxiety"
+    ],
+    [
+      "/tests/rejection-sensitivity",
+      "Rejection sensitivity"
+    ]
+  ],
+  "self-compassion": [
+    [
+      "/articles/schema-therapy",
+      "Schema therapy"
+    ],
+    [
+      "/tests/perfectionism",
+      "Perfectionism"
+    ],
+    [
+      "/tests/resilience",
+      "Resilience"
+    ]
+  ],
+  "alexithymia": [
+    [
+      "/articles/emotional-intelligence-what-it-is-and-isnt",
+      "Understanding emotional intelligence"
+    ],
+    [
+      "/tests/emotional-intelligence",
+      "Emotional intelligence"
+    ],
+    [
+      "/articles/psychodynamic-therapy",
+      "Psychodynamic therapy"
+    ]
+  ],
+  "psychological-flexibility": [
+    [
+      "/articles/acceptance-and-commitment-therapy-act",
+      "Acceptance and commitment therapy"
+    ],
+    [
+      "/tests/intolerance-of-uncertainty",
+      "Intolerance of uncertainty"
+    ],
+    [
+      "/tests/resilience",
+      "Resilience"
+    ]
+  ],
+  "defense-mechanisms": [
+    [
+      "/articles/psychodynamic-therapy",
+      "Psychodynamic therapy"
+    ],
+    [
+      "/guides/personality-development",
+      "Personality development"
+    ],
+    [
+      "/tests/maladaptive-schemas",
+      "Maladaptive schemas"
+    ]
+  ],
+  "maladaptive-schemas": [
+    [
+      "/articles/schema-therapy",
+      "Schema therapy"
+    ],
+    [
+      "/trauma/attachment-trauma",
+      "Attachment and developmental trauma"
+    ],
+    [
+      "/tests/defense-mechanisms",
+      "Defense mechanisms"
+    ]
+  ]
+};
+const waveRelated: Record<string, string[]> = {
+  "social-anxiety-traits": [
+    "rejection-sensitivity",
+    "attachment-style",
+    "intolerance-of-uncertainty"
+  ],
+  "self-compassion": [
+    "perfectionism",
+    "resilience",
+    "maladaptive-schemas"
+  ],
+  "alexithymia": [
+    "emotional-intelligence",
+    "defense-mechanisms",
+    "psychological-flexibility"
+  ],
+  "psychological-flexibility": [
+    "intolerance-of-uncertainty",
+    "self-compassion",
+    "resilience"
+  ],
+  "defense-mechanisms": [
+    "maladaptive-schemas",
+    "attachment-style",
+    "alexithymia"
+  ],
+  "maladaptive-schemas": [
+    "defense-mechanisms",
+    "attachment-style",
+    "self-compassion"
+  ]
+};
+
 function TestPage() {
   const { slug } = Route.useLoaderData();
   const test = testBySlug(slug);
@@ -463,6 +582,15 @@ function TestFlow({
             </div>
           </>
         ) : null}
+        {waveReading[test.slug] ? (
+          <section className="panel mt-8 space-y-3 p-6">
+            <h2 className="font-display text-xl text-gold">Explore this reflection in context</h2>
+            <p className="text-sm text-muted-foreground">These resources explore related concepts, not diagnoses or explanations of your individual scores.</p>
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              {waveReading[test.slug]?.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+            </div>
+          </section>
+        ) : null}
         {test.slug === "intolerance-of-uncertainty" ? (
           <section className="panel mt-8 space-y-3 p-6">
             <h2 className="font-display text-xl text-gold">Explore uncertainty in context</h2>
@@ -813,7 +941,7 @@ function Results({
   const grouped = groupedProfiles[test.slug];
   const details = grouped ? undefined : test.resultDetails?.(scores);
   const profileType = test.resultProfileType?.(scores);
-  const related = TESTS.filter((t) => t.slug !== test.slug).slice(0, 3);
+  const related = waveRelated[test.slug] ? waveRelated[test.slug]!.map(testBySlug).filter((t): t is TestDef => t != null) : TESTS.filter((t) => t.slug !== test.slug).slice(0, 3);
 
   return (
     <div className="mt-10 space-y-8">
