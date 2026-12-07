@@ -291,7 +291,7 @@ export const SELF_COMPASSION_TEST: TestDef = {
     const scores = scoreDimensions(test.items, test.scale, answers);
     const negative = new Set(["judgment", "isolation", "overidentification"]);
     const values = Object.entries(scores).map(([key, value]) => negative.has(key) ? 100 - value : value);
-    return { ...scores, overall: values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : 0 };
+    return values.length === test.dimensions.length ? { ...scores, overall: Math.round(values.reduce((a, b) => a + b, 0) / values.length) } : scores;
   },
   resultLabel: (s) => (s["overall"] ?? 0) <= 35 ? "Lower Self-Compassion" : (s["overall"] ?? 0) <= 65 ? "Mixed Self-Compassion" : "Higher Self-Compassion",
   resultSummary: (s) => `Your overall descriptive score is ${s["overall"]}/100. Higher self-kindness, common humanity and mindfulness increase this composite; higher self-judgment, isolation and overidentification decrease it. Individual dimensions retain their original direction. The composite is an educational summary, not a validated scale score.`,
