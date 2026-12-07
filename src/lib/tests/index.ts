@@ -16,6 +16,8 @@ import { ADHD_TEST } from "./adhd-traits";
 import { AQ_TEST } from "./autism-quotient";
 import { HEXACO_TEST } from "./hexaco";
 
+import { PERFECTIONISM_TEST } from "./perfectionism";
+
 export const TEST_CATEGORIES = [
   "Personality",
   "Relationships & Attachment",
@@ -38,6 +40,7 @@ export const TESTS: TestDef[] = [
   EI_TEST,
   RESILIENCE_TEST,
   UNCERTAINTY_TEST,
+  PERFECTIONISM_TEST,
   ADHD_TEST,
   AQ_TEST,
 ];
