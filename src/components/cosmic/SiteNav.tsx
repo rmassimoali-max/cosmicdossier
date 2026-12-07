@@ -12,6 +12,7 @@ type NavLink = {
 };
 const SECTIONS: NavLink[] = [
   { label: "Home", to: "/" },
+  { label: "My Dashboard", to: "/dashboard" },
   { label: "Assessments", to: "/tests" },
   { label: "Astrology & Synastry", to: "/systems/$slug", params: { slug: "astrology" } },
   { label: "Articles", to: "/articles" },
@@ -21,7 +22,6 @@ const SECTIONS: NavLink[] = [
   { label: "Mood Disorders", to: "/mood-disorders" },
   { label: "Psychotic Disorders", to: "/psychotic-disorders" },
   { label: "Therapy", to: "/therapy" },
-  { label: "My Dashboard", to: "/dashboard" },
   { label: "Start My Report", to: "/input", prominent: true },
 ];
 
