@@ -26,6 +26,7 @@ import type { PersonInput } from "./session";
 import { TESTS } from "./tests";
 import { bandFor } from "./tests/types";
 import { integratedRead } from "./integrated-read";
+import { compareCognitiveStacks } from "./cognitive-function-reflection";
 
 /* ------------------------------- rule engine ------------------------------ */
 
@@ -478,11 +479,24 @@ function lensSections(p: Profile): ReportSection[] {
     for (const test of TESTS) {
       const scores = p.assessmentResults[test.slug];
       if (!scores) continue;
-      const bullets = test.dimensions.map((dimension) => {
+      const cognitive = test.slug === "cognitive-functions";
+      const dimensions = cognitive
+        ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
+        : test.dimensions;
+      const bullets = dimensions.map((dimension) => {
         const value = scores[dimension.key] ?? 0;
         const band = bandFor(dimension, value);
-        return `${dimension.label} — ${band.label}: ${band.text}`;
+        return `${dimension.label}${cognitive ? ` (${value}/100)` : ""} — ${band.label}: ${band.text}`;
       });
+      if (cognitive) {
+        const comparisons = compareCognitiveStacks(scores).slice(0, 3);
+        if (comparisons.length) {
+          bullets.push("Theoretical type comparisons (illustrative heuristic, not type probabilities or a validated typing method):");
+          for (const candidate of comparisons) {
+            bullets.push(`${candidate.type}: ${candidate.stack.map((key) => `${key} ${scores[key]}/100`).join(", ")}. Where it fits: ${candidate.strengths.join(" ") || "No leading preference reaches the higher band."} Where it differs: ${candidate.differences.join(" ") || "No large discrepancy flagged by this heuristic."}`);
+          }
+        }
+      }
       out.push({
         group: GROUPS.lenses,
         title: `${test.name} — Assessment Lens`,
