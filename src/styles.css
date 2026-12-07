@@ -172,3 +172,11 @@
 @utility animate-twinkle {
   animation: twinkle 4s ease-in-out infinite;
 }
+
+/* Keep native scrollbars consistent with the midnight theme. */
+:root {
+  color-scheme: dark;
+  --scrollbar-track: oklch(0.20 0.032 278);
+  --scrollbar-thumb: oklch(0.59 0.065 84);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
