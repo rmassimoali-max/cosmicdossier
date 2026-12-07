@@ -61,23 +61,45 @@ function TraitBar({
 export function ResultsPage({
   result,
   reliability,
+  synthetic = false,
 }: {
   result: Result;
   reliability?: Reliability;
+  synthetic?: boolean;
 }) {
   return (
     <main className="psy5-report mx-auto max-w-5xl px-5 py-24">
       <style>{`@media print {
       @page { margin: 15mm; }
       body { background: white !important; color: black !important; }
-      body:has(.psy5-report) header, body:has(.psy5-report) nav, body:has(.psy5-report) footer:not(.psy5-footer), .psy5-no-print { display:none !important; }
+      body:has(.psy5-report) *:not(.psy5-report):not(.psy5-report *):not(:has(.psy5-report)),
+      .psy5-no-print { display: none !important; }
+      body:has(.psy5-report) :has(.psy5-report) { overflow: visible !important; }
+      .psy5-report h3, .psy5-report h4 { break-after: avoid; }
+      .psy5-footer { break-inside: avoid; }
+      .psy5-report .psy5-trait { padding: 14px !important; margin-top: 10px !important; }
       .psy5-report { padding: 0 !important; max-width: none !important; color: black !important; }
       .psy5-report * { color: black !important; text-shadow: none !important; box-shadow: none !important; }
       .psy5-report .panel { background: white !important; border: 1px solid #aaa !important; }
       .psy5-trait, .psy5-validity, .psy5-domain { break-inside: avoid; }
       .psy5-report [role=meter] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .psy5-report h2 { break-after: avoid; }
+      .psy5-report h2 { break-after: avoid; color: #705325 !important; }
+      .psy5-brand { display: block !important; break-inside: avoid; background: #0B0D14 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .psy5-footer { border-color: #C8A45D !important; }
+      .psy5-report [role=meter] { border-color: #aaa !important; }
     }`}</style>
+      <div className="psy5-brand mb-6 hidden rounded-lg bg-[#0B0D14] p-4">
+        <img
+          src="/brand/full-signature.svg"
+          alt="Cosmic Dossier: The architecture of who you are."
+          className="mx-auto h-40 w-full object-contain"
+        />
+      </div>
+      {synthetic && (
+        <p role="note" className="mb-4 rounded border-2 border-current p-3 text-center font-bold">
+          SYNTHETIC TEST DATA — NOT A REAL ASSESSMENT
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-4xl text-gold">
           Your Comprehensive Personality &amp; Trait Profile
@@ -212,6 +234,7 @@ export function ResultsPage({
         ))}
       </section>
       <footer className="psy5-footer mt-10 space-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
+        <p className="font-semibold">Cosmic Dossier · cosmicdossier.com</p>
         <p>{attribution}</p>
         <p>{disclaimer}</p>
       </footer>
