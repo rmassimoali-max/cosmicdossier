@@ -19,7 +19,10 @@ create table if not exists public.saved_assessments (
       'big-five', 'mbti', 'enneagram', 'hexaco', 'attachment-style',
       'love-styles', 'dark-triad', 'highly-sensitive-person',
       'emotional-intelligence', 'resilience', 'adhd-traits',
-      'autism-quotient'
+      'autism-quotient', 'intolerance-of-uncertainty', 'rejection-sensitivity',
+      'cognitive-functions', 'perfectionism', 'social-anxiety-traits',
+      'self-compassion', 'alexithymia', 'psychological-flexibility',
+      'defense-mechanisms', 'maladaptive-schemas'
     )),
   constraint saved_assessments_version_check check (result_version = 1),
   constraint saved_assessments_label_check
