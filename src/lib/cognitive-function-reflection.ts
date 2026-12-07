@@ -84,10 +84,10 @@ export function compareCognitiveStacks(
     .sort((a, b) => b.fit - a.fit || a.type.localeCompare(b.type));
 }
 
-/** Do not select arbitrary winners when the cutoff is tied. */
+/** Include ties and near-ties within one heuristic point of the cutoff. */
 export function leadingCognitiveComparisons(scores: Record<string, number> | undefined) {
   const candidates = compareCognitiveStacks(scores);
   if (candidates.length < 4) return candidates;
   const cutoff = candidates[2]!.fit;
-  return candidates.filter((candidate) => candidate.fit >= cutoff);
+  return candidates.filter((candidate) => candidate.fit >= cutoff - 1);
 }
