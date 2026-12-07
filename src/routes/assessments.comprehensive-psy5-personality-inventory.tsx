@@ -30,6 +30,7 @@ export const Route = createFileRoute("/assessments/comprehensive-psy5-personalit
 function InventoryRoute() {
   const { available } = Route.useLoaderData();
   const [result, setResult] = useState<ReturnType<typeof scoreAssessment> | null>(null);
+  const [synthetic, setSynthetic] = useState(false);
   const structured = {
     "@context": "https://schema.org",
     "@type": ["Quiz", "WebApplication"],
@@ -63,10 +64,11 @@ function InventoryRoute() {
         This educational inventory is non-diagnostic; its scores do not establish those criteria.
       </p>
       {result ? (
-        <ResultsPage result={result} reliability={reliability} />
+        <ResultsPage result={result} reliability={reliability} synthetic={synthetic} />
       ) : (
         <AssessmentPage
-          onResult={(value) => {
+          onResult={(value, isSynthetic = false) => {
+            setSynthetic(isSynthetic);
             setResult(value);
             window.scrollTo(0, 0);
           }}
