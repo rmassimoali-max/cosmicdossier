@@ -367,6 +367,6 @@ export const PSYCHOLOGICAL_FLEXIBILITY_TEST: TestDef = {
   resultLabel: (s) => (s["overall"] ?? 0) <= 35 ? "Lower Psychological Flexibility" : (s["overall"] ?? 0) <= 65 ? "Moderate Psychological Flexibility" : "Higher Psychological Flexibility",
   resultSummary: (s) => `Your overall descriptive score is ${s["overall"]}/100. Consider the six processes separately: willingness, perspective, attention, values and action may vary independently. Flexibility does not require eliminating distress or ignoring real-world constraints.`,
   archetypeNote: () => ({ slugs: [], text: "Consider these self-reported processes alongside other reflections without inferring a diagnosis or treatment outcome." }),
-  articleSlug: "acceptance-and-commitment-therapy",
+  articleSlug: "acceptance-and-commitment-therapy-act",
   dossierPatch: (scores) => ({ assessmentResults: { "psychological-flexibility": scores } }),
 };
