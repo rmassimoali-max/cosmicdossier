@@ -70,7 +70,12 @@ export function ResultsPage({
       <style>{`@media print {
       @page { margin: 15mm; }
       body { background: white !important; color: black !important; }
-      body:has(.psy5-report) header, body:has(.psy5-report) nav, body:has(.psy5-report) footer:not(.psy5-footer), .psy5-no-print { display:none !important; }
+      body:has(.psy5-report) *:not(.psy5-report):not(.psy5-report *):not(:has(.psy5-report)),
+      .psy5-no-print { display: none !important; }
+      body:has(.psy5-report) :has(.psy5-report) { overflow: visible !important; }
+      .psy5-report h3, .psy5-report h4 { break-after: avoid; }
+      .psy5-footer { break-inside: avoid; }
+      .psy5-report .psy5-trait { padding: 14px !important; margin-top: 10px !important; }
       .psy5-report { padding: 0 !important; max-width: none !important; color: black !important; }
       .psy5-report * { color: black !important; text-shadow: none !important; box-shadow: none !important; }
       .psy5-report .panel { background: white !important; border: 1px solid #aaa !important; }
