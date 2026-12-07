@@ -21,6 +21,9 @@ const imageDimensions: Record<string, { width: number; height: number }> = {
   "breuer-editorial.webp": { width: 960, height: 1051 },
   "meyer-editorial.webp": { width: 960, height: 1051 },
   "cbt-pioneers-editorial.webp": { width: 1440, height: 960 },
+  "rogers-editorial.webp": { width: 1448, height: 1086 },
+  "existential-pioneers-editorial.webp": { width: 1448, height: 1086 },
+  "gestalt-pioneers-editorial.webp": { width: 1448, height: 1086 },
   "kernberg-editorial.webp": { width: 960, height: 1051 },
   "erikson-editorial.webp": { width: 960, height: 1058 },
   "freud-editorial.webp": { width: 960, height: 1051 },
@@ -520,33 +523,29 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "gestalt-therapy": [
     {
-      file: "Fritz Perls.jpg",
-      caption: "Fritz Perls, 1923. Unknown photographer; public domain.",
-      alt: "Historical portrait of Fritz Perls",
-    },
-    {
-      file: "Paul Goodman, 1959.jpg",
-      caption: "Paul Goodman, 1959. Len Gittleman; US public domain.",
-      alt: "Portrait of Paul Goodman",
+      file: "gestalt-pioneers-editorial.webp",
+      caption:
+        "Fritz Perls and Paul Goodman. AI-generated editorial illustration commissioned by Cosmic Dossier; an imagined gathering, not a historical event or archival photograph.",
+      alt: "AI-generated editorial illustration of Fritz Perls and Paul Goodman",
+      editorial: true,
     },
   ],
   "existential-therapy": [
     {
-      file: "Ludwig Binswanger (1911).jpg",
-      caption: "Ludwig Binswanger, Weimar congress, 1911. Franz Vältl; public domain.",
-      alt: "Historical portrait of Ludwig Binswanger",
-    },
-    {
-      file: "Viktor Frankl2.jpg",
-      caption: "Viktor Frankl, 1965. Prof. Dr. Franz Vesely, CC BY-SA 3.0 Germany.",
-      alt: "Portrait of Viktor Frankl",
+      file: "existential-pioneers-editorial.webp",
+      caption:
+        "Ludwig Binswanger and Viktor Frankl. AI-generated editorial illustration commissioned by Cosmic Dossier; an imagined gathering, not a historical event or archival photograph.",
+      alt: "AI-generated editorial illustration of Ludwig Binswanger and Viktor Frankl",
+      editorial: true,
     },
   ],
   "person-centered-therapy-rogerian": [
     {
-      file: "Carl Rogers, 1947 president of the APA.jpg",
-      caption: "Carl Rogers, 1947. Wikimedia Commons, CC0 1.0.",
-      alt: "Historical portrait of Carl Rogers",
+      file: "rogers-editorial.webp",
+      caption:
+        "Carl Rogers. AI-generated editorial illustration commissioned by Cosmic Dossier; not an archival photograph.",
+      alt: "AI-generated editorial illustration of Carl Rogers",
+      editorial: true,
     },
   ],
 };
@@ -885,7 +884,7 @@ function ArticlePage() {
             {therapyPhotos.map((photo) => (
               <figure
                 key={photo.file}
-                className={photo.file === "cbt-pioneers-editorial.webp" ? "panel min-w-0 p-4 sm:col-span-2" : "panel min-w-0 p-4"}
+                className={therapyPhotos.length === 1 && (imageDimensions[photo.file]?.width ?? 0) > (imageDimensions[photo.file]?.height ?? 0) ? "panel min-w-0 p-4 sm:col-span-2" : "panel min-w-0 p-4"}
               >
                 <img
                   src={
@@ -895,7 +894,7 @@ function ArticlePage() {
                   }
                   alt={photo.alt}
                   {...imageDimensions[photo.file]}
-                  className={photo.file === "cbt-pioneers-editorial.webp" ? "mx-auto w-full rounded object-contain" : "mx-auto max-h-80 w-full rounded object-contain"}
+                  className={therapyPhotos.length === 1 && (imageDimensions[photo.file]?.width ?? 0) > (imageDimensions[photo.file]?.height ?? 0) ? "mx-auto w-full rounded object-contain" : "mx-auto max-h-80 w-full rounded object-contain"}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -916,17 +915,6 @@ function ArticlePage() {
                     </a>
                   )}
                   {photo.note && <p className="mt-2">{photo.note}</p>}
-                  {photo.file === "Viktor Frankl2.jpg" && (
-                    <>
-                      {" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by-sa/3.0/de/"
-                        className="underline"
-                      >
-                        License
-                      </a>
-                    </>
-                  )}
                 </figcaption>
               </figure>
             ))}
