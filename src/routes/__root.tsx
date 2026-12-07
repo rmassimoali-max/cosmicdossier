@@ -92,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "p:domain_verify", content: "5fbb5aba1a224dc22d1545245420763e" },
     ],
     links: [
       {
