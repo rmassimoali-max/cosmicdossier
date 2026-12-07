@@ -20,6 +20,7 @@ const imageDimensions: Record<string, { width: number; height: number }> = {
   "satir-editorial.webp": { width: 960, height: 960 },
   "breuer-editorial.webp": { width: 960, height: 1051 },
   "meyer-editorial.webp": { width: 960, height: 1051 },
+  "cbt-pioneers-editorial.webp": { width: 1440, height: 960 },
   "kernberg-editorial.webp": { width: 960, height: 1051 },
   "erikson-editorial.webp": { width: 960, height: 1058 },
   "freud-editorial.webp": { width: 960, height: 1051 },
@@ -501,24 +502,11 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
   "cognitive-behavioral-therapy-cbt": [
     {
-      file: "Ivan Pavlov LIFE.jpg",
-      caption: "Ivan Pavlov, 1920. Unknown photographer; LIFE archive, public domain in the US.",
-      alt: "Historical portrait of Ivan Pavlov",
-    },
-    {
-      file: "John Broadus Watson.JPG",
-      caption: "John B. Watson at Johns Hopkins, circa 1908–1921. US public domain.",
-      alt: "Historical portrait of John B. Watson",
-    },
-    {
-      file: "Skinnerphoto2.jpg",
-      caption: "B. F. Skinner in the 1970s. Javier Virués Ortega, CC BY-SA 4.0.",
-      alt: "Portrait of B. F. Skinner",
-    },
-    {
-      file: "Aaron T. Beck, 1939.jpg",
-      caption: "Aaron Beck, Blue and White yearbook, 1939. US public domain.",
-      alt: "Yearbook portrait of Aaron Beck",
+      file: "cbt-pioneers-editorial.webp",
+      caption:
+        "Ivan Pavlov, John B. Watson, B. F. Skinner and Aaron T. Beck. AI-generated editorial illustration commissioned by Cosmic Dossier. An imagined gathering representing the intellectual foundations of cognitive behavioral therapy, not a historical event or archival photograph.",
+      alt: "Imagined editorial group portrait of Pavlov, Watson, Skinner and Beck",
+      editorial: true,
     },
   ],
   "dialectical-behavior-therapy-dbt": [
@@ -925,17 +913,6 @@ function ArticlePage() {
                     </a>
                   )}
                   {photo.note && <p className="mt-2">{photo.note}</p>}
-                  {photo.file === "Skinnerphoto2.jpg" && (
-                    <>
-                      {" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by-sa/4.0/"
-                        className="underline"
-                      >
-                        License
-                      </a>
-                    </>
-                  )}
                   {photo.file === "Viktor Frankl2.jpg" && (
                     <>
                       {" "}
