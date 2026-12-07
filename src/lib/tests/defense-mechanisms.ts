@@ -3,7 +3,7 @@ import { scoreDimensions, type TestDef } from "./types";
 export const DEFENSE_MECHANISMS_TEST: TestDef = {
   slug: "defense-mechanisms",
   name: "Defense Mechanisms",
-  category: "Sensitivity & Emotional Style",
+  category: "Schemas & Defense Patterns",
   tagline: "Explore the protective patterns you may use when facing emotional difficulty.",
   metaDescription: "Explore 20 psychodynamic defense-related patterns with a free, original 60-item educational reflection.",
   whatItMeasures: "Self-reported experiences associated with 20 defense mechanisms across three traditional defense-style groupings. These are not direct measurements of unconscious processes.",
