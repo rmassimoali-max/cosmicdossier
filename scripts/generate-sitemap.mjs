@@ -135,6 +135,7 @@ allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
 
 allUrls.add(`${SITE_URL}/articles`);
+for (const slug of ["about","methodology","editorial-standards","contact","disclaimer","faq","privacy","terms","billing","account-data","references"]) allUrls.add(`${SITE_URL}/${slug}`);
 allUrls.add(`${SITE_URL}/guides/personality-development`);
 allUrls.add(`${SITE_URL}/guides/astrology-and-synastry`);
 for (const slug of [
