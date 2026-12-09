@@ -1,4 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 const inquiry = z.object({
@@ -9,9 +8,10 @@ const inquiry = z.object({
   token: z.string().min(1).max(2048),
 });
 
-export const submitContact = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => inquiry.parse(input))
-  .handler(async ({ data }) => {
+export async function submitContact(input: unknown) {
+    const parsed = inquiry.safeParse(input);
+    if (!parsed.success) return { ok: false };
+    const data = parsed.data;
     const secret = process.env["TURNSTILE_SECRET_KEY"];
     const key = process.env["CONTACT_RESEND_API_KEY"];
     if (!secret || !key || data.website) return { ok: false };
@@ -42,4 +42,4 @@ export const submitContact = createServerFn({ method: "POST" })
     } catch {
       return { ok: false };
     }
-  });
+}
