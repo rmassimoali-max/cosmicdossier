@@ -180,9 +180,11 @@ function IdentityStrip({ person, chart }: { person: PersonInput; chart?: NatalCh
     ],
     ["Attachment", person.attachment || "—"],
   ];
+  const availableItems = items.filter(([, value]) => value !== "—");
+  if (!availableItems.length) return null;
   return (
     <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-      {items.map(([k, v]) => (
+      {availableItems.map(([k, v]) => (
         <div key={k} className="rounded-lg border border-border bg-card/50 px-3 py-2.5">
           <p className="text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">{k}</p>
           <p className="mt-0.5 truncate font-display text-lg text-foreground">{v}</p>
@@ -373,6 +375,12 @@ function ReportPage() {
         <div className="mt-8">
           <SectionTitle kicker="Cosmic Dossier">{session.p1.name || "Your dossier"}</SectionTitle>
           <IdentityStrip person={session.p1} chart={chart1} />
+          <div className="mt-5 flex flex-wrap gap-4 text-sm text-primary">
+            <Link to="/tests">Add More Assessments →</Link>
+            <Link to="/systems/$slug" params={{ slug: "astrology" }}>
+              {chart1 ? "Explore Astrology & Synastry" : "Add an Optional Natal Chart"} →
+            </Link>
+          </div>
           {status === "done" && d1 && unlocked ? (
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <CButton
@@ -456,13 +464,7 @@ function ReportPage() {
                     locked={locked}
                     offer={offer1}
                   />
-                ) : (
-                  <div className="panel p-6 text-sm text-muted-foreground">
-                    No natal chart — birth date, time and city were left blank. The psychological
-                    sections below are complete; add birth details any time to unlock the astrology
-                    layer.
-                  </div>
-                )}
+                ) : null}
                 <DossierView dossier={d1} person={session.p1} locked={locked} offer={offer1} />
                 <div className="mt-6">
                   <SectionTitle kicker="Share">Your shareable result</SectionTitle>

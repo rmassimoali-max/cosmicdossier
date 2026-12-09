@@ -32,7 +32,7 @@ const destinations = [
   {
     title: "My Dossiers",
     description: "Create or update a dossier. Cloud-saved reports are coming in a later release.",
-    to: "/input",
+    to: "/build",
     action: "Build a dossier",
   },
   {
@@ -263,6 +263,25 @@ function DashboardPage() {
           now.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <article className="panel flex flex-col p-6">
+            <h3 className="font-display text-2xl text-foreground">Natal Chart</h3>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+              {session.p1.dob && session.p1.birthPlace.trim()
+                ? "Birth details added to your local dossier."
+                : "Add an optional astrological profile to your dossier."}
+            </p>
+            <Link to="/input" search={{ mode: "natal" }} className="mt-5 text-sm text-primary">
+              {session.p1.dob && session.p1.birthPlace.trim()
+                ? "Edit Birth Details"
+                : "Generate Personal Chart"}{" "}
+              →
+            </Link>
+            {session.charts?.p1 && (
+              <Link to="/report" className="mt-3 text-sm text-primary">
+                View Chart in Dossier →
+              </Link>
+            )}
+          </article>
           {destinations.map((item) => (
             <article key={item.title} className="panel flex flex-col p-6">
               <h3 className="font-display text-2xl text-foreground">{item.title}</h3>
@@ -277,6 +296,7 @@ function DashboardPage() {
                     ? "/report"
                     : item.to
                 }
+                search={item.title === "Relationship Insights" ? { mode: "synastry" } : {}}
                 className="mt-5 inline-block text-sm text-primary"
               >
                 {item.title === "My Dossiers"

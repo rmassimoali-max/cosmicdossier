@@ -22,7 +22,7 @@ const SECTIONS: NavLink[] = [
   { label: "Mood Disorders", to: "/mood-disorders" },
   { label: "Psychotic Disorders", to: "/psychotic-disorders" },
   { label: "Therapy", to: "/therapy" },
-  { label: "Start My Report", to: "/input", prominent: true },
+  { label: "Build My Dossier", to: "/build", prominent: true },
 ];
 
 export function SiteNav() {

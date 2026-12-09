@@ -81,11 +81,11 @@ function Landing() {
           psychology, personality, and optional astrology into a single cohesive report.
         </p>
         <Link
-          to="/input"
+          to="/build"
           className="halo mt-8 inline-flex min-h-12 items-center rounded-full px-7 py-3 font-display text-xl text-primary-foreground"
           style={{ background: "var(--gradient-gold)" }}
         >
-          Start My Report →
+          Build My Dossier →
         </Link>
         <p className="mt-4 text-xs text-muted-foreground">
           Free preview · $4 one-time full report unlock · no account required

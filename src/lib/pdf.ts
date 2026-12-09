@@ -126,7 +126,9 @@ export async function downloadDossierPdf(args: {
   rule();
 
   const facts: Block[] = [
-    { heading: "Born", text: `${p.dob} ${p.birthTime || "(time unknown)"} — ${p.birthPlace}` },
+    args.chart
+      ? { heading: "Born", text: `${p.dob} ${p.birthTime || "(time unknown)"} — ${p.birthPlace}` }
+      : {},
     { heading: "Age", text: age !== null ? String(age) : "—" },
     args.chart
       ? {
@@ -154,7 +156,7 @@ export async function downloadDossierPdf(args: {
     },
   ];
   for (const f of facts) {
-    if (!f.heading) continue;
+    if (!f.heading || !f.text || f.text === "—") continue;
     write(`${f.heading}: ${f.text}`, 11, "normal", 2);
   }
 
