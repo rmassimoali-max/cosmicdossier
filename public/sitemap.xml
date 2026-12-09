@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.cosmicdossier.com/</loc></url>
+  <url><loc>https://www.cosmicdossier.com/about</loc></url>
+  <url><loc>https://www.cosmicdossier.com/account-data</loc></url>
   <url><loc>https://www.cosmicdossier.com/anxiety-disorders</loc></url>
   <url><loc>https://www.cosmicdossier.com/anxiety-disorders/agoraphobia</loc></url>
   <url><loc>https://www.cosmicdossier.com/anxiety-disorders/anxiety-due-to-medical-condition</loc></url>
@@ -109,6 +111,11 @@
   <url><loc>https://www.cosmicdossier.com/attachment/dismissive-avoidant</loc></url>
   <url><loc>https://www.cosmicdossier.com/attachment/fearful-avoidant</loc></url>
   <url><loc>https://www.cosmicdossier.com/attachment/secure</loc></url>
+  <url><loc>https://www.cosmicdossier.com/billing</loc></url>
+  <url><loc>https://www.cosmicdossier.com/contact</loc></url>
+  <url><loc>https://www.cosmicdossier.com/disclaimer</loc></url>
+  <url><loc>https://www.cosmicdossier.com/editorial-standards</loc></url>
+  <url><loc>https://www.cosmicdossier.com/faq</loc></url>
   <url><loc>https://www.cosmicdossier.com/guides/astrology-and-synastry</loc></url>
   <url><loc>https://www.cosmicdossier.com/guides/personality-development</loc></url>
   <url><loc>https://www.cosmicdossier.com/input</loc></url>
@@ -129,6 +136,7 @@
   <url><loc>https://www.cosmicdossier.com/mbti/isfp</loc></url>
   <url><loc>https://www.cosmicdossier.com/mbti/istj</loc></url>
   <url><loc>https://www.cosmicdossier.com/mbti/istp</loc></url>
+  <url><loc>https://www.cosmicdossier.com/methodology</loc></url>
   <url><loc>https://www.cosmicdossier.com/mood-disorders</loc></url>
   <url><loc>https://www.cosmicdossier.com/mood-disorders/anhedonia-and-emotional-blunting</loc></url>
   <url><loc>https://www.cosmicdossier.com/mood-disorders/bipolar-i-disorder</loc></url>
@@ -163,6 +171,7 @@
   <url><loc>https://www.cosmicdossier.com/personality-disorders/schizoid</loc></url>
   <url><loc>https://www.cosmicdossier.com/personality-disorders/schizotypal</loc></url>
   <url><loc>https://www.cosmicdossier.com/personality-disorders/trait-specified</loc></url>
+  <url><loc>https://www.cosmicdossier.com/privacy</loc></url>
   <url><loc>https://www.cosmicdossier.com/psychotic-disorders</loc></url>
   <url><loc>https://www.cosmicdossier.com/psychotic-disorders/brief-psychotic-disorder</loc></url>
   <url><loc>https://www.cosmicdossier.com/psychotic-disorders/delusional-disorder</loc></url>
@@ -176,12 +185,14 @@
   <url><loc>https://www.cosmicdossier.com/psychotic-disorders/schizotypal-vs-schizophrenia</loc></url>
   <url><loc>https://www.cosmicdossier.com/psychotic-disorders/substance-medication-induced-psychotic-disorder</loc></url>
   <url><loc>https://www.cosmicdossier.com/psychotic-disorders/understanding-psychosis</loc></url>
+  <url><loc>https://www.cosmicdossier.com/references</loc></url>
   <url><loc>https://www.cosmicdossier.com/systems/ai-analysis</loc></url>
   <url><loc>https://www.cosmicdossier.com/systems/astrology</loc></url>
   <url><loc>https://www.cosmicdossier.com/systems/big-five</loc></url>
   <url><loc>https://www.cosmicdossier.com/systems/enneagram</loc></url>
   <url><loc>https://www.cosmicdossier.com/systems/mbti</loc></url>
   <url><loc>https://www.cosmicdossier.com/systems/synastry</loc></url>
+  <url><loc>https://www.cosmicdossier.com/terms</loc></url>
   <url><loc>https://www.cosmicdossier.com/tests</loc></url>
   <url><loc>https://www.cosmicdossier.com/tests/adhd-traits</loc></url>
   <url><loc>https://www.cosmicdossier.com/tests/alexithymia</loc></url>

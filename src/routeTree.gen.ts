@@ -10,17 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as AccountDataRouteImport } from './routes/account-data'
+import { Route as BillingRouteImport } from './routes/billing'
 import { Route as BuildRouteImport } from './routes/build'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as EditorialStandardsRouteImport } from './routes/editorial-standards'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InputRouteImport } from './routes/input'
+import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReferencesRouteImport } from './routes/references'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedAssessmentsRouteImport } from './routes/saved-assessments'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AnxietyDisordersIndexRouteImport } from './routes/anxiety-disorders/index'
 import { Route as AnxietyDisordersSlugRouteImport } from './routes/anxiety-disorders/$slug'
+import { Route as SupportInquiryRouteImport } from './routes/support-inquiry'
 import { Route as ArchetypeSlugRouteImport } from './routes/archetype/$slug'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
@@ -65,9 +77,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountDataRoute = AccountDataRouteImport.update({
+  id: '/account-data',
+  path: '/account-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingRoute = BillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildRoute = BuildRouteImport.update({
@@ -75,9 +102,29 @@ const BuildRoute = BuildRouteImport.update({
   path: '/build',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialStandardsRoute = EditorialStandardsRouteImport.update({
+  id: '/editorial-standards',
+  path: '/editorial-standards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -88,6 +135,21 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const InputRoute = InputRouteImport.update({
   id: '/input',
   path: '/input',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferencesRoute = ReferencesRouteImport.update({
+  id: '/references',
+  path: '/references',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportRoute = ReportRouteImport.update({
@@ -110,6 +172,11 @@ const SignInRoute = SignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnxietyDisordersIndexRoute = AnxietyDisordersIndexRouteImport.update({
   id: '/anxiety-disorders/',
   path: '/anxiety-disorders/',
@@ -118,6 +185,11 @@ const AnxietyDisordersIndexRoute = AnxietyDisordersIndexRouteImport.update({
 const AnxietyDisordersSlugRoute = AnxietyDisordersSlugRouteImport.update({
   id: '/anxiety-disorders/$slug',
   path: '/anxiety-disorders/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportInquiryRoute = SupportInquiryRouteImport.update({
+  id: '/support-inquiry',
+  path: '/support-inquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchetypeSlugRoute = ArchetypeSlugRouteImport.update({
@@ -326,16 +398,28 @@ const ZodiacSlugRoute = ZodiacSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/account-data': typeof AccountDataRoute
+  '/billing': typeof BillingRoute
   '/build': typeof BuildRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
+  '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
+  '/methodology': typeof MethodologyRoute
+  '/privacy': typeof PrivacyRoute
+  '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -378,16 +462,28 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/account-data': typeof AccountDataRoute
+  '/billing': typeof BillingRoute
   '/build': typeof BuildRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
+  '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
+  '/methodology': typeof MethodologyRoute
+  '/privacy': typeof PrivacyRoute
+  '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -431,16 +527,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/account-data': typeof AccountDataRoute
+  '/billing': typeof BillingRoute
   '/build': typeof BuildRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
+  '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
+  '/methodology': typeof MethodologyRoute
+  '/privacy': typeof PrivacyRoute
+  '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -485,16 +593,28 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/account'
+    | '/account-data'
+    | '/billing'
     | '/build'
+    | '/contact'
     | '/dashboard'
+    | '/disclaimer'
+    | '/editorial-standards'
+    | '/faq'
     | '/forgot-password'
     | '/input'
+    | '/methodology'
+    | '/privacy'
+    | '/references'
     | '/report'
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/terms'
     | '/anxiety-disorders/$slug'
+    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -537,16 +657,28 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/account'
+    | '/account-data'
+    | '/billing'
     | '/build'
+    | '/contact'
     | '/dashboard'
+    | '/disclaimer'
+    | '/editorial-standards'
+    | '/faq'
     | '/forgot-password'
     | '/input'
+    | '/methodology'
+    | '/privacy'
+    | '/references'
     | '/report'
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/terms'
     | '/anxiety-disorders/$slug'
+    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -589,16 +721,28 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/account'
+    | '/account-data'
+    | '/billing'
     | '/build'
+    | '/contact'
     | '/dashboard'
+    | '/disclaimer'
+    | '/editorial-standards'
+    | '/faq'
     | '/forgot-password'
     | '/input'
+    | '/methodology'
+    | '/privacy'
+    | '/references'
     | '/report'
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/terms'
     | '/anxiety-disorders/$slug'
+    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -642,16 +786,28 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
+  AccountDataRoute: typeof AccountDataRoute
+  BillingRoute: typeof BillingRoute
   BuildRoute: typeof BuildRoute
+  ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  EditorialStandardsRoute: typeof EditorialStandardsRoute
+  FaqRoute: typeof FaqRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   InputRoute: typeof InputRoute
+  MethodologyRoute: typeof MethodologyRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ReferencesRoute: typeof ReferencesRoute
   ReportRoute: typeof ReportRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SavedAssessmentsRoute: typeof SavedAssessmentsRoute
   SignInRoute: typeof SignInRoute
+  TermsRoute: typeof TermsRoute
   AnxietyDisordersSlugRoute: typeof AnxietyDisordersSlugRoute
+  SupportInquiryRoute: typeof SupportInquiryRoute
   ArchetypeSlugRoute: typeof ArchetypeSlugRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ArticlesAnxietyDisordersRoute: typeof ArticlesAnxietyDisordersRoute
@@ -702,11 +858,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account': {
       id: '/account'
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account-data': {
+      id: '/account-data'
+      path: '/account-data'
+      fullPath: '/account-data'
+      preLoaderRoute: typeof AccountDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing': {
+      id: '/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof BillingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/build': {
@@ -716,11 +893,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuildRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-standards': {
+      id: '/editorial-standards'
+      path: '/editorial-standards'
+      fullPath: '/editorial-standards'
+      preLoaderRoute: typeof EditorialStandardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -735,6 +940,27 @@ declare module '@tanstack/react-router' {
       path: '/input'
       fullPath: '/input'
       preLoaderRoute: typeof InputRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/references': {
+      id: '/references'
+      path: '/references'
+      fullPath: '/references'
+      preLoaderRoute: typeof ReferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/report': {
@@ -765,6 +991,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/anxiety-disorders/': {
       id: '/anxiety-disorders/'
       path: '/anxiety-disorders'
@@ -777,6 +1010,13 @@ declare module '@tanstack/react-router' {
       path: '/anxiety-disorders/$slug'
       fullPath: '/anxiety-disorders/$slug'
       preLoaderRoute: typeof AnxietyDisordersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support-inquiry': {
+      id: '/support-inquiry'
+      path: '/support-inquiry'
+      fullPath: '/support-inquiry'
+      preLoaderRoute: typeof SupportInquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archetype/$slug': {
@@ -1050,16 +1290,28 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
+  AccountDataRoute: AccountDataRoute,
+  BillingRoute: BillingRoute,
   BuildRoute: BuildRoute,
+  ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  EditorialStandardsRoute: EditorialStandardsRoute,
+  FaqRoute: FaqRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   InputRoute: InputRoute,
+  MethodologyRoute: MethodologyRoute,
+  PrivacyRoute: PrivacyRoute,
+  ReferencesRoute: ReferencesRoute,
   ReportRoute: ReportRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SavedAssessmentsRoute: SavedAssessmentsRoute,
   SignInRoute: SignInRoute,
+  TermsRoute: TermsRoute,
   AnxietyDisordersSlugRoute: AnxietyDisordersSlugRoute,
+  SupportInquiryRoute: SupportInquiryRoute,
   ArchetypeSlugRoute: ArchetypeSlugRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   ArticlesAnxietyDisordersRoute: ArticlesAnxietyDisordersRoute,
