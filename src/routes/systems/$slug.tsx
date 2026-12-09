@@ -135,6 +135,38 @@ function SystemPage() {
           <p className="mt-4 text-lg italic leading-relaxed text-foreground/75">{system.tagline}</p>
         </header>
 
+        {system.slug === "astrology" && (
+          <section aria-label="Generate your charts" className="mt-8 grid gap-4 sm:grid-cols-2">
+            <Link
+              to="/input"
+              search={{ mode: "natal" }}
+              className="panel flex flex-col gap-3 rounded-xl border border-primary/40 p-6 transition-colors hover:border-primary"
+            >
+              <span aria-hidden="true" className="text-3xl text-gold">☉</span>
+              <h2 className="font-display text-xl text-gold">Generate Your Personal Chart</h2>
+              <p className="text-sm text-muted-foreground">
+                Explore your Sun, Moon, Rising, planetary placements, houses and aspects.
+              </p>
+              <span className="mt-auto text-sm text-primary">Generate Natal Chart →</span>
+            </Link>
+            <Link
+              to="/input"
+              search={{ mode: "synastry" }}
+              className="panel flex flex-col gap-3 rounded-xl border border-primary/40 p-6 transition-colors hover:border-primary"
+            >
+              <span aria-hidden="true" className="text-3xl text-gold">♡</span>
+              <h2 className="font-display text-xl text-gold">Generate Two Charts for Synastry</h2>
+              <p className="text-sm text-muted-foreground">
+                Explore the symbolic relationship themes between two birth charts.
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Free preview · Full analysis with the existing $4 unlock
+              </p>
+              <span className="mt-auto text-sm text-primary">Generate Synastry Charts →</span>
+            </Link>
+          </section>
+        )}
+
         <div className="panel mt-8 p-6 sm:p-9">
           <h2 className="font-display text-xl text-gold">What it is</h2>
           <p className="mt-3 text-[0.98rem] leading-8 text-foreground/90">{system.whatItIs}</p>
@@ -236,7 +268,7 @@ function SystemPage() {
                 </p>
               </div>
               <div className="mt-5">
-                <GoldLink to="/input">Start My Report</GoldLink>
+                <GoldLink to="/build">Build My Dossier</GoldLink>
               </div>
             </section>
             <section className="panel mt-6 p-6 sm:p-8">
@@ -286,7 +318,7 @@ function SystemPage() {
         )}
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <GoldLink to="/input">Start My Report</GoldLink>
+          <GoldLink to="/build">Build My Dossier</GoldLink>
           {["mbti", "enneagram", "big-five"].includes(system.slug) ? (
             <Link
               to="/tests/$slug"
