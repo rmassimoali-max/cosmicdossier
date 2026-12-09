@@ -66,7 +66,7 @@ function ContactForm() {
     setBusy(true);
     setStatus("");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/support-inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
