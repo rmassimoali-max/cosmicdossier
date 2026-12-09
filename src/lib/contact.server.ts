@@ -10,11 +10,21 @@ const inquiry = z.object({
 
 export async function submitContact(input: unknown) {
   const parsed = inquiry.safeParse(input);
-  if (!parsed.success) return { ok: false };
+  if (!parsed.success) {
+    console.warn("Contact rejected: invalid input");
+    return { ok: false };
+  }
   const data = parsed.data;
   const secret = process.env["TURNSTILE_SECRET_KEY"];
   const key = process.env["CONTACT_RESEND_API_KEY"];
-  if (!secret || !key || data.website) return { ok: false };
+  if (!secret || !key || data.website) {
+    console.warn("Contact rejected: configuration or honeypot", {
+      hasTurnstileSecret: Boolean(secret),
+      hasResendKey: Boolean(key),
+      honeypotFilled: Boolean(data.website),
+    });
+    return { ok: false };
+  }
   try {
     const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
@@ -36,6 +46,13 @@ export async function submitContact(input: unknown) {
       result.action !== "contact" ||
       !allowedHostnames.includes(result.hostname ?? "")
     ) {
+      console.warn("Contact rejected: Turnstile", {
+        status: verification.status,
+        success: result.success === true,
+        actionMatches: result.action === "contact",
+        hostnameAllowed: allowedHostnames.includes(result.hostname ?? ""),
+        preview: process.env["VERCEL_ENV"] === "preview",
+      });
       return { ok: false };
     }
     const response = await fetch("https://api.resend.com/emails", {
@@ -50,7 +67,10 @@ export async function submitContact(input: unknown) {
       }),
       signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok) return { ok: false };
+    if (!response.ok) {
+      console.warn("Contact rejected: Resend", { status: response.status });
+      return { ok: false };
+    }
     // Notification failure must not cause duplicate support inquiries on retry.
     try {
       const notification = await fetch("https://api.resend.com/emails", {
@@ -70,6 +90,7 @@ export async function submitContact(input: unknown) {
     }
     return { ok: true };
   } catch {
+    console.warn("Contact rejected: upstream request failed");
     return { ok: false };
   }
 }
