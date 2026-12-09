@@ -82,11 +82,13 @@ try {
   await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === false);
   await page.evaluate(() => {
     const link = Array.from(document.querySelectorAll("a")).find(
-      (anchor) => anchor.getAttribute("href") === "/input",
+      (anchor) => anchor.getAttribute("href") === "/build",
     );
-    if (!link) throw new Error("Missing dossier input navigation link");
+    if (!link) throw new Error("Missing dossier builder navigation link");
     link.click();
   });
+  await page.waitForURL("**/build");
+  await page.goto(origin + "/input");
   await page.waitForURL("**/input");
   await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === true);
   const gpcPage = await browser.newPage();
