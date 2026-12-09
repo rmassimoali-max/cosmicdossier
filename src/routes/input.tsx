@@ -44,10 +44,12 @@ function PersonCard({
   index,
   person,
   onChange,
+  chartOnly = false,
 }: {
   index: 1 | 2;
   person: PersonInput;
   onChange: (p: PersonInput) => void;
+  chartOnly?: boolean;
 }) {
   const [showAdditional, setShowAdditional] = useState(false);
   const set = (patch: Partial<PersonInput>) => {
@@ -71,6 +73,7 @@ function PersonCard({
 
   return (
     <div className="panel p-6 sm:p-8">
+      {!chartOnly && (
       <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4">
         <p className="font-display text-lg text-gold">
           <span className="text-primary">*</span> Only needed for the natal chart
@@ -86,6 +89,7 @@ function PersonCard({
           Enneagram and attachment dossier — just without the astrology layer.
         </p>
       </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name">
           <TextInput
@@ -118,6 +122,8 @@ function PersonCard({
             placeholder="Austin, Texas"
           />
         </Field>
+        {!chartOnly && (
+          <>
         <Field label="Gender (optional)">
           <SelectInput
             options={GENDERS}
@@ -190,8 +196,11 @@ function PersonCard({
             onChange={(e) => set({ attachment: e.target.value, attachmentEstimates: undefined })}
           />
         </Field>
+          </>
+        )}
       </div>
 
+      {!chartOnly && (
       <div className="mt-7 border-t border-border pt-6">
         <p className="tracking-cosmic mb-3 text-[0.65rem] text-primary/80">Core assessments</p>
         <div className="flex flex-wrap gap-2">
@@ -274,6 +283,7 @@ function PersonCard({
           </div>
         ) : null}
       </div>
+      )}
     </div>
   );
 }
@@ -284,11 +294,24 @@ function InputPage() {
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
   const hasP2 = Boolean(session.p2);
+  const chartOnly = Boolean(mode);
 
   const submit = () => {
     const p = session.p1;
     if (!p.name.trim()) {
       setError("A name is required for Person 1.");
+      return;
+    }
+    if (mode && (!p.dob || !p.birthPlace.trim())) {
+      setError("Enter your birth date and birth location to generate a chart.");
+      return;
+    }
+    if (mode === "synastry" && (!session.p2?.name.trim() || !session.p2.dob || !session.p2.birthPlace.trim())) {
+      setError("Enter a name, birth date and birth location for Person 2.");
+      return;
+    }
+    if (mode === "natal" && session.p2) {
+      setError("A second person is already in this dossier. Remove them in the existing dossier editor before generating a personal-only report.");
       return;
     }
     const partial = (x: { dob: string; birthPlace: string }) =>
@@ -328,17 +351,20 @@ function InputPage() {
         <div className="mt-8 animate-drift-in">
           <SectionTitle kicker="Step one">Person 1</SectionTitle>
           <PersonCard
+            chartOnly={chartOnly}
             index={1}
             person={session.p1}
             onChange={(p1) => setSession((s) => ({ ...s, p1, dossier: undefined }))}
           />
         </div>
 
+        {mode !== "natal" && (
         <div className="mt-14">
           <SectionTitle kicker="Optional · unlocks ❤️ synastry">Person 2</SectionTitle>
           {hasP2 && session.p2 ? (
             <>
               <PersonCard
+                chartOnly={chartOnly}
                 index={2}
                 person={session.p2}
                 onChange={(p2) => setSession((s) => ({ ...s, p2, dossier: undefined }))}
@@ -371,15 +397,23 @@ function InputPage() {
               }
               className="panel w-full px-6 py-10 text-center font-display text-xl text-muted-foreground transition-colors hover:text-primary"
             >
-              + Add a second person to unlock the synastry report
+              + Add birth details for Person 2
             </button>
           )}
         </div>
 
+        )}
+        {mode === "natal" && hasP2 && (
+          <p className="mt-6 text-sm text-muted-foreground">
+            This dossier already includes a second person. <Link to="/input" search={{ mode: undefined }} className="text-primary underline">Manage existing dossier</Link>.
+          </p>
+        )}
         {error ? <p className="mt-8 text-sm text-destructive">{error}</p> : null}
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <CButton onClick={submit}>Generate Report</CButton>
+          <CButton onClick={submit}>
+            {mode === "natal" ? "Generate Personal Chart" : mode === "synastry" ? "Generate Synastry Preview" : "Generate Report"}
+          </CButton>
           <span className="text-xs text-muted-foreground">
             Chart is calculated from real ephemeris data, then read by the synthesis engine — no AI,
             no API keys.
