@@ -32,7 +32,7 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AnxietyDisordersIndexRouteImport } from './routes/anxiety-disorders/index'
 import { Route as AnxietyDisordersSlugRouteImport } from './routes/anxiety-disorders/$slug'
-import { Route as ApiContactRouteImport } from './routes/api.contact'
+import { Route as SupportInquiryRouteImport } from './routes/support-inquiry'
 import { Route as ArchetypeSlugRouteImport } from './routes/archetype/$slug'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
@@ -187,9 +187,9 @@ const AnxietyDisordersSlugRoute = AnxietyDisordersSlugRouteImport.update({
   path: '/anxiety-disorders/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiContactRoute = ApiContactRouteImport.update({
-  id: '/api/contact',
-  path: '/api/contact',
+const SupportInquiryRoute = SupportInquiryRouteImport.update({
+  id: '/support-inquiry',
+  path: '/support-inquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchetypeSlugRoute = ArchetypeSlugRouteImport.update({
@@ -419,7 +419,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
-  '/api/contact': typeof ApiContactRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -483,7 +483,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
-  '/api/contact': typeof ApiContactRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -548,7 +548,7 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
-  '/api/contact': typeof ApiContactRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -614,7 +614,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/terms'
     | '/anxiety-disorders/$slug'
-    | '/api/contact'
+    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -678,7 +678,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/terms'
     | '/anxiety-disorders/$slug'
-    | '/api/contact'
+    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -742,7 +742,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/terms'
     | '/anxiety-disorders/$slug'
-    | '/api/contact'
+    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -807,7 +807,7 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   TermsRoute: typeof TermsRoute
   AnxietyDisordersSlugRoute: typeof AnxietyDisordersSlugRoute
-  ApiContactRoute: typeof ApiContactRoute
+  SupportInquiryRoute: typeof SupportInquiryRoute
   ArchetypeSlugRoute: typeof ArchetypeSlugRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ArticlesAnxietyDisordersRoute: typeof ArticlesAnxietyDisordersRoute
@@ -1012,11 +1012,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnxietyDisordersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/contact': {
-      id: '/api/contact'
-      path: '/api/contact'
-      fullPath: '/api/contact'
-      preLoaderRoute: typeof ApiContactRouteImport
+    '/support-inquiry': {
+      id: '/support-inquiry'
+      path: '/support-inquiry'
+      fullPath: '/support-inquiry'
+      preLoaderRoute: typeof SupportInquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archetype/$slug': {
@@ -1311,7 +1311,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   TermsRoute: TermsRoute,
   AnxietyDisordersSlugRoute: AnxietyDisordersSlugRoute,
-  ApiContactRoute: ApiContactRoute,
+  SupportInquiryRoute: SupportInquiryRoute,
   ArchetypeSlugRoute: ArchetypeSlugRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   ArticlesAnxietyDisordersRoute: ArticlesAnxietyDisordersRoute,
