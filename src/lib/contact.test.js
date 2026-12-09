@@ -11,6 +11,8 @@ const valid = {
 const originalFetch = globalThis.fetch;
 const oldSecret = process.env.TURNSTILE_SECRET_KEY;
 const oldKey = process.env.CONTACT_RESEND_API_KEY;
+const oldVercelEnv = process.env.VERCEL_ENV;
+const previewHostname = "cosmicdossier-git-feat-trust-support-pages-cosmicdossier.vercel.app";
 let calls;
 let verification;
 let deliveryStatus;
@@ -18,6 +20,7 @@ let notificationStatus;
 beforeEach(() => {
   process.env.TURNSTILE_SECRET_KEY = "mock-secret";
   process.env.CONTACT_RESEND_API_KEY = "mock-key";
+  delete process.env.VERCEL_ENV;
   calls = [];
   verification = { success: true, hostname: "www.cosmicdossier.com", action: "contact" };
   deliveryStatus = 200;
@@ -30,6 +33,8 @@ beforeEach(() => {
 });
 afterEach(() => {
   globalThis.fetch = originalFetch;
+  if (oldVercelEnv === undefined) delete process.env.VERCEL_ENV;
+  else process.env.VERCEL_ENV = oldVercelEnv;
   if (oldSecret === undefined) delete process.env.TURNSTILE_SECRET_KEY;
   else process.env.TURNSTILE_SECRET_KEY = oldSecret;
   if (oldKey === undefined) delete process.env.CONTACT_RESEND_API_KEY;
@@ -60,6 +65,24 @@ describe("contact security", () => {
       expect(calls).toHaveLength(1);
     });
   }
+  test("exact branch hostname is accepted in preview", async () => {
+    process.env.VERCEL_ENV = "preview";
+    verification.hostname = previewHostname;
+    expect(await submitContact(valid)).toEqual({ ok: true });
+    expect(calls).toHaveLength(3);
+  });
+  test("preview hostname is rejected in production", async () => {
+    process.env.VERCEL_ENV = "production";
+    verification.hostname = previewHostname;
+    expect(await submitContact(valid)).toEqual({ ok: false });
+    expect(calls).toHaveLength(1);
+  });
+  test("unrelated Vercel hostname is rejected in preview", async () => {
+    process.env.VERCEL_ENV = "preview";
+    verification.hostname = "unrelated.vercel.app";
+    expect(await submitContact(valid)).toEqual({ ok: false });
+    expect(calls).toHaveLength(1);
+  });
   test("missing secret fails closed", async () => {
     delete process.env.TURNSTILE_SECRET_KEY;
     expect(await submitContact(valid)).toEqual({ ok: false });
