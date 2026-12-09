@@ -1180,6 +1180,7 @@ function Results({
             <>
               <Link
                 to={canGenerateDossier(session) ? "/report" : "/input"}
+                search={canGenerateDossier(session) ? undefined : { mode: "profile" }}
                 className="text-sm text-primary"
               >
                 {canGenerateDossier(session) ? "View Updated Dossier" : "Complete profile details"}
