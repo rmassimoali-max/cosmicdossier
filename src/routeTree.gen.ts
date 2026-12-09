@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as BuildRouteImport } from './routes/build'
+import { Route as ApiContactRouteImport } from './routes/api.contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MethodologyRouteImport } from './routes/methodology'
@@ -77,6 +78,11 @@ const AccountRoute = AccountRouteImport.update({
 const BuildRoute = BuildRouteImport.update({
   id: '/build',
   path: '/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -352,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/build': typeof BuildRoute
+  '/api/contact': typeof ApiContactRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/methodology': typeof MethodologyRoute
@@ -408,6 +415,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/build': typeof BuildRoute
+  '/api/contact': typeof ApiContactRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/methodology': typeof MethodologyRoute
@@ -465,6 +473,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/build': typeof BuildRoute
+  '/api/contact': typeof ApiContactRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/methodology': typeof MethodologyRoute
@@ -523,6 +532,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/build'
+    | '/api/contact'
     | '/about'
     | '/contact'
     | '/methodology'
@@ -579,6 +589,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/build'
+    | '/api/contact'
     | '/about'
     | '/contact'
     | '/methodology'
@@ -635,6 +646,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/build'
+    | '/api/contact'
     | '/about'
     | '/contact'
     | '/methodology'
@@ -692,6 +704,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
   BuildRoute: typeof BuildRoute
+  ApiContactRoute: typeof ApiContactRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   MethodologyRoute: typeof MethodologyRoute
@@ -766,6 +779,13 @@ declare module '@tanstack/react-router' {
       path: '/build'
       fullPath: '/build'
       preLoaderRoute: typeof BuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -1132,6 +1152,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
   BuildRoute: BuildRoute,
+  ApiContactRoute: ApiContactRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   MethodologyRoute: MethodologyRoute,
