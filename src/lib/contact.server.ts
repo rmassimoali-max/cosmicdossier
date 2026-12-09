@@ -26,11 +26,15 @@ export async function submitContact(input: unknown) {
       hostname?: string;
       action?: string;
     };
+    const allowedHostnames = ["cosmicdossier.com", "www.cosmicdossier.com"];
+    if (process.env["VERCEL_ENV"] === "preview") {
+      allowedHostnames.push("cosmicdossier-git-feat-trust-support-pages-cosmicdossier.vercel.app");
+    }
     if (
       !verification.ok ||
       !result.success ||
       result.action !== "contact" ||
-      !["cosmicdossier.com", "www.cosmicdossier.com"].includes(result.hostname ?? "")
+      !allowedHostnames.includes(result.hostname ?? "")
     ) {
       return { ok: false };
     }
