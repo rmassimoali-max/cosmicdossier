@@ -32,9 +32,9 @@ function Page() {
           <p className="mt-4 leading-relaxed text-muted-foreground">
             By encouraging self-understanding, compassion, and open conversations about mental
             health, we hope to help create a culture in which vulnerability is met with empathy
-            rather than judgment, differences are approached with curiosity rather than fear, and
-            no one feels defined solely by their struggles. In understanding ourselves more
-            deeply, we may also learn to understand one another more generously.
+            rather than judgment, differences are approached with curiosity rather than fear, and no
+            one feels defined solely by their struggles. In understanding ourselves more deeply, we
+            may also learn to understand one another more generously.
           </p>
         </section>
         <section>
