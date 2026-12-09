@@ -23,6 +23,19 @@ function Page() {
             relationships and self-reflection. Our aim is to make complex frameworks accessible
             without reducing people to labels.
           </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Part of the inspiration behind Cosmic Dossier is a desire to challenge the stigma
+            surrounding mental health and foster a deeper appreciation for mental and emotional
+            well-being. Psychological struggles are not personal shortcomings, nor are they
+            experiences that should divide us. They are part of the shared human experience.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            By encouraging self-understanding, compassion, and open conversations about mental
+            health, we hope to help create a culture in which vulnerability is met with empathy
+            rather than judgment, differences are approached with curiosity rather than fear, and
+            no one feels defined solely by their struggles. In understanding ourselves more
+            deeply, we may also learn to understand one another more generously.
+          </p>
         </section>
         <section>
           <h2 className="mb-3 text-xl text-primary">Different ways to explore</h2>
