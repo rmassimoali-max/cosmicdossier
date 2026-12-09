@@ -31,7 +31,8 @@ function BuildPage() {
           Your Story. Your Starting Point.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          Choose where you would like to begin. Combine both systems or explore either independently.
+          Choose where you would like to begin. Combine both systems or explore either
+          independently.
         </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           <Link

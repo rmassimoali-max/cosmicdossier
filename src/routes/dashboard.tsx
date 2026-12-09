@@ -296,7 +296,7 @@ function DashboardPage() {
                     ? "/report"
                     : item.to
                 }
-                search={item.title === "Relationship Insights" ? { mode: "synastry" } : undefined}
+                search={item.title === "Relationship Insights" ? { mode: "synastry" } : {}}
                 className="mt-5 inline-block text-sm text-primary"
               >
                 {item.title === "My Dossiers"

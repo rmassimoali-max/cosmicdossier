@@ -11,10 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as BuildRouteImport } from './routes/build'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InputRouteImport } from './routes/input'
-import { Route as BuildRouteImport } from './routes/build'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedAssessmentsRouteImport } from './routes/saved-assessments'
@@ -70,6 +70,11 @@ const AccountRoute = AccountRouteImport.update({
   path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuildRoute = BuildRouteImport.update({
+  id: '/build',
+  path: '/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -83,11 +88,6 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const InputRoute = InputRouteImport.update({
   id: '/input',
   path: '/input',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BuildRoute = BuildRouteImport.update({
-  id: '/build',
-  path: '/build',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportRoute = ReportRouteImport.update({
@@ -327,10 +327,10 @@ const ZodiacSlugRoute = ZodiacSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/build': typeof BuildRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
-  '/build': typeof BuildRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
@@ -379,10 +379,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/build': typeof BuildRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
-  '/build': typeof BuildRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
@@ -432,10 +432,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/build': typeof BuildRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
-  '/build': typeof BuildRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
@@ -486,10 +486,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/account'
+    | '/build'
     | '/dashboard'
     | '/forgot-password'
     | '/input'
-    | '/build'
     | '/report'
     | '/reset-password'
     | '/saved-assessments'
@@ -538,10 +538,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/account'
+    | '/build'
     | '/dashboard'
     | '/forgot-password'
     | '/input'
-    | '/build'
     | '/report'
     | '/reset-password'
     | '/saved-assessments'
@@ -590,10 +590,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/account'
+    | '/build'
     | '/dashboard'
     | '/forgot-password'
     | '/input'
-    | '/build'
     | '/report'
     | '/reset-password'
     | '/saved-assessments'
@@ -643,10 +643,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
+  BuildRoute: typeof BuildRoute
   DashboardRoute: typeof DashboardRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   InputRoute: typeof InputRoute
-  BuildRoute: typeof BuildRoute
   ReportRoute: typeof ReportRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SavedAssessmentsRoute: typeof SavedAssessmentsRoute
@@ -709,6 +709,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/build': {
+      id: '/build'
+      path: '/build'
+      fullPath: '/build'
+      preLoaderRoute: typeof BuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -728,13 +735,6 @@ declare module '@tanstack/react-router' {
       path: '/input'
       fullPath: '/input'
       preLoaderRoute: typeof InputRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/build': {
-      id: '/build'
-      path: '/build'
-      fullPath: '/build'
-      preLoaderRoute: typeof BuildRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/report': {
@@ -1051,10 +1051,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
+  BuildRoute: BuildRoute,
   DashboardRoute: DashboardRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   InputRoute: InputRoute,
-  BuildRoute: BuildRoute,
   ReportRoute: ReportRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SavedAssessmentsRoute: SavedAssessmentsRoute,

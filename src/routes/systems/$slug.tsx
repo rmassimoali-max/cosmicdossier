@@ -142,7 +142,9 @@ function SystemPage() {
               search={{ mode: "natal" }}
               className="panel flex flex-col gap-3 rounded-xl border border-primary/40 p-6 transition-colors hover:border-primary"
             >
-              <span aria-hidden="true" className="text-3xl text-gold">☉</span>
+              <span aria-hidden="true" className="text-3xl text-gold">
+                ☉
+              </span>
               <h2 className="font-display text-xl text-gold">Generate Your Personal Chart</h2>
               <p className="text-sm text-muted-foreground">
                 Explore your Sun, Moon, Rising, planetary placements, houses and aspects.
@@ -154,7 +156,9 @@ function SystemPage() {
               search={{ mode: "synastry" }}
               className="panel flex flex-col gap-3 rounded-xl border border-primary/40 p-6 transition-colors hover:border-primary"
             >
-              <span aria-hidden="true" className="text-3xl text-gold">♡</span>
+              <span aria-hidden="true" className="text-3xl text-gold">
+                ♡
+              </span>
               <h2 className="font-display text-xl text-gold">Generate Two Charts for Synastry</h2>
               <p className="text-sm text-muted-foreground">
                 Explore the symbolic relationship themes between two birth charts.
