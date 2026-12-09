@@ -230,6 +230,43 @@ function RootComponent() {
           />
         </Link>
         <p className="mb-6 italic">The architecture of who you are.</p>
+        <nav aria-label="Site information and support" className="mx-auto mb-8 grid max-w-5xl grid-cols-2 gap-8 border-y border-primary/15 py-8 text-left md:grid-cols-4">
+          <section>
+            <h2 className="mb-3 font-medium text-primary">Explore</h2>
+            <ul className="space-y-3">
+              <li><Link to="/build" className="hover:text-primary focus-visible:underline">Build My Dossier</Link></li>
+              <li><Link to="/tests" className="hover:text-primary focus-visible:underline">Personality Assessments</Link></li>
+              <li><Link to="/guides/astrology-and-synastry" className="hover:text-primary focus-visible:underline">Astrology &amp; Synastry</Link></li>
+              <li><Link to="/articles" className="hover:text-primary focus-visible:underline">Educational Library</Link></li>
+            </ul>
+          </section>
+          <section>
+            <h2 className="mb-3 font-medium text-primary">Cosmic Dossier</h2>
+            <ul className="space-y-3">
+              <li><Link to="/about" className="hover:text-primary focus-visible:underline">About Us</Link></li>
+              <li><Link to="/methodology" className="hover:text-primary focus-visible:underline">Our Methodology</Link></li>
+              <li><Link to="/editorial-standards" className="hover:text-primary focus-visible:underline">Editorial Standards</Link></li>
+              <li><Link to="/references" className="hover:text-primary focus-visible:underline">References &amp; Research</Link></li>
+            </ul>
+          </section>
+          <section>
+            <h2 className="mb-3 font-medium text-primary">Support</h2>
+            <ul className="space-y-3">
+              <li><Link to="/contact" className="hover:text-primary focus-visible:underline">Contact Us</Link></li>
+              <li><Link to="/faq" className="hover:text-primary focus-visible:underline">Frequently Asked Questions</Link></li>
+              <li><Link to="/billing" className="hover:text-primary focus-visible:underline">Payments &amp; Billing</Link></li>
+              <li><Link to="/account-data" className="hover:text-primary focus-visible:underline">Account &amp; Data</Link></li>
+            </ul>
+          </section>
+          <section>
+            <h2 className="mb-3 font-medium text-primary">Legal &amp; Privacy</h2>
+            <ul className="space-y-3">
+              <li><Link to="/privacy" className="hover:text-primary focus-visible:underline">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="hover:text-primary focus-visible:underline">Terms of Use</Link></li>
+              <li><Link to="/disclaimer" className="hover:text-primary focus-visible:underline">Educational Disclaimer</Link></li>
+            </ul>
+          </section>
+        </nav>
         <nav
           aria-label="Clinical education resources"
           className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-3"
@@ -260,12 +297,6 @@ function RootComponent() {
           </a>
         </nav>
         <div className="mx-auto mt-8 max-w-5xl border-t border-primary/15 pt-6">
-          <nav aria-label="About and support" className="flex flex-wrap justify-center gap-x-6 gap-y-3">
-            <Link to="/about" className="hover:text-primary">About Us</Link>
-            <Link to="/methodology" className="hover:text-primary">Methodology</Link>
-            <Link to="/editorial-standards" className="hover:text-primary">Editorial Standards</Link>
-            <Link to="/contact" className="hover:text-primary">Contact Us</Link>
-          </nav>
           <p className="mt-5"><a href="mailto:support@cosmicdossier.com" className="hover:text-primary">support@cosmicdossier.com</a></p>
           <p className="mt-3 text-xs">© {new Date().getFullYear()} Cosmic Dossier</p>
         </div>
