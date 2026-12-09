@@ -8,6 +8,9 @@ import { emptyPerson, setSession, useSession, type PersonInput } from "@/lib/ses
 import { getAssessmentEntries, getAssessmentCategories } from "@/lib/assessment-discovery";
 
 export const Route = createFileRoute("/input")({
+  validateSearch: (search: Record<string, unknown>): { mode?: "natal" | "synastry" } => ({
+    mode: search.mode === "natal" || search.mode === "synastry" ? search.mode : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Your Details — Cosmic Dossier" },
@@ -276,6 +279,7 @@ function PersonCard({
 }
 
 function InputPage() {
+  const { mode } = Route.useSearch();
   const session = useSession();
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
@@ -308,7 +312,18 @@ function InputPage() {
           ← Cosmic Dossier
         </Link>
 
-        <h1 className="sr-only">Create your Cosmic Dossier</h1>
+        <h1 className="font-display mt-6 text-3xl text-gold">
+          {mode === "natal"
+            ? "Generate Your Personal Chart"
+            : mode === "synastry"
+              ? "Generate Two Charts for Synastry"
+              : "Create your Cosmic Dossier"}
+        </h1>
+        {mode === "synastry" && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Free preview · Full relationship analysis with the existing $4 report unlock.
+          </p>
+        )}
 
         <div className="mt-8 animate-drift-in">
           <SectionTitle kicker="Step one">Person 1</SectionTitle>
