@@ -110,7 +110,7 @@ function PersonCard({
           />
         </Field>
         <Field
-          label="Birth time *"
+          label="Birth time (optional)"
           hint="Sets rising sign and houses. Unknown time means both are approximate."
         >
           <TextInput
@@ -316,10 +316,6 @@ function InputPage() {
       setError("Enter a name, birth date and birth location for Person 2.");
       return;
     }
-    if (mode === "natal" && session.p2) {
-      setError("A second person is already in this dossier. Remove them in the existing dossier editor before generating a personal-only report.");
-      return;
-    }
     const partial = (x: { dob: string; birthPlace: string }) =>
       Boolean(x.dob) !== Boolean(x.birthPlace.trim());
     if (partial(p) || (session.p2 && partial(session.p2))) {
@@ -369,7 +365,7 @@ function InputPage() {
 
         {mode !== "natal" && mode !== "profile" && (
         <div className="mt-14">
-          <SectionTitle kicker="Optional · unlocks ❤️ synastry">Person 2</SectionTitle>
+          <SectionTitle kicker={mode === "synastry" ? "Required for synastry" : "Optional · unlocks ❤️ synastry"}>Person 2</SectionTitle>
           {hasP2 && session.p2 ? (
             <>
               <PersonCard
@@ -414,7 +410,12 @@ function InputPage() {
         )}
         {mode === "natal" && hasP2 && (
           <p className="mt-6 text-sm text-muted-foreground">
-            This dossier already includes a second person. <Link to="/input" search={{ mode: undefined }} className="text-primary underline">Manage existing dossier</Link>.
+            Your existing second person will be preserved. <Link to="/input" search={{ mode: undefined }} className="text-primary underline">Manage existing dossier</Link>.
+          </p>
+        )}
+        {mode === "profile" && (
+          <p className="mt-6 text-sm text-muted-foreground">
+            Birth details are optional. Existing chart information is preserved. <Link to="/input" search={{ mode: undefined }} className="text-primary underline">Manage all profile details</Link>.
           </p>
         )}
         {error ? <p className="mt-8 text-sm text-destructive">{error}</p> : null}
