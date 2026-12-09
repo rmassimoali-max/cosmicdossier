@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { submitContact } from "@/lib/contact.server";
 
-export const Route = createFileRoute("/api/contact")({
+export const Route = createFileRoute("/support-inquiry")({
   server: {
     handlers: {
       POST: async ({ request }) => {
