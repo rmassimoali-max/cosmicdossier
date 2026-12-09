@@ -8,8 +8,8 @@ import { emptyPerson, setSession, useSession, type PersonInput } from "@/lib/ses
 import { getAssessmentEntries, getAssessmentCategories } from "@/lib/assessment-discovery";
 
 export const Route = createFileRoute("/input")({
-  validateSearch: (search: Record<string, unknown>): { mode?: "natal" | "synastry" } => ({
-    mode: search.mode === "natal" || search.mode === "synastry" ? search.mode : undefined,
+  validateSearch: (search: Record<string, unknown>): { mode?: "natal" | "synastry" | "profile" } => ({
+    mode: search.mode === "natal" || search.mode === "synastry" || search.mode === "profile" ? search.mode : undefined,
   }),
   head: () => ({
     meta: [
@@ -45,11 +45,13 @@ function PersonCard({
   person,
   onChange,
   chartOnly = false,
+  profileOnly = false,
 }: {
   index: 1 | 2;
   person: PersonInput;
   onChange: (p: PersonInput) => void;
   chartOnly?: boolean;
+  profileOnly?: boolean;
 }) {
   const [showAdditional, setShowAdditional] = useState(false);
   const set = (patch: Partial<PersonInput>) => {
@@ -73,7 +75,7 @@ function PersonCard({
 
   return (
     <div className="panel p-6 sm:p-8">
-      {!chartOnly && (
+      {!chartOnly && !profileOnly && (
       <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4">
         <p className="font-display text-lg text-gold">
           <span className="text-primary">*</span> Only needed for the natal chart
@@ -98,6 +100,8 @@ function PersonCard({
             placeholder="Full name"
           />
         </Field>
+        {!profileOnly && (
+          <>
         <Field label="Date of birth *" hint="Sets every planetary position in the chart.">
           <TextInput
             type="date"
@@ -122,6 +126,8 @@ function PersonCard({
             placeholder="Austin, Texas"
           />
         </Field>
+          </>
+        )}
         {!chartOnly && (
           <>
         <Field label="Gender (optional)">
@@ -294,7 +300,7 @@ function InputPage() {
   const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
   const hasP2 = Boolean(session.p2);
-  const chartOnly = Boolean(mode);
+  const chartOnly = mode === "natal" || mode === "synastry";
 
   const submit = () => {
     const p = session.p1;
@@ -302,7 +308,7 @@ function InputPage() {
       setError("A name is required for Person 1.");
       return;
     }
-    if (mode && (!p.dob || !p.birthPlace.trim())) {
+    if (chartOnly && (!p.dob || !p.birthPlace.trim())) {
       setError("Enter your birth date and birth location to generate a chart.");
       return;
     }
@@ -340,7 +346,9 @@ function InputPage() {
             ? "Generate Your Personal Chart"
             : mode === "synastry"
               ? "Generate Two Charts for Synastry"
-              : "Create your Cosmic Dossier"}
+              : mode === "profile"
+                ? "Complete Your Personality Profile"
+                : "Create your Cosmic Dossier"}
         </h1>
         {mode === "synastry" && (
           <p className="mt-3 text-sm text-muted-foreground">
@@ -351,6 +359,7 @@ function InputPage() {
         <div className="mt-8 animate-drift-in">
           <SectionTitle kicker="Step one">Person 1</SectionTitle>
           <PersonCard
+            profileOnly={mode === "profile"}
             chartOnly={chartOnly}
             index={1}
             person={session.p1}
@@ -358,7 +367,7 @@ function InputPage() {
           />
         </div>
 
-        {mode !== "natal" && (
+        {mode !== "natal" && mode !== "profile" && (
         <div className="mt-14">
           <SectionTitle kicker="Optional · unlocks ❤️ synastry">Person 2</SectionTitle>
           {hasP2 && session.p2 ? (
