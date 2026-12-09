@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { submitContact } from "@/lib/contact.server";
 
 type Turnstile = { render: (element: HTMLElement, options: { sitekey: string; action: string; callback: (token: string) => void; "expired-callback": () => void; "error-callback": () => void }) => string; remove: (id: string) => void; reset: (id: string) => void };
 function ContactForm() {
@@ -42,7 +41,18 @@ function ContactForm() {
     setBusy(true);
     setStatus("");
     try {
-      const result = await submitContact({ data: { email: String(fields.get("email") ?? ""), category: String(fields.get("category") ?? "") as "general" | "technical" | "billing" | "privacy" | "editorial", message, website: String(fields.get("website") ?? ""), token } });
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: String(fields.get("email") ?? ""),
+          category: String(fields.get("category") ?? ""),
+          message,
+          website: String(fields.get("website") ?? ""),
+          token,
+        }),
+      });
+      const result = { ok: response.ok && (await response.json()).ok === true };
       if (result.ok) { form.reset(); setMessage(""); setStatus("Your inquiry was submitted. Thank you."); }
       else setStatus("Unable to submit your inquiry. Please retry or email support directly.");
     } catch {
