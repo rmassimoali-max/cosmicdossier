@@ -259,6 +259,16 @@ function RootComponent() {
             Attachment theory
           </a>
         </nav>
+        <div className="mx-auto mt-8 max-w-5xl border-t border-primary/15 pt-6">
+          <nav aria-label="About and support" className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+            <Link to="/about" className="hover:text-primary">About Us</Link>
+            <Link to="/methodology" className="hover:text-primary">Methodology</Link>
+            <Link to="/editorial-standards" className="hover:text-primary">Editorial Standards</Link>
+            <Link to="/contact" className="hover:text-primary">Contact Us</Link>
+          </nav>
+          <p className="mt-5"><a href="mailto:support@cosmicdossier.com" className="hover:text-primary">support@cosmicdossier.com</a></p>
+          <p className="mt-3 text-xs">© {new Date().getFullYear()} Cosmic Dossier</p>
+        </div>
         <p className="mt-4 text-xs">
           Educational resources, not a substitute for professional diagnosis or treatment.
         </p>
