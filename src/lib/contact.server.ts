@@ -38,7 +38,25 @@ export async function submitContact(input: unknown) {
         }),
         signal: AbortSignal.timeout(10000),
       });
-      return { ok: response.ok };
+      if (!response.ok) return { ok: false };
+      // Notification failure must not cause duplicate support inquiries on retry.
+      try {
+        const notification = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from: "Cosmic Dossier Support <support@cosmicdossier.com>",
+            to: ["cosmicdossier1@gmail.com"],
+            subject: "New Cosmic Dossier website inquiry",
+            text: "A new website inquiry has arrived. Please open your Resend support inbox to review it.",
+          }),
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!notification.ok) console.warn("Contact notification failed");
+      } catch {
+        console.warn("Contact notification failed");
+      }
+      return { ok: true };
     } catch {
       return { ok: false };
     }
