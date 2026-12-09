@@ -1,7 +1,13 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { submitContact } from "./contact.server";
 
-const valid = { email: "visitor@example.com", category: "general", message: "A test inquiry for support.", website: "", token: "test-token" };
+const valid = {
+  email: "visitor@example.com",
+  category: "general",
+  message: "A test inquiry for support.",
+  website: "",
+  token: "test-token",
+};
 const originalFetch = globalThis.fetch;
 const oldSecret = process.env.TURNSTILE_SECRET_KEY;
 const oldKey = process.env.CONTACT_RESEND_API_KEY;

@@ -230,40 +230,109 @@ function RootComponent() {
           />
         </Link>
         <p className="mb-6 italic">The architecture of who you are.</p>
-        <nav aria-label="Site information and support" className="mx-auto mb-8 grid max-w-5xl grid-cols-2 gap-8 border-y border-primary/15 py-8 text-left md:grid-cols-4">
+        <nav
+          aria-label="Site information and support"
+          className="mx-auto mb-8 grid max-w-5xl grid-cols-2 gap-8 border-y border-primary/15 py-8 text-left md:grid-cols-4"
+        >
           <section>
             <h2 className="mb-3 font-medium text-primary">Explore</h2>
             <ul className="space-y-3">
-              <li><Link to="/build" className="hover:text-primary focus-visible:underline">Build My Dossier</Link></li>
-              <li><Link to="/tests" className="hover:text-primary focus-visible:underline">Personality Assessments</Link></li>
-              <li><Link to="/guides/astrology-and-synastry" className="hover:text-primary focus-visible:underline">Astrology &amp; Synastry</Link></li>
-              <li><Link to="/articles" className="hover:text-primary focus-visible:underline">Educational Library</Link></li>
+              <li>
+                <Link to="/build" className="hover:text-primary focus-visible:underline">
+                  Build My Dossier
+                </Link>
+              </li>
+              <li>
+                <Link to="/tests" className="hover:text-primary focus-visible:underline">
+                  Personality Assessments
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/guides/astrology-and-synastry"
+                  className="hover:text-primary focus-visible:underline"
+                >
+                  Astrology &amp; Synastry
+                </Link>
+              </li>
+              <li>
+                <Link to="/articles" className="hover:text-primary focus-visible:underline">
+                  Educational Library
+                </Link>
+              </li>
             </ul>
           </section>
           <section>
             <h2 className="mb-3 font-medium text-primary">Cosmic Dossier</h2>
             <ul className="space-y-3">
-              <li><Link to="/about" className="hover:text-primary focus-visible:underline">About Us</Link></li>
-              <li><Link to="/methodology" className="hover:text-primary focus-visible:underline">Our Methodology</Link></li>
-              <li><Link to="/editorial-standards" className="hover:text-primary focus-visible:underline">Editorial Standards</Link></li>
-              <li><Link to="/references" className="hover:text-primary focus-visible:underline">References &amp; Research</Link></li>
+              <li>
+                <Link to="/about" className="hover:text-primary focus-visible:underline">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/methodology" className="hover:text-primary focus-visible:underline">
+                  Our Methodology
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/editorial-standards"
+                  className="hover:text-primary focus-visible:underline"
+                >
+                  Editorial Standards
+                </Link>
+              </li>
+              <li>
+                <Link to="/references" className="hover:text-primary focus-visible:underline">
+                  References &amp; Research
+                </Link>
+              </li>
             </ul>
           </section>
           <section>
             <h2 className="mb-3 font-medium text-primary">Support</h2>
             <ul className="space-y-3">
-              <li><Link to="/contact" className="hover:text-primary focus-visible:underline">Contact Us</Link></li>
-              <li><Link to="/faq" className="hover:text-primary focus-visible:underline">Frequently Asked Questions</Link></li>
-              <li><Link to="/billing" className="hover:text-primary focus-visible:underline">Payments &amp; Billing</Link></li>
-              <li><Link to="/account-data" className="hover:text-primary focus-visible:underline">Account &amp; Data</Link></li>
+              <li>
+                <Link to="/contact" className="hover:text-primary focus-visible:underline">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="hover:text-primary focus-visible:underline">
+                  Frequently Asked Questions
+                </Link>
+              </li>
+              <li>
+                <Link to="/billing" className="hover:text-primary focus-visible:underline">
+                  Payments &amp; Billing
+                </Link>
+              </li>
+              <li>
+                <Link to="/account-data" className="hover:text-primary focus-visible:underline">
+                  Account &amp; Data
+                </Link>
+              </li>
             </ul>
           </section>
           <section>
             <h2 className="mb-3 font-medium text-primary">Legal &amp; Privacy</h2>
             <ul className="space-y-3">
-              <li><Link to="/privacy" className="hover:text-primary focus-visible:underline">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-primary focus-visible:underline">Terms of Use</Link></li>
-              <li><Link to="/disclaimer" className="hover:text-primary focus-visible:underline">Educational Disclaimer</Link></li>
+              <li>
+                <Link to="/privacy" className="hover:text-primary focus-visible:underline">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-primary focus-visible:underline">
+                  Terms of Use
+                </Link>
+              </li>
+              <li>
+                <Link to="/disclaimer" className="hover:text-primary focus-visible:underline">
+                  Educational Disclaimer
+                </Link>
+              </li>
             </ul>
           </section>
         </nav>
@@ -298,20 +367,66 @@ function RootComponent() {
         </nav>
         <div className="mx-auto mt-8 max-w-5xl border-t border-primary/15 pt-6">
           <nav aria-label="Social media" className="flex flex-wrap justify-center gap-4">
-            <a href="https://www.facebook.com/CosmicDossier/" target="_blank" rel="noopener noreferrer" aria-label="Cosmic Dossier on Facebook (opens in a new tab)" className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9c0-1 0-1 1-1Z" /></svg>
+            <a
+              href="https://www.facebook.com/CosmicDossier/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Cosmic Dossier on Facebook (opens in a new tab)"
+              className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="currentColor"
+              >
+                <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9c0-1 0-1 1-1Z" />
+              </svg>
               <span>Facebook</span>
             </a>
-            <a href="https://www.pinterest.com/cosmicdossier/" target="_blank" rel="noopener noreferrer" aria-label="Cosmic Dossier on Pinterest (opens in a new tab)" className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-4 19l2-8c-1-3 1-5 3-4 2 1-1 5 0 6 3 2 6-3 4-7-3-5-10-2-10 3 0 1 0 2 1 3l-1 2C2 13 5 4 12 4c6 0 9 4 9 8 0 5-4 8-8 6l-2 4A10 10 0 1 0 12 2Z" /></svg>
+            <a
+              href="https://www.pinterest.com/cosmicdossier/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Cosmic Dossier on Pinterest (opens in a new tab)"
+              className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="currentColor"
+              >
+                <path d="M12 2a10 10 0 0 0-4 19l2-8c-1-3 1-5 3-4 2 1-1 5 0 6 3 2 6-3 4-7-3-5-10-2-10 3 0 1 0 2 1 3l-1 2C2 13 5 4 12 4c6 0 9 4 9 8 0 5-4 8-8 6l-2 4A10 10 0 1 0 12 2Z" />
+              </svg>
               <span>Pinterest</span>
             </a>
-            <a href="https://www.tiktok.com/@cosmicdossier1" target="_blank" rel="noopener noreferrer" aria-label="Cosmic Dossier on TikTok (opens in a new tab)" className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 2h4c0 3 2 5 5 5v4c-2 0-4-1-5-2v8a7 7 0 1 1-7-7v4a3 3 0 1 0 3 3Z" /></svg>
+            <a
+              href="https://www.tiktok.com/@cosmicdossier1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Cosmic Dossier on TikTok (opens in a new tab)"
+              className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="currentColor"
+              >
+                <path d="M14 2h4c0 3 2 5 5 5v4c-2 0-4-1-5-2v8a7 7 0 1 1-7-7v4a3 3 0 1 0 3 3Z" />
+              </svg>
               <span>TikTok</span>
             </a>
           </nav>
-          <p className="mt-5"><a href="mailto:support@cosmicdossier.com" className="hover:text-primary">support@cosmicdossier.com</a></p>
+          <p className="mt-5">
+            <a href="mailto:support@cosmicdossier.com" className="hover:text-primary">
+              support@cosmicdossier.com
+            </a>
+          </p>
           <p className="mt-3 text-xs">© {new Date().getFullYear()} Cosmic Dossier</p>
         </div>
         <p className="mt-4 text-xs">

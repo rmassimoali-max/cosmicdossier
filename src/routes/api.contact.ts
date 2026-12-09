@@ -6,8 +6,10 @@ export const Route = createFileRoute("/api/contact")({
     handlers: {
       POST: async ({ request }) => {
         const origin = request.headers.get("origin");
-        if (origin !== new URL(request.url).origin ||
-          !request.headers.get("content-type")?.startsWith("application/json")) {
+        if (
+          origin !== new URL(request.url).origin ||
+          !request.headers.get("content-type")?.startsWith("application/json")
+        ) {
           return Response.json({ ok: false }, { status: 403 });
         }
         try {
