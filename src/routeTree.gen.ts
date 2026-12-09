@@ -12,6 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as BuildRouteImport } from './routes/build'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as BillingRouteImport } from './routes/billing'
+import { Route as AccountDataRouteImport } from './routes/account-data'
+import { Route as ReferencesRouteImport } from './routes/references'
 import { Route as ApiContactRouteImport } from './routes/api.contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -78,6 +85,41 @@ const AccountRoute = AccountRouteImport.update({
 const BuildRoute = BuildRouteImport.update({
   id: '/build',
   path: '/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingRoute = BillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountDataRoute = AccountDataRouteImport.update({
+  id: '/account-data',
+  path: '/account-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferencesRoute = ReferencesRouteImport.update({
+  id: '/references',
+  path: '/references',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiContactRoute = ApiContactRouteImport.update({
@@ -358,6 +400,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/build': typeof BuildRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/billing': typeof BillingRoute
+  '/account-data': typeof AccountDataRoute
+  '/references': typeof ReferencesRoute
   '/api/contact': typeof ApiContactRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
@@ -415,6 +464,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/build': typeof BuildRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/billing': typeof BillingRoute
+  '/account-data': typeof AccountDataRoute
+  '/references': typeof ReferencesRoute
   '/api/contact': typeof ApiContactRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
@@ -473,6 +529,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/build': typeof BuildRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/billing': typeof BillingRoute
+  '/account-data': typeof AccountDataRoute
+  '/references': typeof ReferencesRoute
   '/api/contact': typeof ApiContactRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
@@ -532,6 +595,13 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/build'
+    | '/disclaimer'
+    | '/faq'
+    | '/privacy'
+    | '/terms'
+    | '/billing'
+    | '/account-data'
+    | '/references'
     | '/api/contact'
     | '/about'
     | '/contact'
@@ -589,6 +659,13 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/build'
+    | '/disclaimer'
+    | '/faq'
+    | '/privacy'
+    | '/terms'
+    | '/billing'
+    | '/account-data'
+    | '/references'
     | '/api/contact'
     | '/about'
     | '/contact'
@@ -646,6 +723,13 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/build'
+    | '/disclaimer'
+    | '/faq'
+    | '/privacy'
+    | '/terms'
+    | '/billing'
+    | '/account-data'
+    | '/references'
     | '/api/contact'
     | '/about'
     | '/contact'
@@ -704,6 +788,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
   BuildRoute: typeof BuildRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  FaqRoute: typeof FaqRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
+  BillingRoute: typeof BillingRoute
+  AccountDataRoute: typeof AccountDataRoute
+  ReferencesRoute: typeof ReferencesRoute
   ApiContactRoute: typeof ApiContactRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
@@ -779,6 +870,55 @@ declare module '@tanstack/react-router' {
       path: '/build'
       fullPath: '/build'
       preLoaderRoute: typeof BuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing': {
+      id: '/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof BillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account-data': {
+      id: '/account-data'
+      path: '/account-data'
+      fullPath: '/account-data'
+      preLoaderRoute: typeof AccountDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/references': {
+      id: '/references'
+      path: '/references'
+      fullPath: '/references'
+      preLoaderRoute: typeof ReferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/contact': {
@@ -1152,6 +1292,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
   BuildRoute: BuildRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  FaqRoute: FaqRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
+  BillingRoute: BillingRoute,
+  AccountDataRoute: AccountDataRoute,
+  ReferencesRoute: ReferencesRoute,
   ApiContactRoute: ApiContactRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
