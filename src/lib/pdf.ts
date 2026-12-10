@@ -203,6 +203,21 @@ export async function downloadDossierPdf(args: {
         10,
       );
     }
+    if (p.evolutionary) {
+      sectionHeading("Evolutionary Personality Profile");
+      write("Provisional T-scores; hypothetical reference parameters, not population norms or diagnostic thresholds.", 10, "normal", 5);
+      if (p.evolutionary.flagged) write("Response-quality indicators warrant caution.", 10, "italic", 5);
+      for (const [id, value] of Object.entries(p.evolutionary.personality))
+        write(id.replaceAll("_", " ") + ": " + value.toFixed(1), 11, "normal", 3);
+      sectionHeading("Motivational polarities");
+      for (const [id, value] of Object.entries(p.evolutionary.polarities))
+        write(id.replaceAll("_", " / ") + ": " + value.toFixed(1), 11, "normal", 3);
+      write("Positive contrasts favor pleasure, active and self; negative contrasts favor pain, passive and other.", 10, "normal", 5);
+      sectionHeading("Recent distress at assessment completion");
+      for (const [id, value] of Object.entries(p.evolutionary.distress))
+        write(id.replaceAll("_", " ") + ": " + value.toFixed(1), 11, "normal", 3);
+      write("These scores describe the two weeks preceding assessment completion, not enduring personality.", 10, "normal", 8);
+    }
     for (const s of args.dossier.sections) {
       sectionHeading(s.title);
       write(s.body, 11, "normal", 8);
