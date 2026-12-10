@@ -1,4 +1,3 @@
-// @ts-expect-error Bun provides this module at test runtime.
 import { describe, expect, test } from "bun:test";
 import { DARK_TRIAD_TEST, scoreDarkTriadTest } from "./dark-triad";
 import { bandFor, decodeAnswers, encodeAnswers } from "./types";

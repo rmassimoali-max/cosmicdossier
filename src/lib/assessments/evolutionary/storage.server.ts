@@ -1,20 +1,27 @@
 import { readSupabasePublicConfig } from "../../supabase-config";
 import { getOrderedInventoryItems } from "../../../data/evolutionaryInventory120";
-import { scoreEvolutionaryInventory, type Responses, type EvolutionaryResult } from "../../../utils/scoreEvolutionaryInventory";
+import {
+  scoreEvolutionaryInventory,
+  type Responses,
+  type EvolutionaryResult,
+} from "../../../utils/scoreEvolutionaryInventory";
 import { resumeAssessmentCheckout, verifyAssessmentPayment } from "./payment.server";
 
-interface Purchase { user_id: string; session_id: string }
+interface Purchase {
+  user_id: string;
+  session_id: string;
+}
 interface Attempt {
- user_id: string;
- instrument_version: string;
- revision: number;
- page_index: number;
- responses: Responses;
- submitted_at: string | null;
- result: EvolutionaryResult | null;
+  user_id: string;
+  instrument_version: string;
+  revision: number;
+  page_index: number;
+  responses: Responses;
+  submitted_at: string | null;
+  result: EvolutionaryResult | null;
 }
 const items = getOrderedInventoryItems();
-const known = new Set(items.map(item => item.id));
+const known = new Set(items.map((item) => item.id));
 async function database<T>(
   table: "evolutionary_purchases" | "evolutionary_attempts" | "evolutionary_pending_checkouts",
   query: Record<string, string>,
@@ -109,42 +116,90 @@ export async function findPaidSession(userId: string): Promise<string | null> {
 }
 
 async function loadAttempt(userId: string) {
- const rows = await database<Attempt[]>("evolutionary_attempts", {user_id: "eq." + userId, limit: "1"});
- return rows[0] ?? null;
+  const rows = await database<Attempt[]>("evolutionary_attempts", {
+    user_id: "eq." + userId,
+    limit: "1",
+  });
+  return rows[0] ?? null;
 }
 export async function beginAttempt(userId: string) {
- await database<Attempt[]>("evolutionary_attempts", {on_conflict: "user_id"}, "POST", {user_id: userId}, "resolution=ignore-duplicates,return=representation");
- const attempt = await loadAttempt(userId);
- if (!attempt) throw new Error("Assessment unavailable.");
- return attempt;
+  await database<Attempt[]>(
+    "evolutionary_attempts",
+    { on_conflict: "user_id" },
+    "POST",
+    { user_id: userId },
+    "resolution=ignore-duplicates,return=representation",
+  );
+  const attempt = await loadAttempt(userId);
+  if (!attempt) throw new Error("Assessment unavailable.");
+  return attempt;
 }
 export function publicAttempt(attempt: Attempt) {
- return {revision: attempt.revision, pageIndex: attempt.page_index, responses: attempt.responses, submitted: Boolean(attempt.submitted_at)};
+  return {
+    revision: attempt.revision,
+    pageIndex: attempt.page_index,
+    responses: attempt.responses,
+    submitted: Boolean(attempt.submitted_at),
+  };
 }
-export async function saveAttempt(userId: string, revision: number, pageIndex: number, responses: Responses) {
- if (!Number.isInteger(pageIndex) || pageIndex < 0 || pageIndex > 11) throw new Error("Invalid page.");
- for (const [id,value] of Object.entries(responses)) {
-  if (!known.has(id) || !Number.isInteger(value) || value < 1 || value > 5) throw new Error("Invalid response.");
- }
- if (items.slice(0,pageIndex*10).some(item => !Object.hasOwn(responses,item.id))) throw new Error("Complete earlier pages first.");
- const rows = await database<Attempt[]>("evolutionary_attempts", {user_id:"eq."+userId,revision:"eq."+revision,submitted_at:"is.null"}, "PATCH", {responses,page_index:pageIndex,revision:revision+1,updated_at:new Date().toISOString()});
- if (!rows[0]) throw new Error("Assessment changed. Reload before saving.");
- return publicAttempt(rows[0]);
+export async function saveAttempt(
+  userId: string,
+  revision: number,
+  pageIndex: number,
+  responses: Responses,
+) {
+  if (!Number.isInteger(pageIndex) || pageIndex < 0 || pageIndex > 11)
+    throw new Error("Invalid page.");
+  for (const [id, value] of Object.entries(responses)) {
+    if (!known.has(id) || !Number.isInteger(value) || value < 1 || value > 5)
+      throw new Error("Invalid response.");
+  }
+  if (items.slice(0, pageIndex * 10).some((item) => !Object.hasOwn(responses, item.id)))
+    throw new Error("Complete earlier pages first.");
+  const rows = await database<Attempt[]>(
+    "evolutionary_attempts",
+    { user_id: "eq." + userId, revision: "eq." + revision, submitted_at: "is.null" },
+    "PATCH",
+    {
+      responses,
+      page_index: pageIndex,
+      revision: revision + 1,
+      updated_at: new Date().toISOString(),
+    },
+  );
+  if (!rows[0]) throw new Error("Assessment changed. Reload before saving.");
+  return publicAttempt(rows[0]);
 }
 export async function submitAttempt(userId: string, revision: number) {
- const attempt = await loadAttempt(userId);
- if (!attempt) throw new Error("Assessment unavailable.");
- if (attempt.submitted_at && attempt.result) return;
- if (attempt.revision !== revision) throw new Error("Assessment changed. Reload before submitting.");
- const result = scoreEvolutionaryInventory(attempt.responses);
- const rows = await database<Attempt[]>("evolutionary_attempts", {user_id:"eq."+userId,revision:"eq."+revision,submitted_at:"is.null"}, "PATCH", {result,submitted_at:new Date().toISOString(),updated_at:new Date().toISOString(),revision:revision+1});
- if (!rows[0]) throw new Error("Assessment changed. Reload before submitting.");
+  const attempt = await loadAttempt(userId);
+  if (!attempt) throw new Error("Assessment unavailable.");
+  if (attempt.submitted_at && attempt.result) return;
+  if (attempt.revision !== revision)
+    throw new Error("Assessment changed. Reload before submitting.");
+  const result = scoreEvolutionaryInventory(attempt.responses);
+  const rows = await database<Attempt[]>(
+    "evolutionary_attempts",
+    { user_id: "eq." + userId, revision: "eq." + revision, submitted_at: "is.null" },
+    "PATCH",
+    {
+      result,
+      submitted_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      revision: revision + 1,
+    },
+  );
+  if (!rows[0]) throw new Error("Assessment changed. Reload before submitting.");
 }
 export async function readReport(userId: string) {
- const attempt = await loadAttempt(userId);
- if (!attempt?.submitted_at || !attempt.result) return null;
- const result = attempt.result;
- const preview = {primaryStyles:result.primaryStyles, validity:result.validity, showSupport:result.showSupport, referenceNotice:result.referenceNotice};
- const paid = Boolean(await findPaidSession(userId));
- return {preview, paid, full:paid ? result : null};
+  const attempt = await loadAttempt(userId);
+  if (!attempt?.submitted_at || !attempt.result) return null;
+  const result = attempt.result;
+  const preview = {
+    primaryStyles: result.primaryStyles,
+    validity: result.validity,
+    showSupport: result.showSupport,
+    referenceNotice: result.referenceNotice,
+  };
+  const paid = Boolean(await findPaidSession(userId));
+  return { preview, paid, full: paid ? result : null };
 }

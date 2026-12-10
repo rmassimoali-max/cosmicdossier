@@ -1,4 +1,3 @@
-// @ts-expect-error Bun provides this module at test runtime.
 import { describe, expect, test } from "bun:test";
 import { testBySlug } from "./index";
 import { decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "./types";
