@@ -122,7 +122,20 @@ export function EvolutionaryAssessment() {
   const submit = () =>
     run(async () => {
       const a = await persist();
-      const result = await finish({ data: { revision: a.revision } });
+      let result: Report;
+      try {
+        result = await finish({ data: { revision: a.revision } });
+      } catch {
+        const recovered = await begin();
+        accept(recovered);
+        if (!recovered.attempt.submitted) throw new Error("Submission not confirmed.");
+        result = await read();
+      }
+      const current = latest.current;
+      if (current && result) {
+        accept({ ...current, attempt: { ...current.attempt, submitted: true } });
+        dirty.current = false;
+      }
       if (!result) throw new Error("Report unavailable.");
       setReport(result);
       window.scrollTo(0, 0);
@@ -163,7 +176,15 @@ export function EvolutionaryAssessment() {
       {report ? (
         <section className="mt-6 space-y-5">
           <EvolutionaryResults report={report} />
-          {!report.paid && (
+          {report.verificationUnavailable && (
+            <div role="status" className="panel space-y-3 p-4">
+              <p>Payment verification is temporarily unavailable. Your assessment is saved. Do not purchase again.</p>
+              <button disabled={busy} onClick={() => void run(async () => setReport(await read()))}>
+                Retry payment verification
+              </button>
+            </div>
+          )}
+          {!report.paid && !report.verificationUnavailable && (
             <button
               disabled={busy}
               onClick={() => void unlock()}
