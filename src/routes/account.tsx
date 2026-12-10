@@ -1,3 +1,4 @@
+import { removeLocalEvolutionarySummary } from "@/lib/session";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -64,6 +65,7 @@ function AccountPage() {
               type="button"
               className="mt-6 rounded-full border border-border px-5 py-3 text-sm"
               onClick={() => {
+                removeLocalEvolutionarySummary();
                 void signOut().then(() => setEmail(null));
               }}
             >
@@ -88,6 +90,7 @@ function AccountPage() {
                     setDeleting(false);
                     return;
                   }
+                  removeLocalEvolutionarySummary();
                   try {
                     localStorage.removeItem("cosmic-dossier:stripe-session");
                   } catch {
