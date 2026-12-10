@@ -25,7 +25,10 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: async () => {
-    const [psy5, evolutionary] = await Promise.all([assessmentAvailability(), evolutionaryAvailability()]);
+    const [psy5, evolutionary] = await Promise.all([
+      assessmentAvailability(),
+      evolutionaryAvailability(),
+    ]);
     return { available: psy5.available, evolutionaryAvailable: evolutionary.available };
   },
   component: Landing,
@@ -140,7 +143,9 @@ function Landing() {
             </Link>
           </article>
           {available && (
-            <article className={`panel flex min-w-0 flex-col p-5 ${evolutionaryAvailable ? "" : "md:col-span-2"}`}>
+            <article
+              className={`panel flex min-w-0 flex-col p-5 ${evolutionaryAvailable ? "" : "md:col-span-2"}`}
+            >
               <h3 className="font-display text-2xl text-gold">
                 216-Item Comprehensive Inventory ($4.00)
               </h3>
@@ -160,11 +165,25 @@ function Landing() {
             </article>
           )}
           {evolutionaryAvailable && (
-            <article className={`panel flex min-w-0 flex-col p-5 ${available ? "" : "md:col-span-2"}`}>
-              <h3 className="font-display text-2xl text-gold">Evolutionary Personality &amp; Clinical Distress Inventory</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">Explore personality styles, recent distress and motivational polarities in a 120-item inventory. Free results preview; detailed printable report $4.00.</p>
-              <p className="mt-2 text-xs text-muted-foreground">Account required. Educational, not clinically validated or diagnostic.</p>
-              <a href="/assessments/evolutionary-personality-inventory" className="mt-5 flex min-h-11 items-center text-primary">Start Assessment →</a>
+            <article
+              className={`panel flex min-w-0 flex-col p-5 ${available ? "" : "md:col-span-2"}`}
+            >
+              <h3 className="font-display text-2xl text-gold">
+                Evolutionary Personality &amp; Clinical Distress Inventory
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                Explore personality styles, recent distress and motivational polarities in a
+                120-item inventory. Free results preview; detailed printable report $4.00.
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Account required. Educational, not clinically validated or diagnostic.
+              </p>
+              <a
+                href="/assessments/evolutionary-personality-inventory"
+                className="mt-5 flex min-h-11 items-center text-primary"
+              >
+                Start Assessment →
+              </a>
             </article>
           )}
         </div>
