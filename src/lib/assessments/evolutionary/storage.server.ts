@@ -209,3 +209,19 @@ export async function readReport(userId: string) {
   }
   return { preview, paid, verificationUnavailable, full: paid ? result : null };
 }
+
+export async function readAssessmentStatus(userId: string) {
+  const rows = await database<Pick<Attempt, "responses" | "submitted_at">[]>(
+    "evolutionary_attempts",
+    { user_id: "eq." + userId, select: "responses,submitted_at", limit: "1" },
+  );
+  const attempt = rows[0];
+  const answered = attempt ? Object.keys(attempt.responses).length : 0;
+  if (!attempt) return { state: "ready" as const, answered };
+  if (!attempt.submitted_at) return { state: "progress" as const, answered };
+  try {
+    return { state: (await findPaidSession(userId)) ? ("paid" as const) : ("unpaid" as const), answered };
+  } catch {
+    return { state: "unverified" as const, answered };
+  }
+}
