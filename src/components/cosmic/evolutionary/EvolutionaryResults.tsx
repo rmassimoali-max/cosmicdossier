@@ -86,9 +86,7 @@ export function EvolutionaryResults({ report }: { report: Report }) {
         <p className="mt-2 text-sm">
           120 questions · 15 personality styles · 4 distress domains · 3 evolutionary polarities
         </p>
-        <p className="mt-2 text-sm">
-          Educational self-discovery report · Not a clinical diagnosis
-        </p>
+        <p className="mt-2 text-sm">Educational self-discovery report · Not a clinical diagnosis</p>
       </div>
       <header className="panel space-y-3 p-6">
         <p className="text-sm uppercase tracking-widest text-gold">Your personality dossier</p>
@@ -163,20 +161,55 @@ export function EvolutionaryResults({ report }: { report: Report }) {
           </button>
           <section className="panel space-y-3 p-6 print:hidden">
             <h2 className="font-display text-xl text-gold">My Dossier</h2>
-            <p className="text-sm text-muted-foreground">Optional: copy your scored summary into the primary dossier stored on this device. Anyone with access to this browser profile may be able to read it. Raw answers are not copied.</p>
-            <button type="button" className="rounded-full border border-border px-5 py-2" onClick={() => {
-              if (!window.confirm("Copy these sensitive assessment scores to the primary dossier on this device?")) return;
-              setSession((s) => ({ ...s, p1: { ...s.p1, evolutionary: {
-                personality: Object.fromEntries(full.personality.map((v) => [v.id, v.t])),
-                distress: Object.fromEntries(full.distress.map((v) => [v.id, v.t])),
-                polarities: Object.fromEntries(full.polarities.map((v) => [v.id, v.difference])),
-                flagged,
-              } } }));
-            }}>Add to My Dossier</button>
-            {session.p1.evolutionary && <>
-              <p role="status" className="text-sm">An evolutionary summary is saved in this device's primary dossier.</p>
-              <button type="button" className="rounded-full border border-border px-5 py-2" onClick={() => setSession((s) => ({ ...s, p1: { ...s.p1, evolutionary: undefined } }))}>Remove from My Dossier</button>
-            </>}
+            <p className="text-sm text-muted-foreground">
+              Optional: copy your scored summary into the primary dossier stored on this device.
+              Anyone with access to this browser profile may be able to read it. Raw answers are not
+              copied.
+            </p>
+            <button
+              type="button"
+              className="rounded-full border border-border px-5 py-2"
+              onClick={() => {
+                if (
+                  !window.confirm(
+                    "Copy these sensitive assessment scores to the primary dossier on this device?",
+                  )
+                )
+                  return;
+                setSession((s) => ({
+                  ...s,
+                  p1: {
+                    ...s.p1,
+                    evolutionary: {
+                      personality: Object.fromEntries(full.personality.map((v) => [v.id, v.t])),
+                      distress: Object.fromEntries(full.distress.map((v) => [v.id, v.t])),
+                      polarities: Object.fromEntries(
+                        full.polarities.map((v) => [v.id, v.difference]),
+                      ),
+                      flagged,
+                    },
+                  },
+                }));
+              }}
+            >
+              Add to My Dossier
+            </button>
+            {session.p1.evolutionary && (
+              <>
+                <p role="status" className="text-sm">
+                  An evolutionary summary is saved in this device's primary dossier.
+                </p>
+                <button
+                  type="button"
+                  className="rounded-full border border-border px-5 py-2"
+                  onClick={() =>
+                    setSession((s) => ({ ...s, p1: { ...s.p1, evolutionary: undefined } }))
+                  }
+                >
+                  Remove from My Dossier
+                </button>
+              </>
+            )}
           </section>
           <section className="panel space-y-4 p-6">
             <h2 className="font-display text-2xl text-gold">Personality profile</h2>

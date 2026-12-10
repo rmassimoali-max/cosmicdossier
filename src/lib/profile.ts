@@ -94,12 +94,17 @@ export function buildProfile(person: PersonInput, chart?: NatalChart | undefined
     (person.bigFive ? 1 : 0) +
     (person.hexaco ? 1 : 0) +
     (typeof person.hsp === "number" ? 1 : 0) +
-    completedStandaloneTests + (person.evolutionary ? 1 : 0);
+    completedStandaloneTests +
+    (person.evolutionary ? 1 : 0);
   const symbolicDomainCount = chart ? 1 : 0;
   const assessmentDomainCount = psychometricDomainCount + symbolicDomainCount;
   const completeness =
     totalDomains > 0
-      ? Math.round(((baseCompleted + completedStandaloneTests + (person.evolutionary ? 1 : 0)) / totalDomains) * 100)
+      ? Math.round(
+          ((baseCompleted + completedStandaloneTests + (person.evolutionary ? 1 : 0)) /
+            totalDomains) *
+            100,
+        )
       : 0;
 
   return {
@@ -140,7 +145,8 @@ export const enneaType = (p: Profile) => p.ennea?.type;
 
 export function headlineFor(p: Profile): string {
   if (p.psychometricDomainCount === 0) return p.chart ? "Your Natal Chart" : "Your Dossier Preview";
-  if (p.person.evolutionary && p.psychometricDomainCount === 1) return "Your Evolutionary Personality Reflection";
+  if (p.person.evolutionary && p.psychometricDomainCount === 1)
+    return "Your Evolutionary Personality Reflection";
   const bits: string[] = [];
   if (isL(p, "N")) bits.push("Pattern-Reader");
   else if (isL(p, "S")) bits.push("Grounded");

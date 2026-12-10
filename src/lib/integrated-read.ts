@@ -336,7 +336,12 @@ export function integratedRead(p: Profile): string {
     const reflection = evolutionary.flagged
       ? "Evolutionary inventory response-quality indicators warrant caution; its patterns are not used for cross-assessment conclusions."
       : elevated("aloof") && elevated("reticent")
-        ? "Evolutionary detachment and apprehension invite distinguishing preferred solitude from feared evaluation" + (isBand(p, "Extraversion", "low") ? ", alongside low reported Extraversion" : "") + (p.attachment?.style === "Fearful-Avoidant" ? " and the reported tension between closeness and distance" : "") + "."
+        ? "Evolutionary detachment and apprehension invite distinguishing preferred solitude from feared evaluation" +
+          (isBand(p, "Extraversion", "low") ? ", alongside low reported Extraversion" : "") +
+          (p.attachment?.style === "Fearful-Avoidant"
+            ? " and the reported tension between closeness and distance"
+            : "") +
+          "."
         : elevated("vigilant") && high(iu?.["predictability"])
           ? "Evolutionary guardedness and desire for predictability invite reflection on how uncertainty affects expectations of safety."
           : elevated("conscientious") && high(perfectionism?.["doubts"])
@@ -344,7 +349,9 @@ export function integratedRead(p: Profile): string {
             : "The evolutionary inventory adds an exploratory lens on personality styles and motivational orientations.";
     core.unshift(reflection + " Its reference scores are hypothetical, not population norms.");
     if (!evolutionary.flagged && Object.values(evolutionary.distress).some((v) => v >= 60))
-      closing.unshift("Recent relative distress in the evolutionary inventory describes the past two weeks at assessment completion, not enduring personality or a diagnosis.");
+      closing.unshift(
+        "Recent relative distress in the evolutionary inventory describes the past two weeks at assessment completion, not enduring personality or a diagnosis.",
+      );
   }
   if (!core.length)
     core.push(
