@@ -26,6 +26,7 @@ export function EvolutionaryAssessment() {
  const latest = useRef<Session|null>(null);
  const values = useRef<Answers>({});
  const dirty = useRef(false);
+ const autosaveFailed = useRef(false);
  const accept = (s:Session) => {latest.current=s;setSession(s);};
  async function run(action:()=>Promise<void>) {
   if(lock.current) return;
@@ -39,13 +40,14 @@ export function EvolutionaryAssessment() {
   const snapshot=values.current;
   const attempt=await save({data:{revision:s.attempt.revision,pageIndex:pageIndex??s.attempt.pageIndex,responses:snapshot}});
   accept({...s,attempt});
+  autosaveFailed.current=false;
   dirty.current=values.current!==snapshot;
   setStatus(dirty.current?"Unsaved changes":"Saved to account");
   return attempt;
  }
  useEffect(()=>{
-  if(!session || session.attempt.submitted || !dirty.current || busy) return;
-  const timer=setTimeout(()=>{void run(async()=>{await persist();});},1200);
+  if(!session || session.attempt.submitted || !dirty.current || busy || autosaveFailed.current) return;
+  const timer=setTimeout(()=>{void run(async()=>{try {await persist();} catch (error) {autosaveFailed.current=true;setStatus("Not saved. Retry using Save progress.");throw error;}});},1200);
   return ()=>clearTimeout(timer);
  },[answers,session,busy]);
  const start=()=>run(async()=>{
@@ -56,7 +58,7 @@ export function EvolutionaryAssessment() {
  });
  const choose=(id:string,value:number)=>{
   if(lock.current)return;
-  values.current={...values.current,[id]:value};setAnswers(values.current);dirty.current=true;setStatus("Unsaved changes");
+  values.current={...values.current,[id]:value};setAnswers(values.current);dirty.current=true;autosaveFailed.current=false;setStatus("Unsaved changes");
  };
  const page=session?.attempt.pageIndex??0;
  const questions=session?.questions.slice(page*10,page*10+10)??[];
