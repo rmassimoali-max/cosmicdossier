@@ -140,7 +140,10 @@ export const getCurrentAccount = createServerFn({ method: "GET" }).handler(async
   }
   try {
     const user = await authRequest("user", undefined, token);
-    return { email: typeof user["email"] === "string" ? user["email"] : null, accountId: typeof user["id"] === "string" ? user["id"] : null };
+    return {
+      email: typeof user["email"] === "string" ? user["email"] : null,
+      accountId: typeof user["id"] === "string" ? user["id"] : null,
+    };
   } catch {
     clearTokens();
     return { email: null, accountId: null };

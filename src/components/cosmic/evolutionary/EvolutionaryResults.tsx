@@ -182,7 +182,9 @@ export function EvolutionaryResults({ report }: { report: Report }) {
                   return;
                 const account = await getAccount().catch(() => null);
                 if (!account?.accountId || account.accountId !== report.accountId) {
-                  window.alert("Account verification failed. Reopen your assessment before adding it to your dossier.");
+                  window.alert(
+                    "Account verification failed. Reopen your assessment before adding it to your dossier.",
+                  );
                   return;
                 }
                 const accountId = account.accountId;
