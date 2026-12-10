@@ -2,7 +2,15 @@ import { useEffect, useState } from "react";
 import type { NatalChart } from "./astro";
 import type { Estimate } from "./assessments";
 
+export type EvolutionarySummary = {
+  personality: Record<string, number>;
+  distress: Record<string, number>;
+  polarities: Record<string, number>;
+  flagged: boolean;
+};
+
 export type PersonInput = {
+  evolutionary?: EvolutionarySummary | undefined;
   name: string;
   dob: string;
   birthTime: string;
