@@ -163,7 +163,9 @@ export function EvolutionaryResults({ report }: { report: Report }) {
             <h2 className="font-display text-xl text-gold">My Dossier</h2>
             <p className="text-sm text-muted-foreground">
               Optional: copy your scored summary into the primary dossier stored on this device.
-              Anyone with access to this browser profile may be able to read it. Raw answers are not copied. Signing out through Cosmic Dossier removes the local evolutionary summary; previously exported PDFs remain on your device.
+              Anyone with access to this browser profile may be able to read it. Raw answers are not
+              copied. Signing out through Cosmic Dossier removes the local evolutionary summary;
+              previously exported PDFs remain on your device.
             </p>
             <button
               type="button"

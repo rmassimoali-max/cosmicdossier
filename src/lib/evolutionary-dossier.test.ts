@@ -21,14 +21,21 @@ describe("evolutionary dossier", () => {
     expect(narrative).toContain("past two weeks");
   });
   test("flags suppress evolutionary conclusions", () => {
-    const narrative = integratedRead(buildProfile({ ...emptyPerson(), evolutionary: { ...summary, flagged: true } }));
+    const narrative = integratedRead(
+      buildProfile({ ...emptyPerson(), evolutionary: { ...summary, flagged: true } }),
+    );
     expect(narrative).toContain("warrant caution");
     expect(narrative).not.toContain("Detachment and apprehension");
     expect(narrative).not.toContain("pain avoidance");
   });
   test("removal invalidates generated text but preserves other inputs", () => {
     const p1 = { ...emptyPerson(), name: "Example", mbti: "INFJ", evolutionary: summary };
-    const cleared = clearEvolutionarySummary({ p1, dossier: { p1: { headline: "Example", synthesis: "Sensitive", dominantTraits: [], sections: [] } } });
+    const cleared = clearEvolutionarySummary({
+      p1,
+      dossier: {
+        p1: { headline: "Example", synthesis: "Sensitive", dominantTraits: [], sections: [] },
+      },
+    });
     expect(cleared.p1.evolutionary).toBeUndefined();
     expect(cleared.dossier).toBeUndefined();
     expect(cleared.p1.mbti).toBe("INFJ");
