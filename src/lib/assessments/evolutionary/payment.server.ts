@@ -113,6 +113,8 @@ export async function resumeAssessmentCheckout(userId: string, sessionId: string
     session["payment_status"] !== "unpaid" ||
     session["currency"] !== "usd" ||
     session["amount_subtotal"] !== price ||
+    session["amount_total"] !== price ||
+    (session["total_details"] as Record<string, unknown> | undefined)?.["amount_discount"] !== 0 ||
     typeof session["client_secret"] !== "string"
   )
     return null;
