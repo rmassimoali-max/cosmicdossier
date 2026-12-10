@@ -56,7 +56,8 @@ export const startEvolutionaryCheckout = createServerFn({ method: "POST" }).hand
   const { storage, payment, userId } = await context();
   const report = await storage.readReport(userId);
   if (!report) throw new Error("Complete the assessment first.");
-  if (report.verificationUnavailable) throw new Error("Payment verification unavailable. Retry later.");
+  if (report.verificationUnavailable)
+    throw new Error("Payment verification unavailable. Retry later.");
   if (report.paid) return { alreadyPaid: true as const };
   const publishableKey = process.env["STRIPE_PUBLISHABLE_KEY"];
   const secret = process.env["STRIPE_SECRET_KEY"];

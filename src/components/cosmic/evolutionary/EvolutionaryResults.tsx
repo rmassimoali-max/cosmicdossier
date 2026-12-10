@@ -42,7 +42,9 @@ export function EvolutionaryResults({ report }: { report: Report }) {
   const has = (id: ScoredScaleId) => elevated.some((s) => s.id === id);
   const flagged = Object.values(preview.validity.flags).some(Boolean);
   const distress = full?.distress.filter((s) => s.t >= 60) ?? [];
-  const strongestAxis = full ? [...full.polarities].sort((a, b) => Math.abs(b.difference) - Math.abs(a.difference))[0] : undefined;
+  const strongestAxis = full
+    ? [...full.polarities].sort((a, b) => Math.abs(b.difference) - Math.abs(a.difference))[0]
+    : undefined;
   return (
     <article className="evolutionary-report space-y-6 print:text-black">
       <style>{`@media print {
@@ -248,19 +250,79 @@ export function EvolutionaryResults({ report }: { report: Report }) {
           </section>
           <section className="panel space-y-3 p-6">
             <h2 className="font-display text-2xl text-gold">Integrated reflection</h2>
-            {flagged && <p>Response-quality indicators suggest caution. Treat the following as tentative reflection prompts rather than firm conclusions.</p>}
+            {flagged && (
+              <p>
+                Response-quality indicators suggest caution. Treat the following as tentative
+                reflection prompts rather than firm conclusions.
+              </p>
+            )}
             <h3 className="font-medium text-gold">Personality configuration</h3>
-            <p>{prominent.length ? "The most prominent reference patterns are " + prominent.map((s) => labels[s.id]).join(", ") + "." : elevated.length ? "Relatively elevated patterns include " + elevated.map((s) => labels[s.id]).join(", ") + "." : "No personality pattern reaches the exploratory elevated band."} These are relative descriptions, not personality disorder classifications.</p>
+            <p>
+              {prominent.length
+                ? "The most prominent reference patterns are " +
+                  prominent.map((s) => labels[s.id]).join(", ") +
+                  "."
+                : elevated.length
+                  ? "Relatively elevated patterns include " +
+                    elevated.map((s) => labels[s.id]).join(", ") +
+                    "."
+                  : "No personality pattern reaches the exploratory elevated band."}{" "}
+              These are relative descriptions, not personality disorder classifications.
+            </p>
             <h3 className="font-medium text-gold">Interpersonal tendencies</h3>
-            <p>{has("aloof") && has("reticent") ? "Detachment and apprehension together invite reflection on whether solitude reflects preference, anticipated rejection, or both. Wanting distance and wanting connection can coexist." : has("reticent") ? "Apprehension may make social uncertainty especially salient." : has("accommodating") || has("self_sacrificing") ? "Accommodation may support cooperation while making it harder to express personal needs." : "Consider how your highest relative styles influence closeness, boundaries and communication."} This inventory does not measure attachment classification.</p>
+            <p>
+              {has("aloof") && has("reticent")
+                ? "Detachment and apprehension together invite reflection on whether solitude reflects preference, anticipated rejection, or both. Wanting distance and wanting connection can coexist."
+                : has("reticent")
+                  ? "Apprehension may make social uncertainty especially salient."
+                  : has("accommodating") || has("self_sacrificing")
+                    ? "Accommodation may support cooperation while making it harder to express personal needs."
+                    : "Consider how your highest relative styles influence closeness, boundaries and communication."}{" "}
+              This inventory does not measure attachment classification.
+            </p>
             <h3 className="font-medium text-gold">Protective strategies</h3>
-            <p>{has("vigilant") && has("pessimistic") ? "Guardedness and anticipation of setbacks may support preparation, but could also make ambiguous situations feel more threatening. Check whether expectations are supported by current evidence." : has("vigilant") ? "Attention to possible risks may help protect boundaries; consider when additional evidence would change your interpretation." : has("conscientious") ? "Structure and preparation may help manage uncertainty; consider when flexibility would be useful." : "Reflect on which habits help you manage uncertainty and when those habits become costly."}</p>
+            <p>
+              {has("vigilant") && has("pessimistic")
+                ? "Guardedness and anticipation of setbacks may support preparation, but could also make ambiguous situations feel more threatening. Check whether expectations are supported by current evidence."
+                : has("vigilant")
+                  ? "Attention to possible risks may help protect boundaries; consider when additional evidence would change your interpretation."
+                  : has("conscientious")
+                    ? "Structure and preparation may help manage uncertainty; consider when flexibility would be useful."
+                    : "Reflect on which habits help you manage uncertainty and when those habits become costly."}
+            </p>
             <h3 className="font-medium text-gold">Motivational orientation</h3>
-            {strongestAxis && <p>{Math.abs(strongestAxis.difference) < 0.01 ? "The paired orientations are similar in this profile." : "The largest relative polarity contrast favors " + axes[strongestAxis.id][strongestAxis.difference > 0 ? 1 : 0] + ". " + (strongestAxis.difference > 0 ? polarityInterpretations[strongestAxis.id].positive : polarityInterpretations[strongestAxis.id].negative)} Similar means do not establish flexibility or health.</p>}
+            {strongestAxis && (
+              <p>
+                {Math.abs(strongestAxis.difference) < 0.01
+                  ? "The paired orientations are similar in this profile."
+                  : "The largest relative polarity contrast favors " +
+                    axes[strongestAxis.id][strongestAxis.difference > 0 ? 1 : 0] +
+                    ". " +
+                    (strongestAxis.difference > 0
+                      ? polarityInterpretations[strongestAxis.id].positive
+                      : polarityInterpretations[strongestAxis.id].negative)}{" "}
+                Similar means do not establish flexibility or health.
+              </p>
+            )}
             <h3 className="font-medium text-gold">Recent experiences</h3>
-            <p>{distress.length ? "Recent relative distress is elevated in " + distress.map((s) => labels[s.id]).join(", ") + ". Consider whether recent circumstances influence how enduring tendencies are expressed." : "No recent distress domain reaches the exploratory elevated band; this does not rule out difficulties."} These scores describe the past two weeks and cannot establish a diagnosis or causal relationship.</p>
+            <p>
+              {distress.length
+                ? "Recent relative distress is elevated in " +
+                  distress.map((s) => labels[s.id]).join(", ") +
+                  ". Consider whether recent circumstances influence how enduring tendencies are expressed."
+                : "No recent distress domain reaches the exploratory elevated band; this does not rule out difficulties."}{" "}
+              These scores describe the past two weeks and cannot establish a diagnosis or causal
+              relationship.
+            </p>
             <h3 className="font-medium text-gold">Adaptive capacities and growth</h3>
-            <p>{ranked.slice(0, 3).map((s) => labels[s.id] + ": " + scaleInterpretations[s.id].strengths).join("; ")}. Choose one relevant tendency and observe when it helps, when it costs you something, and what a small alternative response might look like.</p>
+            <p>
+              {ranked
+                .slice(0, 3)
+                .map((s) => labels[s.id] + ": " + scaleInterpretations[s.id].strengths)
+                .join("; ")}
+              . Choose one relevant tendency and observe when it helps, when it costs you something,
+              and what a small alternative response might look like.
+            </p>
           </section>
           <section className="panel space-y-5 p-6">
             <h2 className="font-display text-2xl text-gold">Detailed style interpretations</h2>

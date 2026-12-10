@@ -178,7 +178,10 @@ export function EvolutionaryAssessment() {
           <EvolutionaryResults report={report} />
           {report.verificationUnavailable && (
             <div role="status" className="panel space-y-3 p-4">
-              <p>Payment verification is temporarily unavailable. Your assessment is saved. Do not purchase again.</p>
+              <p>
+                Payment verification is temporarily unavailable. Your assessment is saved. Do not
+                purchase again.
+              </p>
               <button disabled={busy} onClick={() => void run(async () => setReport(await read()))}>
                 Retry payment verification
               </button>
