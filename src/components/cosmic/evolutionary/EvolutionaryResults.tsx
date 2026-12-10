@@ -1,3 +1,5 @@
+import { getCurrentAccount } from "@/lib/auth.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { setSession, useSession } from "@/lib/session";
 import type { evolutionaryReport } from "@/lib/assessments/evolutionary/assessment.functions";
 import {
@@ -37,6 +39,7 @@ const bandLabel = (band: string) => (band === "Normative" ? "Reference range" : 
 export function EvolutionaryResults({ report }: { report: Report }) {
   const { preview, full } = report;
   const session = useSession();
+  const getAccount = useServerFn(getCurrentAccount);
   const styles = preview.primaryStyles;
   const ranked = full ? [...full.personality].sort((a, b) => b.t - a.t) : [];
   const prominent = ranked.filter((s) => s.t >= 70);
@@ -170,18 +173,24 @@ export function EvolutionaryResults({ report }: { report: Report }) {
             <button
               type="button"
               className="rounded-full border border-border px-5 py-2"
-              onClick={() => {
+              onClick={async () => {
                 if (
                   !window.confirm(
                     "Copy these sensitive assessment scores to the primary dossier on this device?",
                   )
                 )
                   return;
+                const account = await getAccount().catch(() => null);
+                if (!account?.accountId || account.accountId !== report.accountId) {
+                  window.alert("Account verification failed. Reopen your assessment before adding it to your dossier.");
+                  return;
+                }
                 setSession((s) => ({
                   ...s,
                   p1: {
                     ...s.p1,
                     evolutionary: {
+                      accountId: account.accountId,
                       personality: Object.fromEntries(full.personality.map((v) => [v.id, v.t])),
                       distress: Object.fromEntries(full.distress.map((v) => [v.id, v.t])),
                       polarities: Object.fromEntries(
