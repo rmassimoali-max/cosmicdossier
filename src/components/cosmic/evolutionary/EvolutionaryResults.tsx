@@ -185,12 +185,13 @@ export function EvolutionaryResults({ report }: { report: Report }) {
                   window.alert("Account verification failed. Reopen your assessment before adding it to your dossier.");
                   return;
                 }
+                const accountId = account.accountId;
                 setSession((s) => ({
                   ...s,
                   p1: {
                     ...s.p1,
                     evolutionary: {
-                      accountId: account.accountId,
+                      accountId,
                       personality: Object.fromEntries(full.personality.map((v) => [v.id, v.t])),
                       distress: Object.fromEntries(full.distress.map((v) => [v.id, v.t])),
                       polarities: Object.fromEntries(
