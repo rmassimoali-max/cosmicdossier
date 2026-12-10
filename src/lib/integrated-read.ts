@@ -330,6 +330,22 @@ export function integratedRead(p: Profile): string {
     dynamics.unshift(selectedWave[0]!);
     if (selectedWave.length > 1) closing.unshift(selectedWave[1]!);
   }
+  const evolutionary = p.person.evolutionary;
+  if (evolutionary) {
+    const elevated = (id: string) => (evolutionary.personality[id] ?? 0) >= 60;
+    const reflection = evolutionary.flagged
+      ? "Evolutionary inventory response-quality indicators warrant caution; its patterns are not used for cross-assessment conclusions."
+      : elevated("aloof") && elevated("reticent")
+        ? "Evolutionary detachment and apprehension invite distinguishing preferred solitude from feared evaluation" + (isBand(p, "Extraversion", "low") ? ", alongside low reported Extraversion" : "") + (p.attachment?.style === "Fearful-Avoidant" ? " and the reported tension between closeness and distance" : "") + "."
+        : elevated("vigilant") && high(iu?.["predictability"])
+          ? "Evolutionary guardedness and desire for predictability invite reflection on how uncertainty affects expectations of safety."
+          : elevated("conscientious") && high(perfectionism?.["doubts"])
+            ? "Evolutionary order-driven tendencies and doubts about work invite distinguishing helpful structure from repeated checking."
+            : "The evolutionary inventory adds an exploratory lens on personality styles and motivational orientations.";
+    core.unshift(reflection + " Its reference scores are hypothetical, not population norms.");
+    if (!evolutionary.flagged && Object.values(evolutionary.distress).some((v) => v >= 60))
+      closing.unshift("Recent relative distress in the evolutionary inventory describes the past two weeks at assessment completion, not enduring personality or a diagnosis.");
+  }
   if (!core.length)
     core.push(
       "Your completed reflections provide a starting point for understanding how you experience everyday demands.",
@@ -353,6 +369,8 @@ export function integratedRead(p: Profile): string {
     const longest = paragraphs.reduce((a, b) => (a.length > b.length ? a : b));
     if (longest.length <= 1) break;
     const protectedFirst =
+      (longest === core && Boolean(evolutionary)) ||
+      (longest === closing && Boolean(evolutionary)) ||
       (longest === dynamics && selectedWave.length > 0) ||
       (longest === closing && selectedWave.length > 1);
     const index = longest.length - 2;
