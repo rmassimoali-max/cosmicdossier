@@ -243,26 +243,57 @@ function DossierView({
       {!locked && person?.evolutionary && (
         <section className="panel space-y-5 p-6">
           <h4 className="font-display text-2xl text-gold">Evolutionary Personality Profile</h4>
-          <p className="text-sm text-muted-foreground">Provisional T-scores, not population norms or diagnostic thresholds. {person.evolutionary.flagged ? "Response-quality indicators warrant caution." : ""}</p>
+          <p className="text-sm text-muted-foreground">
+            Provisional T-scores, not population norms or diagnostic thresholds.{" "}
+            {person.evolutionary.flagged ? "Response-quality indicators warrant caution." : ""}
+          </p>
           {Object.entries(person.evolutionary.personality).map(([id, value]) => (
             <div key={id} className="space-y-1">
-              <div className="flex justify-between text-sm"><span className="capitalize">{id.replaceAll("_", " ")}</span><span>{value.toFixed(1)}</span></div>
-              <progress aria-label={id} className="w-full accent-primary" max={65} value={Math.max(0, Math.min(65, value - 20))} />
+              <div className="flex justify-between text-sm">
+                <span className="capitalize">{id.replaceAll("_", " ")}</span>
+                <span>{value.toFixed(1)}</span>
+              </div>
+              <progress
+                aria-label={id}
+                className="w-full accent-primary"
+                max={65}
+                value={Math.max(0, Math.min(65, value - 20))}
+              />
             </div>
           ))}
           <h5 className="font-display text-xl text-gold">Motivational polarities</h5>
           {Object.entries(person.evolutionary.polarities).map(([id, value]) => (
             <div key={id} className="space-y-2">
-              <div className="flex justify-between text-sm"><span className="capitalize">{id.replaceAll("_", " / ")}</span><span>{value.toFixed(1)}</span></div>
-              <div className="relative h-3 rounded-full bg-muted"><div className="absolute left-1/2 h-3 w-px bg-foreground"/><div className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-primary" style={{left: Math.max(0, Math.min(100, 50 + value / 130 * 100)) + "%"}} /></div>
+              <div className="flex justify-between text-sm">
+                <span className="capitalize">{id.replaceAll("_", " / ")}</span>
+                <span>{value.toFixed(1)}</span>
+              </div>
+              <div className="relative h-3 rounded-full bg-muted">
+                <div className="absolute left-1/2 h-3 w-px bg-foreground" />
+                <div
+                  className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-primary"
+                  style={{ left: Math.max(0, Math.min(100, 50 + (value / 130) * 100)) + "%" }}
+                />
+              </div>
             </div>
           ))}
-          <p className="text-xs text-muted-foreground">Positive contrasts favor pleasure, active and self orientations respectively; negative contrasts favor pain, passive and other orientations.</p>
-          <h5 className="font-display text-xl text-gold">Recent distress at assessment completion</h5>
+          <p className="text-xs text-muted-foreground">
+            Positive contrasts favor pleasure, active and self orientations respectively; negative
+            contrasts favor pain, passive and other orientations.
+          </p>
+          <h5 className="font-display text-xl text-gold">
+            Recent distress at assessment completion
+          </h5>
           {Object.entries(person.evolutionary.distress).map(([id, value]) => (
-            <div key={id} className="flex justify-between text-sm"><span className="capitalize">{id.replaceAll("_", " ")}</span><span>{value.toFixed(1)}</span></div>
+            <div key={id} className="flex justify-between text-sm">
+              <span className="capitalize">{id.replaceAll("_", " ")}</span>
+              <span>{value.toFixed(1)}</span>
+            </div>
           ))}
-          <p className="text-sm text-muted-foreground">These scores describe the two weeks preceding assessment completion, not enduring personality.</p>
+          <p className="text-sm text-muted-foreground">
+            These scores describe the two weeks preceding assessment completion, not enduring
+            personality.
+          </p>
         </section>
       )}
 
