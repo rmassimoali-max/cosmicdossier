@@ -200,6 +200,12 @@ export async function readReport(userId: string) {
     showSupport: result.showSupport,
     referenceNotice: result.referenceNotice,
   };
-  const paid = Boolean(await findPaidSession(userId));
-  return { preview, paid, full: paid ? result : null };
+  let paid = false;
+  let verificationUnavailable = false;
+  try {
+    paid = Boolean(await findPaidSession(userId));
+  } catch {
+    verificationUnavailable = true;
+  }
+  return { preview, paid, verificationUnavailable, full: paid ? result : null };
 }
