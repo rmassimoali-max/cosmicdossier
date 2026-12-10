@@ -207,7 +207,7 @@ export async function readReport(userId: string) {
   } catch {
     verificationUnavailable = true;
   }
-  return { preview, paid, verificationUnavailable, full: paid ? result : null };
+  return { preview, paid, verificationUnavailable, full: paid ? result : null, accountId: userId };
 }
 
 export async function readAssessmentStatus(userId: string) {
