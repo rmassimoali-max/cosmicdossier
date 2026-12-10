@@ -3,6 +3,7 @@ import type { NatalChart } from "./astro";
 import type { Estimate } from "./assessments";
 
 export type EvolutionarySummary = {
+  accountId?: string | undefined;
   personality: Record<string, number>;
   distress: Record<string, number>;
   polarities: Record<string, number>;
@@ -128,6 +129,15 @@ export function clearEvolutionarySummary(s: SessionState): SessionState {
     dossier: undefined,
     hasGeneratedDossier: Boolean(s.dossier?.p1 || s.hasGeneratedDossier),
   };
+}
+
+export function reconcileEvolutionaryAccount(accountId: string | null) {
+  setSession((s) => {
+    const summaries = [s.p1.evolutionary, s.p2?.evolutionary].filter(Boolean);
+    return summaries.some((summary) => !accountId || summary?.accountId !== accountId)
+      ? clearEvolutionarySummary(s)
+      : s;
+  });
 }
 
 export function removeLocalEvolutionarySummary() {
