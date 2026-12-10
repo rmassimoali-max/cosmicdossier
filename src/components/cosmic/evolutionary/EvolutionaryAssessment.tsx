@@ -1,0 +1,112 @@
+import { useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { loadStripe } from "@stripe/stripe-js";
+import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
+import { beginEvolutionary, saveEvolutionary, finishEvolutionary, evolutionaryReport, startEvolutionaryCheckout, confirmEvolutionaryCheckout } from "@/lib/assessments/evolutionary/assessment.functions";
+import { EvolutionaryResults } from "./EvolutionaryResults";
+
+type Session = Awaited<ReturnType<typeof beginEvolutionary>>;
+type Report = Awaited<ReturnType<typeof evolutionaryReport>>;
+type Answers = Record<string, number>;
+export function EvolutionaryAssessment() {
+ const begin = useServerFn(beginEvolutionary);
+ const save = useServerFn(saveEvolutionary);
+ const finish = useServerFn(finishEvolutionary);
+ const read = useServerFn(evolutionaryReport);
+ const checkout = useServerFn(startEvolutionaryCheckout);
+ const confirm = useServerFn(confirmEvolutionaryCheckout);
+ const [session,setSession] = useState<Session|null>(null);
+ const [report,setReport] = useState<Report>(null);
+ const [answers,setAnswers] = useState<Answers>({});
+ const [busy,setBusy] = useState(false);
+ const [error,setError] = useState("");
+ const [status,setStatus] = useState("");
+ const [payment,setPayment] = useState<{sessionId:string;clientSecret:string;stripe:ReturnType<typeof loadStripe>}|null>(null);
+ const lock = useRef(false);
+ const latest = useRef<Session|null>(null);
+ const values = useRef<Answers>({});
+ const dirty = useRef(false);
+ const accept = (s:Session) => {latest.current=s;setSession(s);};
+ async function run(action:()=>Promise<void>) {
+  if(lock.current) return;
+  lock.current=true;setBusy(true);setError("");
+  try {await action();} catch {setError("Unable to complete this request. Please check your connection or sign in again, then retry.");}
+  finally {lock.current=false;setBusy(false);}
+ }
+ async function persist(pageIndex?:number) {
+  const s=latest.current;
+  if(!s || s.attempt.submitted) throw new Error("No active attempt.");
+  const snapshot=values.current;
+  const attempt=await save({data:{revision:s.attempt.revision,pageIndex:pageIndex??s.attempt.pageIndex,responses:snapshot}});
+  accept({...s,attempt});
+  dirty.current=values.current!==snapshot;
+  setStatus(dirty.current?"Unsaved changes":"Saved to account");
+  return attempt;
+ }
+ useEffect(()=>{
+  if(!session || session.attempt.submitted || !dirty.current || busy) return;
+  const timer=setTimeout(()=>{void run(async()=>{await persist();});},1200);
+  return ()=>clearTimeout(timer);
+ },[answers,session,busy]);
+ const start=()=>run(async()=>{
+  const s=await begin();
+  values.current=s.attempt.responses;setAnswers(values.current);dirty.current=false;
+  accept(s);
+  if(s.attempt.submitted) setReport(await read());
+ });
+ const choose=(id:string,value:number)=>{
+  if(lock.current)return;
+  values.current={...values.current,[id]:value};setAnswers(values.current);dirty.current=true;setStatus("Unsaved changes");
+ };
+ const page=session?.attempt.pageIndex??0;
+ const questions=session?.questions.slice(page*10,page*10+10)??[];
+ const complete=questions.length===10&&questions.every(q=>answers[q.id]!==undefined);
+ const move=(index:number)=>run(async()=>{await persist(index);window.scrollTo({top:0,behavior:"smooth"});});
+ const submit=()=>run(async()=>{
+  const a=await persist();
+  const result=await finish({data:{revision:a.revision}});
+  if(!result)throw new Error("Report unavailable.");
+  setReport(result);window.scrollTo(0,0);
+ });
+ const unlock=()=>run(async()=>{
+  const p=await checkout();
+  if(p.alreadyPaid){setReport(await read());return;}
+  setPayment({sessionId:p.sessionId,clientSecret:p.clientSecret,stripe:loadStripe(p.publishableKey)});
+ });
+ const verify=()=>run(async()=>{
+  if(!payment)return;
+  const result=await confirm({data:{sessionId:payment.sessionId}});
+  if(!result?.paid)throw new Error("Payment not verified.");
+  setReport(result);setPayment(null);
+ });
+ return <main className="mx-auto max-w-4xl px-5 py-24">
+  <h1 className="font-display text-4xl text-gold">Evolutionary Personality &amp; Clinical Distress Inventory</h1>
+  <p className="mt-4 text-muted-foreground">120 questions · 15 personality styles · 4 distress domains · 3 evolutionary polarities</p>
+  <p className="mt-3 text-sm text-muted-foreground">Original educational items and hypothetical reference parameters, not validated clinical norms. This inventory is not a diagnosis.</p>
+  {report?<section className="mt-6 space-y-5">
+   <EvolutionaryResults report={report}/>
+   {!report.paid&&<button disabled={busy} onClick={()=>void unlock()} className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Unlock full report ($4.00)</button>}
+   {payment&&<><EmbeddedCheckoutProvider stripe={payment.stripe} options={{clientSecret:payment.clientSecret,onComplete:()=>void verify()}}><EmbeddedCheckout/></EmbeddedCheckoutProvider><button disabled={busy} onClick={()=>void verify()}>Verify completed payment</button></>}
+  </section>:!session||session.attempt.submitted?<section className="panel mt-6 space-y-4 p-6">
+   <p>Complete the inventory for free. Your primary style and response-quality preview are free; the detailed report is an optional one-time purchase.</p>
+   <p>Sign in to save responses to your account. Responses may contain sensitive personal information.</p>
+   <a href="/sign-in" className="block text-primary underline">Sign in / Create account</a>
+   <button disabled={busy} onClick={()=>void start()} className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Begin / Resume free assessment</button>
+  </section>:<section className="mt-6">
+   <p>Page {page+1} of 12 · {Object.keys(answers).length} of 120 answered</p>
+   <progress aria-label="Assessment progress" className="w-full" max={120} value={Object.keys(answers).length}/>
+   <p role="status" className="text-sm text-muted-foreground">{busy?"Working…":status}</p>
+   <p className="my-4 text-sm">Answer according to the wording of each statement, including any stated timeframe.</p>
+   {questions.map((q,i)=><fieldset key={q.id} disabled={busy} className="panel my-4 p-5">
+    <legend className="px-2 font-medium">{page*10+i+1}. {q.text}</legend>
+    <div className="grid gap-2 sm:grid-cols-5">{session.options.map(o=><label key={o.value} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border p-3 text-sm"><input type="radio" name={q.id} checked={answers[q.id]===o.value} onChange={()=>choose(q.id,o.value)}/>{o.label}</label>)}</div>
+   </fieldset>)}
+   <div className="flex flex-wrap gap-4">
+    <button disabled={busy||page===0} onClick={()=>void move(page-1)}>Previous</button>
+    <button disabled={busy} onClick={()=>void run(async()=>{await persist();})}>Save progress</button>
+    {page<11?<button disabled={busy||!complete} onClick={()=>void move(page+1)} className="rounded-full bg-primary px-5 py-2 text-primary-foreground">Next page</button>:<button disabled={busy||!complete||Object.keys(answers).length!==120} onClick={()=>void submit()} className="rounded-full bg-primary px-5 py-2 text-primary-foreground">Submit assessment</button>}
+   </div>
+  </section>}
+  {error&&<p role="alert" className="mt-4 text-destructive">{error}</p>}
+ </main>;
+}
