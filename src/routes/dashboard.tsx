@@ -11,7 +11,10 @@ import {
   assessmentStatus,
 } from "@/lib/assessments/comprehensive-psy5/assessment.functions";
 
-import { evolutionaryAvailability, evolutionaryStatus } from "@/lib/assessments/evolutionary/assessment.functions";
+import {
+  evolutionaryAvailability,
+  evolutionaryStatus,
+} from "@/lib/assessments/evolutionary/assessment.functions";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -66,7 +69,9 @@ function DashboardPage() {
   >("hidden");
   const evolutionaryRelease = useServerFn(evolutionaryAvailability);
   const loadEvolutionaryStatus = useServerFn(evolutionaryStatus);
-  const [evolutionary, setEvolutionary] = useState<"hidden" | "loading" | "ready" | "progress" | "unpaid" | "paid" | "unverified" | "error">("hidden");
+  const [evolutionary, setEvolutionary] = useState<
+    "hidden" | "loading" | "ready" | "progress" | "unpaid" | "paid" | "unverified" | "error"
+  >("hidden");
   const [evolutionaryAnswered, setEvolutionaryAnswered] = useState(0);
   const [answered, setAnswered] = useState(0);
   const [email, setEmail] = useState<string | null>(null);
@@ -137,7 +142,9 @@ function DashboardPage() {
         // Keep unavailable assessments hidden.
       }
     })();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [status, evolutionaryRelease, loadEvolutionaryStatus]);
 
   useEffect(() => {
@@ -260,17 +267,45 @@ function DashboardPage() {
             120 items · Free preview · $4.00 full report · Account-saved assessment
           </p>
           <p role="status" className="mt-4">
-            {({ loading: "Checking assessment…", ready: "Ready to begin", progress: "In progress", unpaid: "Completed · Free results available", paid: "Completed · Full report unlocked", unverified: "Completed · Payment verification temporarily unavailable", error: "Could not verify assessment status." })[evolutionary]}
+            {
+              {
+                loading: "Checking assessment…",
+                ready: "Ready to begin",
+                progress: "In progress",
+                unpaid: "Completed · Free results available",
+                paid: "Completed · Full report unlocked",
+                unverified: "Completed · Payment verification temporarily unavailable",
+                error: "Could not verify assessment status.",
+              }[evolutionary]
+            }
           </p>
           {evolutionary === "progress" && (
             <div className="mt-3">
-              <progress aria-label="Evolutionary assessment progress" className="w-full" max={120} value={evolutionaryAnswered} />
+              <progress
+                aria-label="Evolutionary assessment progress"
+                className="w-full"
+                max={120}
+                value={evolutionaryAnswered}
+              />
               <p className="text-sm">{evolutionaryAnswered} of 120 responses saved</p>
             </div>
           )}
           {evolutionary !== "loading" && (
-            <a href="/assessments/evolutionary-personality-inventory" className="mt-5 inline-block text-primary">
-              {({ ready: "Start Assessment", progress: "Resume Assessment", unpaid: "View Free Results", paid: "View Full Report", unverified: "View Results / Retry Verification", error: "Open Assessment" })[evolutionary]} →
+            <a
+              href="/assessments/evolutionary-personality-inventory"
+              className="mt-5 inline-block text-primary"
+            >
+              {
+                {
+                  ready: "Start Assessment",
+                  progress: "Resume Assessment",
+                  unpaid: "View Free Results",
+                  paid: "View Full Report",
+                  unverified: "View Results / Retry Verification",
+                  error: "Open Assessment",
+                }[evolutionary]
+              }{" "}
+              →
             </a>
           )}
         </section>

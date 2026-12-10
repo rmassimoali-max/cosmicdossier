@@ -220,7 +220,10 @@ export async function readAssessmentStatus(userId: string) {
   if (!attempt) return { state: "ready" as const, answered };
   if (!attempt.submitted_at) return { state: "progress" as const, answered };
   try {
-    return { state: (await findPaidSession(userId)) ? ("paid" as const) : ("unpaid" as const), answered };
+    return {
+      state: (await findPaidSession(userId)) ? ("paid" as const) : ("unpaid" as const),
+      answered,
+    };
   } catch {
     return { state: "unverified" as const, answered };
   }
