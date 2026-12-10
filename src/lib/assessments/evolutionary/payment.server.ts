@@ -136,20 +136,10 @@ export async function verifyAssessmentPayment(userId: string, sessionId: string)
     session["status"] !== "complete" ||
     session["currency"] !== "usd" ||
     session["amount_subtotal"] !== price ||
-    typeof total !== "number" ||
-    !Number.isInteger(total) ||
-    total < 0 ||
-    total > price ||
-    details?.["amount_discount"] !== price - total
+    total !== price ||
+    details?.["amount_discount"] !== 0
   )
     return false;
-  if (total === 0) {
-    return (
-      (session["payment_status"] === "no_payment_required" ||
-        session["payment_status"] === "paid") &&
-      session["payment_intent"] === null
-    );
-  }
   if (
     session["payment_status"] !== "paid" ||
     typeof session["payment_intent"] !== "string" ||
