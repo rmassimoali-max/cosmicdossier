@@ -1,3 +1,4 @@
+import { setSession, useSession } from "@/lib/session";
 import type { evolutionaryReport } from "@/lib/assessments/evolutionary/assessment.functions";
 import {
   scaleInterpretations,
@@ -35,6 +36,7 @@ const axes = {
 const bandLabel = (band: string) => (band === "Normative" ? "Reference range" : band);
 export function EvolutionaryResults({ report }: { report: Report }) {
   const { preview, full } = report;
+  const session = useSession();
   const styles = preview.primaryStyles;
   const ranked = full ? [...full.personality].sort((a, b) => b.t - a.t) : [];
   const prominent = ranked.filter((s) => s.t >= 70);
@@ -159,6 +161,23 @@ export function EvolutionaryResults({ report }: { report: Report }) {
           >
             Print / Save as PDF
           </button>
+          <section className="panel space-y-3 p-6 print:hidden">
+            <h2 className="font-display text-xl text-gold">My Dossier</h2>
+            <p className="text-sm text-muted-foreground">Optional: copy your scored summary into the primary dossier stored on this device. Anyone with access to this browser profile may be able to read it. Raw answers are not copied.</p>
+            <button type="button" className="rounded-full border border-border px-5 py-2" onClick={() => {
+              if (!window.confirm("Copy these sensitive assessment scores to the primary dossier on this device?")) return;
+              setSession((s) => ({ ...s, p1: { ...s.p1, evolutionary: {
+                personality: Object.fromEntries(full.personality.map((v) => [v.id, v.t])),
+                distress: Object.fromEntries(full.distress.map((v) => [v.id, v.t])),
+                polarities: Object.fromEntries(full.polarities.map((v) => [v.id, v.difference])),
+                flagged,
+              } } }));
+            }}>Add to My Dossier</button>
+            {session.p1.evolutionary && <>
+              <p role="status" className="text-sm">An evolutionary summary is saved in this device's primary dossier.</p>
+              <button type="button" className="rounded-full border border-border px-5 py-2" onClick={() => setSession((s) => ({ ...s, p1: { ...s.p1, evolutionary: undefined } }))}>Remove from My Dossier</button>
+            </>}
+          </section>
           <section className="panel space-y-4 p-6">
             <h2 className="font-display text-2xl text-gold">Personality profile</h2>
             <p className="text-sm">
