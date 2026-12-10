@@ -41,7 +41,7 @@ export function EvolutionaryResults({report}:{report:Report}) {
    <button className="rounded-full border border-border px-5 py-2 print:hidden" onClick={()=>window.print()}>Print / Save as PDF</button>
    <section className="panel space-y-4 p-6">
     <h2 className="font-display text-2xl text-gold">Personality profile</h2>
-    <p className="text-sm">Provisional T-scores · reference range 45 to below 60 · attainable range approximately 30 to 77.4.</p>
+    <p className="text-sm">Provisional T-scores · reference range 45 to below 60 · attainable range approximately 29.8 to 77.4.</p>
     {full.personality.map(s=><div key={s.id} className="space-y-1"><div className="flex flex-wrap justify-between gap-2"><span>{labels[s.id]}</span><span>{s.t.toFixed(1)} · {bandLabel(s.band)}</span></div><div role="meter" aria-label={labels[s.id]} aria-valuemin={20} aria-valuemax={85} aria-valuenow={s.t} className="h-2 rounded-full bg-muted"><div className="h-2 rounded-full bg-primary" style={{width:((s.t-20)/65*100)+"%"}}/></div></div>)}
    </section>
    <section className="panel space-y-4 p-6">
@@ -49,7 +49,7 @@ export function EvolutionaryResults({report}:{report:Report}) {
     <p className="text-sm">Self-reported experiences over the past two weeks, not diagnostic screening thresholds.</p>
     <div className="grid gap-4 sm:grid-cols-2">{full.distress.map(s=><div key={s.id} className="rounded-lg border border-border p-4 text-center">
      <svg viewBox="0 0 120 75" className="mx-auto w-36" role="img" aria-label={labels[s.id]+": "+s.t.toFixed(1)}><path d="M10 65 A50 50 0 0 1 110 65" fill="none" stroke="currentColor" opacity=".15" strokeWidth="8"/><path d="M10 65 A50 50 0 0 1 110 65" fill="none" stroke="currentColor" className="text-gold" strokeWidth="8" pathLength="100" strokeDasharray={((s.t-20)/65*100)+" 100"}/><text x="60" y="60" textAnchor="middle" fill="currentColor" fontSize="22">{s.t.toFixed(1)}</text></svg>
-     <h3>{labels[s.id]}</h3><p className="text-sm">{bandLabel(s.band)}</p><p className="mt-2 text-sm">{scaleInterpretations[s.id].blindSpots}</p>
+     <h3>{labels[s.id]}</h3><p className="text-sm">{s.t<45?"Low relative distress":s.t<60?"Reference range":s.t<70?"Elevated relative distress":"Prominent relative distress"}</p><p className="mt-2 text-sm">{scaleInterpretations[s.id].blindSpots}</p>
     </div>)}</div>
    </section>
    <section className="panel space-y-5 p-6"><h2 className="font-display text-2xl text-gold">Evolutionary polarities</h2>
