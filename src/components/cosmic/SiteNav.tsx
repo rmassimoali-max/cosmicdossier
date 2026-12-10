@@ -1,4 +1,4 @@
-import { removeLocalEvolutionarySummary } from "@/lib/session";
+import { reconcileEvolutionaryAccount, removeLocalEvolutionarySummary } from "@/lib/session";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
@@ -45,7 +45,7 @@ export function SiteNav() {
     void getAccount()
       .then((account) => {
         if (!active) return;
-        if (!account.email) removeLocalEvolutionarySummary();
+        reconcileEvolutionaryAccount(account.accountId);
         setAccountEmail(account.email);
         setAccountStatus("ready");
       })
