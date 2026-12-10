@@ -119,6 +119,21 @@ export function setSession(patch: Partial<SessionState> | ((s: SessionState) => 
   listeners.forEach((l) => l());
 }
 
+export function clearEvolutionarySummary(s: SessionState): SessionState {
+  if (!s.p1.evolutionary && !s.p2?.evolutionary) return s;
+  return {
+    ...s,
+    p1: { ...s.p1, evolutionary: undefined },
+    p2: s.p2 ? { ...s.p2, evolutionary: undefined } : s.p2,
+    dossier: undefined,
+    hasGeneratedDossier: Boolean(s.dossier?.p1 || s.hasGeneratedDossier),
+  };
+}
+
+export function removeLocalEvolutionarySummary() {
+  setSession(clearEvolutionarySummary);
+}
+
 export function resetSession() {
   state = { p1: emptyPerson(), p2: null };
   if (typeof window !== "undefined") window.localStorage.removeItem(KEY);
@@ -133,7 +148,16 @@ export function useSession(): SessionState {
     setReady(true);
     const l = () => force((n) => n + 1);
     listeners.add(l);
+    const sync = (event: StorageEvent) => {
+      if (event.key !== KEY && event.key !== null) return;
+      hydrated = false;
+      state = initial;
+      hydrate();
+      listeners.forEach((listener) => listener());
+    };
+    window.addEventListener("storage", sync);
     return () => {
+      window.removeEventListener("storage", sync);
       listeners.delete(l);
     };
   }, []);
