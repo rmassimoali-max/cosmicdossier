@@ -20,18 +20,38 @@ async function fixture(mode: "unpaid" | "outage" | "recovery", run: () => Promis
     process.env["SUPABASE_SERVICE_ROLE_KEY"] = "fixture";
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = new URL(String(input));
-      if (url.origin !== "https://fixture.supabase.co") throw new Error("Unexpected external request");
-      if (url.searchParams.get("user_id") !== "eq." + user) throw new Error("Missing account filter");
+      if (url.origin !== "https://fixture.supabase.co")
+        throw new Error("Unexpected external request");
+      if (url.searchParams.get("user_id") !== "eq." + user)
+        throw new Error("Missing account filter");
       if (url.pathname.endsWith("/evolutionary_attempts")) {
         if (init?.method === "PATCH") {
           writes++;
-          if (writes !== 1 || url.searchParams.get("revision") !== "eq.1" || url.searchParams.get("submitted_at") !== "is.null") throw new Error("Unexpected write");
+          if (
+            writes !== 1 ||
+            url.searchParams.get("revision") !== "eq.1" ||
+            url.searchParams.get("submitted_at") !== "is.null"
+          )
+            throw new Error("Unexpected write");
           submitted = true;
           throw new Error("Simulated lost response after commit");
         }
-        return Response.json([{ user_id: user, instrument_version: "evolutionary-v1", revision: submitted ? 2 : 1, page_index: 11, responses, submitted_at: submitted ? "2026-01-01T00:00:00Z" : null, result: submitted ? result : null }]);
+        return Response.json([
+          {
+            user_id: user,
+            instrument_version: "evolutionary-v1",
+            revision: submitted ? 2 : 1,
+            page_index: 11,
+            responses,
+            submitted_at: submitted ? "2026-01-01T00:00:00Z" : null,
+            result: submitted ? result : null,
+          },
+        ]);
       }
-      if (url.pathname.endsWith("/evolutionary_purchases") || url.pathname.endsWith("/evolutionary_pending_checkouts")) {
+      if (
+        url.pathname.endsWith("/evolutionary_purchases") ||
+        url.pathname.endsWith("/evolutionary_pending_checkouts")
+      ) {
         return mode === "outage" ? new Response(null, { status: 503 }) : Response.json([]);
       }
       throw new Error("Unexpected fixture request");
@@ -55,7 +75,12 @@ describe("evolutionary report protection and recovery", () => {
       expect(report?.paid).toBe(false);
       expect(report?.full).toBeNull();
       expect(report?.verificationUnavailable).toBe(false);
-      expect(Object.keys(report?.preview ?? {}).sort()).toEqual(["primaryStyles", "referenceNotice", "showSupport", "validity"]);
+      expect(Object.keys(report?.preview ?? {}).sort()).toEqual([
+        "primaryStyles",
+        "referenceNotice",
+        "showSupport",
+        "validity",
+      ]);
     });
   });
   test("verification failure preserves teaser and fails closed", async () => {
