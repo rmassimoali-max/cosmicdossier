@@ -37,10 +37,31 @@ export function EvolutionaryResults({ report }: { report: Report }) {
   const { preview, full } = report;
   const styles = preview.primaryStyles;
   const ranked = full ? [...full.personality].sort((a, b) => b.t - a.t) : [];
-  const leading = ranked[0];
-  const next = ranked.find((s) => leading && s.t < leading.t);
+  const prominent = ranked.filter((s) => s.t >= 70);
+  const elevated = ranked.filter((s) => s.t >= 60);
+  const has = (id: ScoredScaleId) => elevated.some((s) => s.id === id);
+  const flagged = Object.values(preview.validity.flags).some(Boolean);
+  const distress = full?.distress.filter((s) => s.t >= 60) ?? [];
+  const strongestAxis = full ? [...full.polarities].sort((a, b) => Math.abs(b.difference) - Math.abs(a.difference))[0] : undefined;
   return (
-    <article className="space-y-6 print:text-black">
+    <article className="evolutionary-report space-y-6 print:text-black">
+      <style>{`@media print {
+        body:has(.evolutionary-report) { background: white !important; color: #172238 !important; }
+        body:has(.evolutionary-report) header:not(.evolutionary-report header),
+        body:has(.evolutionary-report) nav,
+        body:has(.evolutionary-report) footer:not(.evolutionary-report footer) { display: none !important; }
+        .evolutionary-report { color: #172238 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .evolutionary-report .panel { background: white !important; box-shadow: none !important; border: 1px solid #b9bec7 !important; }
+        .evolutionary-report .text-gold { color: #76551d !important; }
+        .evolutionary-report .text-muted-foreground { color: #465064 !important; }
+        .evolutionary-report .bg-muted { background: #e1e5eb !important; }
+        .evolutionary-report .bg-primary { background: #9b7637 !important; }
+        .evolutionary-report .bg-foreground { background: #172238 !important; }
+        .evolutionary-report h2, .evolutionary-report h3 { break-after: avoid; }
+        .evolutionary-report .space-y-1, .evolutionary-report .space-y-2,
+        .evolutionary-report .border-b, .evolutionary-report .text-center { break-inside: avoid; }
+        .evolutionary-report button { display: none !important; }
+      }`}</style>
       <header className="panel space-y-3 p-6">
         <p className="text-sm uppercase tracking-widest text-gold">Your personality dossier</p>
         <h2 className="font-display text-3xl text-gold">
@@ -227,28 +248,19 @@ export function EvolutionaryResults({ report }: { report: Report }) {
           </section>
           <section className="panel space-y-3 p-6">
             <h2 className="font-display text-2xl text-gold">Integrated reflection</h2>
-            {leading && styles.length === 1 ? (
-              <p>
-                Your highest relative style is {labels[leading.id]}.{" "}
-                {scaleInterpretations[leading.id].strengths}.{" "}
-                {scaleInterpretations[leading.id].blindSpots}{" "}
-                {next && (
-                  <>
-                    Your next distinct score is {labels[next.id]}; consider how these tendencies
-                    interact across situations.
-                  </>
-                )}
-              </p>
-            ) : (
-              <p>
-                Several styles share the highest score. Consider the full profile rather than
-                assigning a single identity.
-              </p>
-            )}
-            <p>
-              Consider recent distress separately from enduring personality tendencies. Similar
-              polarity means do not necessarily indicate flexibility or psychological health.
-            </p>
+            {flagged && <p>Response-quality indicators suggest caution. Treat the following as tentative reflection prompts rather than firm conclusions.</p>}
+            <h3 className="font-medium text-gold">Personality configuration</h3>
+            <p>{prominent.length ? "The most prominent reference patterns are " + prominent.map((s) => labels[s.id]).join(", ") + "." : elevated.length ? "Relatively elevated patterns include " + elevated.map((s) => labels[s.id]).join(", ") + "." : "No personality pattern reaches the exploratory elevated band."} These are relative descriptions, not personality disorder classifications.</p>
+            <h3 className="font-medium text-gold">Interpersonal tendencies</h3>
+            <p>{has("aloof") && has("reticent") ? "Detachment and apprehension together invite reflection on whether solitude reflects preference, anticipated rejection, or both. Wanting distance and wanting connection can coexist." : has("reticent") ? "Apprehension may make social uncertainty especially salient." : has("accommodating") || has("self_sacrificing") ? "Accommodation may support cooperation while making it harder to express personal needs." : "Consider how your highest relative styles influence closeness, boundaries and communication."} This inventory does not measure attachment classification.</p>
+            <h3 className="font-medium text-gold">Protective strategies</h3>
+            <p>{has("vigilant") && has("pessimistic") ? "Guardedness and anticipation of setbacks may support preparation, but could also make ambiguous situations feel more threatening. Check whether expectations are supported by current evidence." : has("vigilant") ? "Attention to possible risks may help protect boundaries; consider when additional evidence would change your interpretation." : has("conscientious") ? "Structure and preparation may help manage uncertainty; consider when flexibility would be useful." : "Reflect on which habits help you manage uncertainty and when those habits become costly."}</p>
+            <h3 className="font-medium text-gold">Motivational orientation</h3>
+            {strongestAxis && <p>{Math.abs(strongestAxis.difference) < 0.01 ? "The paired orientations are similar in this profile." : "The largest relative polarity contrast favors " + axes[strongestAxis.id][strongestAxis.difference > 0 ? 1 : 0] + ". " + (strongestAxis.difference > 0 ? polarityInterpretations[strongestAxis.id].positive : polarityInterpretations[strongestAxis.id].negative)} Similar means do not establish flexibility or health.</p>}
+            <h3 className="font-medium text-gold">Recent experiences</h3>
+            <p>{distress.length ? "Recent relative distress is elevated in " + distress.map((s) => labels[s.id]).join(", ") + ". Consider whether recent circumstances influence how enduring tendencies are expressed." : "No recent distress domain reaches the exploratory elevated band; this does not rule out difficulties."} These scores describe the past two weeks and cannot establish a diagnosis or causal relationship.</p>
+            <h3 className="font-medium text-gold">Adaptive capacities and growth</h3>
+            <p>{ranked.slice(0, 3).map((s) => labels[s.id] + ": " + scaleInterpretations[s.id].strengths).join("; ")}. Choose one relevant tendency and observe when it helps, when it costs you something, and what a small alternative response might look like.</p>
           </section>
           <section className="panel space-y-5 p-6">
             <h2 className="font-display text-2xl text-gold">Detailed style interpretations</h2>
