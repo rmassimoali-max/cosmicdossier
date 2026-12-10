@@ -52,6 +52,12 @@ export function EvolutionaryResults({ report }: { report: Report }) {
         body:has(.evolutionary-report) header:not(.evolutionary-report header),
         body:has(.evolutionary-report) nav,
         body:has(.evolutionary-report) footer:not(.evolutionary-report footer) { display: none !important; }
+        body:has(.evolutionary-report) [data-html2canvas-ignore="true"] { display: none !important; }
+        body:has(.evolutionary-report) main:has(.evolutionary-report) { padding-top: 0 !important; padding-bottom: 0 !important; }
+        body:has(.evolutionary-report) main:has(.evolutionary-report) > h1,
+        body:has(.evolutionary-report) main:has(.evolutionary-report) > p { display: none !important; }
+        .evolutionary-brand { display: block !important; break-inside: avoid; }
+        .evolutionary-brand-banner { background: #0B0D14 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
         .evolutionary-report { color: #172238 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
         .evolutionary-report .panel { background: white !important; box-shadow: none !important; border: 1px solid #b9bec7 !important; }
         .evolutionary-report .text-gold { color: #76551d !important; }
@@ -64,6 +70,24 @@ export function EvolutionaryResults({ report }: { report: Report }) {
         .evolutionary-report .border-b, .evolutionary-report .text-center { break-inside: avoid; }
         .evolutionary-report button { display: none !important; }
       }`}</style>
+      <div className="evolutionary-brand hidden">
+        <div className="evolutionary-brand-banner rounded-lg bg-[#0B0D14] p-4">
+          <img
+            src="/brand/full-signature.svg"
+            alt="Cosmic Dossier: The architecture of who you are."
+            className="mx-auto h-32 w-full object-contain"
+          />
+        </div>
+        <h1 className="mt-4 font-display text-3xl text-gold">
+          Evolutionary Personality &amp; Clinical Distress Inventory
+        </h1>
+        <p className="mt-2 text-sm">
+          120 questions · 15 personality styles · 4 distress domains · 3 evolutionary polarities
+        </p>
+        <p className="mt-2 text-sm">
+          Educational self-discovery report · Not a clinical diagnosis
+        </p>
+      </div>
       <header className="panel space-y-3 p-6">
         <p className="text-sm uppercase tracking-widest text-gold">Your personality dossier</p>
         <h2 className="font-display text-3xl text-gold">
