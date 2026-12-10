@@ -92,3 +92,8 @@ export const confirmEvolutionaryCheckout = createServerFn({ method: "POST" })
     await storage.recordPurchase(userId, data.sessionId);
     return storage.readReport(userId);
   });
+
+export const evolutionaryStatus = createServerFn({ method: "POST" }).handler(async () => {
+  const { storage, userId } = await context();
+  return storage.readAssessmentStatus(userId);
+});
