@@ -5,6 +5,7 @@ import { buildProfile } from "./profile";
 import { integratedRead } from "./integrated-read";
 import {
   clearEvolutionarySummary,
+  serializePersistentSession,
   evolutionaryAccountState,
   emptyPerson,
   type EvolutionarySummary,
@@ -125,5 +126,32 @@ describe("evolutionary account reconciliation", () => {
     expect(cleared.p1.evolutionary).toBeUndefined();
     expect(cleared.p2?.evolutionary).toBeUndefined();
     expect(cleared.dossier).toBeUndefined();
+  });
+});
+
+describe("persistent evolutionary privacy", () => {
+  const sensitive = { headline: "Sensitive headline", synthesis: "Sensitive narrative", dominantTraits: ["Sensitive trait"], sections: [{ title: "Sensitive section", body: "Sensitive body" }] };
+  test("serialization excludes both summaries and all derived reports without mutating active state", () => {
+    const person = { ...emptyPerson(), mbti: "INFJ", evolutionary: { ...summary, accountId: "account-a" } };
+    const active = { p1: person, p2: person, dossier: { p1: sensitive, p2: sensitive, synastry: sensitive } };
+    const serialized = serializePersistentSession(active);
+    expect(serialized).not.toContain("evolutionary");
+    expect(serialized).not.toContain("account-a");
+    expect(serialized).not.toContain("Sensitive");
+    const restored = JSON.parse(serialized);
+    expect(restored.p1.mbti).toBe("INFJ");
+    expect(restored.p2.mbti).toBe("INFJ");
+    expect(restored.hasGeneratedDossier).toBe(true);
+    expect(active.p1.evolutionary).toBe(person.evolutionary);
+    expect(active.dossier.p1).toBe(sensitive);
+  });
+  test("partner-only evolutionary data also excludes derived reports", () => {
+    const serialized = serializePersistentSession({ p1: emptyPerson(), p2: { ...emptyPerson(), evolutionary: summary }, dossier: { synastry: sensitive } });
+    expect(serialized).not.toContain("evolutionary");
+    expect(serialized).not.toContain("Sensitive");
+  });
+  test("ordinary dossiers retain their existing persistence behavior", () => {
+    const ordinary = { p1: { ...emptyPerson(), mbti: "INFJ" }, dossier: { p1: { ...sensitive, synthesis: "Ordinary narrative" } } };
+    expect(JSON.parse(serializePersistentSession(ordinary))).toEqual(ordinary);
   });
 });
