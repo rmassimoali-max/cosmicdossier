@@ -130,10 +130,23 @@ describe("evolutionary account reconciliation", () => {
 });
 
 describe("persistent evolutionary privacy", () => {
-  const sensitive = { headline: "Sensitive headline", synthesis: "Sensitive narrative", dominantTraits: ["Sensitive trait"], sections: [{ title: "Sensitive section", body: "Sensitive body" }] };
+  const sensitive = {
+    headline: "Sensitive headline",
+    synthesis: "Sensitive narrative",
+    dominantTraits: ["Sensitive trait"],
+    sections: [{ title: "Sensitive section", body: "Sensitive body" }],
+  };
   test("serialization excludes both summaries and all derived reports without mutating active state", () => {
-    const person = { ...emptyPerson(), mbti: "INFJ", evolutionary: { ...summary, accountId: "account-a" } };
-    const active = { p1: person, p2: person, dossier: { p1: sensitive, p2: sensitive, synastry: sensitive } };
+    const person = {
+      ...emptyPerson(),
+      mbti: "INFJ",
+      evolutionary: { ...summary, accountId: "account-a" },
+    };
+    const active = {
+      p1: person,
+      p2: person,
+      dossier: { p1: sensitive, p2: sensitive, synastry: sensitive },
+    };
     const serialized = serializePersistentSession(active);
     expect(serialized).not.toContain("evolutionary");
     expect(serialized).not.toContain("account-a");
@@ -146,12 +159,19 @@ describe("persistent evolutionary privacy", () => {
     expect(active.dossier.p1).toBe(sensitive);
   });
   test("partner-only evolutionary data also excludes derived reports", () => {
-    const serialized = serializePersistentSession({ p1: emptyPerson(), p2: { ...emptyPerson(), evolutionary: summary }, dossier: { synastry: sensitive } });
+    const serialized = serializePersistentSession({
+      p1: emptyPerson(),
+      p2: { ...emptyPerson(), evolutionary: summary },
+      dossier: { synastry: sensitive },
+    });
     expect(serialized).not.toContain("evolutionary");
     expect(serialized).not.toContain("Sensitive");
   });
   test("ordinary dossiers retain their existing persistence behavior", () => {
-    const ordinary = { p1: { ...emptyPerson(), mbti: "INFJ" }, dossier: { p1: { ...sensitive, synthesis: "Ordinary narrative" } } };
+    const ordinary = {
+      p1: { ...emptyPerson(), mbti: "INFJ" },
+      dossier: { p1: { ...sensitive, synthesis: "Ordinary narrative" } },
+    };
     expect(JSON.parse(serializePersistentSession(ordinary))).toEqual(ordinary);
   });
 });

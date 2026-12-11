@@ -165,7 +165,12 @@ export function EvolutionaryResults({ report }: { report: Report }) {
           <section className="panel space-y-3 p-6 print:hidden">
             <h2 className="font-display text-xl text-gold">My Dossier</h2>
             <p className="text-sm text-muted-foreground">
-              Optional: temporarily add your scored summary to the primary dossier in this browser tab. Raw answers are not copied. The summary and derived dossier narrative are not saved to persistent browser storage. After refreshing or closing the tab, add your results again from your purchased report at no additional cost. Anyone with access to the open tab or exported PDFs may read them. Signing out removes the temporary summary.
+              Optional: temporarily add your scored summary to the primary dossier in this browser
+              tab. Raw answers are not copied. The summary and derived dossier narrative are not
+              saved to persistent browser storage. After refreshing or closing the tab, add your
+              results again from your purchased report at no additional cost. Anyone with access to
+              the open tab or exported PDFs may read them. Signing out removes the temporary
+              summary.
             </p>
             <button
               type="button"
