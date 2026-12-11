@@ -165,10 +165,7 @@ export function EvolutionaryResults({ report }: { report: Report }) {
           <section className="panel space-y-3 p-6 print:hidden">
             <h2 className="font-display text-xl text-gold">My Dossier</h2>
             <p className="text-sm text-muted-foreground">
-              Optional: copy your scored summary into the primary dossier stored on this device.
-              Anyone with access to this browser profile may be able to read it. Raw answers are not
-              copied. Signing out through Cosmic Dossier removes the local evolutionary summary;
-              previously exported PDFs remain on your device.
+              Optional: temporarily add your scored summary to the primary dossier in this browser tab. Raw answers are not copied. The summary and derived dossier narrative are not saved to persistent browser storage. After refreshing or closing the tab, add your results again from your purchased report at no additional cost. Anyone with access to the open tab or exported PDFs may read them. Signing out removes the temporary summary.
             </p>
             <button
               type="button"
@@ -176,7 +173,7 @@ export function EvolutionaryResults({ report }: { report: Report }) {
               onClick={async () => {
                 if (
                   !window.confirm(
-                    "Copy these sensitive assessment scores to the primary dossier on this device?",
+                    "Temporarily add these sensitive scores to the primary dossier in this tab?",
                   )
                 )
                   return;
@@ -210,7 +207,7 @@ export function EvolutionaryResults({ report }: { report: Report }) {
             {session.p1.evolutionary && (
               <>
                 <p role="status" className="text-sm">
-                  An evolutionary summary is saved in this device's primary dossier.
+                  An evolutionary summary is temporarily included in this tab's primary dossier.
                 </p>
                 <button
                   type="button"
