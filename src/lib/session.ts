@@ -131,13 +131,15 @@ export function clearEvolutionarySummary(s: SessionState): SessionState {
   };
 }
 
+export function evolutionaryAccountState(s: SessionState, accountId: string | null): SessionState {
+  const summaries = [s.p1.evolutionary, s.p2?.evolutionary].filter(Boolean);
+  return summaries.some((summary) => !accountId || summary?.accountId !== accountId)
+    ? clearEvolutionarySummary(s)
+    : s;
+}
+
 export function reconcileEvolutionaryAccount(accountId: string | null) {
-  setSession((s) => {
-    const summaries = [s.p1.evolutionary, s.p2?.evolutionary].filter(Boolean);
-    return summaries.some((summary) => !accountId || summary?.accountId !== accountId)
-      ? clearEvolutionarySummary(s)
-      : s;
-  });
+  setSession((s) => evolutionaryAccountState(s, accountId));
 }
 
 export function removeLocalEvolutionarySummary() {
