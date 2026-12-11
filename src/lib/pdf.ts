@@ -33,8 +33,39 @@ export async function downloadDossierPdf(args: {
     doc.setFont("times", style);
     doc.setFontSize(size);
     const lineHeight = size * 1.4;
-    const paragraphs = text.split(/\n+/).filter((paragraph) => paragraph.trim());
+    const paragraphs = text
+      .replace(/\\n/g, "\n")
+      .split(/\n+/)
+      .filter((paragraph) => paragraph.trim());
     for (const [index, paragraph] of paragraphs.entries()) {
+      const perceptualHeadings = new Set([
+        "Archetype Read",
+        "How You Process Ambiguity",
+        "Strengths & Blind Spots",
+        "Potential strengths",
+        "Potential blind spots",
+        "Dimension Reflections",
+        "Perceptual Fingerprint",
+      ]);
+
+      const dimensionHeading =
+        /^(Holistic Synthesis|Structural Control|Imaginative Ideation|Perspective Flexibility) \(\d+\/100\)$/.test(
+          paragraph.trim(),
+        );
+
+      if (perceptualHeadings.has(paragraph.trim()) || dimensionHeading) {
+        ensure(lineHeight * 6 + 10);
+        y += 5;
+        doc.setFont("times", "bold");
+        doc.setFontSize(size + 1);
+        doc.text(paragraph.trim(), margin, y);
+        lastContentPage = doc.getNumberOfPages();
+        y += lineHeight + 5;
+        doc.setFont("times", style);
+        doc.setFontSize(size);
+        continue;
+      }
+
       // Strip only an actual bullet marker; keep every character of the text.
       const bullet = /^\s*•\s+/.exec(paragraph);
       const body = bullet ? paragraph.slice(bullet[0].length) : paragraph;

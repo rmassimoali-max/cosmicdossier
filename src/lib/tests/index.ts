@@ -1,5 +1,6 @@
 // Registry of the Cosmic Dossier test library.
 import type { TestDef } from "./types";
+import { PERCEPTUAL_INKBLOT_TEST } from "./perceptual-inkblot";
 import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
 import { DARK_TRIAD_TEST } from "./dark-triad";
@@ -32,6 +33,7 @@ export const TEST_CATEGORIES = [
   "Sensitivity & Emotional Style",
   "Schemas & Defense Patterns",
   "Neurodiversity",
+  "Projective, State & Perceptual Assessments",
 ] as const;
 
 export const TESTS: TestDef[] = [
@@ -57,6 +59,7 @@ export const TESTS: TestDef[] = [
   MALADAPTIVE_SCHEMAS_TEST,
   ADHD_TEST,
   AQ_TEST,
+  PERCEPTUAL_INKBLOT_TEST,
 ];
 
 export function testBySlug(slug: string): TestDef | undefined {

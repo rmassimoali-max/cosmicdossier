@@ -1,3 +1,5 @@
+import { perceptualCoverageReflection } from "@/lib/tests/perceptual-inkblot";
+import { bandFor as perceptualBandFor } from "@/lib/tests/types";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -253,28 +255,150 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     );
   }
   const scores = validated.data.scores;
+  const inkblot = test.slug === "perceptual-inkblot";
+  const legacyInkblot = inkblot && typeof scores["ink-1-location"] !== "number";
+
+  const inkblotDetails = inkblot ? (test.resultDetails?.(scores) ?? []) : [];
+
+  const strengths = inkblotDetails.filter((d) => d.label.startsWith("Potential Strength"));
+
+  const blindSpots = inkblotDetails.filter((d) => d.label.startsWith("Potential Blind Spot"));
+
+  const visibleScores = inkblot
+    ? test.dimensions.map((dimension) => [dimension.key, scores[dimension.key] ?? 0] as const)
+    : Object.entries(scores);
+
+  const unobserved = (key: string) =>
+    inkblot &&
+    ((key === "holistic" && scores["holisticUnobserved"] === 1) ||
+      (key === "structural" && scores["structuralUnobserved"] === 1));
   return (
     <section className="mt-5 space-y-3 rounded-lg border border-border p-5">
       <h3 className="font-display text-2xl text-gold">
         {test.resultLabel?.(scores) ?? "Saved result"}
       </h3>
-      <p className="text-sm text-muted-foreground">{test.resultSummary?.(scores)}</p>
-      <dl className="space-y-2">
-        {Object.entries(scores).map(([key, score]) => (
-          <div key={key} className="flex justify-between gap-3 text-sm">
-            <dt>
-              {test.dimensions.find((dimension) => dimension.key === key)?.label ??
-                compositeLabels[key] ??
-                key}
-            </dt>
-            <dd className="text-primary">{score}</dd>
+      <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
+        {(test.resultSummary?.(scores) ?? "")
+          .replace(/\\n/g, "\n")
+          .split(/\n\s*\n/)
+          .filter((paragraph) => paragraph.trim())
+          .map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+      </div>
+
+      {legacyInkblot && scores["archetypeTie"] === 1 ? (
+        <p className="text-xs text-muted-foreground">
+          Previously recorded leading style. Other tied styles cannot be reconstructed from this
+          earlier snapshot.
+        </p>
+      ) : null}
+
+      {inkblot ? (
+        <div className="space-y-5">
+          <h4 className="font-display text-lg text-gold">Dimension Reflections</h4>
+          {test.dimensions.map((dimension) => {
+            const score = scores[dimension.key] ?? 0;
+            const coverage = perceptualCoverageReflection(scores, dimension.key);
+
+            return (
+              <div key={dimension.key} className="space-y-2">
+                <div className="flex justify-between gap-3 text-sm">
+                  <span>{dimension.label}</span>
+                  <span className="text-primary">
+                    {unobserved(dimension.key) ? "Not observed" : `${score}/100`}
+                  </span>
+                </div>
+
+                {!unobserved(dimension.key) ? (
+                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-primary"
+                      style={{ width: `${score}%` }}
+                    />
+                  </div>
+                ) : null}
+
+                <p className="text-xs text-muted-foreground">{dimension.blurb}</p>
+
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {unobserved(dimension.key)
+                    ? "No qualifying responses were recorded."
+                    : (coverage ?? perceptualBandFor(dimension, score).text)}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <dl className="space-y-2">
+          {visibleScores.map(([key, score]) => (
+            <div key={key} className="flex justify-between gap-3 text-sm">
+              <dt>
+                {test.dimensions.find((dimension) => dimension.key === key)?.label ??
+                  compositeLabels[key] ??
+                  key}
+              </dt>
+              <dd className="text-primary">
+                {unobserved(key)
+                  ? "Insufficient qualifying responses"
+                  : inkblot
+                    ? `${score}/100`
+                    : score}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {inkblot ? (
+        <div className="space-y-4 border-t border-border pt-4">
+          {inkblotDetails
+            .filter(
+              (detail) =>
+                !detail.label.startsWith("Potential Strength") &&
+                !detail.label.startsWith("Potential Blind Spot"),
+            )
+            .map((detail) => (
+              <div key={detail.label}>
+                <h4 className="font-display text-lg text-gold">{detail.label}</h4>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail.text}</p>
+              </div>
+            ))}
+
+          <div className="space-y-3">
+            <h4 className="font-display text-lg text-gold">Strengths &amp; Blind Spots</h4>
+            <h5 className="text-sm font-medium text-primary">Potential strengths</h5>
+            <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+              {strengths.map((detail) => (
+                <li key={detail.label}>
+                  {strengths.length > 3 ? `${detail.label}: ` : ""}
+                  {detail.text}
+                </li>
+              ))}
+            </ul>
+            <h5 className="text-sm font-medium text-primary">Potential blind spots</h5>
+            <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+              {blindSpots.map((detail) => (
+                <li key={detail.label}>
+                  {blindSpots.length > 3 ? `${detail.label}: ` : ""}
+                  {detail.text}
+                </li>
+              ))}
+            </ul>
           </div>
-        ))}
-      </dl>
-      <p className="text-xs text-muted-foreground">
-        Saved scores only. Original questionnaire responses and answer-level interpretations are not
-        stored here.
-      </p>
+
+          {!legacyInkblot ? (
+            <p className="text-xs text-muted-foreground">
+              This snapshot includes all twenty structured plate selections.
+            </p>
+          ) : null}
+        </div>
+      ) : (
+        <p className="text-xs text-muted-foreground">
+          Saved scores only. Original questionnaire responses and answer-level interpretations are
+          not stored here.
+        </p>
+      )}
       {test.disclaimer ? <p className="text-xs text-muted-foreground">{test.disclaimer}</p> : null}
     </section>
   );

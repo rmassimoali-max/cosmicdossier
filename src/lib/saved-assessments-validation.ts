@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { testBySlug } from "./tests";
+import { inkblotAnswersToResponses, PERCEPTUAL_INKBLOT_TEST } from "./tests/perceptual-inkblot";
 
 const numericScores = z.record(z.string().min(1).max(80), z.number().finite().min(0).max(100));
 
@@ -38,6 +39,78 @@ export const saveAssessmentSchema = z
       expectedKeys.push("mature", "neurotic", "immature");
     if (data.assessmentSlug === "maladaptive-schemas")
       expectedKeys.push("disconnection", "autonomy", "limits", "other", "vigilance");
+    if (data.assessmentSlug === "perceptual-inkblot") {
+      expectedKeys.push(
+        "archetype",
+        "achromaticAtmosphere",
+        "chromaticAtmosphere",
+        "holisticUnobserved",
+        "structuralUnobserved",
+        "archetypeTie",
+      );
+
+      // Preserve compatibility with earlier summary-only results.
+      const responseKeys = Array.from({ length: 10 }, (_, i) => [
+        `ink-${i + 1}-location`,
+        `ink-${i + 1}-determinant`,
+      ]).flat();
+
+      const hasResponses = responseKeys.some((key) => key in data.scores);
+
+      if (hasResponses) {
+        expectedKeys.push(...responseKeys);
+
+        try {
+          const validResponses = responseKeys.every((key) => {
+            const value = data.scores[key];
+            return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 4;
+          });
+
+          if (!validResponses) {
+            throw new Error("Invalid plate responses.");
+          }
+
+          inkblotAnswersToResponses(data.scores);
+
+          const recomputed = PERCEPTUAL_INKBLOT_TEST.scoreAnswers?.(data.scores);
+
+          if (!recomputed || !expectedKeys.every((key) => recomputed[key] === data.scores[key])) {
+            throw new Error("Inconsistent perceptual scores.");
+          }
+        } catch {
+          ctx.addIssue({
+            code: "custom",
+            path: ["scores"],
+            message: "Invalid or inconsistent inkblot responses.",
+          });
+        }
+      }
+
+      const archetype = data.scores["archetype"];
+      const validArchetype =
+        typeof archetype === "number" &&
+        Number.isInteger(archetype) &&
+        archetype >= 0 &&
+        archetype <= 3;
+
+      const validFlags = ["holisticUnobserved", "structuralUnobserved", "archetypeTie"].every(
+        (key) => data.scores[key] === 0 || data.scores[key] === 1,
+      );
+
+      const validAtmosphere = ["achromaticAtmosphere", "chromaticAtmosphere"].every((key) => {
+        const value = data.scores[key];
+        return typeof value === "number" && value % 20 === 0;
+      });
+
+      if (!validArchetype || !validFlags || !validAtmosphere) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid perceptual inventory result.",
+        });
+      }
+    }
+
     expectedKeys.sort();
     const matchesDimensions =
       expectedKeys.length > 0 &&

@@ -1,3 +1,5 @@
+import { perceptualCoverageReflection } from "./tests/perceptual-inkblot";
+import { hasPerceptualCoverage } from "./tests/perceptual-inkblot";
 // Deterministic cross-sectional synthesis engine.
 // Same interface an AI provider could implement later: generateDossier(profile).
 
@@ -205,6 +207,40 @@ export const RULES: Rule[] = [
     (p) =>
       isBand(p, "Agreeableness", "high") && isBand(p, "Conscientiousness", "high") && isL(p, "F"),
     "Warmth, duty and value-driven decisions may make refusing requests harder. This is a possible cost to consider, not a required pattern.",
+  ),
+
+  /* ---- Perceptual inventory: exploratory comparisons ---- */
+  R(
+    "complementary",
+    (p) =>
+      hasPerceptualCoverage(p.assessmentResults?.["perceptual-inkblot"], "structural") &&
+      (p.assessmentResults?.["perceptual-inkblot"]?.["structural"] ?? 100) <= 35 &&
+      (p.hexaco?.["E"] ?? 0) >= 66,
+    "Your inkblot selections favored atmosphere over recognizable form, while your HEXACO responses indicate higher Emotionality. Consider whether the experiential character of a situation matters alongside its concrete details. These inventories measure different constructs; atmospheric perception does not establish emotional sensitivity or empathy.",
+  ),
+  R(
+    "complementary",
+    (p) =>
+      hasPerceptualCoverage(p.assessmentResults?.["perceptual-inkblot"], "holistic") &&
+      (p.assessmentResults?.["perceptual-inkblot"]?.["holistic"] ?? 0) >= 66 &&
+      isL(p, "N"),
+    "Your preference for complete visual compositions offers a thematic parallel with your reported intuitive MBTI preference. Consider whether establishing an overall picture helps you organize unfamiliar information before examining its individual components. This is an exploratory comparison, not validation of your personality type.",
+  ),
+  R(
+    "tension",
+    (p) =>
+      hasPerceptualCoverage(p.assessmentResults?.["perceptual-inkblot"], "structural") &&
+      (p.assessmentResults?.["perceptual-inkblot"]?.["structural"] ?? 0) >= 66 &&
+      isBand(p, "Neuroticism", "high"),
+    "Recognizable visual structures provided a preferred anchor in your inkblot responses, while your Big Five results indicate higher reported emotional strain. Consider whether clear information helps you navigate uncertainty in everyday life. These findings are not inherently contradictory, and the visual preference cannot establish a coping mechanism or explain emotional distress.",
+  ),
+  R(
+    "complementary",
+    (p) =>
+      hasPerceptualCoverage(p.assessmentResults?.["perceptual-inkblot"], "structural") &&
+      (p.assessmentResults?.["perceptual-inkblot"]?.["structural"] ?? 100) <= 35 &&
+      p.ennea?.type === 4,
+    "Your atmospheric visual associations and reported Enneagram Type 4 identification invite reflection on the subjective character of experience. Consider whether atmosphere, aesthetics, and personal meaning contribute to how you understand unfamiliar situations. This thematic comparison does not establish emotional depth, identity structure, or Enneagram accuracy.",
   ),
 
   /* ---- Added assessment relationships ---- */
@@ -532,6 +568,84 @@ function lensSections(p: Profile): ReportSection[] {
         });
         continue;
       }
+      if (test.slug === "perceptual-inkblot") {
+        const details = test.resultDetails?.(scores) ?? [];
+
+        const select = (prefix: string) =>
+          details.filter((detail) => detail.label.startsWith(prefix));
+
+        const paragraphs = (entries: { label: string; text: string }[], includeLabels = false) =>
+          entries.map((detail) =>
+            includeLabels ? `${detail.label}: ${detail.text}` : detail.text,
+          );
+
+        const dimensions = test.dimensions.map((dimension) => {
+          const value = scores[dimension.key];
+
+          const unobserved =
+            (dimension.key === "holistic" && scores["holisticUnobserved"] === 1) ||
+            (dimension.key === "structural" && scores["structuralUnobserved"] === 1);
+
+          if (unobserved || typeof value !== "number") {
+            return `${dimension.label}: Insufficient qualifying responses. No relative preference can be estimated.`;
+          }
+
+          const coverageReflection = perceptualCoverageReflection(scores, dimension.key);
+
+          if (coverageReflection) {
+            return `${dimension.label} (${value}/100)\n${coverageReflection}`;
+          }
+
+          const band = bandFor(dimension, value);
+
+          return `${dimension.label} (${value}/100)\n${band.text}`;
+        });
+
+        const strengths = select("Potential Strength");
+        const blindSpots = select("Potential Blind Spot");
+
+        const body = [
+          "Archetype Read",
+          ...paragraphs(select("Archetype Read"), select("Archetype Read").length > 1),
+          test.resultSummary?.(scores),
+          "How You Process Ambiguity",
+          ...paragraphs(
+            select("How You Process Ambiguity"),
+            select("How You Process Ambiguity").length > 1,
+          ),
+          "Strengths & Blind Spots",
+          "Potential strengths",
+          ...strengths.map(
+            (detail) => `• ${strengths.length > 3 ? detail.label + ": " : ""}${detail.text}`,
+          ),
+          "Potential blind spots",
+          ...blindSpots.map(
+            (detail) => `• ${blindSpots.length > 3 ? detail.label + ": " : ""}${detail.text}`,
+          ),
+          "Dimension Reflections",
+          ...dimensions,
+          ...paragraphs(select("Chromatic vs. Achromatic Shift"), true),
+          "Perceptual Fingerprint",
+          ...paragraphs(select("Visual Attention Fingerprint"), true),
+          ...paragraphs(select("Associative Fingerprint"), true),
+          ...paragraphs(select("Archetype Composition"), true),
+          ...paragraphs(select("Understanding Your Scores")),
+          ...paragraphs(select("Personal Reflection")),
+          ...paragraphs(select("Reflective Exploration")),
+          test.disclaimer,
+        ]
+          .filter(Boolean)
+          .join("\n\n");
+
+        out.push({
+          group: GROUPS.lenses,
+          title: `${test.name} — ${test.resultLabel?.(scores) ?? "Perceptual Reflection"}`,
+          body,
+        });
+
+        continue;
+      }
+
       const cognitive = test.slug === "cognitive-functions";
       const dimensions = cognitive
         ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))

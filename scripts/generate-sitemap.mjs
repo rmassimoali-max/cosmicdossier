@@ -56,6 +56,9 @@ const staticUrls = existingUrls.filter((url) => !url.startsWith(`${SITE_URL}/art
 
 const allUrls = new Set(staticUrls);
 
+// Published free perceptual assessment.
+allUrls.add(`${SITE_URL}/tests/perceptual-inkblot`);
+
 // Rebuild clinical anxiety URLs from the published registry, not stale XML.
 const anxietySource = fs.readFileSync("src/lib/anxiety-disorders.ts", "utf8");
 const anxietyRegistry = anxietySource.match(
