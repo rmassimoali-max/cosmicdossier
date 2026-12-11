@@ -602,9 +602,32 @@ function crossSections(p: Profile): ReportSection[] {
   return out;
 }
 
+function evolutionaryReflection(p: Profile) {
+  const e = p.person.evolutionary;
+  const caution = "Evolutionary inventory scores are exploratory, with hypothetical reference parameters.";
+  if (!e) return null;
+  if (e.flagged) return { summary: "Evolutionary response-quality flags warrant caution; interpretive conclusions are withheld.", emotional: "", motivation: "", stress: "", career: "", growth: "", strengths: [], blind: [] };
+  const high = (id: string) => (e.personality[id] ?? 0) >= 60;
+  const leading = Object.entries(e.personality).filter(([,v]) => Number.isFinite(v) && v >= 60).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id])=>id.replaceAll("_"," "));
+  const axes = [["pleasure_pain","pleasure seeking","pain avoidance"],["active_passive","active orientation","passive orientation"],["self_other","self orientation","other orientation"]] as const;
+  const contrasts = axes.filter(([id])=>Math.abs(e.polarities[id] ?? 0)>=5).map(([id,pos,neg])=> (e.polarities[id] ?? 0)>0?pos:neg);
+  const recent = Object.entries(e.distress).filter(([,v])=>v>=60).map(([id])=>id.replaceAll("_"," "));
+  return {
+    summary: (leading.length ? "The evolutionary inventory highlights relative endorsement of "+leading.join(", ")+" styles. " : "The evolutionary inventory adds an exploratory personality profile. ")+caution,
+    emotional: high("volatile") ? "Explore whether emotional intensity changes with context and whether recovery strategies help." : high("reticent") || high("vigilant") ? "Apprehensive or guarded responses invite reflection on how perceived evaluation shapes emotional expression." : "The inventory does not establish emotional regulation ability.",
+    motivation: contrasts.length ? "Relative motivational contrasts favor "+contrasts.join(", ")+". These are exploratory comparisons, not validated classifications." : "Small motivational contrasts do not establish flexibility or a fixed orientation.",
+    stress: recent.length ? "Relative recent distress indicators include "+recent.join(", ")+". These refer to the two weeks before completion, not enduring traits or diagnoses." : "No recent distress scale reaches the exploratory higher band; this does not rule out distress.",
+    career: high("aloof") || high("autonomous") ? "Explore whether independent work and control over interaction support concentration; this is not a vocational aptitude finding." : high("conscientious") ? "Explore whether clear expectations and structured tasks support work preferences." : "The inventory does not establish occupational aptitude.",
+    growth: high("reticent") || high("vigilant") ? "Consider distinguishing realistic interpersonal risks from anticipated evaluation, using small voluntary experiments in safe contexts." : "Explore when preferred personality strategies are helpful and when alternatives might be useful.",
+    strengths: [high("aloof") ? "Potential comfort with independent reflection" : "", high("vigilant") ? "Potential attention to interpersonal boundaries" : "", high("conscientious") ? "Potential preference for organization" : "", high("unconventional") ? "Potential openness to unusual perspectives" : ""].filter(Boolean),
+    blind: [high("reticent") ? "Anticipated evaluation may limit opportunities for connection" : "", high("vigilant") ? "Protective caution may make ambiguous interactions harder to interpret" : "", high("self_sacrificing") ? "Personal needs may receive less attention than others' needs" : "", high("volatile") ? "Intense reactions may benefit from deliberate recovery time" : ""].filter(Boolean),
+  };
+}
+
 function innerWorld(p: Profile): ReportSection[] {
   const n = p.bands.Neuroticism;
   const emotional = join([
+    evolutionaryReflection(p)?.emotional,
     n === "high"
       ? "The Big Five threat-system band is high. Emotion may arrive strongly and rumination may take longer to settle."
       : n === "low"
@@ -618,13 +641,14 @@ function innerWorld(p: Profile): ReportSection[] {
   ]);
 
   const motivation = join([
+    evolutionaryReflection(p)?.motivation,
     p.ennea
       ? `${p.ennea.coreMotivation} Underneath it sits the fear of ${p.ennea.coreFear.toLowerCase().replace(/\.$/, "")}.`
       : "",
     p.mbti ? p.mbti.core : "",
   ]);
 
-  const stress = join([p.mbti ? p.mbti.stress : "", p.ennea ? p.ennea.stress : ""]);
+  const stress = join([evolutionaryReflection(p)?.stress, p.mbti ? p.mbti.stress : "", p.ennea ? p.ennea.stress : ""]);
 
   return [
     {
@@ -686,8 +710,8 @@ function relationships(p: Profile): ReportSection[] {
 }
 
 function strengthsAndBlind(p: Profile): ReportSection[] {
-  const strengths: string[] = [];
-  const blind: string[] = [];
+  const strengths: string[] = [...(evolutionaryReflection(p)?.strengths ?? [])];
+  const blind: string[] = [...(evolutionaryReflection(p)?.blind ?? [])];
   if (p.mbti) {
     strengths.push(...p.mbti.strengths);
     blind.push(...p.mbti.blindSpots);
@@ -734,6 +758,7 @@ function strengthsAndBlind(p: Profile): ReportSection[] {
 
 function careerAndGrowth(p: Profile): ReportSection[] {
   const career = join([
+    evolutionaryReflection(p)?.career,
     p.mbti ? p.mbti.work : "",
     isBand(p, "Conscientiousness", "high")
       ? "High Big Five Conscientiousness may support roles that require follow-through and reliable scope management."
@@ -743,6 +768,7 @@ function careerAndGrowth(p: Profile): ReportSection[] {
       : "",
   ]);
   const growth = join([
+    evolutionaryReflection(p)?.growth,
     p.attachment ? `Relationally: ${lowerFirst(p.attachment.growth)}` : "",
     p.ennea
       ? `Motivationally: the Type ${p.ennea.type} growth question is to notice ${p.ennea.coreFear.toLowerCase().replace(/\.$/, "")} without letting that fear determine every choice.`
@@ -775,6 +801,7 @@ function finalDossier(p: Profile): ReportSection {
 function executiveSummary(p: Profile): string {
   const m = matched(p);
   return join([
+    evolutionaryReflection(p)?.summary,
     p.mbti && p.ennea
       ? `Possible type and motivational patterns include ${p.mbti.type} and Enneagram Type ${p.ennea.type}${p.wing ? `w${p.wing}` : ""}.`
       : p.mbti
