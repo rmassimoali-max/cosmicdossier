@@ -105,3 +105,39 @@ describe("evolutionary payment verification (offline fixtures)", () => {
     await expect(verify({ outage: true })).rejects.toThrow("Payment verification unavailable");
   });
 });
+
+describe("evolutionary promotional checkout", () => {
+  const discounted = {
+    amount_total: 0,
+    total_details: { amount_discount: 400 },
+    payment_status: "no_payment_required",
+    payment_intent: null,
+  };
+
+  test("accepts a completed 100% discounted checkout", async () =>
+    expect(await verify({ session: discounted })).toBe(true));
+
+  test("rejects an unpaid discounted checkout", async () =>
+    expect(
+      await verify({
+        session: { ...discounted, payment_status: "unpaid" },
+      }),
+    ).toBe(false));
+
+  test("rejects discounted checkout for another account", async () =>
+    expect(
+      await verify({
+        session: { ...discounted, client_reference_id: "other" },
+      }),
+    ).toBe(false));
+
+  test("rejects discounted checkout for another product", async () =>
+    expect(
+      await verify({
+        session: {
+          ...discounted,
+          metadata: { ...metadata, product: "comprehensive-psy5-inventory" },
+        },
+      }),
+    ).toBe(false));
+});
