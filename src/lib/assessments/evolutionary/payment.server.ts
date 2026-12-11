@@ -78,7 +78,7 @@ export async function createAssessmentCheckout(userId: string, previousSession: 
       mode: "payment",
       ui_mode: "embedded_page",
       redirect_on_completion: "never",
-      allow_promotion_codes: "false",
+      allow_promotion_codes: "true",
       "payment_method_types[0]": "card",
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "usd",
@@ -113,8 +113,6 @@ export async function resumeAssessmentCheckout(userId: string, sessionId: string
     session["payment_status"] !== "unpaid" ||
     session["currency"] !== "usd" ||
     session["amount_subtotal"] !== price ||
-    session["amount_total"] !== price ||
-    (session["total_details"] as Record<string, unknown> | undefined)?.["amount_discount"] !== 0 ||
     typeof session["client_secret"] !== "string"
   )
     return null;
@@ -138,10 +136,20 @@ export async function verifyAssessmentPayment(userId: string, sessionId: string)
     session["status"] !== "complete" ||
     session["currency"] !== "usd" ||
     session["amount_subtotal"] !== price ||
-    total !== price ||
-    details?.["amount_discount"] !== 0
+    typeof total !== "number" ||
+    !Number.isInteger(total) ||
+    total < 0 ||
+    total > price ||
+    details?.["amount_discount"] !== price - total
   )
     return false;
+  if (total === 0) {
+    return (
+      (session["payment_status"] === "no_payment_required" ||
+        session["payment_status"] === "paid") &&
+      session["payment_intent"] === null
+    );
+  }
   if (
     session["payment_status"] !== "paid" ||
     typeof session["payment_intent"] !== "string" ||
