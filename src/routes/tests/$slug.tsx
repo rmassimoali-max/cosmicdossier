@@ -1,9 +1,16 @@
+import {
+  perceptualProfile,
+  perceptualCoverage,
+  perceptualCoverageReflection,
+} from "@/lib/tests/perceptual-inkblot";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import { saveAssessment } from "@/lib/saved-assessments.functions";
 import { StarField } from "@/components/cosmic/StarField";
+import { PerceptualInkblotAssessment } from "@/components/assessments/PerceptualInkblotAssessment";
+import { inkblotResponsesToAnswers } from "@/lib/tests/perceptual-inkblot";
 import { Bar, CButton, SectionTitle } from "@/components/cosmic/ui";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,25 +53,29 @@ export const Route = createFileRoute("/tests/$slug")({
     }
     return {
       scripts:
-        test.slug === "attachment-style"
-          ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
-          : test.slug === "big-five"
-            ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
-            : test.slug === "dark-triad"
-              ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
-              : [],
+        test.slug === "perceptual-inkblot"
+          ? [{ type: "application/ld+json", children: JSON.stringify(inkblotFaqSchema) }]
+          : test.slug === "attachment-style"
+            ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
+            : test.slug === "big-five"
+              ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
+              : test.slug === "dark-triad"
+                ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
+                : [],
       meta: [
         {
           title:
-            test.slug === "intolerance-of-uncertainty"
-              ? "Intolerance of Uncertainty Test (IUS-12) | Cosmic Dossier"
-              : test.slug === "dark-triad"
-                ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
-                : test.slug === "big-five"
-                  ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
-                  : test.slug === "attachment-style"
-                    ? "Free Adult Attachment Style Test | Cosmic Dossier"
-                    : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} | Cosmic Dossier`,
+            test.slug === "perceptual-inkblot"
+              ? "Bilateral Perceptual & Associative Style Inventory | Cosmic Dossier"
+              : test.slug === "intolerance-of-uncertainty"
+                ? "Intolerance of Uncertainty Test (IUS-12) | Cosmic Dossier"
+                : test.slug === "dark-triad"
+                  ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
+                  : test.slug === "big-five"
+                    ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
+                    : test.slug === "attachment-style"
+                      ? "Free Adult Attachment Style Test | Cosmic Dossier"
+                      : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {
@@ -202,6 +213,7 @@ function TestFlow({
   const autosave = waveTwoPrivate.includes(test.slug);
   const privateResult = [
     ...waveTwoPrivate,
+    "perceptual-inkblot",
     "intolerance-of-uncertainty",
     "rejection-sensitivity",
     "cognitive-functions",
@@ -399,7 +411,27 @@ function TestFlow({
 
         {phase === "intro" ? <Intro test={test} onStart={() => setPhase("quiz")} /> : null}
 
-        {phase === "quiz" ? (
+        {phase === "quiz" && test.slug === "perceptual-inkblot" ? (
+          <div className="mt-8 space-y-6">
+            <SectionTitle as="h1" kicker="10 original plates · 20 responses">
+              {test.name}
+            </SectionTitle>
+            <PerceptualInkblotAssessment
+              onComplete={(result) => {
+                const nextAnswers = inkblotResponsesToAnswers(result.responses);
+                setAnswers(nextAnswers);
+                try {
+                  window.localStorage.setItem(storageKey, encodeAnswers(test.items, nextAnswers));
+                } catch {
+                  /* Results remain usable without local storage. */
+                }
+                setPhase("results");
+              }}
+            />
+          </div>
+        ) : null}
+
+        {phase === "quiz" && test.slug !== "perceptual-inkblot" ? (
           <>
             <div className="mt-8">
               <SectionTitle as="h1" kicker={`${test.items.length} items · ${test.minutes}`}>
@@ -647,7 +679,17 @@ function TestFlow({
             </div>
           </section>
         ) : null}
+        {test.slug === "perceptual-inkblot" ? <InkblotEducation /> : null}
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
+        {test.slug === "big-five" ? (
+          <p className="mt-6 text-sm text-muted-foreground">
+            Explore a different approach to self-reflection with the{" "}
+            <a href="/tests/perceptual-inkblot" className="text-primary hover:underline">
+              Bilateral Perceptual &amp; Associative Style Inventory
+            </a>
+            .
+          </p>
+        ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
         {test.slug === "adhd-traits" || test.slug === "autism-quotient" ? (
           <section className="panel mt-8 space-y-3 p-6">
@@ -824,6 +866,87 @@ function GroupedProfile({ test, scores }: { test: TestDef; scores: Record<string
   );
 }
 
+function PerceptualFingerprint({ scores }: { scores: Record<string, number> }) {
+  const profile = perceptualProfile(scores);
+
+  if (!profile) return null;
+
+  const groups = [
+    {
+      title: "Visual Attention",
+      description: "Which parts of the compositions attracted your attention first.",
+      entries: [
+        ["Whole image", profile.W],
+        ["Prominent detail", profile.D],
+        ["Fine detail", profile.Dd],
+        ["Negative space", profile.S],
+      ] as const,
+    },
+    {
+      title: "Associative Preferences",
+      description: "Which visual qualities most influenced your interpretations.",
+      entries: [
+        ["Recognizable form", profile.F],
+        ["Imagined movement", profile.M],
+        ["Color and atmosphere", profile.C],
+        ["Texture and depth", profile.T],
+      ] as const,
+    },
+  ];
+
+  return (
+    <section className="panel space-y-8 p-6 sm:p-8">
+      <div>
+        <p className="tracking-cosmic text-[0.65rem] text-primary/80">
+          YOUR PERCEPTUAL FINGERPRINT
+        </p>
+        <h3 className="mt-2 font-display text-2xl text-gold">Anatomy of Your Associations</h3>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Twenty selections across ten original compositions. These frequencies describe your
+          responses, not population norms.
+        </p>
+      </div>
+
+      <div className="grid gap-8 md:grid-cols-2">
+        {groups.map((group) => (
+          <div key={group.title} className="space-y-4">
+            <h4 className="font-display text-xl text-foreground">{group.title}</h4>
+            <p className="text-xs text-muted-foreground">{group.description}</p>
+            {group.entries.map(([label, value]) => (
+              <Bar
+                key={label}
+                label={label}
+                value={value}
+                max={10}
+                caption={`${value}/10`}
+                tone="primary"
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-4 border-t border-border pt-6">
+        <h4 className="font-display text-xl text-gold">Archetype Composition</h4>
+        <p className="text-xs text-muted-foreground">
+          Ranked composite counts. Equal counts indicate equally ranked archetypes, not a hierarchy
+          of psychological ability.
+        </p>
+        {profile.ranked.map((archetype) => (
+          <Bar
+            key={archetype.name}
+            label={archetype.name}
+            value={archetype.score}
+            max={20}
+            caption={`${archetype.score}/20`}
+            tone="primary"
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Results({
   test,
   scores,
@@ -852,6 +975,13 @@ function Results({
   const session = useSession();
   const label = test.resultLabel?.(scores);
   const summary = test.resultSummary?.(scores);
+
+  const inkblot = test.slug === "perceptual-inkblot";
+
+  const unobserved = (key: string) =>
+    inkblot &&
+    ((key === "holistic" && scores["holisticUnobserved"] === 1) ||
+      (key === "structural" && scores["structuralUnobserved"] === 1));
   const note = test.archetypeNote(scores);
   const archetypes = note.slugs
     .map((slug) => ARCHETYPES.find((a) => a.slug === slug))
@@ -875,9 +1005,17 @@ function Results({
           <h2 className="mt-2 font-display text-4xl text-gold sm:text-5xl">{label}</h2>
         ) : null}
         {summary ? (
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-foreground/85">
-            {summary}
-          </p>
+          <div
+            className={`mx-auto mt-4 max-w-xl space-y-4 text-sm leading-relaxed text-foreground/85 ${inkblot ? "text-left" : ""}`}
+          >
+            {summary
+              .replace(/\\n/g, "\n")
+              .split(/\n\s*\n/)
+              .filter((paragraph) => paragraph.trim())
+              .map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+          </div>
         ) : null}
         {test.disclaimer ? (
           <p className="mx-auto mt-4 max-w-xl rounded-md border border-border bg-background/40 p-3 text-xs leading-relaxed text-muted-foreground">
@@ -928,6 +1066,41 @@ function Results({
           ).map((dim) => {
             const score = scores[dim.key] ?? 0;
             const band = bandFor(dim, score);
+            if (unobserved(dim.key)) {
+              return (
+                <div key={dim.key} className="space-y-1">
+                  <p className="text-sm text-foreground">{dim.label}</p>
+                  <p className="text-xs text-muted-foreground">Insufficient qualifying responses</p>
+                </div>
+              );
+            }
+
+            if (inkblot) {
+              const coverage = perceptualCoverage(scores, dim.key);
+              const relative = dim.key === "holistic" || dim.key === "structural";
+
+              return (
+                <div key={dim.key} className="space-y-2">
+                  <Bar
+                    label={dim.label}
+                    value={score}
+                    max={100}
+                    caption={
+                      relative && coverage !== undefined && coverage < 5
+                        ? `${score}/100 · Limited coverage`
+                        : `${score}/100 · ${band.label}`
+                    }
+                    tone="primary"
+                  />
+                  {relative && coverage !== undefined ? (
+                    <p className="text-xs text-muted-foreground">
+                      Based on {coverage} of 10 qualifying responses.
+                    </p>
+                  ) : null}
+                </div>
+              );
+            }
+
             if (test.slug === "cognitive-functions") {
               return (
                 <div key={dim.key} className="space-y-1">
@@ -1092,6 +1265,8 @@ function Results({
         </Link>
       ) : null}
 
+      {inkblot ? <PerceptualFingerprint scores={scores} /> : null}
+
       {grouped ? <GroupedProfile test={test} scores={scores} /> : null}
       {!grouped && (test.dimensions.length > 0 || details?.length) ? (
         <div className="panel p-6 sm:p-8">
@@ -1106,13 +1281,35 @@ function Results({
             {test.dimensions.map((dim) => {
               const score = scores[dim.key] ?? 0;
               const band = bandFor(dim, score);
+
+              if (unobserved(dim.key)) {
+                return (
+                  <div key={dim.key}>
+                    <h3 className="font-display text-xl text-foreground">{dim.label}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Insufficient qualifying responses. A descriptive preference cannot be
+                      estimated for this dimension.
+                    </p>
+                  </div>
+                );
+              }
+
               return (
                 <div key={dim.key}>
                   <h3 className="font-display text-xl text-foreground">
-                    {dim.label} <span className="text-sm text-primary/80">— {band.label}</span>
+                    {dim.label}{" "}
+                    <span className="text-sm text-primary/80">
+                      {inkblot && perceptualCoverageReflection(scores, dim.key)
+                        ? "· Interpret cautiously"
+                        : `· ${band.label}`}
+                    </span>
                   </h3>
                   <p className="mt-1 text-xs italic text-muted-foreground">{dim.blurb}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">{band.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">
+                    {inkblot
+                      ? (perceptualCoverageReflection(scores, dim.key) ?? band.text)
+                      : band.text}
+                  </p>
                 </div>
               );
             })}
@@ -1196,6 +1393,7 @@ function Results({
       <div className="flex flex-wrap items-center gap-3">
         {![
           ...waveTwoPrivate,
+          "perceptual-inkblot",
           "intolerance-of-uncertainty",
           "rejection-sensitivity",
           "cognitive-functions",
@@ -2361,6 +2559,141 @@ function DarkTriadEducation() {
           </a>
         </p>
       </div>
+    </section>
+  );
+}
+
+const inkblotFaqs = [
+  {
+    question: "What is the Bilateral Perceptual & Associative Style Inventory?",
+    answer:
+      "It is a free educational self-reflection inventory using ten original symmetrical inkblot illustrations. Participants identify where their attention goes and which visual qualities influence their associations.",
+  },
+  {
+    question: "Is this a clinical inkblot test?",
+    answer:
+      "No. This is an independently developed exploratory inventory, not a standardized clinical instrument. It does not use clinical scoring protocols and has not been psychometrically validated.",
+  },
+  {
+    question: "What do the four perceptual dimensions mean?",
+    answer:
+      "Holistic Synthesis describes whole-image versus detail preferences. Structural Control compares recognizable form with atmosphere. Imaginative Ideation reflects imagined movement, while Perspective Flexibility summarizes selections involving negative space and texture.",
+  },
+  {
+    question: "Can my perceptual archetype change?",
+    answer:
+      "Yes. Your selections may vary with attention, familiarity, context and current experience. Archetypes summarize the responses from a particular session rather than defining a permanent personality type.",
+  },
+  {
+    question: "Can inkblot responses diagnose mental health conditions?",
+    answer:
+      "No. This inventory cannot diagnose mental health conditions, establish emotional functioning, or replace a professional psychological evaluation. Its interpretations are intended solely as prompts for personal reflection.",
+  },
+];
+
+const inkblotFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: inkblotFaqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
+
+function InkblotEducation() {
+  return (
+    <section className="mt-12 space-y-6 text-sm leading-relaxed text-muted-foreground">
+      <h2 className="font-display text-2xl text-foreground">
+        Understanding Perceptual and Associative Style
+      </h2>
+
+      <p>
+        Ambiguous images offer multiple possible interpretations. Some viewers notice the complete
+        composition first, while others focus on individual contours, imagined movement, color, or
+        the spaces between visible forms. This inventory invites you to explore those preferences
+        without assuming that any particular response is better or healthier than another.
+      </p>
+
+      <h3 className="font-display text-lg text-foreground">Figure-Ground Perception</h3>
+      <p>
+        Figure-ground organization describes how visual attention distinguishes an object from its
+        surrounding background. Negative space can sometimes become the most noticeable part of an
+        image, demonstrating how the same visual information can support different interpretations.
+      </p>
+
+      <h3 className="font-display text-lg text-foreground">
+        Form, Movement, Atmosphere and Texture
+      </h3>
+      <p>
+        Recognizable shapes, imagined action, sensory atmosphere and surface qualities offer
+        different ways of experiencing an ambiguous composition. Your selections describe what
+        attracted your attention during this session. They do not directly measure intelligence,
+        creativity, emotional sensitivity or psychological functioning.
+      </p>
+
+      <h3 className="font-display text-lg text-foreground">
+        Comparing Approaches to Self-Reflection
+      </h3>
+
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-border text-foreground">
+              <th className="p-3">Approach</th>
+              <th className="p-3">Focus</th>
+              <th className="p-3">Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-b border-border">
+              <td className="p-3">Bilateral Perceptual Inventory</td>
+              <td className="p-3">Visual associations</td>
+              <td className="p-3">Exploratory session preferences</td>
+            </tr>
+            <tr className="border-b border-border">
+              <td className="p-3">Color-based reflection</td>
+              <td className="p-3">Subjective color preferences</td>
+              <td className="p-3">Context-dependent reflection</td>
+            </tr>
+            <tr className="border-b border-border">
+              <td className="p-3">Big Five</td>
+              <td className="p-3">Self-reported personality traits</td>
+              <td className="p-3">Trait-based personality framework</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        For a complementary self-report perspective, explore the{" "}
+        <a href="/tests/big-five" className="text-primary hover:underline">
+          Big Five Personality Test
+        </a>{" "}
+        or the{" "}
+        <a href="/tests/intolerance-of-uncertainty" className="text-primary hover:underline">
+          Intolerance of Uncertainty assessment
+        </a>
+        .
+      </p>
+
+      <h2 className="font-display text-2xl text-foreground">Frequently Asked Questions</h2>
+
+      {inkblotFaqs.map(({ question, answer }) => (
+        <div key={question} className="space-y-2">
+          <h3 className="font-medium text-foreground">{question}</h3>
+          <p>{answer}</p>
+        </div>
+      ))}
+
+      <p className="rounded-lg border border-border p-4 text-xs">
+        Educational self-reflection only. This original inventory is not a validated diagnostic
+        instrument. If you are experiencing a mental health crisis in the United States, call or
+        text 988 for support.
+      </p>
     </section>
   );
 }

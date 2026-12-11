@@ -22,7 +22,8 @@ create table if not exists public.saved_assessments (
       'autism-quotient', 'intolerance-of-uncertainty', 'rejection-sensitivity',
       'cognitive-functions', 'perfectionism', 'social-anxiety-traits',
       'self-compassion', 'alexithymia', 'psychological-flexibility',
-      'defense-mechanisms', 'maladaptive-schemas'
+      'defense-mechanisms', 'maladaptive-schemas',
+      'perceptual-inkblot'
     )),
   constraint saved_assessments_version_check check (result_version = 1),
   constraint saved_assessments_label_check

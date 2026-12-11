@@ -1,3 +1,4 @@
+import { hasPerceptualCoverage } from "./tests/perceptual-inkblot";
 import { perfectionismReflection } from "./tests/perfectionism";
 import {
   leadingCognitiveComparisons,
@@ -37,6 +38,71 @@ export function integratedRead(p: Profile): string {
       `Your Enneagram ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} offers a motivational lens centered on ${p.ennea.coreDesire.toLowerCase().replace(/\.$/, "")}.`,
     );
   }
+  const inkblot = results["perceptual-inkblot"];
+
+  if (inkblot) {
+    const holistic = inkblot["holistic"];
+    const structural = inkblot["structural"];
+    const imaginative = inkblot["imaginative"];
+    const flexibility = inkblot["flexibility"];
+
+    const holisticObserved = hasPerceptualCoverage(inkblot, "holistic");
+    const structuralObserved = hasPerceptualCoverage(inkblot, "structural");
+
+    const reflections: string[] = [];
+
+    if (holisticObserved && high(holistic)) {
+      reflections.push(
+        isL(p, "N")
+          ? "Your preference for complete visual compositions offers an interesting parallel with your reported interest in patterns and possibilities, although these frameworks measure different things."
+          : "Your inkblot selections favored complete compositions, inviting reflection on when an overall impression helps you understand unfamiliar information.",
+      );
+    } else if (holisticObserved && low(holistic)) {
+      reflections.push(
+        "Your inkblot selections favored individual details. Consider when examining specific evidence helps you build a broader understanding.",
+      );
+    }
+
+    if (structuralObserved && high(structural)) {
+      reflections.push(
+        high(iu?.["predictability"])
+          ? "Recognizable visual structures and your reported desire for predictability offer a useful comparison between perceptual clarity and everyday uncertainty, without establishing a shared cause."
+          : "Recognizable visual structures provided a preferred anchor when interpreting ambiguous images.",
+      );
+    } else if (structuralObserved && low(structural)) {
+      reflections.push(
+        "Atmosphere outweighed recognizable form in your qualifying visual selections, offering a reflection on how sensory character contributes to your impressions.",
+      );
+    }
+
+    if (high(imaginative)) {
+      reflections.push(
+        isBand(p, "Openness", "high")
+          ? "Frequent imagined movement and higher reported Openness offer distinct perspectives on exploring possibilities."
+          : "Imagined movement featured prominently in your visual associations, inviting reflection on your enjoyment of narrative and possibility.",
+      );
+    } else if (low(imaginative) && isBand(p, "Openness", "high")) {
+      reflections.push(
+        "Higher reported Openness alongside infrequent imagined movement illustrates that intellectual curiosity and visual storytelling are distinct preferences.",
+      );
+    }
+
+    if (high(flexibility)) {
+      reflections.push(
+        "Negative space and texture frequently attracted your attention, offering a reflection on the value of looking beyond immediately recognizable forms.",
+      );
+    }
+
+    core.push(
+      "Perceptual reflection: " +
+        (reflections[0] ??
+          "Your visual associations provide an additional lens for exploring how you approach ambiguous images.") +
+        " This exploratory inventory does not establish enduring personality traits.",
+    );
+
+    if (reflections.length > 1) dynamics.push(reflections[1]!);
+  }
+
   const cognitive = cognitiveFunctionReflection(results["cognitive-functions"], p.mbti?.type);
   if (cognitive) {
     const comparisons = leadingCognitiveComparisons(results["cognitive-functions"]);
