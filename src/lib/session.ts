@@ -113,7 +113,7 @@ export function setSession(patch: Partial<SessionState> | ((s: SessionState) => 
   if (hadDossier || state.dossier?.p1) state = { ...state, hasGeneratedDossier: true };
   if (typeof window !== "undefined") {
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(clearEvolutionarySummary(state)));
+      window.localStorage.setItem(KEY, serializePersistentSession(state));
     } catch {
       /* ignore */
     }
@@ -130,6 +130,10 @@ export function clearEvolutionarySummary(s: SessionState): SessionState {
     dossier: undefined,
     hasGeneratedDossier: Boolean(s.dossier?.p1 || s.hasGeneratedDossier),
   };
+}
+
+export function serializePersistentSession(s: SessionState): string {
+  return JSON.stringify(clearEvolutionarySummary(s));
 }
 
 export function evolutionaryAccountState(s: SessionState, accountId: string | null): SessionState {
