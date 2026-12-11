@@ -5,6 +5,21 @@ import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessm
 const title = "Evolutionary Personality & Clinical Distress Inventory | Cosmic Dossier";
 const description =
   "Explore 15 personality styles, four recent distress domains and three evolutionary polarities in a 120-item educational inventory. Free preview, optional $4 detailed report.";
+const url = "https://www.cosmicdossier.com/assessments/evolutionary-personality-inventory";
+const structured = {
+  "@context": "https://schema.org",
+  "@type": ["Quiz", "WebApplication"],
+  name: "Evolutionary Personality & Clinical Distress Inventory",
+  description,
+  url,
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web",
+  isAccessibleForFree: true,
+  offers: [
+    { "@type": "Offer", name: "Free results preview", price: "0.00", priceCurrency: "USD" },
+    { "@type": "Offer", name: "Optional detailed report", price: "4.00", priceCurrency: "USD" },
+  ],
+};
 export const Route = createFileRoute("/assessments/evolutionary-personality-inventory")({
   loader: () => evolutionaryAvailability(),
   head: ({ loaderData }) => ({
@@ -13,13 +28,21 @@ export const Route = createFileRoute("/assessments/evolutionary-personality-inve
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:image", content: "https://www.cosmicdossier.com/social-card.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: "https://www.cosmicdossier.com/social-card.png" },
       ...(!loaderData?.indexable ? [{ name: "robots", content: "noindex,nofollow" }] : []),
     ],
+    links: [{ rel: "canonical", href: url }],
   }),
   component: InventoryRoute,
 });
 function InventoryRoute() {
-  const { available } = Route.useLoaderData();
+  const { available, indexable } = Route.useLoaderData();
   if (!available)
     return (
       <main className="mx-auto max-w-3xl px-6 py-24">
@@ -30,5 +53,10 @@ function InventoryRoute() {
         </a>
       </main>
     );
-  return <EvolutionaryAssessment />;
+  return (
+    <>
+      {indexable && <script type="application/ld+json">{JSON.stringify(structured)}</script>}
+      <EvolutionaryAssessment />
+    </>
+  );
 }
