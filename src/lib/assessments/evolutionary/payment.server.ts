@@ -110,6 +110,7 @@ export async function resumeAssessmentCheckout(userId: string, sessionId: string
     metadata?.["product"] !== product ||
     session["mode"] !== "payment" ||
     session["status"] !== "open" ||
+    session["allow_promotion_codes"] !== true ||
     session["payment_status"] !== "unpaid" ||
     session["currency"] !== "usd" ||
     session["amount_subtotal"] !== price ||
