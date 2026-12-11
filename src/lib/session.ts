@@ -78,7 +78,8 @@ function hydrate() {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (raw) {
-      state = { ...initial, ...(JSON.parse(raw) as SessionState) };
+      state = clearEvolutionarySummary({ ...initial, ...(JSON.parse(raw) as SessionState) });
+        window.localStorage.setItem(KEY, JSON.stringify(state));
       if (state.dossier && state.dossierRevision !== DOSSIER_REVISION) {
         state = {
           ...state,
@@ -112,7 +113,7 @@ export function setSession(patch: Partial<SessionState> | ((s: SessionState) => 
   if (hadDossier || state.dossier?.p1) state = { ...state, hasGeneratedDossier: true };
   if (typeof window !== "undefined") {
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(state));
+      window.localStorage.setItem(KEY, JSON.stringify(clearEvolutionarySummary(state)));
     } catch {
       /* ignore */
     }
