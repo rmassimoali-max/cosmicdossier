@@ -1,8 +1,9 @@
 /// <reference types="bun" />
 import { describe, expect, test } from "bun:test";
+import { dossierFor } from "./synthesis";
 import { buildProfile } from "./profile";
 import { integratedRead } from "./integrated-read";
-import { clearEvolutionarySummary, emptyPerson, type EvolutionarySummary } from "./session";
+import { clearEvolutionarySummary, evolutionaryAccountState, emptyPerson, type EvolutionarySummary } from "./session";
 
 const summary: EvolutionarySummary = {
   personality: { aloof: 77, reticent: 72 },
@@ -40,5 +41,67 @@ describe("evolutionary dossier", () => {
     expect(cleared.dossier).toBeUndefined();
     expect(cleared.p1.mbti).toBe("INFJ");
     expect(cleared.hasGeneratedDossier).toBe(true);
+  });
+});
+
+describe("expanded evolutionary synthesis", () => {
+  test("standalone profile supplies executive and individual reflections", () => {
+    const report = dossierFor({ ...emptyPerson(), evolutionary: summary });
+    expect(report.executiveSummary).toContain("aloof, reticent");
+    expect(report.executiveSummary).toContain("hypothetical");
+    const body = (title: string) => report.sections.find(s => s.title === title)?.body ?? "";
+    expect(body("Emotional Processing")).toContain("evaluation");
+    expect(body("Internal Motivation")).toContain("pain avoidance");
+    expect(body("Stress Response")).toContain("anxiety");
+    expect(body("Career & Work Style")).toContain("independent work");
+    expect(body("Growth Areas")).toContain("anticipated evaluation");
+    expect(report.sections.some(s => s.title === "Possible Strengths")).toBe(true);
+    expect(report.sections.some(s => s.title === "Possible Blind Spots")).toBe(true);
+    expect(report.sections.some(s => s.title === "Insufficient cross-assessment data")).toBe(true);
+  });
+  test("combined profile retains MBTI and evolutionary evidence", () => {
+    const report = dossierFor({ ...emptyPerson(), mbti: "INFJ", evolutionary: summary });
+    expect(report.executiveSummary).toContain("INFJ");
+    expect(report.executiveSummary).toContain("aloof");
+    expect(report.sections.some(s => s.title.includes("MBTI"))).toBe(true);
+  });
+  test("flagged profile suppresses new interpretations", () => {
+    const report = dossierFor({ ...emptyPerson(), evolutionary: { ...summary, flagged: true } });
+    const serialized = JSON.stringify(report.sections);
+    expect(report.executiveSummary).toContain("withheld");
+    expect(report.executiveSummary).not.toContain("aloof");
+    expect(serialized).not.toContain("pain avoidance");
+    expect(serialized).not.toContain("independent work");
+    expect(serialized).not.toContain("Relative recent distress indicators");
+  });
+  test("existing MBTI-only dossier is not assigned evolutionary evidence", () => {
+    const report = dossierFor({ ...emptyPerson(), mbti: "INFJ" });
+    expect(report.executiveSummary).toContain("INFJ");
+    expect(report.executiveSummary).not.toContain("evolutionary");
+  });
+});
+
+describe("evolutionary account reconciliation", () => {
+  const owned = { ...emptyPerson(), mbti: "INFJ", evolutionary: { ...summary, accountId: "account-a" } };
+  const state = { p1: owned, dossier: { p1: { headline: "Example", synthesis: "Sensitive", dominantTraits: [], sections: [] } } };
+  test("matching account preserves summary and generated report", () => {
+    expect(evolutionaryAccountState(state, "account-a")).toBe(state);
+  });
+  test("different or missing account clears sensitive summary and cached report", () => {
+    for (const id of ["account-b", null]) {
+      const cleared = evolutionaryAccountState(state, id);
+      expect(cleared.p1.evolutionary).toBeUndefined();
+      expect(cleared.dossier).toBeUndefined();
+      expect(cleared.p1.mbti).toBe("INFJ");
+    }
+  });
+  test("legacy unowned summary is cleared", () => {
+    expect(evolutionaryAccountState({ p1: { ...emptyPerson(), evolutionary: summary } }, "account-a").p1.evolutionary).toBeUndefined();
+  });
+  test("partner mismatch also clears both summaries", () => {
+    const cleared = evolutionaryAccountState({ ...state, p2: { ...owned, evolutionary: { ...summary, accountId: "account-b" } } }, "account-a");
+    expect(cleared.p1.evolutionary).toBeUndefined();
+    expect(cleared.p2?.evolutionary).toBeUndefined();
+    expect(cleared.dossier).toBeUndefined();
   });
 });
