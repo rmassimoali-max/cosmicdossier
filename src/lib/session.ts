@@ -79,7 +79,7 @@ function hydrate() {
     const raw = window.localStorage.getItem(KEY);
     if (raw) {
       state = clearEvolutionarySummary({ ...initial, ...(JSON.parse(raw) as SessionState) });
-        window.localStorage.setItem(KEY, JSON.stringify(state));
+      window.localStorage.setItem(KEY, JSON.stringify(state));
       if (state.dossier && state.dossierRevision !== DOSSIER_REVISION) {
         state = {
           ...state,
