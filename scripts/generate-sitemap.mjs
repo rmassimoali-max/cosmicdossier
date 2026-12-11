@@ -1,3 +1,4 @@
+import { isAssessmentEnabled as isEvolutionaryEnabled } from "../src/lib/assessments/evolutionary/releaseConfig.mjs";
 import { isAssessmentEnabled } from "../src/lib/assessments/comprehensive-psy5/releaseConfig.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -133,6 +134,9 @@ for (const match of psychoticRegistry[1].matchAll(/^  "?([a-z0-9-]+)"?:/gm)) {
 const inventoryUrl = `${SITE_URL}/assessments/comprehensive-psy5-personality-inventory`;
 allUrls.delete(inventoryUrl);
 if (isAssessmentEnabled(process.env)) allUrls.add(inventoryUrl);
+const evolutionaryUrl = `${SITE_URL}/assessments/evolutionary-personality-inventory`;
+allUrls.delete(evolutionaryUrl);
+if (isEvolutionaryEnabled(process.env)) allUrls.add(evolutionaryUrl);
 
 allUrls.add(`${SITE_URL}/articles`);
 for (const slug of [
