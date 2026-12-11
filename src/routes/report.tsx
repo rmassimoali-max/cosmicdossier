@@ -245,7 +245,8 @@ function DossierView({
         <section className="panel space-y-5 p-6">
           <h4 className="font-display text-2xl text-gold">Evolutionary Personality Profile</h4>
           <p className="text-sm text-muted-foreground">
-            Provisional T-scores (display scale 20–85), not population norms or diagnostic thresholds.{" "}
+            Provisional T-scores (display scale 20–85), not population norms or diagnostic
+            thresholds.{" "}
             {person.evolutionary.flagged ? "Response-quality indicators warrant caution." : ""}
           </p>
           {Object.entries(person.evolutionary.personality).map(([id, value]) => (
@@ -287,8 +288,16 @@ function DossierView({
           </h5>
           {Object.entries(person.evolutionary.distress).map(([id, value]) => (
             <div key={id} className="space-y-1">
-              <div className="flex justify-between text-sm"><span>{SCALE_DEFINITIONS[id as ScaleId]?.label ?? id}</span><span>{value.toFixed(1)}</span></div>
-              <progress aria-label={SCALE_DEFINITIONS[id as ScaleId]?.label ?? id} className="w-full accent-slate-500" max={65} value={Math.max(0, Math.min(65, value - 20))} />
+              <div className="flex justify-between text-sm">
+                <span>{SCALE_DEFINITIONS[id as ScaleId]?.label ?? id}</span>
+                <span>{value.toFixed(1)}</span>
+              </div>
+              <progress
+                aria-label={SCALE_DEFINITIONS[id as ScaleId]?.label ?? id}
+                className="w-full accent-slate-500"
+                max={65}
+                value={Math.max(0, Math.min(65, value - 20))}
+              />
             </div>
           ))}
           <p className="text-sm text-muted-foreground">

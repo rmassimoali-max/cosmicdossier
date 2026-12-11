@@ -229,17 +229,21 @@ export async function downloadDossierPdf(args: {
       );
       if (p.evolutionary.flagged)
         write("Response-quality indicators warrant caution.", 10, "italic", 5);
-      for (const [id, value] of Object.entries(p.evolutionary.personality))
-        scoreBar(id, value);
+      for (const [id, value] of Object.entries(p.evolutionary.personality)) scoreBar(id, value);
       ensure(145);
       sectionHeading("Motivational polarities");
       for (const [id, value] of Object.entries(p.evolutionary.polarities)) {
         ensure(26);
-        write(id.replaceAll("_", " / ") + ": " + (value > 0 ? "+" : "") + value.toFixed(1), 10, "normal", 0);
+        write(
+          id.replaceAll("_", " / ") + ": " + (value > 0 ? "+" : "") + value.toFixed(1),
+          10,
+          "normal",
+          0,
+        );
         doc.setFillColor(232, 234, 239);
         doc.rect(margin, y, width, 5, "F");
         const center = margin + width / 2;
-        const offset = Math.max(-1, Math.min(1, value / 65)) * width / 2;
+        const offset = (Math.max(-1, Math.min(1, value / 65)) * width) / 2;
         doc.setFillColor(181, 154, 96);
         doc.rect(Math.min(center, center + offset), y, Math.abs(offset), 5, "F");
         doc.setDrawColor(30, 41, 59);
