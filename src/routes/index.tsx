@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { ARCHETYPES } from "@/lib/archetypes";
+import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
 import { assessmentAvailability } from "@/lib/assessments/comprehensive-psy5/assessment.functions";
 
 export const Route = createFileRoute("/")({
@@ -23,7 +24,13 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: () => assessmentAvailability(),
+  loader: async () => {
+    const [psy5, evolutionary] = await Promise.all([
+      assessmentAvailability(),
+      evolutionaryAvailability(),
+    ]);
+    return { available: psy5.available, evolutionaryAvailable: evolutionary.available };
+  },
   component: Landing,
 });
 const SAMPLE_EXCERPTS = [
@@ -58,7 +65,7 @@ const TOPICS = [
 ];
 
 function Landing() {
-  const { available } = Route.useLoaderData();
+  const { available, evolutionaryAvailable } = Route.useLoaderData();
   const [active, setActive] = useState(0);
   const track = useRef<HTMLDivElement>(null);
 
@@ -136,7 +143,9 @@ function Landing() {
             </Link>
           </article>
           {available && (
-            <article className="panel flex min-w-0 flex-col p-5 md:col-span-2">
+            <article
+              className={`panel flex min-w-0 flex-col p-5 ${evolutionaryAvailable ? "" : "md:col-span-2"}`}
+            >
               <h3 className="font-display text-2xl text-gold">
                 216-Item Comprehensive Inventory ($4.00)
               </h3>
@@ -152,6 +161,28 @@ function Landing() {
                 className="mt-5 flex min-h-11 items-center text-primary"
               >
                 Unlock Full Assessment →
+              </a>
+            </article>
+          )}
+          {evolutionaryAvailable && (
+            <article
+              className={`panel flex min-w-0 flex-col p-5 ${available ? "" : "md:col-span-2"}`}
+            >
+              <h3 className="font-display text-2xl text-gold">
+                Evolutionary Personality &amp; Clinical Distress Inventory
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                Explore personality styles, recent distress and motivational polarities in a
+                120-item inventory. Free results preview; detailed printable report $4.00.
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Account required. Educational, not clinically validated or diagnostic.
+              </p>
+              <a
+                href="/assessments/evolutionary-personality-inventory"
+                className="mt-5 flex min-h-11 items-center text-primary"
+              >
+                Start Assessment →
               </a>
             </article>
           )}

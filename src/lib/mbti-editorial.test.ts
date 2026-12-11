@@ -1,4 +1,3 @@
-// @ts-expect-error Bun provides this module at test runtime.
 import { describe, expect, test } from "bun:test";
 import { MBTI_STACKS, RELATED_MBTI_ARTICLES, type EditorialType } from "./mbti-editorial";
 import { MBTI_EDITORIAL } from "./mbti-editorial-library";

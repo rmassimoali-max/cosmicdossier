@@ -2,7 +2,16 @@ import { useEffect, useState } from "react";
 import type { NatalChart } from "./astro";
 import type { Estimate } from "./assessments";
 
+export type EvolutionarySummary = {
+  accountId?: string | undefined;
+  personality: Record<string, number>;
+  distress: Record<string, number>;
+  polarities: Record<string, number>;
+  flagged: boolean;
+};
+
 export type PersonInput = {
+  evolutionary?: EvolutionarySummary | undefined;
   name: string;
   dob: string;
   birthTime: string;
@@ -69,7 +78,8 @@ function hydrate() {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (raw) {
-      state = { ...initial, ...(JSON.parse(raw) as SessionState) };
+      state = clearEvolutionarySummary({ ...initial, ...(JSON.parse(raw) as SessionState) });
+      window.localStorage.setItem(KEY, JSON.stringify(state));
       if (state.dossier && state.dossierRevision !== DOSSIER_REVISION) {
         state = {
           ...state,
@@ -103,12 +113,42 @@ export function setSession(patch: Partial<SessionState> | ((s: SessionState) => 
   if (hadDossier || state.dossier?.p1) state = { ...state, hasGeneratedDossier: true };
   if (typeof window !== "undefined") {
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(state));
+      window.localStorage.setItem(KEY, serializePersistentSession(state));
     } catch {
       /* ignore */
     }
   }
   listeners.forEach((l) => l());
+}
+
+export function clearEvolutionarySummary(s: SessionState): SessionState {
+  if (!s.p1.evolutionary && !s.p2?.evolutionary) return s;
+  return {
+    ...s,
+    p1: { ...s.p1, evolutionary: undefined },
+    p2: s.p2 ? { ...s.p2, evolutionary: undefined } : s.p2,
+    dossier: undefined,
+    hasGeneratedDossier: Boolean(s.dossier?.p1 || s.hasGeneratedDossier),
+  };
+}
+
+export function serializePersistentSession(s: SessionState): string {
+  return JSON.stringify(clearEvolutionarySummary(s));
+}
+
+export function evolutionaryAccountState(s: SessionState, accountId: string | null): SessionState {
+  const summaries = [s.p1.evolutionary, s.p2?.evolutionary].filter(Boolean);
+  return summaries.some((summary) => !accountId || summary?.accountId !== accountId)
+    ? clearEvolutionarySummary(s)
+    : s;
+}
+
+export function reconcileEvolutionaryAccount(accountId: string | null) {
+  setSession((s) => evolutionaryAccountState(s, accountId));
+}
+
+export function removeLocalEvolutionarySummary() {
+  setSession(clearEvolutionarySummary);
 }
 
 export function resetSession() {
@@ -125,7 +165,16 @@ export function useSession(): SessionState {
     setReady(true);
     const l = () => force((n) => n + 1);
     listeners.add(l);
+    const sync = (event: StorageEvent) => {
+      if (event.key !== KEY && event.key !== null) return;
+      hydrated = false;
+      state = initial;
+      hydrate();
+      listeners.forEach((listener) => listener());
+    };
+    window.addEventListener("storage", sync);
     return () => {
+      window.removeEventListener("storage", sync);
       listeners.delete(l);
     };
   }, []);

@@ -1,3 +1,4 @@
+import { SCALE_DEFINITIONS, type ScaleId } from "@/data/evolutionaryInventory120";
 import type { Dossier, PersonInput } from "./session";
 import { ageFrom } from "./session";
 import type { NatalChart } from "./astro";
@@ -201,6 +202,69 @@ export async function downloadDossierPdf(args: {
         11,
         "italic",
         10,
+      );
+    }
+    if (p.evolutionary) {
+      const scoreBar = (id: string, value: number, distress = false) => {
+        ensure(23);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(30, 41, 59);
+        doc.text(SCALE_DEFINITIONS[id as ScaleId]?.label ?? id, margin, y);
+        doc.text(value.toFixed(1), pageW - margin, y, { align: "right" });
+        doc.setFillColor(232, 234, 239);
+        doc.rect(margin, y + 4, width, 5, "F");
+        doc.setFillColor(distress ? 100 : 181, distress ? 116 : 154, distress ? 139 : 96);
+        doc.rect(margin, y + 4, width * Math.max(0, Math.min(1, (value - 20) / 65)), 5, "F");
+        lastContentPage = doc.getNumberOfPages();
+        y += 23;
+      };
+      ensure(440);
+      sectionHeading("Evolutionary Personality Profile");
+      write(
+        "Provisional T-scores (display scale 20–85); hypothetical reference parameters, not population norms or diagnostic thresholds.",
+        10,
+        "normal",
+        5,
+      );
+      if (p.evolutionary.flagged)
+        write("Response-quality indicators warrant caution.", 10, "italic", 5);
+      for (const [id, value] of Object.entries(p.evolutionary.personality)) scoreBar(id, value);
+      ensure(145);
+      sectionHeading("Motivational polarities");
+      for (const [id, value] of Object.entries(p.evolutionary.polarities)) {
+        ensure(26);
+        write(
+          id.replaceAll("_", " / ") + ": " + (value > 0 ? "+" : "") + value.toFixed(1),
+          10,
+          "normal",
+          0,
+        );
+        doc.setFillColor(232, 234, 239);
+        doc.rect(margin, y, width, 5, "F");
+        const center = margin + width / 2;
+        const offset = (Math.max(-1, Math.min(1, value / 65)) * width) / 2;
+        doc.setFillColor(181, 154, 96);
+        doc.rect(Math.min(center, center + offset), y, Math.abs(offset), 5, "F");
+        doc.setDrawColor(30, 41, 59);
+        doc.line(center, y - 2, center, y + 7);
+        y += 12;
+      }
+      write(
+        "Positive contrasts favor pleasure, active and self; negative contrasts favor pain, passive and other.",
+        10,
+        "normal",
+        5,
+      );
+      ensure(165);
+      sectionHeading("Recent distress at assessment completion");
+      for (const [id, value] of Object.entries(p.evolutionary.distress))
+        write(id.replaceAll("_", " ") + ": " + value.toFixed(1), 11, "normal", 3);
+      write(
+        "These scores describe the two weeks preceding assessment completion, not enduring personality.",
+        10,
+        "normal",
+        8,
       );
     }
     for (const s of args.dossier.sections) {

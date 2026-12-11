@@ -29,10 +29,10 @@ import { Route as ReportRouteImport } from './routes/report'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedAssessmentsRouteImport } from './routes/saved-assessments'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SupportInquiryRouteImport } from './routes/support-inquiry'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AnxietyDisordersIndexRouteImport } from './routes/anxiety-disorders/index'
 import { Route as AnxietyDisordersSlugRouteImport } from './routes/anxiety-disorders/$slug'
-import { Route as SupportInquiryRouteImport } from './routes/support-inquiry'
 import { Route as ArchetypeSlugRouteImport } from './routes/archetype/$slug'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
@@ -46,6 +46,7 @@ import { Route as ArticlesTherapyTreatmentApproachesRouteImport } from './routes
 import { Route as ArticlesTraumaAndStressorDisordersRouteImport } from './routes/articles/trauma-and-stressor-disorders'
 import { Route as AssessmentKindRouteImport } from './routes/assessment.$kind'
 import { Route as AssessmentsComprehensivePsy5PersonalityInventoryRouteImport } from './routes/assessments.comprehensive-psy5-personality-inventory'
+import { Route as AssessmentsEvolutionaryPersonalityInventoryRouteImport } from './routes/assessments.evolutionary-personality-inventory'
 import { Route as AttachmentIndexRouteImport } from './routes/attachment/index'
 import { Route as AttachmentSlugRouteImport } from './routes/attachment/$slug'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
@@ -172,6 +173,11 @@ const SignInRoute = SignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupportInquiryRoute = SupportInquiryRouteImport.update({
+  id: '/support-inquiry',
+  path: '/support-inquiry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -185,11 +191,6 @@ const AnxietyDisordersIndexRoute = AnxietyDisordersIndexRouteImport.update({
 const AnxietyDisordersSlugRoute = AnxietyDisordersSlugRouteImport.update({
   id: '/anxiety-disorders/$slug',
   path: '/anxiety-disorders/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SupportInquiryRoute = SupportInquiryRouteImport.update({
-  id: '/support-inquiry',
-  path: '/support-inquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchetypeSlugRoute = ArchetypeSlugRouteImport.update({
@@ -264,6 +265,12 @@ const AssessmentsComprehensivePsy5PersonalityInventoryRoute =
   AssessmentsComprehensivePsy5PersonalityInventoryRouteImport.update({
     id: '/assessments/comprehensive-psy5-personality-inventory',
     path: '/assessments/comprehensive-psy5-personality-inventory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AssessmentsEvolutionaryPersonalityInventoryRoute =
+  AssessmentsEvolutionaryPersonalityInventoryRouteImport.update({
+    id: '/assessments/evolutionary-personality-inventory',
+    path: '/assessments/evolutionary-personality-inventory',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AttachmentIndexRoute = AttachmentIndexRouteImport.update({
@@ -417,9 +424,9 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
-  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -432,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/articles/trauma-and-stressor-disorders': typeof ArticlesTraumaAndStressorDisordersRoute
   '/assessment/$kind': typeof AssessmentKindRoute
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
+  '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
@@ -481,9 +489,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
-  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -496,6 +504,7 @@ export interface FileRoutesByTo {
   '/articles/trauma-and-stressor-disorders': typeof ArticlesTraumaAndStressorDisordersRoute
   '/assessment/$kind': typeof AssessmentKindRoute
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
+  '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
@@ -546,9 +555,9 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/saved-assessments': typeof SavedAssessmentsRoute
   '/sign-in': typeof SignInRoute
+  '/support-inquiry': typeof SupportInquiryRoute
   '/terms': typeof TermsRoute
   '/anxiety-disorders/$slug': typeof AnxietyDisordersSlugRoute
-  '/support-inquiry': typeof SupportInquiryRoute
   '/archetype/$slug': typeof ArchetypeSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/anxiety-disorders': typeof ArticlesAnxietyDisordersRoute
@@ -561,6 +570,7 @@ export interface FileRoutesById {
   '/articles/trauma-and-stressor-disorders': typeof ArticlesTraumaAndStressorDisordersRoute
   '/assessment/$kind': typeof AssessmentKindRoute
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
+  '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
@@ -612,9 +622,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/support-inquiry'
     | '/terms'
     | '/anxiety-disorders/$slug'
-    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -627,6 +637,7 @@ export interface FileRouteTypes {
     | '/articles/trauma-and-stressor-disorders'
     | '/assessment/$kind'
     | '/assessments/comprehensive-psy5-personality-inventory'
+    | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
@@ -676,9 +687,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/support-inquiry'
     | '/terms'
     | '/anxiety-disorders/$slug'
-    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -691,6 +702,7 @@ export interface FileRouteTypes {
     | '/articles/trauma-and-stressor-disorders'
     | '/assessment/$kind'
     | '/assessments/comprehensive-psy5-personality-inventory'
+    | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
@@ -740,9 +752,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/saved-assessments'
     | '/sign-in'
+    | '/support-inquiry'
     | '/terms'
     | '/anxiety-disorders/$slug'
-    | '/support-inquiry'
     | '/archetype/$slug'
     | '/articles/$slug'
     | '/articles/anxiety-disorders'
@@ -755,6 +767,7 @@ export interface FileRouteTypes {
     | '/articles/trauma-and-stressor-disorders'
     | '/assessment/$kind'
     | '/assessments/comprehensive-psy5-personality-inventory'
+    | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
     | '/auth/callback'
     | '/auth/confirmed'
@@ -805,9 +818,9 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SavedAssessmentsRoute: typeof SavedAssessmentsRoute
   SignInRoute: typeof SignInRoute
+  SupportInquiryRoute: typeof SupportInquiryRoute
   TermsRoute: typeof TermsRoute
   AnxietyDisordersSlugRoute: typeof AnxietyDisordersSlugRoute
-  SupportInquiryRoute: typeof SupportInquiryRoute
   ArchetypeSlugRoute: typeof ArchetypeSlugRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ArticlesAnxietyDisordersRoute: typeof ArticlesAnxietyDisordersRoute
@@ -820,6 +833,7 @@ export interface RootRouteChildren {
   ArticlesTraumaAndStressorDisordersRoute: typeof ArticlesTraumaAndStressorDisordersRoute
   AssessmentKindRoute: typeof AssessmentKindRoute
   AssessmentsComprehensivePsy5PersonalityInventoryRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
+  AssessmentsEvolutionaryPersonalityInventoryRoute: typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   AttachmentSlugRoute: typeof AttachmentSlugRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmedRoute: typeof AuthConfirmedRoute
@@ -991,6 +1005,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support-inquiry': {
+      id: '/support-inquiry'
+      path: '/support-inquiry'
+      fullPath: '/support-inquiry'
+      preLoaderRoute: typeof SupportInquiryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -1010,13 +1031,6 @@ declare module '@tanstack/react-router' {
       path: '/anxiety-disorders/$slug'
       fullPath: '/anxiety-disorders/$slug'
       preLoaderRoute: typeof AnxietyDisordersSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/support-inquiry': {
-      id: '/support-inquiry'
-      path: '/support-inquiry'
-      fullPath: '/support-inquiry'
-      preLoaderRoute: typeof SupportInquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archetype/$slug': {
@@ -1108,6 +1122,13 @@ declare module '@tanstack/react-router' {
       path: '/assessments/comprehensive-psy5-personality-inventory'
       fullPath: '/assessments/comprehensive-psy5-personality-inventory'
       preLoaderRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assessments/evolutionary-personality-inventory': {
+      id: '/assessments/evolutionary-personality-inventory'
+      path: '/assessments/evolutionary-personality-inventory'
+      fullPath: '/assessments/evolutionary-personality-inventory'
+      preLoaderRoute: typeof AssessmentsEvolutionaryPersonalityInventoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/attachment/': {
@@ -1309,9 +1330,9 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SavedAssessmentsRoute: SavedAssessmentsRoute,
   SignInRoute: SignInRoute,
+  SupportInquiryRoute: SupportInquiryRoute,
   TermsRoute: TermsRoute,
   AnxietyDisordersSlugRoute: AnxietyDisordersSlugRoute,
-  SupportInquiryRoute: SupportInquiryRoute,
   ArchetypeSlugRoute: ArchetypeSlugRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   ArticlesAnxietyDisordersRoute: ArticlesAnxietyDisordersRoute,
@@ -1329,6 +1350,8 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentKindRoute: AssessmentKindRoute,
   AssessmentsComprehensivePsy5PersonalityInventoryRoute:
     AssessmentsComprehensivePsy5PersonalityInventoryRoute,
+  AssessmentsEvolutionaryPersonalityInventoryRoute:
+    AssessmentsEvolutionaryPersonalityInventoryRoute,
   AttachmentSlugRoute: AttachmentSlugRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmedRoute: AuthConfirmedRoute,

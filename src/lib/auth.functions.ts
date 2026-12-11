@@ -126,7 +126,7 @@ export const getCurrentAccount = createServerFn({ method: "GET" }).handler(async
   let token = getCookie(ACCESS);
   if (!token) {
     const refresh = getCookie(REFRESH);
-    if (!refresh) return { email: null };
+    if (!refresh) return { email: null, accountId: null };
     try {
       const payload = await authRequest("token?grant_type=refresh_token", {
         refresh_token: refresh,
@@ -135,15 +135,18 @@ export const getCurrentAccount = createServerFn({ method: "GET" }).handler(async
       token = String(payload["access_token"] ?? "");
     } catch {
       clearTokens();
-      return { email: null };
+      return { email: null, accountId: null };
     }
   }
   try {
     const user = await authRequest("user", undefined, token);
-    return { email: typeof user["email"] === "string" ? user["email"] : null };
+    return {
+      email: typeof user["email"] === "string" ? user["email"] : null,
+      accountId: typeof user["id"] === "string" ? user["id"] : null,
+    };
   } catch {
     clearTokens();
-    return { email: null };
+    return { email: null, accountId: null };
   }
 });
 

@@ -1,11 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
+import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
 import { assessmentAvailability } from "@/lib/assessments/comprehensive-psy5/assessment.functions";
 import { TEST_CATEGORIES, testsInCategory } from "@/lib/tests";
 
 export const Route = createFileRoute("/tests/")({
-  loader: () => assessmentAvailability(),
+  loader: async () => {
+    const [psy5, evolutionary] = await Promise.all([
+      assessmentAvailability(),
+      evolutionaryAvailability(),
+    ]);
+    return { available: psy5.available, evolutionaryAvailable: evolutionary.available };
+  },
   head: () => ({
     meta: [
       { title: "Free Personality, Attachment & Trait Tests | Cosmic Dossier" },
@@ -31,7 +38,7 @@ export const Route = createFileRoute("/tests/")({
 });
 
 function TestsHub() {
-  const { available } = Route.useLoaderData();
+  const { available, evolutionaryAvailable } = Route.useLoaderData();
   return (
     <main className="relative min-h-screen">
       <StarField count={45} />
@@ -57,7 +64,30 @@ function TestsHub() {
             </a>
           </section>
         )}
-        {available && (
+        {evolutionaryAvailable && (
+          <section className="panel mt-6 border border-primary/40 p-6 sm:p-8">
+            <p className="tracking-cosmic text-xs text-primary">PREMIUM ASSESSMENT · 120 ITEMS</p>
+            <h2 className="mt-3 font-display text-2xl text-gold">
+              Evolutionary Personality &amp; Clinical Distress Inventory
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Explore 15 personality styles, four recent distress domains, three motivational
+              polarities and response-quality indicators. Complete the inventory for a free preview,
+              then optionally unlock your detailed report and printable PDF for $4.00.
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Account required. Original educational instrument without validated clinical
+              thresholds; not a diagnosis.
+            </p>
+            <a
+              href="/assessments/evolutionary-personality-inventory"
+              className="mt-5 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              Start Assessment →
+            </a>
+          </section>
+        )}
+        {(available || evolutionaryAvailable) && (
           <h2 className="mb-5 mt-10 font-display text-2xl text-gold">Free Assessments</h2>
         )}
         <p className="-mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">

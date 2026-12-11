@@ -330,6 +330,102 @@ export function integratedRead(p: Profile): string {
     dynamics.unshift(selectedWave[0]!);
     if (selectedWave.length > 1) closing.unshift(selectedWave[1]!);
   }
+  const evolutionary = p.person.evolutionary;
+  if (evolutionary) {
+    const elevated = (id: string) => (evolutionary.personality[id] ?? 0) >= 60;
+    const observations: string[] = [];
+    if (elevated("aloof") && elevated("reticent"))
+      observations.push(
+        "Detachment and apprehension invite distinguishing preferred solitude from feared evaluation" +
+          (isBand(p, "Extraversion", "low") ? ", alongside low reported Extraversion" : "") +
+          (p.attachment?.style === "Fearful-Avoidant"
+            ? " and the reported tension between closeness and distance"
+            : "") +
+          ".",
+      );
+    if (elevated("aloof") && isBand(p, "Extraversion", "high"))
+      observations.push(
+        "Detachment alongside high Extraversion invites distinguishing social activity from emotional closeness.",
+      );
+    if (elevated("reticent") && (high(social?.["overall"]) || high(rs?.["expectancy"])))
+      observations.push(
+        "Apprehension and reported social or rejection concerns overlap without establishing a disorder.",
+      );
+    if (elevated("vigilant") && high(iu?.["predictability"]))
+      observations.push(
+        "Guardedness and desire for predictability invite reflection on expectations of safety under uncertainty.",
+      );
+    if (
+      elevated("conscientious") &&
+      (high(perfectionism?.["doubts"]) || isBand(p, "Conscientiousness", "low"))
+    )
+      observations.push(
+        "Order-driven tendencies alongside doubts or lower follow-through distinguish wanting structure from sustaining it.",
+      );
+    if (
+      (elevated("self_sacrificing") || elevated("accommodating")) &&
+      (low(compassion?.["overall"]) || isBand(p, "Agreeableness", "high"))
+    )
+      observations.push(
+        "Accommodation or self-sacrifice alongside reported cooperation or lower self-compassion invites reflection on reciprocity and boundaries.",
+      );
+    if (elevated("volatile") && (high(ei?.["understanding"]) || high(flexibility?.["action"])))
+      observations.push(
+        "Reported emotional reactivity can coexist with emotional understanding or values-guided action.",
+      );
+    if (elevated("expressive") && elevated("reticent"))
+      observations.push(
+        "Approval-seeking and apprehension can coexist; wanting recognition differs from feeling comfortable receiving attention.",
+      );
+    if (elevated("autonomous") && elevated("accommodating"))
+      observations.push(
+        "Autonomy and accommodation invite exploring when independence or cooperation takes priority.",
+      );
+    if (elevated("dominant") && elevated("oppositional"))
+      observations.push(
+        "Combative and resentful tendencies invite distinguishing direct disagreement from indirect expressions of frustration.",
+      );
+    if (elevated("pessimistic") && elevated("ebullient"))
+      observations.push("Anticipation of setbacks and high drive can coexist across situations.");
+    if (elevated("self_assured") && elevated("self_sacrificing"))
+      observations.push(
+        "Status-focused and self-sacrificing tendencies invite reflection on recognition and reciprocity.",
+      );
+    if (elevated("unconventional") && isBand(p, "Openness", "high"))
+      observations.push(
+        "Unconventional perspectives and reported Openness overlap in exploration of unfamiliar ideas.",
+      );
+    core.unshift(
+      evolutionary.flagged
+        ? "Evolutionary inventory response-quality indicators warrant caution; its patterns are not used for cross-assessment conclusions. Its reference scores are hypothetical, not population norms."
+        : "Evolutionary reflection: " +
+            (observations[0] ?? "Personality styles offer an additional exploratory lens.") +
+            " Its reference scores are hypothetical, not population norms.",
+    );
+    if (!evolutionary.flagged) {
+      const axisLabels: Record<string, [string, string]> = {
+        pleasure_pain: ["pain avoidance", "pleasure seeking"],
+        active_passive: ["passive orientation", "active orientation"],
+        self_other: ["other orientation", "self orientation"],
+      };
+      const axes = Object.entries(evolutionary.polarities)
+        .filter(([id, v]) => Object.hasOwn(axisLabels, id) && Number.isFinite(v))
+        .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+      const axis = axes[0];
+      const labels = axis && axisLabels[axis[0]];
+      const polarity =
+        axis && labels && Math.abs(axis[1]) >= 5
+          ? "The largest exploratory polarity contrast favors " +
+            labels[axis[1] > 0 ? 1 : 0] +
+            "; this is a relative comparison, not a validated classification."
+          : "Small polarity contrasts do not establish psychological flexibility.";
+      dynamics.unshift([observations[1], polarity].filter(Boolean).join(" "));
+      if (Object.values(evolutionary.distress).some((v) => v >= 60))
+        closing.unshift(
+          "Recent relative distress in the evolutionary inventory describes the past two weeks at assessment completion, not enduring personality or a diagnosis.",
+        );
+    }
+  }
   if (!core.length)
     core.push(
       "Your completed reflections provide a starting point for understanding how you experience everyday demands.",
@@ -353,7 +449,10 @@ export function integratedRead(p: Profile): string {
     const longest = paragraphs.reduce((a, b) => (a.length > b.length ? a : b));
     if (longest.length <= 1) break;
     const protectedFirst =
-      (longest === dynamics && selectedWave.length > 0) ||
+      (longest === core && Boolean(evolutionary)) ||
+      (longest === closing && Boolean(evolutionary)) ||
+      (longest === dynamics &&
+        (selectedWave.length > 0 || Boolean(evolutionary && !evolutionary.flagged))) ||
       (longest === closing && selectedWave.length > 1);
     const index = longest.length - 2;
     if (protectedFirst && index === 0) longest.splice(1, 1);
