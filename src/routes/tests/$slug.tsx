@@ -28,6 +28,74 @@ import { LEGACY_ENNEAGRAM_TEST } from "@/lib/tests/enneagram";
 import { attachmentQuadrant, LEGACY_ATTACHMENT_TEST } from "@/lib/tests/attachment-style";
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
+const dimensionalUrl = "https://www.cosmicdossier.com/tests/dimensional-personality-style";
+
+const dimensionalFaq = [
+  {
+    question: "What is dimensional personality assessment?",
+    answer:
+      "Dimensional assessment describes personality traits along continuous scales rather than assigning people to fixed diagnostic categories.",
+  },
+  {
+    question: "What are the five maladaptive personality trait domains?",
+    answer:
+      "Negative Affectivity, Detachment, Antagonism, Disinhibition and Psychoticism are the five broad trait domains described in the DSM-5 Alternative Model for Personality Disorders.",
+  },
+  {
+    question: "How is this assessment different from the Big Five?",
+    answer:
+      "The Big Five describes broad normal-range personality traits. This inventory focuses on maladaptive trait tendencies. The models overlap but are not interchangeable.",
+  },
+  {
+    question: "Is this the official PID-5-BF?",
+    answer:
+      "No. This is an original Cosmic Dossier inventory inspired by the same dimensional personality framework, not the official PID-5-BF or a validated equivalent.",
+  },
+  {
+    question: "Can this assessment diagnose a personality disorder?",
+    answer:
+      "No. Clinical diagnosis requires professional assessment of personality functioning, history, impairment and other relevant factors.",
+  },
+  {
+    question: "How are personality trait elevations calculated?",
+    answer:
+      "Five items per domain are scored from zero to three and averaged. The overall index averages all 25 responses. Elevation bands are descriptive, not clinical cutoffs or population percentiles.",
+  },
+  {
+    question: "Can I save my results and include them in my Cosmic Dossier?",
+    answer:
+      "Yes. The assessment is free, results can be saved to your account, and completed scores can contribute to your integrated dossier and PDF.",
+  },
+];
+
+const dimensionalSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Quiz",
+      "@id": dimensionalUrl + "#quiz",
+      name: "Dimensional Personality Style Inventory",
+      url: dimensionalUrl,
+      description: "An original 25-item educational personality trait assessment.",
+      isAccessibleForFree: true,
+      educationalUse: "Self-reflection",
+      inLanguage: "en",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": dimensionalUrl + "#faq",
+      mainEntity: dimensionalFaq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
+};
+
 export const Route = createFileRoute("/tests/$slug")({
   validateSearch: (
     search: Record<string, unknown>,
@@ -55,15 +123,17 @@ export const Route = createFileRoute("/tests/$slug")({
     }
     return {
       scripts:
-        test.slug === "perceptual-inkblot"
-          ? [{ type: "application/ld+json", children: JSON.stringify(inkblotFaqSchema) }]
-          : test.slug === "attachment-style"
-            ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
-            : test.slug === "big-five"
-              ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
-              : test.slug === "dark-triad"
-                ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
-                : [],
+        test.slug === "dimensional-personality-style"
+          ? [{ type: "application/ld+json", children: JSON.stringify(dimensionalSchema) }]
+          : test.slug === "perceptual-inkblot"
+            ? [{ type: "application/ld+json", children: JSON.stringify(inkblotFaqSchema) }]
+            : test.slug === "attachment-style"
+              ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
+              : test.slug === "big-five"
+                ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
+                : test.slug === "dark-triad"
+                  ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
+                  : [],
       meta: [
         {
           title:
@@ -139,6 +209,7 @@ const waveReading: Record<string, [string, string][]> = {
   ],
 };
 const waveRelated: Record<string, string[]> = {
+  "dimensional-personality-style": ["big-five", "attachment-style", "maladaptive-schemas"],
   "social-anxiety-traits": [
     "rejection-sensitivity",
     "attachment-style",
@@ -696,6 +767,20 @@ function TestFlow({
           </p>
         ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
+        {test.slug === "dimensional-personality-style" ? (
+          <section className="panel mt-8 space-y-4 p-6">
+            <h2 className="font-display text-xl text-gold">Frequently Asked Questions</h2>
+            {dimensionalFaq.map(({ question, answer }) => (
+              <details key={question} className="border-b border-border pb-3">
+                <summary className="cursor-pointer text-sm font-medium text-foreground">
+                  {question}
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+              </details>
+            ))}
+          </section>
+        ) : null}
+
         {test.slug === "dimensional-personality-style" ? (
           <section className="panel mt-8 space-y-4 p-6">
             <h2 className="font-display text-xl text-gold">

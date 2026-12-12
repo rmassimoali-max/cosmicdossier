@@ -152,3 +152,54 @@ describe("psychological reflection", () => {
     expect(psychologicalReflection(p).connections).toHaveLength(0);
   });
 });
+
+describe("dimensional personality integration", () => {
+  const dimensional = {
+    negativeAffectivity: 53,
+    detachment: 93,
+    antagonism: 7,
+    disinhibition: 20,
+    psychoticism: 47,
+  };
+
+  test("preserves dimensional findings in a standalone profile", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "dimensional-personality-style": dimensional,
+      },
+    });
+
+    const body = integratedRead(p);
+    expect(body.split("\n\n")).toHaveLength(3);
+    expect(body).toContain("Detachment");
+  });
+
+  test("preserves dimensional findings in an assessment-rich profile", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        ...richResults,
+        "dimensional-personality-style": dimensional,
+      },
+    });
+
+    const body = integratedRead(p);
+    expect(body.split("\n\n")).toHaveLength(3);
+    expect(body).toContain("Detachment");
+  });
+
+  test("distinguishes emotional intensity from behavioral restraint", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "dimensional-personality-style": dimensional,
+      },
+    });
+
+    const r = psychologicalReflection(p);
+    expect(r.connections.join(" ")).toContain(
+      "Elevated emotional reactivity coexists with low disinhibition",
+    );
+  });
+});

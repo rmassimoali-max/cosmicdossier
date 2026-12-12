@@ -307,6 +307,9 @@ export const DIMENSIONAL_PERSONALITY_STYLE_TEST: TestDef = {
     "The DSM-5 Alternative Model for Personality Disorders describes personality pathology through dimensional traits rather than relying exclusively on categorical labels. This original Cosmic Dossier inventory draws on its five broad trait domains and uses descriptive, non-normative elevation bands.",
   citation:
     "Krueger, R. F., et al. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. Psychological Medicine, 42(9), 1879–1890. American Psychiatric Association (2022). DSM-5-TR, Section III.",
+  metaDescription:
+    "Explore five DSM-5 personality trait domains with a free 25-item assessment. Discover your trait elevations, personality patterns and integrated insights.",
+  articleSlugs: ["personality-traits-vs-personality-disorders"],
   minutes: "~4 minutes",
   scale: DIMENSIONAL_SCALE,
   disclaimer:
