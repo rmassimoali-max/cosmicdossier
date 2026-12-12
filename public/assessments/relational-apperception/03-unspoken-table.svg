@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 640 400" width="640" height="400">
+      <defs>
+        <linearGradient id="paper" x2="0.8" y2="1">
+          <stop stop-color="#F0E9DC"/>
+          <stop offset="1" stop-color="#C7BCA9"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="400" fill="url(#paper)"/>
+      <g>
+  <path d="M200 0 V400 M440 0 V400" stroke="#A39276" opacity=".3"/>
+  <ellipse cx="320" cy="350" rx="235" ry="24" fill="#77736B" opacity=".15"/>
+
+    <g transform="translate(157 268) scale(1 1)" fill="#292D30">
+      <ellipse cx="0" cy="-76" rx="13" ry="15"/>
+      <path d="M-9 -62 Q-23 -53 -19 -22
+        L-10 0 H28 L34 39 H46 L42 -8
+        L12 -22 L12 -55 Z"/>
+      <path d="M8 -48 L29 -19 L22 -13 L0 -37 Z"/>
+    </g>
+
+    <g transform="translate(483 268) scale(-1 1)" fill="#77736B">
+      <ellipse cx="0" cy="-76" rx="13" ry="15"/>
+      <path d="M-9 -62 Q-23 -53 -19 -22
+        L-10 0 H28 L34 39 H46 L42 -8
+        L12 -22 L12 -55 Z"/>
+      <path d="M8 -48 L29 -19 L22 -13 L0 -37 Z"/>
+    </g>
+  <path d="M220 229 H420 V243 H220Z M235 243 H246 V345 H235Z
+    M394 243 H405 V345 H394Z" fill="#292D30"/>
+  <path d="M292 216 L335 209 L351 226 L307 233Z"
+    fill="#F2EBDE" stroke="#A39276" stroke-width="2"/>
+  <path d="M292 216 L321 223 L335 209" fill="none" stroke="#A39276"/>
+</g>
+      <rect x="14" y="14" width="612" height="372"
+        fill="none" stroke="#A39276" stroke-opacity=".5"/>
+    </svg>
