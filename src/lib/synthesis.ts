@@ -918,6 +918,11 @@ function relationships(p: Profile): ReportSection[] {
   ].filter((s) => s.body.length > 0);
 }
 
+function polishTraitBullet(value: string): string {
+  const text = value.trim().replace(/[.!?]+$/, "");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function strengthsAndBlind(p: Profile): ReportSection[] {
   const strengths: string[] = [
     ...psychologicalReflection(p).strengths,
@@ -959,13 +964,13 @@ function strengthsAndBlind(p: Profile): ReportSection[] {
       group: GROUPS.strengths,
       title: "Possible Strengths",
       body: "Your assessment results highlight the following capacities and personal resources.",
-      bullets: dedupe(strengths).slice(0, 10),
+      bullets: dedupe(strengths.map(polishTraitBullet)).slice(0, 10),
     },
     {
       group: GROUPS.strengths,
       title: "Possible Blind Spots",
       body: "These patterns identify areas where your habitual responses can create additional difficulty.",
-      bullets: dedupe(blind).slice(0, 10),
+      bullets: dedupe(blind.map(polishTraitBullet)).slice(0, 10),
       premium: true,
     },
   ];

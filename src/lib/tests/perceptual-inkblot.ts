@@ -234,6 +234,62 @@ function leadingArchetypes(scores: Record<string, number>) {
   return saved ? [saved] : [];
 }
 
+function archetypeInterpretation(name: string, scores: Record<string, number>): string {
+  const profile = perceptualProfile(scores);
+
+  if (!profile) {
+    return `${name} is the descriptive archetype recorded for this earlier result. Its individual contributing selections are unavailable.`;
+  }
+
+  const components = [
+    [
+      { count: profile.W, label: "whole-image compositions" },
+      { count: profile.M, label: "imagined movement" },
+    ],
+    [
+      { count: profile.D, label: "prominent details" },
+      { count: profile.F, label: "recognizable form" },
+    ],
+    [
+      { count: profile.C, label: "color and atmosphere" },
+      { count: profile.T, label: "texture and depth" },
+    ],
+    [
+      { count: profile.Dd, label: "fine details" },
+      { count: profile.S, label: "negative space" },
+    ],
+  ];
+
+  const index = PERCEPTUAL_ARCHETYPES.findIndex((archetype) => archetype.name === name);
+
+  const contributing = components[index]
+    ?.filter((item) => item.count > 0)
+    .sort((a, b) => b.count - a.count);
+
+  if (!contributing?.length) {
+    return `${name} received no contributing selections in this session.`;
+  }
+
+  const evidence = contributing.map((item) => `${item.label} (${item.count}/10)`).join(" and ");
+
+  const contribution = `${name} reflects your selections of ${evidence}.`;
+
+  if (index !== 1) return contribution;
+
+  const attention = [
+    { count: profile.W, label: "the overall composition" },
+    { count: profile.D, label: "prominent visual details" },
+    { count: profile.Dd, label: "fine visual details" },
+    { count: profile.S, label: "negative space surrounding visible forms" },
+  ];
+
+  const highest = Math.max(...attention.map((item) => item.count));
+
+  const dominant = attention.filter((item) => item.count === highest).map((item) => item.label);
+
+  return "Your attention gravitates toward " + dominant.join(" and ") + ". " + contribution;
+}
+
 function perceptualNarrative(scores: Record<string, number>) {
   const profile = perceptualProfile(scores);
 
@@ -306,7 +362,33 @@ function perceptualNarrative(scores: Record<string, number>) {
       highest +
       "/20. These closely ranked styles reveal a blended perceptual profile. The secondary style adds context to the dominant pattern rather than replacing it. " +
       secondaryStyles
-        .map((r) => PERCEPTUAL_ARCHETYPES.find((a) => a.name === r.name)?.interpretation ?? "")
+        .map((r) => {
+          const index = PERCEPTUAL_ARCHETYPES.findIndex((a) => a.name === r.name);
+          const contributions = [
+            [
+              [W, "whole-image selections"],
+              [M, "movement selections"],
+            ],
+            [
+              [D, "prominent-detail selections"],
+              [F, "form selections"],
+            ],
+            [
+              [C, "atmosphere selections"],
+              [T, "texture selections"],
+            ],
+            [
+              [Dd, "fine-detail selections"],
+              [S, "negative-space selections"],
+            ],
+          ] as const;
+          const evidence = contributions[index]
+            ?.filter(([count]) => count > 0)
+            .map(([count, label]) => `${count} ${label}`)
+            .join(" and ");
+          return evidence ? `${r.name} draws its score from ${evidence}.` : "";
+        })
+        .filter(Boolean)
         .join(" ")
     : "";
 
@@ -357,13 +439,7 @@ export function chromaticReflection(scores: Record<string, number>): string {
               : "Atmospheric associations occurred equally often across both groups. Your selection frequency remained consistent despite the different visual presentations.";
 
   return (
-    "Atmospheric selections: " +
-    mono +
-    "% monochromatic; " +
-    color +
-    "% colored. " +
-    interpretation +
-    " Color, composition and presentation order differ between these groups, so this comparison cannot isolate emotional responsiveness."
+    "Atmospheric selections: " + mono + "% monochromatic; " + color + "% colored. " + interpretation
   );
 }
 
@@ -493,7 +569,7 @@ export const PERCEPTUAL_INKBLOT_TEST: TestDef = {
       details.push(
         {
           label: "Archetype Read" + suffix,
-          text: archetype.interpretation,
+          text: archetypeInterpretation(archetype.name, scores),
         },
         {
           label: "How You Process Ambiguity" + suffix,

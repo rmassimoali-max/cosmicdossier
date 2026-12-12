@@ -305,6 +305,27 @@ export async function downloadDossierPdf(args: {
       );
     }
     for (const s of args.dossier.sections) {
+      if (s.title === "The Integrated Read") {
+        doc.setFont("times", "normal");
+        doc.setFontSize(11);
+
+        const paragraphs = s.body
+          .replace(/\\n/g, "\n")
+          .split(/\n+/)
+          .filter((paragraph) => paragraph.trim());
+
+        const lines = paragraphs.reduce(
+          (total, paragraph) => total + doc.splitTextToSize(paragraph, width).length,
+          0,
+        );
+
+        const requiredHeight = lines * 15.4 + paragraphs.length * 10 + 68;
+
+        if (requiredHeight <= pageH - margin * 2) {
+          ensure(requiredHeight);
+        }
+      }
+
       sectionHeading(s.title);
       write(s.body, 11, "normal", 8);
     }
@@ -321,10 +342,22 @@ export async function downloadDossierPdf(args: {
       8,
     );
     rule();
+    write(
+      "This reading explores possible relationship dynamics using the available self-reported psychological preferences and, where included, symbolic astrological interpretations. It does not predict compatibility or relationship outcomes.",
+      10,
+      "italic",
+      8,
+    );
     write(args.synastry.synthesis, 11, "normal", 10);
     for (const s of args.synastry.sections) {
       sectionHeading(s.title);
-      write(s.body, 11, "normal", 8);
+      const body = s.body
+        .replace(
+          "Read this synthesis as an interpretive map of relationship dynamics across self-report and symbolic frameworks rather than a prediction of compatibility or relationship outcomes.",
+          "",
+        )
+        .trim();
+      write(body, 11, "normal", 8);
     }
   }
 

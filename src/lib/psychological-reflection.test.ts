@@ -98,9 +98,9 @@ describe("psychological reflection", () => {
 
     const body = integratedRead(p);
 
-    expect(body.split("\n\n")).toHaveLength(4);
+    expect(body.split("\n\n")).toHaveLength(3);
     expect(body).toContain("emotional regulation");
-    expect(body).toContain("Personal values");
+    expect(body.toLowerCase()).toContain("personal values");
     expect(body).not.toContain("INFJ");
     expect(body).not.toContain("Outward Strategist");
   });

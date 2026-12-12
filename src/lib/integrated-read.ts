@@ -1,5 +1,4 @@
-import { psychologicalReflection } from "./psychological-reflection";
-import { hasPerceptualCoverage } from "./tests/perceptual-inkblot";
+import { hasPerceptualCoverage, perceptualProfile } from "./tests/perceptual-inkblot";
 import { perfectionismReflection } from "./tests/perfectionism";
 import {
   leadingCognitiveComparisons,
@@ -97,8 +96,7 @@ export function integratedRead(p: Profile): string {
     core.push(
       "Perceptual reflection: " +
         (reflections[0] ??
-          "Your visual associations provide an additional lens for exploring how you approach ambiguous images.") +
-        " This exploratory inventory does not establish enduring personality traits.",
+          "Your visual associations provide an additional lens for exploring how you approach ambiguous images."),
     );
 
     if (reflections.length > 1) dynamics.push(reflections[1]!);
@@ -509,8 +507,6 @@ export function integratedRead(p: Profile): string {
     closing.push(
       "A useful direction is to translate reflection into action, making room for flexibility rather than treating every preference as a requirement.",
     );
-  const reflection = psychologicalReflection(p);
-
   const reflectionDomains = [
     "perceptual-inkblot",
     "alexithymia",
@@ -521,37 +517,124 @@ export function integratedRead(p: Profile): string {
     "resilience",
   ].filter((slug) => Boolean(results[slug])).length;
 
-  if (reflectionDomains >= 3) {
-    const unique = (items: string[]) => [...new Set(items)];
+  if (reflectionDomains >= 3 && !evolutionary) {
+    const visual = inkblot ? perceptualProfile(inkblot) : undefined;
+    const alex = results["alexithymia"];
+    const compassion = results["self-compassion"];
+    const social = results["social-anxiety-traits"];
+    const schemas = results["maladaptive-schemas"];
+    const flexibility = results["psychological-flexibility"];
+    const resilience = results["resilience"];
 
-    const cognitiveParagraph = unique([...reflection.cognitive, ...core.slice(0, 2)]).slice(0, 4);
+    const perception: string[] = [];
+    const emotion: string[] = [];
+    const direction: string[] = [];
 
-    const emotionalParagraph = unique([
-      ...reflection.connections.slice(0, 2),
-      ...reflection.emotional,
-      ...dynamics.slice(0, 1),
-    ]).slice(0, 5);
-
-    const stressParagraph = unique([
-      ...reflection.stress,
-      ...reflection.connections.slice(2),
-    ]).slice(0, 5);
-
-    const practicalParagraph = unique([
-      ...reflection.motivation,
-      ...reflection.growth.slice(0, 2),
-      ...reflection.career.slice(0, 1),
-      ...closing.slice(0, 1),
-    ]).slice(0, 5);
-
-    const expanded = [cognitiveParagraph, emotionalParagraph, stressParagraph, practicalParagraph]
-      .filter((paragraph) => paragraph.length)
-      .map((paragraph) => paragraph.join(" "));
-
-    if (expanded.length >= 3) {
-      expanded[expanded.length - 1] += " " + boundary;
-      return expanded.join("\n\n");
+    if (visual && visual.S >= 8) {
+      perception.push(
+        "In ambiguous images, you look beyond the obvious foreground, giving the surrounding context an important role in how an impression takes shape.",
+      );
+    } else if (inkblot && hasPerceptualCoverage(inkblot, "holistic")) {
+      if (high(inkblot["holistic"])) {
+        perception.push(
+          "Your visual responses favor an organizing overview, bringing separate elements into a larger frame of reference.",
+        );
+      } else if (low(inkblot["holistic"])) {
+        perception.push(
+          "Your visual responses favor specific observations as the building blocks of a broader interpretation.",
+        );
+      }
     }
+
+    if (inkblot && hasPerceptualCoverage(inkblot, "structural")) {
+      if (high(inkblot["structural"])) {
+        perception.push(
+          "Concrete visual anchors give that exploration a defined point of reference.",
+        );
+      } else if (low(inkblot["structural"])) {
+        perception.push(
+          "Sensory character provides an organizing context beyond literal identification.",
+        );
+      }
+    }
+
+    if (!perception.length && p.mbti) {
+      perception.push(
+        isL(p, "N")
+          ? "Your reported cognitive preferences place emphasis on possibilities and the relationships between ideas."
+          : "Your reported cognitive preferences place emphasis on concrete experience and directly available information.",
+      );
+    }
+
+    if (!perception.length) {
+      perception.push(
+        "The available assessments offer a clearer picture of your emotional and behavioral responses than of your perceptual preferences.",
+      );
+    }
+
+    if (low(alex?.["identifying"]) && high(compassion?.["overidentification"])) {
+      emotion.push(
+        "A central tension in your profile lies between emotional insight and emotional regulation. Understanding an experience does not necessarily make it easier to maintain perspective while living through it.",
+      );
+    } else if (low(alex?.["identifying"])) {
+      emotion.push(
+        "Access to your emotional experience provides a useful foundation for understanding your reactions and communicating your needs.",
+      );
+    } else if (high(alex?.["identifying"])) {
+      emotion.push(
+        "Emotional understanding begins with making sense of experiences that are not always easy to identify or name.",
+      );
+    }
+
+    if (high(schemas?.["inhibition"]) || high(social?.["avoidance"])) {
+      emotion.push(
+        "Protective responses can create distance between what you experience privately and what you feel comfortable sharing or pursuing.",
+      );
+    } else if (high(compassion?.["judgment"])) {
+      emotion.push(
+        "The way you respond to your own difficulties deserves as much attention as the difficulties themselves.",
+      );
+    }
+
+    if (!emotion.length && high(resilience?.["resilience"])) {
+      emotion.push(
+        "Your reported recovery resources offer a foundation for navigating setbacks without allowing them to define the larger experience.",
+      );
+    }
+
+    if (!emotion.length) {
+      emotion.push(
+        "The emotional findings are best understood together, with attention to how different situations influence the responses you report.",
+      );
+    }
+
+    if (high(flexibility?.["values"])) {
+      direction.push(
+        "Your personal values offer a compass for choosing which experiences and commitments deserve your energy.",
+      );
+
+      if (high(flexibility?.["action"])) {
+        direction.push(
+          "Continue strengthening the connection between those priorities and the actions that already express them.",
+        );
+      } else if (typeof flexibility?.["action"] === "number") {
+        direction.push(
+          "The next opportunity is to turn that direction into manageable commitments, allowing meaningful progress without requiring ideal conditions.",
+        );
+      }
+    } else {
+      direction.push(
+        "Use these findings to identify a personally meaningful direction and translate it into small, observable changes in everyday life.",
+      );
+    }
+
+    if (low(resilience?.["resilience"])) {
+      direction.push(
+        "Build in room for recovery so that progress remains sustainable rather than becoming another source of pressure.",
+      );
+    }
+
+    return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");
   }
 
   // Retain the existing selective narrative for smaller profiles.
