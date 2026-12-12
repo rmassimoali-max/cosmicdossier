@@ -16,6 +16,7 @@ import { RESILIENCE_TEST } from "./resilience";
 import { ADHD_TEST } from "./adhd-traits";
 import { AQ_TEST } from "./autism-quotient";
 import { HEXACO_TEST } from "./hexaco";
+import { DIMENSIONAL_PERSONALITY_STYLE_TEST } from "./dimensional-personality-style";
 
 import { PERFECTIONISM_TEST } from "./perfectionism";
 
@@ -42,6 +43,7 @@ export const TESTS: TestDef[] = [
   COGNITIVE_FUNCTIONS_TEST,
   ENNEAGRAM_TEST,
   HEXACO_TEST,
+  DIMENSIONAL_PERSONALITY_STYLE_TEST,
   ATTACHMENT_TEST,
   LOVE_STYLES_TEST,
   REJECTION_SENSITIVITY_TEST,

@@ -1,3 +1,4 @@
+import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { hasPerceptualCoverage, perceptualProfile } from "./tests/perceptual-inkblot";
 import { perfectionismReflection } from "./tests/perfectionism";
 import {
@@ -390,6 +391,43 @@ export function integratedRead(p: Profile): string {
     standalone.push(
       "Your defense reflection describes endorsed protective patterns, not verified unconscious processes.",
     );
+
+  const dimensionalScores = results["dimensional-personality-style"];
+
+  if (dimensionalScores) {
+    const profile = dimensionalPersonalityProfile(dimensionalScores);
+
+    core.push(profile.summary);
+
+    const elevated = (key: string) =>
+      profile.domains.some((domain) => domain.key === key && domain.mean >= 1.5);
+
+    if (elevated("negativeAffectivity") && isBand(p, "Neuroticism", "high"))
+      wave.unshift(
+        "Negative Affectivity and higher Big Five Neuroticism converge around reported emotional sensitivity and distress reactivity. These overlapping constructs describe related tendencies rather than independent clinical findings.",
+      );
+
+    if (elevated("detachment") && isBand(p, "Extraversion", "low"))
+      wave.unshift(
+        "Elevated Detachment alongside lower Extraversion highlights the distinction between ordinary introversion and reported interpersonal withdrawal or reduced enjoyment.",
+      );
+
+    if (elevated("detachment") && high(schemas?.["isolation"]))
+      wave.unshift(
+        "Detachment and social isolation schemas converge around interpersonal distance and expectations of disconnection. These results distinguish behavioral withdrawal from beliefs about belonging.",
+      );
+
+    if (elevated("antagonism") && isBand(p, "Agreeableness", "low"))
+      wave.unshift(
+        "Elevated Antagonism alongside lower Agreeableness provides two perspectives on interpersonal friction, distinguishing ordinary differences in cooperation from more maladaptive interpersonal tendencies.",
+      );
+
+    if (elevated("disinhibition") && isBand(p, "Conscientiousness", "low"))
+      wave.unshift(
+        "Disinhibition and lower Conscientiousness converge around reported difficulties with planning, impulse regulation and consistent follow-through.",
+      );
+  }
+
   const selectedWave = [...wave, ...standalone].slice(0, 2);
   if (selectedWave.length) {
     dynamics.unshift(selectedWave[0]!);
@@ -632,6 +670,35 @@ export function integratedRead(p: Profile): string {
       direction.push(
         "Build in room for recovery so that progress remains sustainable rather than becoming another source of pressure.",
       );
+    }
+
+    if (dimensionalScores) {
+      const profile = dimensionalPersonalityProfile(dimensionalScores);
+      emotion.push(profile.summary);
+
+      const detachment = profile.domains.find((domain) => domain.key === "detachment");
+
+      const negativeAffectivity = profile.domains.find(
+        (domain) => domain.key === "negativeAffectivity",
+      );
+
+      if (
+        detachment &&
+        detachment.mean >= 1.5 &&
+        (high(social?.["avoidance"]) || high(schemas?.["isolation"]))
+      ) {
+        emotion.push(
+          "Elevated Detachment converges with your reported social avoidance or expectations of disconnection, distinguishing interpersonal withdrawal from ordinary introversion.",
+        );
+      } else if (
+        negativeAffectivity &&
+        negativeAffectivity.mean >= 1.5 &&
+        high(compassion?.["overidentification"])
+      ) {
+        emotion.push(
+          "Elevated Negative Affectivity and overidentification with distress converge around emotional intensity and difficulty maintaining perspective.",
+        );
+      }
     }
 
     return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");

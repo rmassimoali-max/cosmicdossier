@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { testBySlug } from "./tests";
+import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import {
   inkblotAnswersToResponses,
   PERCEPTUAL_INKBLOT_TEST,
@@ -128,6 +129,18 @@ export const saveAssessmentSchema = z
           code: "custom",
           path: ["scores"],
           message: "Invalid perceptual inventory result.",
+        });
+      }
+    }
+
+    if (data.assessmentSlug === "dimensional-personality-style") {
+      try {
+        dimensionalPersonalityProfile(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid dimensional personality trait scores.",
         });
       }
     }

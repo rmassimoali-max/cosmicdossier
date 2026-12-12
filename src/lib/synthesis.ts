@@ -1,3 +1,4 @@
+import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { psychologicalReflection } from "./psychological-reflection";
 import {
   perceptualCoverageReflection,
@@ -519,6 +520,23 @@ function lensSections(p: Profile): ReportSection[] {
     for (const test of TESTS) {
       const scores = p.assessmentResults[test.slug];
       if (!scores) continue;
+
+      if (test.slug === "dimensional-personality-style") {
+        const profile = dimensionalPersonalityProfile(scores);
+
+        out.push({
+          group: GROUPS.lenses,
+          title: "Dimensional Personality Style — Assessment Lens",
+          body: ["Source: self-reported assessment.", profile.summary, test.disclaimer]
+            .filter(Boolean)
+            .join(" "),
+          bullets: profile.domains.map(
+            (domain) =>
+              `${domain.label} (${domain.mean.toFixed(2)}/3.00): ${domain.tier}. ${domain.interpretation}`,
+          ),
+        });
+        continue;
+      }
       const waveTwo = [
         "social-anxiety-traits",
         "self-compassion",

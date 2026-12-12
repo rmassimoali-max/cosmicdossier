@@ -1,3 +1,4 @@
+import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
 import {
   perceptualProfile,
   perceptualCoverage,
@@ -214,6 +215,7 @@ function TestFlow({
   const autosave = waveTwoPrivate.includes(test.slug);
   const privateResult = [
     ...waveTwoPrivate,
+    "dimensional-personality-style",
     "perceptual-inkblot",
     "intolerance-of-uncertainty",
     "rejection-sensitivity",
@@ -467,9 +469,11 @@ function TestFlow({
                         ? "mt-4 grid gap-2 sm:grid-cols-2"
                         : test.slug === "attachment-style"
                           ? "mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-7"
-                          : test.slug === "dark-triad"
-                            ? "mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5"
-                            : "mt-4 flex flex-wrap gap-2"
+                          : test.slug === "dimensional-personality-style"
+                            ? "mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"
+                            : test.slug === "dark-triad"
+                              ? "mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5"
+                              : "mt-4 flex flex-wrap gap-2"
                     }
                   >
                     {(test.answerMode === "choice"
@@ -484,7 +488,7 @@ function TestFlow({
                           aria-pressed={active}
                           key={label}
                           onClick={() => setAnswers((a) => ({ ...a, [q.id]: value }))}
-                          className={`${test.answerMode === "choice" ? "h-auto min-h-12 justify-start whitespace-normal rounded-lg px-4 py-3 text-left text-sm" : test.slug === "attachment-style" ? "h-auto min-h-12 w-full whitespace-normal break-normal rounded-lg px-1.5 py-2 text-center text-[11px] leading-tight lg:px-2 lg:text-xs" : test.slug === "dark-triad" ? "h-auto min-h-12 w-full whitespace-normal rounded-lg px-2 py-2 text-center text-xs" : "h-auto rounded-full px-3.5 py-2 text-xs"} border font-normal transition-colors ${
+                          className={`${test.answerMode === "choice" ? "h-auto min-h-12 justify-start whitespace-normal rounded-lg px-4 py-3 text-left text-sm" : test.slug === "attachment-style" ? "h-auto min-h-12 w-full whitespace-normal break-normal rounded-lg px-1.5 py-2 text-center text-[11px] leading-tight lg:px-2 lg:text-xs" : ["dark-triad", "dimensional-personality-style"].includes(test.slug) ? "h-auto min-h-12 w-full whitespace-normal rounded-lg px-2 py-2 text-center text-xs" : "h-auto rounded-full px-3.5 py-2 text-xs"} border font-normal transition-colors ${
                             active
                               ? "border-primary/70 bg-primary/10 text-foreground"
                               : "border-border bg-background/40 text-muted-foreground hover:border-primary/40"
@@ -692,6 +696,39 @@ function TestFlow({
           </p>
         ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
+        {test.slug === "dimensional-personality-style" ? (
+          <section className="panel mt-8 space-y-4 p-6">
+            <h2 className="font-display text-xl text-gold">
+              Understanding dimensional personality
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Categorical models organize personality disorders into distinct diagnostic categories.
+              Dimensional models describe personality characteristics along continuous scales,
+              recognizing that traits differ in intensity and configuration across individuals.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              The DSM-5 Alternative Model considers both personality functioning and maladaptive
+              personality traits. This inventory explores the five broad trait domains rather than
+              assessing the full diagnostic model.
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Elevation bands describe your responses relative to the possible scoring range, not
+              population percentiles or clinical cutoffs. Psychoticism describes endorsed unusual
+              experiences and beliefs; it is distinct from a psychotic disorder.
+            </p>
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              <a href="/articles/clinical-personality-disorders">Clinical personality disorders</a>
+              <a href="/articles/personality-traits-vs-personality-disorders">
+                Personality traits versus personality disorders
+              </a>
+              <a href="/articles/personality-development-psychodynamic-theory">
+                Personality development and psychodynamic theory
+              </a>
+              <a href="/personality-disorders/trait-specified">DSM-5 Alternative Model</a>
+            </div>
+          </section>
+        ) : null}
+
         {test.slug === "adhd-traits" || test.slug === "autism-quotient" ? (
           <section className="panel mt-8 space-y-3 p-6">
             <h2 className="font-display text-xl text-gold">Understand the clinical context</h2>
@@ -976,6 +1013,10 @@ function Results({
   const session = useSession();
   const label = test.resultLabel?.(scores);
   const summary = test.resultSummary?.(scores);
+  const dimensional =
+    test.slug === "dimensional-personality-style"
+      ? dimensionalPersonalityProfile(scores)
+      : undefined;
 
   const inkblot = test.slug === "perceptual-inkblot";
 
@@ -1001,7 +1042,9 @@ function Results({
   return (
     <div className="mt-10 space-y-8">
       <div className="panel animate-drift-in p-6 text-center sm:p-10">
-        <p className="tracking-cosmic text-[0.65rem] text-primary/80">YOUR RESULT</p>
+        <p className="tracking-cosmic text-[0.65rem] text-primary/80">
+          {dimensional ? "PRIMARY TRAIT SIGNATURE" : "YOUR RESULT"}
+        </p>
         {label ? (
           <h2 className="mt-2 font-display text-4xl text-gold sm:text-5xl">{label}</h2>
         ) : null}
@@ -1018,7 +1061,7 @@ function Results({
               ))}
           </div>
         ) : null}
-        {test.disclaimer ? (
+        {test.disclaimer && !dimensional ? (
           <p className="mx-auto mt-4 max-w-xl rounded-md border border-border bg-background/40 p-3 text-xs leading-relaxed text-muted-foreground">
             {test.disclaimer}
           </p>
@@ -1036,6 +1079,16 @@ function Results({
               />
             </div>
           ))}
+          {dimensional ? (
+            <div className="mb-6 rounded-lg border border-primary/20 bg-primary/5 p-4">
+              <p className="tracking-cosmic text-xs text-primary">OVERALL TRAIT ELEVATION INDEX</p>
+              <p className="mt-2 font-display text-3xl text-gold">
+                {dimensional.overallMean.toFixed(2)}
+                <span className="text-base text-muted-foreground"> / 3.00</span>
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">{dimensional.overallTier}</p>
+            </div>
+          ) : null}
           {grouped?.map(([key, label]) => (
             <Bar
               key={key}
@@ -1073,6 +1126,20 @@ function Results({
                   <p className="text-sm text-foreground">{dim.label}</p>
                   <p className="text-xs text-muted-foreground">{unavailableLabel(dim.key)}</p>
                 </div>
+              );
+            }
+
+            if (dimensional) {
+              const domain = dimensional.domains.find((entry) => entry.key === dim.key)!;
+              return (
+                <Bar
+                  key={dim.key}
+                  label={domain.label}
+                  value={domain.mean}
+                  max={3}
+                  caption={`${domain.mean.toFixed(2)}/3.00 · ${domain.tier}`}
+                  tone="primary"
+                />
               );
             }
 
@@ -1319,6 +1386,12 @@ function Results({
         </div>
       ) : null}
 
+      {dimensional ? (
+        <p className="text-center text-xs leading-relaxed text-muted-foreground">
+          {test.disclaimer}
+        </p>
+      ) : null}
+
       <div className="panel p-6">
         <h3 className="font-display text-xl text-foreground">Keep this result</h3>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -1395,6 +1468,7 @@ function Results({
       <div className="flex flex-wrap items-center gap-3">
         {![
           ...waveTwoPrivate,
+          "dimensional-personality-style",
           "perceptual-inkblot",
           "intolerance-of-uncertainty",
           "rejection-sensitivity",

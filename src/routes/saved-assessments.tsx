@@ -1,3 +1,4 @@
+import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
 import {
   perceptualCoverageReflection,
   perceptualUnavailableLabel,
@@ -258,6 +259,11 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     );
   }
   const scores = validated.data.scores;
+  const dimensional =
+    test.slug === "dimensional-personality-style"
+      ? dimensionalPersonalityProfile(scores)
+      : undefined;
+
   const inkblot = test.slug === "perceptual-inkblot";
   const legacyInkblot = inkblot && typeof scores["ink-1-location"] !== "number";
 
@@ -297,7 +303,35 @@ function SavedResult({ item }: { item: SavedAssessment }) {
         </p>
       ) : null}
 
-      {inkblot ? (
+      {dimensional ? (
+        <div className="space-y-5">
+          <div className="rounded-lg border border-border p-4">
+            <p className="tracking-cosmic text-xs text-primary">OVERALL TRAIT ELEVATION INDEX</p>
+            <p className="mt-2 font-display text-2xl text-gold">
+              {dimensional.overallMean.toFixed(2)} / 3.00
+            </p>
+            <p className="text-sm text-muted-foreground">{dimensional.overallTier}</p>
+          </div>
+          {dimensional.domains.map((domain) => (
+            <div key={domain.key} className="space-y-2">
+              <div className="flex justify-between gap-3 text-sm">
+                <span>{domain.label}</span>
+                <span className="text-primary">{domain.mean.toFixed(2)} / 3.00</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-muted">
+                <div
+                  className="h-full rounded-full bg-primary"
+                  style={{ width: `${domain.percentage}%` }}
+                />
+              </div>
+              <p className="text-xs text-primary">{domain.tier}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {domain.interpretation}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : inkblot ? (
         <div className="space-y-5">
           <h4 className="font-display text-lg text-gold">Dimension Reflections</h4>
           {test.dimensions.map((dimension) => {

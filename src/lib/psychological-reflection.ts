@@ -1,3 +1,4 @@
+import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import type { Profile } from "./profile";
 import { perceptualProfile, hasPerceptualCoverage } from "./tests/perceptual-inkblot";
 
@@ -196,6 +197,100 @@ export function psychologicalReflection(p: Profile) {
     connections.push(
       "Strong values clarity coexists with social avoidance, highlighting the distinction between knowing which experiences matter and feeling comfortable pursuing them.",
     );
+
+  const dimensionalScores = results["dimensional-personality-style"];
+
+  if (dimensionalScores) {
+    let dimensional: ReturnType<typeof dimensionalPersonalityProfile> | undefined;
+
+    try {
+      dimensional = dimensionalPersonalityProfile(dimensionalScores);
+    } catch {
+      // Ignore incompatible historical snapshots.
+    }
+
+    if (dimensional) {
+      const mean = (key: string) => dimensional.domains.find((domain) => domain.key === key)?.mean;
+
+      const elevated = (key: string) => (mean(key) ?? -1) >= 1.5;
+      const baseline = (key: string) => {
+        const value = mean(key);
+        return value !== undefined && value < 0.8;
+      };
+
+      if (elevated("negativeAffectivity")) {
+        emotional.push(
+          "Your dimensional responses indicate elevated negative emotional reactivity and sensitivity to distress.",
+        );
+        growth.push(
+          "Distinguish the intensity of an emotional response from the urgency of acting on it.",
+        );
+      }
+
+      if (elevated("detachment")) {
+        emotional.push(
+          "Your dimensional responses indicate a pronounced preference for interpersonal distance and reduced emotional engagement.",
+        );
+        growth.push(
+          "Distinguish restorative solitude from withdrawal that limits personally meaningful relationships.",
+        );
+      }
+
+      if (elevated("antagonism")) {
+        blind.push("Elevated antagonistic tendencies in your dimensional self-report.");
+        growth.push(
+          "Examine how personal goals interact with reciprocity and the perspectives of others.",
+        );
+      }
+
+      if (elevated("disinhibition")) {
+        stress.push(
+          "Your dimensional responses indicate difficulty maintaining behavioral restraint and consistent follow-through.",
+        );
+        growth.push(
+          "Use structured routines and deliberate decision points to support longer-term intentions.",
+        );
+      }
+
+      if (baseline("disinhibition")) {
+        strengths.push("Low endorsement of disinhibited personality tendencies.");
+      }
+
+      if (baseline("antagonism")) {
+        strengths.push("Low endorsement of antagonistic personality tendencies.");
+      }
+
+      if (elevated("psychoticism")) {
+        cognitive.push(
+          "Your dimensional responses indicate elevated endorsement of unusual beliefs, experiences or perceptual tendencies.",
+        );
+      }
+
+      if (elevated("detachment") && (high(social?.["avoidance"]) || high(schemas?.["isolation"]))) {
+        connections.push(
+          "Dimensional detachment converges with reported social avoidance or expectations of isolation, highlighting interpersonal distance across related but distinct constructs.",
+        );
+      }
+
+      if (elevated("negativeAffectivity") && high(compassion?.["overidentification"])) {
+        connections.push(
+          "Elevated negative affectivity and overidentification with distress converge around the intensity and persistence of difficult emotional experiences.",
+        );
+      }
+
+      if (elevated("negativeAffectivity") && elevated("detachment")) {
+        connections.push(
+          "Elevated negative affectivity coexists with detachment, distinguishing the intensity of private emotional experience from interpersonal engagement.",
+        );
+      }
+
+      if (elevated("negativeAffectivity") && baseline("disinhibition")) {
+        connections.push(
+          "Elevated emotional reactivity coexists with low disinhibition. Emotional intensity and behavioral restraint emerge as distinct aspects of your reported personality.",
+        );
+      }
+    }
+  }
 
   return {
     cognitive,
