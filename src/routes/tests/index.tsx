@@ -91,10 +91,11 @@ function TestsHub() {
           <h2 className="mb-5 mt-10 font-display text-2xl text-gold">Free Assessments</h2>
         )}
         <p className="-mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          All assessments listed below are free and anonymous, grounded in published research. Each
-          is scored in your browser — nothing you answer is sent anywhere. Each result can feed
-          directly into your full Cosmic Dossier, where it can be considered alongside your other
-          completed assessments.
+          All assessments listed below are free and can be completed without an account. They draw
+          on published research and psychological frameworks, and are scored in your browser. If you
+          choose to save results to your account, those results are stored securely with your
+          account. Each result can contribute to your Cosmic Dossier alongside your other completed
+          assessments.
         </p>
 
         {TEST_CATEGORIES.map((category) => {

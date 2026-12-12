@@ -142,6 +142,7 @@ allUrls.delete(evolutionaryUrl);
 if (isEvolutionaryEnabled(process.env)) allUrls.add(evolutionaryUrl);
 
 allUrls.add(`${SITE_URL}/tests/dimensional-personality-style`);
+allUrls.add(`${SITE_URL}/tests/relational-apperception`);
 allUrls.add(`${SITE_URL}/articles`);
 for (const slug of [
   "about",

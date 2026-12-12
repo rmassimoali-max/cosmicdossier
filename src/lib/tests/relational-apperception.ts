@@ -161,6 +161,8 @@ export const RELATIONAL_APPERCEPTION_TEST: TestDef = {
   category: "Projective, State & Perceptual Assessments",
   tagline:
     "Eight ambiguous interpersonal scenes. Explore the hidden narratives you project onto closeness, distance, and tension.",
+  metaDescription:
+    "Explore how you interpret closeness, distance and interpersonal tension through eight illustrated scenes in this free 16-item relational apperception inventory.",
   whatItMeasures:
     "Selected interpretations of interpersonal ambiguity, relational responsibility, anticipated rejection, autonomy and mutual agency.",
   background:

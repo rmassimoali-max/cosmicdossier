@@ -30,6 +30,85 @@ import { LEGACY_ENNEAGRAM_TEST } from "@/lib/tests/enneagram";
 import { attachmentQuadrant, LEGACY_ATTACHMENT_TEST } from "@/lib/tests/attachment-style";
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
+const relationalUrl = "https://www.cosmicdossier.com/tests/relational-apperception";
+
+const relationalTitle = "Free Relational Apperception Inventory | Cosmic Dossier";
+
+const relationalFaq = [
+  {
+    question: "What is relational apperception?",
+    answer:
+      "Relational apperception describes how existing expectations and personal meanings shape interpretations of ambiguous interpersonal situations.",
+  },
+  {
+    question: "How does the Relational Apperception Inventory work?",
+    answer:
+      "The inventory presents eight original illustrated scenes. Each scene asks you to identify its central interpersonal tension and select an expected resolution, for sixteen responses in total.",
+  },
+  {
+    question: "What are the four relational narrative lenses?",
+    answer:
+      "The four lenses are Hypervigilant / Abandonment, Autonomous / Self-Protective, Enmeshed / Caretaking and Grounded / Mutual Agency. Each response contributes one point to a single lens.",
+  },
+  {
+    question: "What is the Narrative Agency Index?",
+    answer:
+      "The index represents the percentage of your eight selected resolutions that emphasize mutual agency, direct communication and reciprocal boundaries. It describes your selected endings rather than your overall relationship abilities.",
+  },
+  {
+    question: "Is this the official Thematic Apperception Test?",
+    answer:
+      "No. This is an original structured educational inventory inspired by thematic apperception and object-relations theory. It is not the clinical TAT or a validated diagnostic instrument.",
+  },
+  {
+    question: "How is this different from an attachment style test?",
+    answer:
+      "Attachment assessments explore reported expectations and behaviors in close relationships. This inventory explores selected interpretations and anticipated outcomes of ambiguous illustrated scenes.",
+  },
+  {
+    question: "Can I save my results and include them in my Cosmic Dossier?",
+    answer:
+      "Yes. The inventory is free, takes approximately four minutes, and its results can be saved to your account and incorporated into your integrated dossier and PDF.",
+  },
+];
+
+const relationalSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": relationalUrl + "#webpage",
+      url: relationalUrl,
+      name: relationalTitle,
+      inLanguage: "en",
+      mainEntity: { "@id": relationalUrl + "#quiz" },
+    },
+    {
+      "@type": "Quiz",
+      "@id": relationalUrl + "#quiz",
+      name: "Relational Apperception Inventory",
+      url: relationalUrl,
+      description:
+        "An original educational inventory with eight illustrated interpersonal scenes and sixteen structured narrative choices.",
+      isAccessibleForFree: true,
+      educationalUse: "Self-reflection",
+      inLanguage: "en",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": relationalUrl + "#faq",
+      mainEntity: relationalFaq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
+};
+
 const dimensionalUrl = "https://www.cosmicdossier.com/tests/dimensional-personality-style";
 
 const dimensionalFaq = [
@@ -125,39 +204,56 @@ export const Route = createFileRoute("/tests/$slug")({
     }
     return {
       scripts:
-        test.slug === "dimensional-personality-style"
-          ? [{ type: "application/ld+json", children: JSON.stringify(dimensionalSchema) }]
-          : test.slug === "perceptual-inkblot"
-            ? [{ type: "application/ld+json", children: JSON.stringify(inkblotFaqSchema) }]
-            : test.slug === "attachment-style"
-              ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
-              : test.slug === "big-five"
-                ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
-                : test.slug === "dark-triad"
-                  ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
-                  : [],
+        test.slug === "relational-apperception"
+          ? [{ type: "application/ld+json", children: JSON.stringify(relationalSchema) }]
+          : test.slug === "dimensional-personality-style"
+            ? [{ type: "application/ld+json", children: JSON.stringify(dimensionalSchema) }]
+            : test.slug === "perceptual-inkblot"
+              ? [{ type: "application/ld+json", children: JSON.stringify(inkblotFaqSchema) }]
+              : test.slug === "attachment-style"
+                ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
+                : test.slug === "big-five"
+                  ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
+                  : test.slug === "dark-triad"
+                    ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
+                    : [],
       meta: [
         {
           title:
-            test.slug === "perceptual-inkblot"
-              ? "Bilateral Perceptual & Associative Style Inventory | Cosmic Dossier"
-              : test.slug === "intolerance-of-uncertainty"
-                ? "Intolerance of Uncertainty Test (IUS-12) | Cosmic Dossier"
-                : test.slug === "dark-triad"
-                  ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
-                  : test.slug === "big-five"
-                    ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
-                    : test.slug === "attachment-style"
-                      ? "Free Adult Attachment Style Test | Cosmic Dossier"
-                      : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} | Cosmic Dossier`,
+            test.slug === "relational-apperception"
+              ? relationalTitle
+              : test.slug === "perceptual-inkblot"
+                ? "Bilateral Perceptual & Associative Style Inventory | Cosmic Dossier"
+                : test.slug === "intolerance-of-uncertainty"
+                  ? "Intolerance of Uncertainty Test (IUS-12) | Cosmic Dossier"
+                  : test.slug === "dark-triad"
+                    ? "Free Dark Triad Test (27-Question SD3 Quiz) | Cosmic Dossier"
+                    : test.slug === "big-five"
+                      ? "Free Big Five Personality Test (OCEAN) | Cosmic Dossier"
+                      : test.slug === "attachment-style"
+                        ? "Free Adult Attachment Style Test | Cosmic Dossier"
+                        : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} | Cosmic Dossier`,
         },
         { name: "description", content: test.metaDescription ?? test.tagline },
         {
           property: "og:title",
-          content: `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
+          content:
+            test.slug === "relational-apperception"
+              ? relationalTitle
+              : `Free ${test.name}${test.name.endsWith("Test") ? "" : " Test"} (${test.items.length} Questions) | Cosmic Dossier`,
         },
         { property: "og:description", content: test.metaDescription ?? test.whatItMeasures },
         { property: "og:type", content: "website" },
+        ...(test.slug === "relational-apperception"
+          ? [
+              { property: "og:url", content: relationalUrl },
+              { name: "twitter:title", content: relationalTitle },
+              {
+                name: "twitter:description",
+                content: test.metaDescription ?? test.tagline,
+              },
+            ]
+          : []),
         { name: "twitter:card", content: "summary_large_image" },
       ],
     };
@@ -211,6 +307,7 @@ const waveReading: Record<string, [string, string][]> = {
   ],
 };
 const waveRelated: Record<string, string[]> = {
+  "relational-apperception": ["perceptual-inkblot", "attachment-style", "maladaptive-schemas"],
   "dimensional-personality-style": ["big-five", "attachment-style", "maladaptive-schemas"],
   "social-anxiety-traits": [
     "rejection-sensitivity",
@@ -785,6 +882,20 @@ function TestFlow({
 
         {test.slug === "relational-apperception" ? (
           <section className="panel mt-8 space-y-5 p-6">
+            <h2 className="font-display text-2xl text-gold">Frequently Asked Questions</h2>
+            {relationalFaq.map(({ question, answer }) => (
+              <details key={question} className="border-b border-border pb-4">
+                <summary className="cursor-pointer text-sm font-medium text-primary">
+                  {question}
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+              </details>
+            ))}
+          </section>
+        ) : null}
+
+        {test.slug === "relational-apperception" ? (
+          <section className="panel mt-8 space-y-5 p-6">
             <h2 className="font-display text-2xl text-gold">
               Understanding relational apperception
             </h2>
@@ -837,6 +948,7 @@ function TestFlow({
                 Personality Development &amp; Psychodynamic Theory
               </a>
               <a href="/guides/personality-development">Personality Development Guide</a>
+              <a href="/articles/attachment-relationships">Attachment &amp; Relationships</a>
             </div>
 
             <div className="space-y-3 border-t border-border pt-5">
