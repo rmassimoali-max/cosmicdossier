@@ -38,7 +38,7 @@ export function psychologicalReflection(p: Profile) {
   if (ink && hasPerceptualCoverage(ink, "structural")) {
     if (high(ink["structural"])) {
       cognitive.push("Recognizable form anchors your interpretation of ambiguous images.");
-      strengths.push("A form-oriented approach to organizing ambiguous visual information.");
+      strengths.push("Form-oriented organization of ambiguous visual information");
       career.push(
         "Clear specifications and observable evidence offer useful conditions for exploring your form-oriented approach.",
       );
@@ -78,9 +78,7 @@ export function psychologicalReflection(p: Profile) {
     emotional.push(
       "Distressing experiences can occupy a disproportionate share of your attention.",
     );
-    blind.push(
-      "Overidentification with distress can narrow attention to the immediate emotional experience.",
-    );
+    blind.push("Overidentification with distress");
     growth.push(
       "Practice observing difficult feelings without allowing them to define the entire situation.",
     );
@@ -96,7 +94,7 @@ export function psychologicalReflection(p: Profile) {
 
   if (high(compassion?.["judgment"])) {
     stress.push("Under strain, self-judgment adds an internal burden to the original difficulty.");
-    blind.push("A strongly self-critical response to personal setbacks.");
+    blind.push("Self-critical responses to personal setbacks");
   }
 
   if (high(compassion?.["isolation"]))
@@ -120,9 +118,7 @@ export function psychologicalReflection(p: Profile) {
     stress.push(
       "Avoiding socially demanding situations is a prominent response to interpersonal discomfort.",
     );
-    blind.push(
-      "Avoidance can restrict opportunities to test expectations against actual interpersonal experiences.",
-    );
+    blind.push("Avoidance of potentially corrective interpersonal experiences");
     career.push(
       "Evaluate the amount of public performance, spontaneous interaction and interpersonal evaluation a role requires.",
     );
@@ -135,11 +131,10 @@ export function psychologicalReflection(p: Profile) {
     emotional.push(
       "Emotional inhibition is prominent in your endorsed schema patterns, distinguishing private emotional experience from outward expression.",
     );
-    blind.push("Restricting emotional expression even when feelings are understood.");
+    blind.push("Restricted emotional expression");
   }
 
-  if (high(schemas?.["isolation"]))
-    blind.push("Recurring expectations of social disconnection or not belonging.");
+  if (high(schemas?.["isolation"])) blind.push("Expectations of social disconnection");
 
   if (high(schemas?.["negativity"]))
     stress.push(
@@ -150,7 +145,7 @@ export function psychologicalReflection(p: Profile) {
     motivation.push(
       "Personal values provide a clear reference point for deciding what matters and which directions deserve your effort.",
     );
-    strengths.push("Strong reported clarity about personal values.");
+    strengths.push("Clarity of personal values");
     career.push(
       "Prioritize work whose purpose and everyday responsibilities align with your personal values.",
     );

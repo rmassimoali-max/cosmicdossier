@@ -113,13 +113,13 @@ export const PAIR_RULES: PairRule[] = [
     "friction",
     (p) => pairMatch(p, isAtt("Anxious"), isAtt("Avoidant")),
     (p) =>
-      `Anxious and avoidant attachment styles may produce a pursue-withdraw dynamic: one may seek contact to settle while the other seeks distance. This is a possible pattern worth naming, not a predictable outcome for ${nameA(p)} and ${nameB(p)}.`,
+      `Anxious and avoidant attachment styles may produce a pursue-withdraw dynamic: one may seek contact to settle while the other seeks distance.`,
     ["attachment"],
   ),
   P(
     "friction",
     (p) => pairMatch(p, isAtt("Anxious"), isAtt("Fearful-Avoidant")),
-    "Anxious with fearful-avoidant styles may produce a cycle of closeness followed by distance. This is an interpretive possibility, not a predictable outcome.",
+    "Anxious with fearful-avoidant styles may produce a cycle of closeness followed by distance.",
     ["attachment"],
   ),
   P(
@@ -211,7 +211,7 @@ export const PAIR_RULES: PairRule[] = [
         (q) => isL(q, "T"),
         (q) => isL(q, "F"),
       ),
-    "Thinking with Feeling may offer complementary decision clarity and relational awareness. This is an interpretive possibility, not a fixed division.",
+    "Thinking with Feeling may offer complementary decision clarity and relational awareness.",
     ["personality"],
   ),
   P(
@@ -223,7 +223,7 @@ export const PAIR_RULES: PairRule[] = [
   P(
     "misunderstanding",
     (p) => Boolean(p.a.mbti && p.b.mbti && p.a.mbti.type[1] !== p.b.mbti.type[1]),
-    "One person may lead with concrete detail and the other with pattern and implication. This is one possible source of misunderstanding, not a fixed prediction.",
+    "One person may lead with concrete detail and the other with pattern and implication.",
     ["personality"],
   ),
   P(
@@ -469,7 +469,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
       ? [
           a.bigFive && b.bigFive ? bigFiveGap(a, b) : "",
           a.ennea && b.ennea
-            ? `Motivationally, a Type ${a.ennea.type} and a Type ${b.ennea.type} may want different things from the same situation: ${lower(a.ennea.coreDesire).replace(/[.!]+$/, "")} versus ${lower(b.ennea.coreDesire).replace(/[.!]+$/, "")}. This is an interpretive possibility, not a compatibility verdict.`
+            ? `Motivationally, a Type ${a.ennea.type} and a Type ${b.ennea.type} may want different things from the same situation: ${lower(a.ennea.coreDesire).replace(/[.!]+$/, "")} versus ${lower(b.ennea.coreDesire).replace(/[.!]+$/, "")}.`
             : "",
         ]
           .filter(Boolean)
@@ -640,7 +640,7 @@ export function generateSynastry(a: Profile, b: Profile): Report {
       ? `Insufficient shared assessment data (${evidence.sharedDomains} shared domains); no relationship conclusion is supported.`
       : evidence.level === "partial"
         ? `Partial shared data (${evidence.sharedDomains} shared domain); only limited observations are available.`
-        : `${evidence.sharedDomains} shared assessment domains provide possible cross-system observations, not a compatibility verdict.`;
+        : `${evidence.sharedDomains} shared assessment domains provide context for cross-system observations.`;
 
   return {
     headline:
