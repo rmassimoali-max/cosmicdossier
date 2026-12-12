@@ -2,6 +2,7 @@ import {
   perceptualProfile,
   perceptualCoverage,
   perceptualCoverageReflection,
+  perceptualUnavailableLabel,
 } from "@/lib/tests/perceptual-inkblot";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
@@ -978,10 +979,10 @@ function Results({
 
   const inkblot = test.slug === "perceptual-inkblot";
 
-  const unobserved = (key: string) =>
-    inkblot &&
-    ((key === "holistic" && scores["holisticUnobserved"] === 1) ||
-      (key === "structural" && scores["structuralUnobserved"] === 1));
+  const unavailableLabel = (key: string) =>
+    inkblot ? perceptualUnavailableLabel(scores, key) : undefined;
+
+  const unobserved = (key: string) => unavailableLabel(key) !== undefined;
   const note = test.archetypeNote(scores);
   const archetypes = note.slugs
     .map((slug) => ARCHETYPES.find((a) => a.slug === slug))
@@ -1070,7 +1071,7 @@ function Results({
               return (
                 <div key={dim.key} className="space-y-1">
                   <p className="text-sm text-foreground">{dim.label}</p>
-                  <p className="text-xs text-muted-foreground">Insufficient qualifying responses</p>
+                  <p className="text-xs text-muted-foreground">{unavailableLabel(dim.key)}</p>
                 </div>
               );
             }
@@ -1286,9 +1287,10 @@ function Results({
                 return (
                   <div key={dim.key}>
                     <h3 className="font-display text-xl text-foreground">{dim.label}</h3>
+                    <p className="mt-1 text-sm text-primary">{unavailableLabel(dim.key)}</p>
                     <p className="mt-2 text-sm text-muted-foreground">
-                      Insufficient qualifying responses. A descriptive preference cannot be
-                      estimated for this dimension.
+                      {perceptualCoverageReflection(scores, dim.key) ??
+                        "Insufficient qualifying responses."}
                     </p>
                   </div>
                 );
@@ -1300,7 +1302,7 @@ function Results({
                     {dim.label}{" "}
                     <span className="text-sm text-primary/80">
                       {inkblot && perceptualCoverageReflection(scores, dim.key)
-                        ? "· Interpret cautiously"
+                        ? "· Limited response coverage"
                         : `· ${band.label}`}
                     </span>
                   </h3>

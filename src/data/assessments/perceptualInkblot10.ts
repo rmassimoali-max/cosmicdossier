@@ -267,11 +267,11 @@ export const PERCEPTUAL_ARCHETYPES = [
     name: "The Systems Synthesizer",
     tagline: "Finding meaning in the relationships between things.",
     interpretation:
-      "The Systems Synthesizer represents a perceptual lens organized around the larger picture and its unfolding possibilities. If this preference extends beyond visual imagery, you may find yourself looking for the underlying theme of an experience before examining its individual components. A conversation, unfamiliar environment, or complicated problem may become more meaningful once you can see how its pieces relate.",
+      "Your perceptual profile emphasizes unified compositions and imagined movement. You organize ambiguous imagery around relationships between elements and the possibilities those relationships introduce. This style brings coherence and dynamic associations to otherwise undefined visual information.",
     reflection:
-      "Consider whether understanding the overall direction of a situation helps you tolerate uncertainty about its details. An initial impression can provide a useful framework, provided it remains open to revision.",
+      "Explore how your initial organizing impression changes when you examine individual details. A coherent interpretation becomes more useful when it remains open to revision.",
     ambiguity:
-      "When entering an unclear situation, you may begin by asking what everything adds up to. Rather than treating each observation independently, you might explore connections, anticipate possible developments, or construct a working explanation that gives the experience coherence.",
+      "Your visual approach emphasizes the larger configuration and its developing possibilities. Relationships between elements provide an organizing framework for interpreting ambiguity.",
     strengths: [
       "Connecting seemingly unrelated observations into a meaningful working picture.",
       "Exploring multiple possibilities when a situation has no obvious solution.",
@@ -287,11 +287,11 @@ export const PERCEPTUAL_ARCHETYPES = [
     name: "The Grounded Observer",
     tagline: "Finding something definite within the undefined.",
     interpretation:
-      "The Grounded Observer represents a perceptual lens centered on recognizable features and clearly defined structures. If this preference appears in everyday life, you may appreciate knowing what is actually present before deciding what it means. Ambiguity becomes easier to explore when there is something concrete from which to begin.",
+      "Your perceptual profile emphasizes prominent details and recognizable form. Identifiable structures provide anchors within ambiguous imagery, allowing you to organize visual information around concrete reference points. Your selections favor definition over less clearly specified associative qualities.",
     reflection:
-      "Consider whether specific examples, direct explanations, and observable information help you feel oriented. A preference for clarity can be useful without requiring every experience to have an immediate or definitive answer.",
+      "Explore how an interpretation changes when you deliberately attend to atmosphere or surrounding context. Concrete information and contextual impressions can offer complementary perspectives.",
     ambiguity:
-      "In an unfamiliar situation, you may initially look for reliable reference points: what has been said, what can be observed, and which details are already established. You might prefer to build an interpretation gradually rather than committing to an explanation based primarily on atmosphere or possibility.",
+      "Your visual approach establishes recognizable reference points within undefined compositions. Identifiable features provide the foundation from which your associations develop.",
     strengths: [
       "Keeping discussions anchored in observable information and specific examples.",
       "Breaking complicated problems into manageable, recognizable components.",
@@ -307,11 +307,11 @@ export const PERCEPTUAL_ARCHETYPES = [
     name: "The Nuanced Empath",
     tagline: "Experiencing the atmosphere before defining the object.",
     interpretation:
-      "The Nuanced Empath represents a perceptual lens in which atmosphere, texture, contrast, and sensory character contribute strongly to the experience of an image. If this preference extends into everyday situations, you may find that the character of an environment matters alongside its literal contents. The tone of a conversation or the atmosphere of a room might be as interesting to explore as its more obvious features.",
+      "Your perceptual profile emphasizes atmosphere, texture and sensory character. These qualities contribute strongly to how you experience ambiguous compositions. Your associations incorporate the experiential richness of an image alongside its identifiable contents.",
     reflection:
-      "Consider how strongly the experiential qualities of a situation influence your first impression. Noticing an atmosphere and accurately understanding its source are different things. Despite its reflective name, this archetype does not measure interpersonal empathy.",
+      "Explore the distinction between the impression an image creates and the specific features responsible for that impression. Sensory awareness and accurate interpretation are complementary but distinct processes.",
     ambiguity:
-      "When something is difficult to define, you may enjoy attending to its overall character before assigning it a precise meaning. A change in tone, an unexpected contrast, or a subtle sensory detail might become a starting point for reflection. The useful question is whether these impressions remain flexible as more information becomes available.",
+      "Your visual approach incorporates atmospheric and sensory information before settling on a precise definition. Texture, contrast and presentation provide additional layers of associative meaning.",
     strengths: [
       "Exploring subtle differences in atmosphere, presentation, and sensory experience.",
       "Bringing experiential richness to creative projects, descriptions, and aesthetic decisions.",
@@ -327,11 +327,11 @@ export const PERCEPTUAL_ARCHETYPES = [
     name: "The Lateral Investigator",
     tagline: "Looking beyond what immediately presents itself.",
     interpretation:
-      "The Lateral Investigator represents a perceptual lens drawn toward overlooked contours, unusual details, and the spaces between visible forms. If this preference carries into everyday experience, you may enjoy examining situations from angles that are not immediately obvious. What is missing, understated, or arranged differently can become an interesting part of the larger picture.",
+      "Your perceptual profile emphasizes fine details and negative space. Attention extends beyond prominent foreground forms to less immediately apparent features and surrounding spatial relationships. Your selections highlight alternative points of entry into ambiguous visual information.",
     reflection:
-      "Consider whether alternative viewpoints help you discover possibilities that a first impression leaves unexplored. An overlooked detail can be meaningful, but its unusualness alone does not establish its importance.",
+      "Explore how overlooked features change your interpretation while distinguishing unusual information from genuinely important information.",
     ambiguity:
-      "In an unclear situation, you may be interested in what the most obvious interpretation leaves unanswered. Rather than accepting the foreground as the entire story, you might explore surrounding context, missing information, or alternative explanations. This can be useful when balanced with a willingness to accept straightforward answers.",
+      "Your visual approach incorporates features outside the most obvious foreground configuration. Negative space and subtle details provide alternative reference points for organizing ambiguity.",
     strengths: [
       "Generating alternative interpretations when the obvious explanation feels incomplete.",
       "Exploring overlooked details that could contribute to a more complete understanding.",
@@ -402,7 +402,7 @@ export function scoreInkblots(responses: PlateResponse[]) {
     archetypeIndex,
     archetype: PERCEPTUAL_ARCHETYPES[archetypeIndex]!,
     tiedArchetypes: leading.map((i) => PERCEPTUAL_ARCHETYPES[i]!.name),
-    holisticUnobserved: W + D + Dd === 0,
+    holisticUnobserved: W + D + Dd < 3,
     structuralUnobserved: F + C === 0,
     achromaticAtmosphere: atmosphereRate(achromatic),
     chromaticAtmosphere: atmosphereRate(chromatic),

@@ -1,4 +1,7 @@
-import { perceptualCoverageReflection } from "@/lib/tests/perceptual-inkblot";
+import {
+  perceptualCoverageReflection,
+  perceptualUnavailableLabel,
+} from "@/lib/tests/perceptual-inkblot";
 import { bandFor as perceptualBandFor } from "@/lib/tests/types";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -268,10 +271,10 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     ? test.dimensions.map((dimension) => [dimension.key, scores[dimension.key] ?? 0] as const)
     : Object.entries(scores);
 
-  const unobserved = (key: string) =>
-    inkblot &&
-    ((key === "holistic" && scores["holisticUnobserved"] === 1) ||
-      (key === "structural" && scores["structuralUnobserved"] === 1));
+  const unavailableLabel = (key: string) =>
+    inkblot ? perceptualUnavailableLabel(scores, key) : undefined;
+
+  const unobserved = (key: string) => unavailableLabel(key) !== undefined;
   return (
     <section className="mt-5 space-y-3 rounded-lg border border-border p-5">
       <h3 className="font-display text-2xl text-gold">
@@ -306,7 +309,7 @@ function SavedResult({ item }: { item: SavedAssessment }) {
                 <div className="flex justify-between gap-3 text-sm">
                   <span>{dimension.label}</span>
                   <span className="text-primary">
-                    {unobserved(dimension.key) ? "Not observed" : `${score}/100`}
+                    {unavailableLabel(dimension.key) ?? `${score}/100`}
                   </span>
                 </div>
 
@@ -323,7 +326,7 @@ function SavedResult({ item }: { item: SavedAssessment }) {
 
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   {unobserved(dimension.key)
-                    ? "No qualifying responses were recorded."
+                    ? (coverage ?? "No qualifying responses were recorded.")
                     : (coverage ?? perceptualBandFor(dimension, score).text)}
                 </p>
               </div>
@@ -340,11 +343,7 @@ function SavedResult({ item }: { item: SavedAssessment }) {
                   key}
               </dt>
               <dd className="text-primary">
-                {unobserved(key)
-                  ? "Insufficient qualifying responses"
-                  : inkblot
-                    ? `${score}/100`
-                    : score}
+                {unobserved(key) ? unavailableLabel(key) : inkblot ? `${score}/100` : score}
               </dd>
             </div>
           ))}

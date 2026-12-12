@@ -49,7 +49,7 @@ export async function downloadDossierPdf(args: {
       ]);
 
       const dimensionHeading =
-        /^(Holistic Synthesis|Structural Control|Imaginative Ideation|Perspective Flexibility) \(\d+\/100\)$/.test(
+        /^(Holistic Synthesis|Structural Control|Imaginative Ideation|Perspective Flexibility)(?: \(\d+\/100\)|: N\/A(?: \([^)]+\))?)$/.test(
           paragraph.trim(),
         );
 
@@ -155,6 +155,12 @@ export async function downloadDossierPdf(args: {
   doc.setTextColor(11, 13, 20);
   write(p.name || "Anonymous", 18, "italic", 4);
   if (args.dossier?.headline) write(args.dossier.headline, 13, "italic", 8);
+  write(
+    "A personal exploration of psychological patterns, perceptual preferences and self-reported experience. This educational report is not a clinical evaluation, diagnosis or substitute for professional care.",
+    10,
+    "italic",
+    8,
+  );
   rule();
 
   const facts: Block[] = [
@@ -321,6 +327,28 @@ export async function downloadDossierPdf(args: {
       write(s.body, 11, "normal", 8);
     }
   }
+
+  ensure(125);
+  rule();
+  sectionHeading("About This Dossier");
+  write(
+    "Cosmic Dossier integrates completed self-report assessments and descriptive interpretations for educational and reflective purposes. Results describe reported experiences and preferences rather than independently verified psychological characteristics.",
+    10,
+    "normal",
+    6,
+  );
+  write(
+    "Assessment scores are not diagnoses. Original perceptual inventories are exploratory instruments, and their scores are not population percentiles or measures of psychological ability. Astrological interpretations, when included, are symbolic rather than scientific psychological evidence.",
+    10,
+    "normal",
+    6,
+  );
+  write(
+    "This report does not replace individualized assessment, diagnosis or treatment by a qualified mental health professional.",
+    10,
+    "italic",
+    8,
+  );
 
   // A spacing-only overflow must not leave a blank trailing page.
   while (doc.getNumberOfPages() > lastContentPage) {

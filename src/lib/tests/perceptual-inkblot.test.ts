@@ -1,7 +1,9 @@
+import { saveAssessmentSchema } from "../saved-assessments-validation";
 import {
   perceptualCoverage,
   perceptualCoverageReflection,
   hasPerceptualCoverage,
+  perceptualUnavailableLabel,
 } from "./perceptual-inkblot";
 import { describe, expect, test } from "bun:test";
 import {
@@ -81,7 +83,7 @@ describe("Bilateral Perceptual Inventory", () => {
     const result = scores("S", "T");
     const summary = PERCEPTUAL_INKBLOT_TEST.resultSummary!(result);
 
-    expect(summary).toContain("Negative space");
+    expect(summary.toLowerCase()).toContain("negative space");
     expect(summary).not.toContain(
       "Whole-image and detail-focused selections occurred equally often",
     );
@@ -164,7 +166,8 @@ describe("perceptual response coverage", () => {
     expect(hasPerceptualCoverage(result, "holistic")).toBe(false);
     expect(hasPerceptualCoverage(result, "structural")).toBe(true);
 
-    expect(perceptualCoverageReflection(result, "holistic")).toContain("Limited response coverage");
+    expect(perceptualCoverageReflection(result, "holistic")).toContain("negative space");
+    expect(perceptualUnavailableLabel(result, "holistic")).toBe("N/A (Negative-Space Dominant)");
 
     expect(PERCEPTUAL_INKBLOT_TEST.resultSummary!(result)).toContain("The Lateral Investigator");
 
@@ -206,4 +209,67 @@ describe("perceptual response coverage", () => {
 
     expect(perceptualCoverageReflection(legacy, "holistic")).toContain("earlier saved result");
   });
+});
+
+describe("holistic score availability boundaries", () => {
+  for (const count of [0, 1, 2, 3, 4, 5, 10]) {
+    test(`correct availability with ${count} qualifying responses`, () => {
+      const selections = INKBLOT_PLATES.map((plate, index) => ({
+        plate: plate.id,
+        location: index < count ? ("W" as const) : ("S" as const),
+        determinant: "F" as const,
+      }));
+
+      const result = PERCEPTUAL_INKBLOT_TEST.scoreAnswers!(inkblotResponsesToAnswers(selections));
+
+      expect(result["holisticUnobserved"]).toBe(count < 3 ? 1 : 0);
+      expect(perceptualUnavailableLabel(result, "holistic")).toBe(
+        count < 3 ? "N/A (Negative-Space Dominant)" : undefined,
+      );
+      expect(hasPerceptualCoverage(result, "holistic")).toBe(count >= 5);
+
+      if (count === 1 || count === 2) {
+        const historical = { ...result, holisticUnobserved: 0 };
+        expect(perceptualUnavailableLabel(historical, "holistic")).toBe(
+          "N/A (Negative-Space Dominant)",
+        );
+      }
+    });
+  }
+});
+
+describe("historical perceptual result compatibility", () => {
+  for (const count of [1, 2]) {
+    test(`accepts historical flags with ${count} qualifying responses`, () => {
+      const selections = INKBLOT_PLATES.map((plate, index) => ({
+        plate: plate.id,
+        location: index < count ? ("W" as const) : ("S" as const),
+        determinant: "F" as const,
+      }));
+
+      const current = PERCEPTUAL_INKBLOT_TEST.scoreAnswers!(inkblotResponsesToAnswers(selections));
+
+      const historical = { ...current, holisticUnobserved: 0 };
+
+      for (const result of [current, historical]) {
+        expect(
+          saveAssessmentSchema.safeParse({
+            assessmentSlug: "perceptual-inkblot",
+            scores: result,
+          }).success,
+        ).toBe(true);
+      }
+
+      expect(perceptualUnavailableLabel(historical, "holistic")).toBe(
+        "N/A (Negative-Space Dominant)",
+      );
+
+      expect(
+        saveAssessmentSchema.safeParse({
+          assessmentSlug: "perceptual-inkblot",
+          scores: { ...historical, structural: 50 },
+        }).success,
+      ).toBe(false);
+    });
+  }
 });
