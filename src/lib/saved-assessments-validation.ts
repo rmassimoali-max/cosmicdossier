@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { testBySlug } from "./tests";
+import { RELATIONAL_ITEMS, validateRelationalScores } from "./tests/relational-apperception";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import {
   inkblotAnswersToResponses,
@@ -141,6 +142,20 @@ export const saveAssessmentSchema = z
           code: "custom",
           path: ["scores"],
           message: "Invalid dimensional personality trait scores.",
+        });
+      }
+    }
+
+    if (data.assessmentSlug === "relational-apperception") {
+      expectedKeys.push("agency", ...RELATIONAL_ITEMS.map((item) => item.id));
+
+      try {
+        validateRelationalScores(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid or inconsistent relational responses.",
         });
       }
     }

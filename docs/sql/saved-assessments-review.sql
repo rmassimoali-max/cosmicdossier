@@ -24,7 +24,8 @@ create table if not exists public.saved_assessments (
       'self-compassion', 'alexithymia', 'psychological-flexibility',
       'defense-mechanisms', 'maladaptive-schemas',
       'perceptual-inkblot',
-      'dimensional-personality-style'
+      'dimensional-personality-style',
+      'relational-apperception'
     )),
   constraint saved_assessments_version_check check (result_version = 1),
   constraint saved_assessments_label_check

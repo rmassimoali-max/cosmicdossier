@@ -1,3 +1,4 @@
+import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
 import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
 import {
   perceptualProfile,
@@ -12,6 +13,7 @@ import { getCurrentAccount } from "@/lib/auth.functions";
 import { saveAssessment } from "@/lib/saved-assessments.functions";
 import { StarField } from "@/components/cosmic/StarField";
 import { PerceptualInkblotAssessment } from "@/components/assessments/PerceptualInkblotAssessment";
+import { RelationalApperceptionAssessment } from "@/components/assessments/RelationalApperceptionAssessment";
 import { inkblotResponsesToAnswers } from "@/lib/tests/perceptual-inkblot";
 import { Bar, CButton, SectionTitle } from "@/components/cosmic/ui";
 import { Button } from "@/components/ui/button";
@@ -288,6 +290,7 @@ function TestFlow({
     ...waveTwoPrivate,
     "dimensional-personality-style",
     "perceptual-inkblot",
+    "relational-apperception",
     "intolerance-of-uncertainty",
     "rejection-sensitivity",
     "cognitive-functions",
@@ -505,7 +508,30 @@ function TestFlow({
           </div>
         ) : null}
 
-        {phase === "quiz" && test.slug !== "perceptual-inkblot" ? (
+        {phase === "quiz" && test.slug === "relational-apperception" ? (
+          <div className="mt-8 space-y-6">
+            <SectionTitle as="h1" kicker="8 original plates · 16 responses">
+              {test.name}
+            </SectionTitle>
+
+            <RelationalApperceptionAssessment
+              onComplete={(nextAnswers) => {
+                setAnswers(nextAnswers);
+
+                try {
+                  window.localStorage.setItem(storageKey, encodeAnswers(test.items, nextAnswers));
+                } catch {
+                  /* Results remain usable without local storage. */
+                }
+
+                setPhase("results");
+              }}
+            />
+          </div>
+        ) : null}
+
+        {phase === "quiz" &&
+        !["perceptual-inkblot", "relational-apperception"].includes(test.slug) ? (
           <>
             <div className="mt-8">
               <SectionTitle as="h1" kicker={`${test.items.length} items · ${test.minutes}`}>
@@ -756,6 +782,85 @@ function TestFlow({
           </section>
         ) : null}
         {test.slug === "perceptual-inkblot" ? <InkblotEducation /> : null}
+
+        {test.slug === "relational-apperception" ? (
+          <section className="panel mt-8 space-y-5 p-6">
+            <h2 className="font-display text-2xl text-gold">
+              Understanding relational apperception
+            </h2>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Apperception describes the interpretation of new experiences through existing
+              knowledge, expectations and personal meaning. Ambiguous interpersonal scenes provide
+              an opportunity to examine the narratives we construct when intentions and outcomes are
+              not explicitly defined.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">Thematic apperception</h3>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Christiana Morgan and Henry Murray introduced the Thematic Apperception Test in 1935,
+              using ambiguous illustrations to elicit imaginative stories. This inventory draws
+              inspiration from that tradition but uses original illustrations and structured choices
+              rather than open-ended clinical storytelling.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">
+              Object relations and interpersonal representation
+            </h3>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Object-relations approaches examine internal representations of ourselves, other
+              people and relationships. These representations provide a theoretical framework for
+              exploring expectations of rejection, autonomy, responsibility and reciprocal
+              connection.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">Interpretation versus resolution</h3>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Recognizing interpersonal tension and imagining its resolution are distinct narrative
+              processes. The two-step structure separates these processes, while the Narrative
+              Agency Index describes the proportion of selected endings emphasizing mutual
+              understanding and reciprocal boundaries.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">Explore related perspectives</h3>
+
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              <a href="/tests/perceptual-inkblot">
+                Bilateral Perceptual &amp; Associative Style Inventory
+              </a>
+              <a href="/tests/attachment-style">Adult Attachment Style</a>
+              <a href="/tests/maladaptive-schemas">Early Maladaptive Schemas</a>
+              <a href="/articles/personality-development-psychodynamic-theory">
+                Personality Development &amp; Psychodynamic Theory
+              </a>
+              <a href="/guides/personality-development">Personality Development Guide</a>
+            </div>
+
+            <div className="space-y-3 border-t border-border pt-5">
+              <h3 className="font-display text-lg text-gold">Theoretical foundations</h3>
+
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Morgan, C. D., &amp; Murray, H. A. (1935). A method of investigating fantasies: The
+                Thematic Apperception Test. <em>Archives of Neurology &amp; Psychiatry, 34</em>(2),
+                289–306.
+              </p>
+
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Westen, D. (1991). Social cognition and object relations.
+                <em> Psychological Bulletin, 109</em>(3), 429–455.
+              </p>
+
+              <p className="text-xs text-muted-foreground">
+                These publications provide theoretical background, not validation evidence for this
+                original inventory.
+              </p>
+            </div>
+          </section>
+        ) : null}
+
         {test.slug === "big-five" ? <BigFiveEducation /> : null}
         {test.slug === "big-five" ? (
           <p className="mt-6 text-sm text-muted-foreground">
@@ -1104,6 +1209,7 @@ function Results({
       : undefined;
 
   const inkblot = test.slug === "perceptual-inkblot";
+  const relational = test.slug === "relational-apperception";
 
   const unavailableLabel = (key: string) =>
     inkblot ? perceptualUnavailableLabel(scores, key) : undefined;
@@ -1118,7 +1224,7 @@ function Results({
     .filter((article) => article != null);
   const estimates = test.resultEstimates?.(scores);
   const grouped = groupedProfiles[test.slug];
-  const details = grouped ? undefined : test.resultDetails?.(scores);
+  const details = grouped || relational ? undefined : test.resultDetails?.(scores);
   const profileType = test.resultProfileType?.(scores);
   const related = waveRelated[test.slug]
     ? waveRelated[test.slug]!.map(testBySlug).filter((t): t is TestDef => t != null)
@@ -1126,176 +1232,182 @@ function Results({
 
   return (
     <div className="mt-10 space-y-8">
-      <div className="panel animate-drift-in p-6 text-center sm:p-10">
-        <p className="tracking-cosmic text-[0.65rem] text-primary/80">
-          {dimensional ? "PRIMARY TRAIT SIGNATURE" : "YOUR RESULT"}
-        </p>
-        {label ? (
-          <h2 className="mt-2 font-display text-4xl text-gold sm:text-5xl">{label}</h2>
-        ) : null}
-        {summary ? (
-          <div
-            className={`mx-auto mt-4 max-w-xl space-y-4 text-sm leading-relaxed text-foreground/85 ${inkblot ? "text-left" : ""}`}
-          >
-            {summary
-              .replace(/\\n/g, "\n")
-              .split(/\n\s*\n/)
-              .filter((paragraph) => paragraph.trim())
-              .map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-          </div>
-        ) : null}
-        {test.disclaimer && !dimensional ? (
-          <p className="mx-auto mt-4 max-w-xl rounded-md border border-border bg-background/40 p-3 text-xs leading-relaxed text-muted-foreground">
-            {test.disclaimer}
+      {relational ? (
+        <RelationalApperceptionResults scores={scores} />
+      ) : (
+        <div className="panel animate-drift-in p-6 text-center sm:p-10">
+          <p className="tracking-cosmic text-[0.65rem] text-primary/80">
+            {dimensional ? "PRIMARY TRAIT SIGNATURE" : "YOUR RESULT"}
           </p>
-        ) : null}
+          {label ? (
+            <h2 className="mt-2 font-display text-4xl text-gold sm:text-5xl">{label}</h2>
+          ) : null}
+          {summary ? (
+            <div
+              className={`mx-auto mt-4 max-w-xl space-y-4 text-sm leading-relaxed text-foreground/85 ${inkblot ? "text-left" : ""}`}
+            >
+              {summary
+                .replace(/\\n/g, "\n")
+                .split(/\n\s*\n/)
+                .filter((paragraph) => paragraph.trim())
+                .map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+            </div>
+          ) : null}
+          {test.disclaimer && !dimensional ? (
+            <p className="mx-auto mt-4 max-w-xl rounded-md border border-border bg-background/40 p-3 text-xs leading-relaxed text-muted-foreground">
+              {test.disclaimer}
+            </p>
+          ) : null}
 
-        <div className="mx-auto mt-8 max-w-lg space-y-3 text-left">
-          {estimates?.map((estimate) => (
-            <div key={estimate.label}>
-              <p className="mb-1 text-xs text-muted-foreground">{estimate.label}</p>
+          <div className="mx-auto mt-8 max-w-lg space-y-3 text-left">
+            {estimates?.map((estimate) => (
+              <div key={estimate.label}>
+                <p className="mb-1 text-xs text-muted-foreground">{estimate.label}</p>
+                <Bar
+                  label={estimate.label.split(" — ")[0] ?? estimate.label}
+                  value={estimate.percent}
+                  max={100}
+                  caption={`${estimate.percent}%`}
+                />
+              </div>
+            ))}
+            {dimensional ? (
+              <div className="mb-6 rounded-lg border border-primary/20 bg-primary/5 p-4">
+                <p className="tracking-cosmic text-xs text-primary">
+                  OVERALL TRAIT ELEVATION INDEX
+                </p>
+                <p className="mt-2 font-display text-3xl text-gold">
+                  {dimensional.overallMean.toFixed(2)}
+                  <span className="text-base text-muted-foreground"> / 3.00</span>
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">{dimensional.overallTier}</p>
+              </div>
+            ) : null}
+            {grouped?.map(([key, label]) => (
               <Bar
-                label={estimate.label.split(" — ")[0] ?? estimate.label}
-                value={estimate.percent}
+                key={key}
+                label={label}
+                value={scores[key] ?? 0}
                 max={100}
-                caption={`${estimate.percent}%`}
+                caption={`${scores[key] ?? 0}/100`}
               />
-            </div>
-          ))}
-          {dimensional ? (
-            <div className="mb-6 rounded-lg border border-primary/20 bg-primary/5 p-4">
-              <p className="tracking-cosmic text-xs text-primary">OVERALL TRAIT ELEVATION INDEX</p>
-              <p className="mt-2 font-display text-3xl text-gold">
-                {dimensional.overallMean.toFixed(2)}
-                <span className="text-base text-muted-foreground"> / 3.00</span>
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">{dimensional.overallTier}</p>
-            </div>
-          ) : null}
-          {grouped?.map(([key, label]) => (
-            <Bar
-              key={key}
-              label={label}
-              value={scores[key] ?? 0}
-              max={100}
-              caption={`${scores[key] ?? 0}/100`}
-            />
-          ))}
-          {typeof scores["overall"] === "number" &&
-          [
-            "social-anxiety-traits",
-            "self-compassion",
-            "alexithymia",
-            "psychological-flexibility",
-          ].includes(test.slug) ? (
-            <Bar
-              label="Overall descriptive score"
-              value={scores["overall"]}
-              max={100}
-              caption={`${scores["overall"]}/100`}
-            />
-          ) : null}
-          {(grouped
-            ? []
-            : test.slug === "cognitive-functions"
-              ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
-              : test.dimensions
-          ).map((dim) => {
-            const score = scores[dim.key] ?? 0;
-            const band = bandFor(dim, score);
-            if (unobserved(dim.key)) {
-              return (
-                <div key={dim.key} className="space-y-1">
-                  <p className="text-sm text-foreground">{dim.label}</p>
-                  <p className="text-xs text-muted-foreground">{unavailableLabel(dim.key)}</p>
-                </div>
-              );
-            }
+            ))}
+            {typeof scores["overall"] === "number" &&
+            [
+              "social-anxiety-traits",
+              "self-compassion",
+              "alexithymia",
+              "psychological-flexibility",
+            ].includes(test.slug) ? (
+              <Bar
+                label="Overall descriptive score"
+                value={scores["overall"]}
+                max={100}
+                caption={`${scores["overall"]}/100`}
+              />
+            ) : null}
+            {(grouped
+              ? []
+              : test.slug === "cognitive-functions"
+                ? [...test.dimensions].sort((a, b) => (scores[b.key] ?? 0) - (scores[a.key] ?? 0))
+                : test.dimensions
+            ).map((dim) => {
+              const score = scores[dim.key] ?? 0;
+              const band = bandFor(dim, score);
+              if (unobserved(dim.key)) {
+                return (
+                  <div key={dim.key} className="space-y-1">
+                    <p className="text-sm text-foreground">{dim.label}</p>
+                    <p className="text-xs text-muted-foreground">{unavailableLabel(dim.key)}</p>
+                  </div>
+                );
+              }
 
-            if (dimensional) {
-              const domain = dimensional.domains.find((entry) => entry.key === dim.key)!;
+              if (dimensional) {
+                const domain = dimensional.domains.find((entry) => entry.key === dim.key)!;
+                return (
+                  <Bar
+                    key={dim.key}
+                    label={domain.label}
+                    value={domain.mean}
+                    max={3}
+                    caption={`${domain.mean.toFixed(2)}/3.00 · ${domain.tier}`}
+                    tone="primary"
+                  />
+                );
+              }
+
+              if (inkblot) {
+                const coverage = perceptualCoverage(scores, dim.key);
+                const relative = dim.key === "holistic" || dim.key === "structural";
+
+                return (
+                  <div key={dim.key} className="space-y-2">
+                    <Bar
+                      label={dim.label}
+                      value={score}
+                      max={100}
+                      caption={
+                        relative && coverage !== undefined && coverage < 5
+                          ? `${score}/100 · Limited coverage`
+                          : `${score}/100 · ${band.label}`
+                      }
+                      tone="primary"
+                    />
+                    {relative && coverage !== undefined ? (
+                      <p className="text-xs text-muted-foreground">
+                        Based on {coverage} of 10 qualifying responses.
+                      </p>
+                    ) : null}
+                  </div>
+                );
+              }
+
+              if (test.slug === "cognitive-functions") {
+                return (
+                  <div key={dim.key} className="space-y-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <span className="text-sm text-foreground">{dim.label}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {score}/100 · {band.label}
+                      </span>
+                    </div>
+                    <div
+                      className="h-2 overflow-hidden rounded-full bg-muted"
+                      role="meter"
+                      aria-label={dim.label}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={score}
+                    >
+                      <div
+                        className="h-full rounded-full bg-primary"
+                        style={{ width: `${score}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              }
               return (
                 <Bar
                   key={dim.key}
-                  label={domain.label}
-                  value={domain.mean}
-                  max={3}
-                  caption={`${domain.mean.toFixed(2)}/3.00 · ${domain.tier}`}
+                  label={dim.label}
+                  value={score}
+                  max={100}
+                  caption={
+                    test.slug === "dark-triad"
+                      ? `${sd3Mean(test, answers, dim.key).toFixed(2)}/5 · ${score}% · ${band.label}`
+                      : `${score}${["big-five", "cognitive-functions", "perfectionism"].includes(test.slug) ? "/100" : "%"} · ${band.label}`
+                  }
                   tone="primary"
                 />
               );
-            }
-
-            if (inkblot) {
-              const coverage = perceptualCoverage(scores, dim.key);
-              const relative = dim.key === "holistic" || dim.key === "structural";
-
-              return (
-                <div key={dim.key} className="space-y-2">
-                  <Bar
-                    label={dim.label}
-                    value={score}
-                    max={100}
-                    caption={
-                      relative && coverage !== undefined && coverage < 5
-                        ? `${score}/100 · Limited coverage`
-                        : `${score}/100 · ${band.label}`
-                    }
-                    tone="primary"
-                  />
-                  {relative && coverage !== undefined ? (
-                    <p className="text-xs text-muted-foreground">
-                      Based on {coverage} of 10 qualifying responses.
-                    </p>
-                  ) : null}
-                </div>
-              );
-            }
-
-            if (test.slug === "cognitive-functions") {
-              return (
-                <div key={dim.key} className="space-y-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <span className="text-sm text-foreground">{dim.label}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {score}/100 · {band.label}
-                    </span>
-                  </div>
-                  <div
-                    className="h-2 overflow-hidden rounded-full bg-muted"
-                    role="meter"
-                    aria-label={dim.label}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={score}
-                  >
-                    <div
-                      className="h-full rounded-full bg-primary"
-                      style={{ width: `${score}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            }
-            return (
-              <Bar
-                key={dim.key}
-                label={dim.label}
-                value={score}
-                max={100}
-                caption={
-                  test.slug === "dark-triad"
-                    ? `${sd3Mean(test, answers, dim.key).toFixed(2)}/5 · ${score}% · ${band.label}`
-                    : `${score}${["big-five", "cognitive-functions", "perfectionism"].includes(test.slug) ? "/100" : "%"} · ${band.label}`
-                }
-                tone="primary"
-              />
-            );
-          })}
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {test.slug === "attachment-style" ? (
         <>
@@ -1555,6 +1667,7 @@ function Results({
           ...waveTwoPrivate,
           "dimensional-personality-style",
           "perceptual-inkblot",
+          "relational-apperception",
           "intolerance-of-uncertainty",
           "rejection-sensitivity",
           "cognitive-functions",

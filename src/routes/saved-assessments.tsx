@@ -1,3 +1,4 @@
+import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
 import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
 import {
   perceptualCoverageReflection,
@@ -259,6 +260,15 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     );
   }
   const scores = validated.data.scores;
+
+  if (test.slug === "relational-apperception") {
+    return (
+      <div className="mt-5">
+        <RelationalApperceptionResults scores={scores} />
+      </div>
+    );
+  }
+
   const dimensional =
     test.slug === "dimensional-personality-style"
       ? dimensionalPersonalityProfile(scores)

@@ -1,3 +1,4 @@
+import { validateRelationalScores } from "./tests/relational-apperception";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { psychologicalReflection } from "./psychological-reflection";
 import {
@@ -520,6 +521,45 @@ function lensSections(p: Profile): ReportSection[] {
     for (const test of TESTS) {
       const scores = p.assessmentResults[test.slug];
       if (!scores) continue;
+
+      if (test.slug === "relational-apperception") {
+        try {
+          const profile = validateRelationalScores(scores);
+
+          out.push({
+            group: GROUPS.lenses,
+            title: `${test.name} — Assessment Lens`,
+            body: [
+              "Source: self-reported assessment.",
+              `Dominant Narrative Pattern: ${profile.label}.`,
+              profile.summary,
+              test.disclaimer,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            bullets: [
+              ...profile.ranked.map(
+                (lens) => `${lens.label}: ${lens.count}/16 (${lens.percentage}%).`,
+              ),
+              ...[...profile.primary, ...profile.secondary].map(
+                (lens) => `${lens.name}: ${lens.interpretation}`,
+              ),
+              `Narrative Agency Index: ${profile.resolution.grounded}/8 (${profile.agencyIndex}%).`,
+              `Caretaking resolutions: ${profile.caretakingResolutions}/8.`,
+              `Protective resolutions: ${profile.protectiveResolutions}/8.`,
+              "Tension vs. Resolution:",
+              ...profile.ranked.map(
+                (lens) =>
+                  `${lens.label}: ${lens.tension}/8 initial interpretations; ${lens.resolution}/8 expected outcomes.`,
+              ),
+            ],
+          });
+        } catch {
+          // Ignore invalid historical relational results.
+        }
+
+        continue;
+      }
 
       if (test.slug === "dimensional-personality-style") {
         const profile = dimensionalPersonalityProfile(scores);

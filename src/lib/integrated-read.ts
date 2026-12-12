@@ -1,3 +1,4 @@
+import { relationalReflection } from "./relational-reflection";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { hasPerceptualCoverage, perceptualProfile } from "./tests/perceptual-inkblot";
 import { perfectionismReflection } from "./tests/perfectionism";
@@ -15,6 +16,7 @@ export function integratedRead(p: Profile): string {
   const dynamics: string[] = [];
   const closing: string[] = [];
   const results = p.assessmentResults ?? {};
+  const relational = relationalReflection(p);
   const iu = results["intolerance-of-uncertainty"];
   const rs = results["rejection-sensitivity"];
   const high = (v: number | undefined) => typeof v === "number" && v >= 66;
@@ -701,6 +703,8 @@ export function integratedRead(p: Profile): string {
       }
     }
 
+    if (relational) emotion.push(relational);
+
     return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");
   }
 
@@ -720,5 +724,7 @@ export function integratedRead(p: Profile): string {
     if (protectedFirst && index === 0) longest.splice(1, 1);
     else longest.splice(index, 1);
   }
+  if (relational) dynamics.push(relational);
+
   return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
 }
