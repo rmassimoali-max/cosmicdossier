@@ -1,4 +1,8 @@
-import { perceptualCoverageReflection } from "./tests/perceptual-inkblot";
+import { psychologicalReflection } from "./psychological-reflection";
+import {
+  perceptualCoverageReflection,
+  perceptualUnavailableLabel,
+} from "./tests/perceptual-inkblot";
 import { hasPerceptualCoverage } from "./tests/perceptual-inkblot";
 // Deterministic cross-sectional synthesis engine.
 // Same interface an AI provider could implement later: generateDossier(profile).
@@ -582,12 +586,15 @@ function lensSections(p: Profile): ReportSection[] {
         const dimensions = test.dimensions.map((dimension) => {
           const value = scores[dimension.key];
 
-          const unobserved =
-            (dimension.key === "holistic" && scores["holisticUnobserved"] === 1) ||
-            (dimension.key === "structural" && scores["structuralUnobserved"] === 1);
+          const unavailable = perceptualUnavailableLabel(scores, dimension.key);
 
-          if (unobserved || typeof value !== "number") {
-            return `${dimension.label}: Insufficient qualifying responses. No relative preference can be estimated.`;
+          if (unavailable) {
+            const reflection = perceptualCoverageReflection(scores, dimension.key);
+            return `${dimension.label}: ${unavailable}${reflection ? "\n" + reflection : ""}`;
+          }
+
+          if (typeof value !== "number") {
+            return `${dimension.label}: N/A (Score Unavailable)`;
           }
 
           const coverageReflection = perceptualCoverageReflection(scores, dimension.key);
@@ -706,11 +713,29 @@ function crossSections(p: Profile): ReportSection[] {
       premium: k !== "convergence",
     });
   }
+  const connections = psychologicalReflection(p).connections;
+
+  if (p.psychometricDomainCount >= 2 && connections.length) {
+    out.push({
+      group: GROUPS.cross,
+      title: "Integrated Psychological Patterns",
+      body: "Your completed assessments reveal relationships between emotional awareness, protective responses, motivation and everyday behavior.",
+      bullets: dedupe(connections),
+      premium: true,
+    });
+  }
+
   if (!out.length) {
     out.push({
       group: GROUPS.cross,
-      title: "Insufficient cross-assessment data",
-      body: "Complete at least two assessments from distinct frameworks to support limited cross-sectional observations. Individual assessment lenses remain available, but this section will not fill gaps with speculation.",
+      title:
+        p.psychometricDomainCount < 2
+          ? "Insufficient cross-assessment data"
+          : "Cross-Assessment Overview",
+      body:
+        p.psychometricDomainCount < 2
+          ? "Complete at least two distinct psychological or perceptual assessments to explore relationships between your results."
+          : `Your ${p.psychometricDomainCount} completed psychological and perceptual assessment domains provide sufficient coverage for comparison. No specific cross-assessment pattern meets the current interpretation criteria. Your individual findings remain available throughout this dossier.`,
     });
   }
   return out;
@@ -804,6 +829,7 @@ function evolutionaryReflection(p: Profile) {
 function innerWorld(p: Profile): ReportSection[] {
   const n = p.bands.Neuroticism;
   const emotional = join([
+    ...psychologicalReflection(p).emotional,
     evolutionaryReflection(p)?.emotional,
     n === "high"
       ? "The Big Five threat-system band is high. Emotion may arrive strongly and rumination may take longer to settle."
@@ -818,6 +844,7 @@ function innerWorld(p: Profile): ReportSection[] {
   ]);
 
   const motivation = join([
+    ...psychologicalReflection(p).motivation,
     evolutionaryReflection(p)?.motivation,
     p.ennea
       ? `${p.ennea.coreMotivation} Underneath it sits the fear of ${p.ennea.coreFear.toLowerCase().replace(/\.$/, "")}.`
@@ -826,6 +853,7 @@ function innerWorld(p: Profile): ReportSection[] {
   ]);
 
   const stress = join([
+    ...psychologicalReflection(p).stress,
     evolutionaryReflection(p)?.stress,
     p.mbti ? p.mbti.stress : "",
     p.ennea ? p.ennea.stress : "",
@@ -891,8 +919,14 @@ function relationships(p: Profile): ReportSection[] {
 }
 
 function strengthsAndBlind(p: Profile): ReportSection[] {
-  const strengths: string[] = [...(evolutionaryReflection(p)?.strengths ?? [])];
-  const blind: string[] = [...(evolutionaryReflection(p)?.blind ?? [])];
+  const strengths: string[] = [
+    ...psychologicalReflection(p).strengths,
+    ...(evolutionaryReflection(p)?.strengths ?? []),
+  ];
+  const blind: string[] = [
+    ...psychologicalReflection(p).blind,
+    ...(evolutionaryReflection(p)?.blind ?? []),
+  ];
   if (p.mbti) {
     strengths.push(...p.mbti.strengths);
     blind.push(...p.mbti.blindSpots);
@@ -924,13 +958,13 @@ function strengthsAndBlind(p: Profile): ReportSection[] {
     {
       group: GROUPS.strengths,
       title: "Possible Strengths",
-      body: "These are possible capacities suggested by completed assessments. They are not confirmed by agreement between unrelated measures.",
+      body: "Your assessment results highlight the following capacities and personal resources.",
       bullets: dedupe(strengths).slice(0, 10),
     },
     {
       group: GROUPS.strengths,
       title: "Possible Blind Spots",
-      body: "Stated as contextual tendencies, not verdicts.",
+      body: "These patterns identify areas where your habitual responses can create additional difficulty.",
       bullets: dedupe(blind).slice(0, 10),
       premium: true,
     },
@@ -939,6 +973,7 @@ function strengthsAndBlind(p: Profile): ReportSection[] {
 
 function careerAndGrowth(p: Profile): ReportSection[] {
   const career = join([
+    ...psychologicalReflection(p).career,
     evolutionaryReflection(p)?.career,
     p.mbti ? p.mbti.work : "",
     isBand(p, "Conscientiousness", "high")
@@ -949,6 +984,7 @@ function careerAndGrowth(p: Profile): ReportSection[] {
       : "",
   ]);
   const growth = join([
+    ...psychologicalReflection(p).growth,
     evolutionaryReflection(p)?.growth,
     p.attachment ? `Relationally: ${lowerFirst(p.attachment.growth)}` : "",
     p.ennea
@@ -981,7 +1017,11 @@ function finalDossier(p: Profile): ReportSection {
 
 function executiveSummary(p: Profile): string {
   const m = matched(p);
+  const reflection = psychologicalReflection(p);
   return join([
+    ...reflection.cognitive.slice(0, 1),
+    ...reflection.connections.slice(0, 2),
+    ...reflection.motivation.slice(0, 1),
     evolutionaryReflection(p)?.summary,
     p.mbti && p.ennea
       ? `Possible type and motivational patterns include ${p.mbti.type} and Enneagram Type ${p.ennea.type}${p.wing ? `w${p.wing}` : ""}.`

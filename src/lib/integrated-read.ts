@@ -1,3 +1,4 @@
+import { psychologicalReflection } from "./psychological-reflection";
 import { hasPerceptualCoverage } from "./tests/perceptual-inkblot";
 import { perfectionismReflection } from "./tests/perfectionism";
 import {
@@ -508,7 +509,52 @@ export function integratedRead(p: Profile): string {
     closing.push(
       "A useful direction is to translate reflection into action, making room for flexibility rather than treating every preference as a requirement.",
     );
-  // Keep the narrative selective rather than turning every completed lens into an inventory.
+  const reflection = psychologicalReflection(p);
+
+  const reflectionDomains = [
+    "perceptual-inkblot",
+    "alexithymia",
+    "self-compassion",
+    "social-anxiety-traits",
+    "psychological-flexibility",
+    "maladaptive-schemas",
+    "resilience",
+  ].filter((slug) => Boolean(results[slug])).length;
+
+  if (reflectionDomains >= 3) {
+    const unique = (items: string[]) => [...new Set(items)];
+
+    const cognitiveParagraph = unique([...reflection.cognitive, ...core.slice(0, 2)]).slice(0, 4);
+
+    const emotionalParagraph = unique([
+      ...reflection.connections.slice(0, 2),
+      ...reflection.emotional,
+      ...dynamics.slice(0, 1),
+    ]).slice(0, 5);
+
+    const stressParagraph = unique([
+      ...reflection.stress,
+      ...reflection.connections.slice(2),
+    ]).slice(0, 5);
+
+    const practicalParagraph = unique([
+      ...reflection.motivation,
+      ...reflection.growth.slice(0, 2),
+      ...reflection.career.slice(0, 1),
+      ...closing.slice(0, 1),
+    ]).slice(0, 5);
+
+    const expanded = [cognitiveParagraph, emotionalParagraph, stressParagraph, practicalParagraph]
+      .filter((paragraph) => paragraph.length)
+      .map((paragraph) => paragraph.join(" "));
+
+    if (expanded.length >= 3) {
+      expanded[expanded.length - 1] += " " + boundary;
+      return expanded.join("\n\n");
+    }
+  }
+
+  // Retain the existing selective narrative for smaller profiles.
   const paragraphs = [core, dynamics, closing];
   const count = () => [...paragraphs.flat(), boundary].join(" ").split(/\s+/).length;
   while (count() > 280) {

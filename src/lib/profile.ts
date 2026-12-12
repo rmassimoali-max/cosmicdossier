@@ -147,6 +147,8 @@ export function headlineFor(p: Profile): string {
   if (p.psychometricDomainCount === 0) return p.chart ? "Your Natal Chart" : "Your Dossier Preview";
   if (p.person.evolutionary && p.psychometricDomainCount === 1)
     return "Your Evolutionary Personality Reflection";
+  if (!p.mbti && !p.ennea) return "Your Psychological Profile";
+
   const bits: string[] = [];
   if (isL(p, "N")) bits.push("Pattern-Reader");
   else if (isL(p, "S")) bits.push("Grounded");
@@ -164,7 +166,7 @@ export function headlineFor(p: Profile): string {
     9: "Harmoniser",
   };
   const noun = p.ennea ? nouns[p.ennea.type] : isL(p, "F") ? "Empath" : "Strategist";
-  const prefix = isL(p, "I") ? "Interior" : "Outward";
+  const prefix = p.mbti ? (isL(p, "I") ? "Interior" : "Outward") : "";
   const label = [prefix, ...bits.slice(0, 1), noun].filter(Boolean).join(" ");
   return `The ${label}`;
 }

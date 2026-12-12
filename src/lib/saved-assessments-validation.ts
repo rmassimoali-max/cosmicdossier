@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { testBySlug } from "./tests";
-import { inkblotAnswersToResponses, PERCEPTUAL_INKBLOT_TEST } from "./tests/perceptual-inkblot";
+import {
+  inkblotAnswersToResponses,
+  PERCEPTUAL_INKBLOT_TEST,
+  perceptualCoverage,
+} from "./tests/perceptual-inkblot";
 
 const numericScores = z.record(z.string().min(1).max(80), z.number().finite().min(0).max(100));
 
@@ -74,7 +78,24 @@ export const saveAssessmentSchema = z
 
           const recomputed = PERCEPTUAL_INKBLOT_TEST.scoreAnswers?.(data.scores);
 
-          if (!recomputed || !expectedKeys.every((key) => recomputed[key] === data.scores[key])) {
+          const holisticCoverage = perceptualCoverage(data.scores, "holistic");
+
+          const matchesScore = (key: string) => {
+            if (!recomputed) return false;
+            if (recomputed[key] === data.scores[key]) return true;
+
+            // Earlier scoring versions marked only zero coverage as unobserved.
+            return (
+              key === "holisticUnobserved" &&
+              holisticCoverage !== undefined &&
+              holisticCoverage >= 1 &&
+              holisticCoverage < 3 &&
+              data.scores[key] === 0 &&
+              recomputed[key] === 1
+            );
+          };
+
+          if (!recomputed || !expectedKeys.every(matchesScore)) {
             throw new Error("Inconsistent perceptual scores.");
           }
         } catch {

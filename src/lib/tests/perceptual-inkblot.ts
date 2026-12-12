@@ -147,6 +147,35 @@ export function perceptualCoverage(
   return 10;
 }
 
+export const NEGATIVE_SPACE_LABEL = "N/A (Negative-Space Dominant)";
+
+export const NEGATIVE_SPACE_REFLECTION =
+  "Because your attention went overwhelmingly to negative space rather than inked figures, a whole-vs-detail ratio is not scored; your primary habit in this inventory is scanning background context and what is missing.";
+
+export function perceptualUnavailableLabel(
+  scores: Record<string, number>,
+  dimension: string,
+): string | undefined {
+  const coverage = perceptualCoverage(scores, dimension);
+
+  if (dimension === "holistic") {
+    if (coverage !== undefined && coverage < 3) {
+      return NEGATIVE_SPACE_LABEL;
+    }
+    if (coverage === undefined) {
+      return "N/A (Coverage Unavailable)";
+    }
+  }
+
+  if (dimension === "structural") {
+    if (coverage === 0 || scores["structuralUnobserved"] === 1) {
+      return "N/A (Insufficient Responses)";
+    }
+  }
+
+  return undefined;
+}
+
 export function hasPerceptualCoverage(
   scores: Record<string, number> | undefined,
   dimension: string,
@@ -167,10 +196,14 @@ export function perceptualCoverageReflection(
   const profile = perceptualProfile(scores);
 
   if (!profile) {
-    return "This earlier saved result does not retain individual selections, so the number of qualifying responses cannot be established. Interpret this relative score cautiously.";
+    return "Individual selections are unavailable in this earlier saved result. Qualifying response coverage cannot be reconstructed.";
   }
 
   const coverage = perceptualCoverage(scores, dimension)!;
+
+  if (dimension === "holistic" && coverage < 3) {
+    return NEGATIVE_SPACE_REFLECTION;
+  }
 
   if (coverage === 0) {
     return "No selections qualified for this comparison. A relative preference cannot be estimated.";
@@ -211,15 +244,13 @@ function perceptualNarrative(scores: Record<string, number>) {
   const { W, D, Dd, S, F, M, C, T, ranked, pairs } = profile;
 
   const attention =
-    W + D + Dd > 0 && W + D + Dd < 5
+    W + D + Dd < 5
       ? perceptualCoverageReflection(scores, "holistic")!
-      : W + D + Dd === 0
-        ? "Negative space was your consistent starting point. Rather than beginning with the visible inked forms, you noticed the spaces surrounding them. Consider whether you also enjoy looking beyond the obvious features of an unfamiliar situation."
-        : W > D + Dd
-          ? "Your attention favored the complete composition. If this preference carries into everyday life, you may enjoy establishing an overall impression before examining the individual pieces."
-          : W < D + Dd
-            ? "Individual features provided your starting point more often than the complete image. You might recognize a similar preference for gathering specific observations before deciding what a situation means."
-            : "Whole-image and detail-focused selections occurred equally often. Your responses suggest that both broad impressions and specific observations can provide useful starting points.";
+      : W > D + Dd
+        ? "Your attention favored the complete composition. You approached visual ambiguity through an organizing overview, establishing the relationship between elements before isolating individual features."
+        : W < D + Dd
+          ? "Individual features provided your starting point more often than the complete image. Your perceptual approach builds understanding from specific observations rather than beginning with a unified interpretation."
+          : "Whole-image and detail-focused selections occurred equally often. Your responses suggest that both broad impressions and specific observations can provide useful starting points.";
 
   const association =
     F + C > 0 && F + C < 5
@@ -231,25 +262,25 @@ function perceptualNarrative(scores: Record<string, number>) {
             ? "Texture and depth were your dominant associative preference, rather than recognizable structure or atmosphere."
             : "Movement and texture shared your attention; neither recognizable form nor atmosphere was selected."
         : F > C
-          ? "Recognizable structures provided stronger visual anchors than atmosphere. Consider whether clear information and identifiable features also help you navigate unfamiliar situations."
+          ? "Recognizable structures provided stronger visual anchors than atmosphere. Within ambiguous compositions, identifiable form supplied the reference points around which you organized your interpretations."
           : C > F
-            ? "Atmosphere mattered more than recognizable structure in your qualifying selections. You may enjoy exploring the character of an environment before settling on a precise interpretation."
+            ? "Atmosphere mattered more than recognizable structure in your qualifying selections. Sensory character and the overall visual experience took precedence over precise identification."
             : "Recognizable form and atmosphere received equal emphasis. Both definition and sensory character contributed to your experience of these images.";
 
   const movement =
     M >= 5
-      ? "These static images frequently invited you to imagine action or interaction. Consider whether you also enjoy exploring how situations might unfold rather than focusing exclusively on their present state."
+      ? "These static images frequently prompted associations involving action or interaction. Your responses introduced movement and developing relationships into otherwise stationary compositions."
       : M > 0
         ? "Some images invited imagined action, while others encouraged observation of their appearance. Your responses offer a starting point for exploring when you prefer storytelling and when you prefer stillness."
-        : "Your selections emphasized qualities other than imagined movement. You may recognize an appreciation for observing what is present before imagining what could happen next. This is not evidence of limited imagination.";
+        : "Your selections emphasized present visual qualities rather than imagined action. Your associations were anchored in the composition itself, prioritizing observation over narrative movement.";
 
   const alternative =
     S + T === 0
       ? "Neither negative space nor texture was selected. Other visual features provided your preferred starting points, suggesting a more foreground-oriented reading of these particular images."
       : S > T
-        ? "The spaces between visible forms contributed more to your alternative-perspective score than texture. Consider whether overlooked context or missing information also interests you in everyday situations."
+        ? "The spaces between visible forms contributed more to your alternative-perspective score than texture. Your attention extended beyond foreground objects to the spatial relationships surrounding them."
         : T > S
-          ? "Texture and depth contributed more to your alternative-perspective score than negative space. You might enjoy exploring the subtle sensory qualities that give an experience its distinctive character."
+          ? "Texture and depth contributed more to your alternative-perspective score than negative space. Surface qualities and spatial depth supplied additional layers of information within the compositions."
           : "Negative space and texture contributed equally. Both overlooked spatial relationships and subtle surface qualities offered alternative ways of experiencing these images.";
 
   const highest = ranked[0]!.score;
@@ -261,7 +292,7 @@ function perceptualNarrative(scores: Record<string, number>) {
         leaders.map((r) => r.name).join(" and ") +
         ". Neither style outranks the other in this session. Explore the descriptions together rather than treating either as a complete account of your preferences."
       : ranked[0]!.name +
-        " is your leading perceptual style. Think of this archetype as a starting point for understanding what attracted your attention when the images offered no single obvious interpretation.";
+        " is your leading perceptual style, reflecting the combination of visual features and associative qualities that received the greatest emphasis across your responses.";
 
   const secondaryStyles =
     leaders.length === 1
@@ -273,7 +304,7 @@ function perceptualNarrative(scores: Record<string, number>) {
       secondaryStyles.map((r) => r.name + " (" + r.score + "/20)").join(" and ") +
       ". The leading composite was " +
       highest +
-      "/20. These closely ranked styles suggest that more than one perceptual lens contributed to your selections. Consider their descriptions together rather than treating the leading label as definitive. " +
+      "/20. These closely ranked styles reveal a blended perceptual profile. The secondary style adds context to the dominant pattern rather than replacing it. " +
       secondaryStyles
         .map((r) => PERCEPTUAL_ARCHETYPES.find((a) => a.name === r.name)?.interpretation ?? "")
         .join(" ")
@@ -297,7 +328,6 @@ function perceptualNarrative(scores: Record<string, number>) {
     attention + " " + association,
     movement + " " + alternative,
     paired,
-    "Your profile describes how you reported experiencing these ten images. It is a starting point for reflection, not a validated prediction of behavior or personality.",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -339,24 +369,24 @@ export function chromaticReflection(scores: Record<string, number>): string {
 
 const dimensionInterpretations = {
   holistic: [
-    "Your qualifying selections favored individual features over the complete composition. In everyday life, a similar preference might appear as wanting specific examples, checking details, or gathering evidence before deciding what a situation means. This bottom-up approach can help keep conclusions grounded, although it may be useful to occasionally step back and consider how the pieces fit together.",
-    "Neither the complete image nor its individual components consistently dominated your qualifying selections. You may recognize a contextual approach in which some situations invite an immediate overall impression while others require closer examination. Consider what determines when you trust the larger picture and when you prefer to investigate its details.",
-    "Your qualifying selections favored the complete composition. If this preference carries into everyday experience, you may enjoy identifying the overall theme, mood, or direction of a situation before examining its individual elements. This can provide a useful organizing framework, particularly when information is complicated. The complementary habit is checking whether the details support your initial impression.",
+    "Your qualifying selections emphasize individual features over unified compositions. This detail-oriented perceptual approach builds an interpretation from its constituent elements. Its complementary exercise is stepping back to examine how those elements form a coherent whole.",
+    "Your qualifying selections distribute attention between complete compositions and individual features. Both broad impressions and specific observations contribute to your visual interpretation.",
+    "Your qualifying selections emphasize unified compositions. You organize visual information around the relationship between elements and the overall configuration. Examining individual details provides a complementary way to evaluate that initial impression.",
   ],
   structural: [
-    "Atmosphere received greater emphasis than recognizable form in your qualifying selections. A comparable everyday preference might involve noticing the character of a room, the tone of an exchange, or the sensory qualities of an experience before settling on a literal explanation. Such impressions can enrich understanding, provided they remain distinguishable from verified facts.",
-    "Recognizable form and atmosphere shared meaningful roles in your qualifying selections. You may recognize situations in which concrete information provides orientation while sensory or contextual impressions add another layer of meaning. Consider how these two sources of information complement each other when an experience is difficult to interpret.",
-    "Recognizable form provided a stronger anchor than atmosphere in your qualifying selections. In everyday situations, this might correspond to appreciating clear explanations, observable evidence, or well-defined expectations when circumstances are ambiguous. Concrete reference points can support understanding, while less easily defined contextual information may still deserve consideration.",
+    "Atmosphere takes precedence over recognizable form in your qualifying selections. Sensory character provides the primary organizing context for your visual impressions, with precise identification playing a secondary role.",
+    "Recognizable form and atmosphere both contribute to your visual interpretations. Concrete definition and sensory character operate as complementary sources of perceptual information.",
+    "Recognizable form anchors your interpretation of ambiguity. You organize qualifying visual impressions around identifiable structures and observable features. Exploring atmosphere offers a complementary perspective beyond literal definition.",
   ],
   imaginative: [
-    "Imagined movement played a relatively small role in your selections. Your visual experience was organized more around other qualities than around unfolding action. If this resembles your everyday preferences, you may appreciate observing a situation as it currently exists before imagining where it might lead. This score does not indicate limited creativity or imagination.",
-    "Imagined movement appeared selectively in your responses. Some compositions invited a developing story, while others were experienced primarily through their appearance. Consider whether your everyday thinking similarly alternates between observing present circumstances and exploring what could happen next.",
-    "Imagined movement featured prominently in your selections. A comparable everyday preference might involve exploring possible developments, constructing narratives, or considering how different elements could interact over time. This can be an engaging way to explore uncertainty, provided imagined possibilities remain distinguishable from established outcomes.",
+    "Your associations emphasize existing visual qualities rather than imagined movement. Observation takes precedence over narrative development within these compositions.",
+    "Imagined movement contributes selectively to your associations. Your responses alternate between observing existing visual qualities and introducing action or interaction.",
+    "Imagined movement occupies a prominent role in your associations. You introduce action, interaction and developing relationships into stationary compositions, adding a dynamic dimension to visual experience.",
   ],
   flexibility: [
-    "Negative space and texture received relatively little combined emphasis. Your selections favored other visual features, which may resemble an everyday preference for addressing what is directly presented before exploring less obvious context. This is not evidence of psychological inflexibility. It describes which visual features were most salient during this inventory.",
-    "Negative space and texture contributed selectively to your visual experience. You may recognize a balance between attending to immediately visible information and exploring subtler contextual features. Consider whether alternative perspectives become especially interesting when an initial explanation feels incomplete.",
-    "Negative space and texture received substantial combined emphasis. If this preference extends beyond the inventory, you might enjoy exploring what an explanation leaves out, examining alternative viewpoints, or attending to subtle experiential details. The useful distinction is between noticing a possible alternative and establishing that it is more accurate.",
+    "Your selections prioritize visual qualities other than negative space and texture. Immediately presented features provide the principal reference points for your interpretations.",
+    "Negative space and texture contribute selectively to your interpretations. Your attention incorporates both directly presented features and subtler contextual information.",
+    "Negative space and texture occupy a prominent place in your visual associations. Your attention incorporates surrounding context, spatial relationships and subtle surface qualities beyond the most obvious foreground features.",
   ],
 } as const;
 
@@ -535,11 +565,11 @@ export const PERCEPTUAL_INKBLOT_TEST: TestDef = {
       {
         label: "Understanding Your Scores",
         text:
-          (scores["holisticUnobserved"]
-            ? "Holistic synthesis uses a neutral placeholder because no qualifying selections occurred. "
+          (perceptualUnavailableLabel(scores, "holistic")
+            ? "Holistic Synthesis is not scored when qualifying response coverage is insufficient or unavailable. "
             : "") +
           (scores["structuralUnobserved"]
-            ? "Structural control uses a neutral placeholder because no qualifying selections occurred. "
+            ? "Structural Control is not scored because no selections qualified for the form-versus-atmosphere comparison. "
             : "") +
           (scores["archetypeTie"]
             ? "Multiple archetypes tied. Complete response records allow all leading styles to be identified; older summary-only records retain their original label. "
