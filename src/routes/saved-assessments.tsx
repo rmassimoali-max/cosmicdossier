@@ -1,3 +1,4 @@
+import { emotionalIdentityFluxFromScores } from "@/lib/tests/emotional-identity-flux";
 import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
 import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
 import {
@@ -269,6 +270,9 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     );
   }
 
+  const flux =
+    test.slug === "emotional-identity-flux" ? emotionalIdentityFluxFromScores(scores) : undefined;
+
   const dimensional =
     test.slug === "dimensional-personality-style"
       ? dimensionalPersonalityProfile(scores)
@@ -313,7 +317,36 @@ function SavedResult({ item }: { item: SavedAssessment }) {
         </p>
       ) : null}
 
-      {dimensional ? (
+      {flux ? (
+        <div className="space-y-5">
+          <div className="rounded-lg border border-border p-4">
+            <p className="tracking-cosmic text-xs text-primary">OVERALL FLUX INDEX</p>
+            <p className="mt-2 font-display text-2xl text-gold">
+              {flux.overallIndex.toFixed(2)} / 5.00
+            </p>
+            <p className="text-sm text-muted-foreground">{flux.overallTier}</p>
+          </div>
+
+          {flux.dimensions.map((dimension) => (
+            <div key={dimension.key} className="space-y-2">
+              <div className="flex justify-between gap-3 text-sm">
+                <span>{dimension.label}</span>
+                <span className="text-primary">{dimension.mean.toFixed(2)} / 5.00</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-muted">
+                <div
+                  className="h-full rounded-full bg-primary"
+                  style={{ width: `${dimension.percentage}%` }}
+                />
+              </div>
+              <p className="text-xs text-primary">{dimension.tier}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {dimension.interpretation}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : dimensional ? (
         <div className="space-y-5">
           <div className="rounded-lg border border-border p-4">
             <p className="tracking-cosmic text-xs text-primary">OVERALL TRAIT ELEVATION INDEX</p>

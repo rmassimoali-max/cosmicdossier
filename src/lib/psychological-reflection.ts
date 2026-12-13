@@ -1,3 +1,4 @@
+import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import type { Profile } from "./profile";
@@ -198,6 +199,87 @@ export function psychologicalReflection(p: Profile) {
     connections.push(
       "Strong values clarity coexists with social avoidance, highlighting the distinction between knowing which experiences matter and feeling comfortable pursuing them.",
     );
+
+  const fluxScores = results["emotional-identity-flux"];
+
+  if (fluxScores) {
+    let flux: ReturnType<typeof emotionalIdentityFluxFromScores> | undefined;
+
+    try {
+      flux = emotionalIdentityFluxFromScores(fluxScores);
+    } catch {
+      // Ignore incompatible historical snapshots.
+    }
+
+    if (flux) {
+      const elevated = (key: string) =>
+        flux.dimensions.some((dimension) => dimension.key === key && dimension.mean >= 3.25);
+
+      if (elevated("affective")) {
+        emotional.push(
+          "Your responses indicate elevated emotional intensity and fluctuations in emotional experience.",
+        );
+        growth.push("Distinguish emotional intensity from the urgency of responding to it.");
+      }
+
+      if (elevated("identity")) {
+        motivation.push(
+          "Your reported sense of identity and personal direction may fluctuate across emotional and interpersonal contexts.",
+        );
+        growth.push(
+          "Identify personal values and commitments that remain meaningful across changing emotional states.",
+        );
+      }
+
+      if (elevated("splitting")) {
+        blind.push(
+          "All-or-nothing interpersonal evaluations during emotionally charged experiences.",
+        );
+        growth.push(
+          "Practice holding positive and negative qualities of the same person in awareness simultaneously.",
+        );
+      }
+
+      if (elevated("abandonment")) {
+        stress.push(
+          "Perceived threats to interpersonal connection are a prominent source of reported emotional strain.",
+        );
+        growth.push(
+          "Distinguish observable relationship changes from anticipated rejection or abandonment.",
+        );
+      }
+
+      if (flux.isPervasive) {
+        emotional.push(
+          "Elevated flux spans several dimensions of your self-report rather than remaining confined to one area.",
+        );
+      }
+
+      if (elevated("affective") && high(compassion?.["overidentification"])) {
+        connections.push(
+          "Affective flux and overidentification with distress converge around emotional intensity and difficulty maintaining perspective during distress.",
+        );
+      }
+
+      if (elevated("abandonment") && high(results["rejection-sensitivity"]?.["overall"])) {
+        connections.push(
+          "Abandonment sensitivity and rejection sensitivity offer related perspectives on anticipated threats to interpersonal connection.",
+        );
+      }
+
+      if (elevated("abandonment") && p.attachment) {
+        connections.push(
+          "Abandonment sensitivity and your attachment result offer distinct perspectives on perceived relational security.",
+        );
+      }
+
+      if (elevated("splitting") && results["defense-mechanisms"]) {
+        connections.push(
+          "Relational polarization and your defense mechanism results provide separate perspectives on responses to interpersonal distress.",
+        );
+      }
+    }
+  }
 
   const narcissisticScores = results["narcissistic-dynamics"];
 

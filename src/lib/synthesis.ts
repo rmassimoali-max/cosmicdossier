@@ -1,4 +1,5 @@
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
+import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validateRelationalScores } from "./tests/relational-apperception";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { psychologicalReflection } from "./psychological-reflection";
@@ -559,6 +560,34 @@ function lensSections(p: Profile): ReportSection[] {
           // Ignore invalid historical relational results.
         }
 
+        continue;
+      }
+
+      if (test.slug === "emotional-identity-flux") {
+        try {
+          const profile = emotionalIdentityFluxFromScores(scores);
+
+          out.push({
+            group: GROUPS.lenses,
+            title: "Emotional & Identity Flux — Assessment Lens",
+            body: [
+              "Source: self-reported assessment.",
+              `Primary Flux Signature: ${profile.profileLabel}.`,
+              `Overall Flux Index: ${profile.overallIndex.toFixed(2)}/5.00.`,
+              `Overall tier: ${profile.overallTier}.`,
+              profile.summary,
+              test.disclaimer,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            bullets: profile.dimensions.map(
+              (dimension) =>
+                `${dimension.label} (${dimension.mean.toFixed(2)}/5.00; ${dimension.percentage.toFixed(0)}%): ${dimension.tier}. ${dimension.interpretation}`,
+            ),
+          });
+        } catch {
+          // Ignore incompatible historical snapshots.
+        }
         continue;
       }
 

@@ -1,4 +1,5 @@
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
+import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { z } from "zod";
 import { testBySlug } from "./tests";
 import { RELATIONAL_ITEMS, validateRelationalScores } from "./tests/relational-apperception";
@@ -131,6 +132,18 @@ export const saveAssessmentSchema = z
           code: "custom",
           path: ["scores"],
           message: "Invalid perceptual inventory result.",
+        });
+      }
+    }
+
+    if (data.assessmentSlug === "emotional-identity-flux") {
+      try {
+        emotionalIdentityFluxFromScores(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid emotional and identity flux scores.",
         });
       }
     }

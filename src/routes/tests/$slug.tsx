@@ -2,6 +2,7 @@ import {
   narcissisticDynamicsFromScores,
   narcissisticTier,
 } from "@/lib/tests/narcissistic-dynamics";
+import { emotionalIdentityFluxFromScores } from "@/lib/tests/emotional-identity-flux";
 import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
 import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
 import {
@@ -493,6 +494,7 @@ function TestFlow({
   const autosave = waveTwoPrivate.includes(test.slug);
   const privateResult = [
     ...waveTwoPrivate,
+    "emotional-identity-flux",
     "narcissistic-dynamics",
     "dimensional-personality-style",
     "perceptual-inkblot",
@@ -1440,6 +1442,9 @@ function Results({
   onSave: () => void;
 }) {
   const session = useSession();
+  const flux =
+    test.slug === "emotional-identity-flux" ? emotionalIdentityFluxFromScores(scores) : undefined;
+
   const narcissistic =
     test.slug === "narcissistic-dynamics" ? narcissisticDynamicsFromScores(scores) : undefined;
   const label = test.resultLabel?.(scores);
@@ -1500,7 +1505,7 @@ function Results({
                 ))}
             </div>
           ) : null}
-          {test.disclaimer && !dimensional && !narcissistic ? (
+          {test.disclaimer && !dimensional && !narcissistic && !flux ? (
             <p className="mx-auto mt-4 max-w-xl rounded-md border border-border bg-background/40 p-3 text-xs leading-relaxed text-muted-foreground">
               {test.disclaimer}
             </p>
@@ -1528,6 +1533,39 @@ function Results({
                   <span className="text-base text-muted-foreground"> / 3.00</span>
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{dimensional.overallTier}</p>
+              </div>
+            ) : null}
+            {flux ? (
+              <div className="mb-6 rounded-lg border border-primary/20 bg-primary/5 p-4">
+                <p className="tracking-cosmic text-xs text-primary">PRIMARY FLUX SIGNATURE</p>
+                <p className="mt-2 font-display text-2xl text-gold">{flux.profileLabel}</p>
+                <p className="mt-4 tracking-cosmic text-xs text-primary">OVERALL FLUX INDEX</p>
+                <p className="mt-2 font-display text-3xl text-gold">
+                  {flux.overallIndex.toFixed(2)}
+                  <span className="text-base text-muted-foreground"> / 5.00</span>
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">{flux.overallTier}</p>
+                {flux.isPervasive ? (
+                  <p className="mt-3 text-sm text-primary">
+                    Pervasive flux pattern: {flux.elevatedDimensions.length} of 4 dimensions
+                    elevated.
+                  </p>
+                ) : null}
+                {flux.highestDimensions.length === 1 &&
+                flux.secondaryDimensions.length > 0 &&
+                flux.overallIndex >= 2.25 ? (
+                  <div className="mt-4 border-t border-primary/15 pt-3">
+                    <p className="tracking-cosmic text-xs text-primary">
+                      SECONDARY RELATIVE EXPRESSION
+                    </p>
+                    <p className="mt-1 text-sm text-foreground">
+                      {flux.dimensions
+                        .filter((entry) => flux.secondaryDimensions.includes(entry.key))
+                        .map((entry) => `${entry.label} (${entry.mean.toFixed(2)}/5)`)
+                        .join(" · ")}
+                    </p>
+                  </div>
+                ) : null}
               </div>
             ) : null}
             {narcissistic ? (
@@ -1593,6 +1631,24 @@ function Results({
                   <div key={dim.key} className="space-y-1">
                     <p className="text-sm text-foreground">{dim.label}</p>
                     <p className="text-xs text-muted-foreground">{unavailableLabel(dim.key)}</p>
+                  </div>
+                );
+              }
+
+              if (flux) {
+                const dimension = flux.dimensions.find((entry) => entry.key === dim.key)!;
+                return (
+                  <div key={dim.key} className="space-y-2">
+                    <Bar
+                      label={dimension.label}
+                      value={dimension.percentage}
+                      max={100}
+                      caption={`${dimension.mean.toFixed(2)}/5 · ${dimension.percentage.toFixed(0)}%`}
+                      tone="primary"
+                    />
+                    <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs text-primary">
+                      {dimension.tier}
+                    </span>
                   </div>
                 );
               }
@@ -1698,6 +1754,41 @@ function Results({
           </div>
         </div>
       )}
+
+      {flux ? (
+        <section className="panel space-y-4 p-6">
+          <h3 className="font-display text-xl text-gold">Understanding Your Flux Signature</h3>
+          <p className="text-sm leading-7 text-muted-foreground">
+            Emotional intensity, identity continuity, relational valuation and abandonment
+            sensitivity describe distinct but interacting dimensions of psychological experience. A
+            relative elevation identifies a prominent theme within your responses.
+          </p>
+          <p className="text-sm leading-7 text-muted-foreground">
+            Percentages represent normalized scores, not population percentiles. The overall index
+            averages all 24 responses.
+          </p>
+          <h3 className="font-display text-lg text-foreground">Explore Related Assessments</h3>
+          <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+            <a href="/tests/attachment-style">Adult Attachment Style</a>
+            <a href="/tests/rejection-sensitivity">Rejection Sensitivity</a>
+            <a href="/tests/defense-mechanisms">Defense Mechanisms</a>
+            <a href="/tests/dimensional-personality-style">Dimensional Personality Style</a>
+          </div>
+          <h3 className="font-display text-lg text-foreground">Theoretical Foundations</h3>
+          <p className="text-sm leading-7 text-muted-foreground">
+            Explore object relations, identity integration, emotional regulation, developmental
+            separation and the psychological meaning of interpersonal threat through the work of
+            Kernberg, Mahler, Greenberg and Masterson.
+          </p>
+          <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+            <a href="/articles/personality-development-psychodynamic-theory">
+              Personality Development &amp; Psychodynamic Theory
+            </a>
+            <a href="/guides/personality-development">Personality Development Guide</a>
+            <a href="/trauma">Trauma &amp; Stressor-Related Disorders</a>
+          </div>
+        </section>
+      ) : null}
 
       {test.slug === "attachment-style" ? (
         <>
@@ -1887,7 +1978,7 @@ function Results({
         </div>
       ) : null}
 
-      {dimensional || narcissistic ? (
+      {dimensional || narcissistic || flux ? (
         <p className="text-center text-xs leading-relaxed text-muted-foreground">
           {test.disclaimer}
         </p>
@@ -1969,6 +2060,7 @@ function Results({
       <div className="flex flex-wrap items-center gap-3">
         {![
           ...waveTwoPrivate,
+          "emotional-identity-flux",
           "dimensional-personality-style",
           "perceptual-inkblot",
           "relational-apperception",

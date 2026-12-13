@@ -6,6 +6,7 @@ import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
 import { DARK_TRIAD_TEST } from "./dark-triad";
 import { NARCISSISTIC_DYNAMICS_TEST } from "./narcissistic-dynamics";
+import { EMOTIONAL_IDENTITY_FLUX_TEST } from "./emotional-identity-flux";
 import { HSP_TEST } from "./highly-sensitive-person";
 import { COGNITIVE_FUNCTIONS_TEST } from "./cognitive-functions";
 import { MBTI_TEST } from "./mbti";
@@ -61,6 +62,7 @@ export const TESTS: TestDef[] = [
   ALEXITHYMIA_TEST,
   PSYCHOLOGICAL_FLEXIBILITY_TEST,
   DEFENSE_MECHANISMS_TEST,
+  EMOTIONAL_IDENTITY_FLUX_TEST,
   MALADAPTIVE_SCHEMAS_TEST,
   ADHD_TEST,
   AQ_TEST,

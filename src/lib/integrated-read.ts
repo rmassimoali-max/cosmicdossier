@@ -1,3 +1,4 @@
+import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { relationalReflection } from "./relational-reflection";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
@@ -39,6 +40,47 @@ export function integratedRead(p: Profile): string {
 
   const iu = results["intolerance-of-uncertainty"];
   const rs = results["rejection-sensitivity"];
+
+  const fluxRead = (() => {
+    const scores = results["emotional-identity-flux"];
+    if (!scores) return undefined;
+
+    try {
+      const flux = emotionalIdentityFluxFromScores(scores);
+      const elevated = (key: string) =>
+        flux.dimensions.some((entry) => entry.key === key && entry.mean >= 3.25);
+
+      const parts = [flux.summary];
+
+      if (elevated("abandonment") && (rs?.["overall"] ?? 0) >= 66) {
+        parts.push(
+          "Abandonment sensitivity and rejection sensitivity converge around the emotional significance of perceived interpersonal threat.",
+        );
+      }
+
+      if (elevated("abandonment") && p.attachment) {
+        parts.push(
+          "Read your attachment profile alongside abandonment sensitivity to distinguish broader relationship expectations from the intensity of your reported response to threatened connection.",
+        );
+      }
+
+      if (elevated("splitting") && results["defense-mechanisms"]) {
+        parts.push(
+          "Relational polarization adds a perspective on how interpersonal evaluations interact with your reported defensive strategies.",
+        );
+      }
+
+      if (elevated("affective") && results["dimensional-personality-style"]) {
+        parts.push(
+          "Affective reactivity adds a focused perspective on emotional intensity alongside your broader dimensional personality profile.",
+        );
+      }
+
+      return parts.join(" ");
+    } catch {
+      return undefined;
+    }
+  })();
   const high = (v: number | undefined) => typeof v === "number" && v >= 66;
   const low = (v: number | undefined) => typeof v === "number" && v <= 35;
 
@@ -724,6 +766,7 @@ export function integratedRead(p: Profile): string {
     }
 
     if (narcissisticRead) emotion.push(narcissisticRead);
+    if (fluxRead) emotion.push(fluxRead);
     if (relational) emotion.push(relational);
 
     return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");
@@ -746,6 +789,7 @@ export function integratedRead(p: Profile): string {
     else longest.splice(index, 1);
   }
   if (narcissisticRead) dynamics.push(narcissisticRead);
+  if (fluxRead) dynamics.push(fluxRead);
   if (relational) dynamics.push(relational);
 
   return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
