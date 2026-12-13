@@ -7,7 +7,16 @@ import { scoreTest } from "./types";
 
 const all = (t, v) => Object.fromEntries(t.items.map((i) => [i.id, v]));
 describe("new tests", () => {
-  test("registry has 25 tests", () => expect(TESTS).toHaveLength(25));
+  test("registry has 26 tests", () => expect(TESTS).toHaveLength(26));
+
+  test("narcissistic dynamics is registered after Dark Triad", () => {
+    const index = TESTS.findIndex((entry) => entry.slug === "narcissistic-dynamics");
+
+    expect(index).toBeGreaterThan(0);
+    expect(TESTS[index - 1].slug).toBe("dark-triad");
+    expect(TESTS[index].category).toBe("Dark Traits");
+    expect(TESTS[index].items).toHaveLength(24);
+  });
   test("resilience v2 has eight direct and four reverse items", () => {
     expect(RESILIENCE_TEST.items).toHaveLength(12);
     expect(RESILIENCE_TEST.items.filter((item) => item.reverse)).toHaveLength(4);

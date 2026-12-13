@@ -1,3 +1,7 @@
+import {
+  narcissisticDynamicsFromScores,
+  narcissisticTier,
+} from "@/lib/tests/narcissistic-dynamics";
 import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
 import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
 import {
@@ -385,6 +389,7 @@ function TestFlow({
   const autosave = waveTwoPrivate.includes(test.slug);
   const privateResult = [
     ...waveTwoPrivate,
+    "narcissistic-dynamics",
     "dimensional-personality-style",
     "perceptual-inkblot",
     "relational-apperception",
@@ -984,6 +989,7 @@ function TestFlow({
           </p>
         ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
+        {test.slug === "narcissistic-dynamics" ? <NarcissisticDynamicsEducation /> : null}
         {test.slug === "dimensional-personality-style" ? (
           <section className="panel mt-8 space-y-4 p-6">
             <h2 className="font-display text-xl text-gold">Frequently Asked Questions</h2>
@@ -1313,6 +1319,8 @@ function Results({
   onSave: () => void;
 }) {
   const session = useSession();
+  const narcissistic =
+    test.slug === "narcissistic-dynamics" ? narcissisticDynamicsFromScores(scores) : undefined;
   const label = test.resultLabel?.(scores);
   const summary = test.resultSummary?.(scores);
   const dimensional =
@@ -1349,7 +1357,11 @@ function Results({
       ) : (
         <div className="panel animate-drift-in p-6 text-center sm:p-10">
           <p className="tracking-cosmic text-[0.65rem] text-primary/80">
-            {dimensional ? "PRIMARY TRAIT SIGNATURE" : "YOUR RESULT"}
+            {narcissistic
+              ? "PRIMARY SUBTYPE SIGNATURE"
+              : dimensional
+                ? "PRIMARY TRAIT SIGNATURE"
+                : "YOUR RESULT"}
           </p>
           {label ? (
             <h2 className="mt-2 font-display text-4xl text-gold sm:text-5xl">{label}</h2>
@@ -1367,7 +1379,7 @@ function Results({
                 ))}
             </div>
           ) : null}
-          {test.disclaimer && !dimensional ? (
+          {test.disclaimer && !dimensional && !narcissistic ? (
             <p className="mx-auto mt-4 max-w-xl rounded-md border border-border bg-background/40 p-3 text-xs leading-relaxed text-muted-foreground">
               {test.disclaimer}
             </p>
@@ -1395,6 +1407,33 @@ function Results({
                   <span className="text-base text-muted-foreground"> / 3.00</span>
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{dimensional.overallTier}</p>
+              </div>
+            ) : null}
+            {narcissistic ? (
+              <div className="mb-6 rounded-lg border border-primary/20 bg-primary/5 p-4">
+                <p className="tracking-cosmic text-xs text-primary">OVERALL EXPRESSION INDEX</p>
+                <p className="mt-2 font-display text-3xl text-gold">
+                  {narcissistic.overallIndex.toFixed(2)}
+                  <span className="text-base text-muted-foreground"> / 5.00</span>
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {narcissisticTier(narcissistic.overallIndex)}
+                </p>
+                {narcissistic.secondarySubtypes.length > 0 &&
+                narcissistic.highestSubtypes.length === 1 &&
+                !narcissistic.isMixed ? (
+                  <div className="mt-4 border-t border-primary/15 pt-3">
+                    <p className="tracking-cosmic text-xs text-primary">
+                      SECONDARY RELATIVE EXPRESSION
+                    </p>
+                    <p className="mt-1 text-sm text-foreground">
+                      {narcissistic.subtypes
+                        .filter((entry) => narcissistic.secondarySubtypes.includes(entry.key))
+                        .map((entry) => `${entry.label} (${entry.mean.toFixed(2)}/5)`)
+                        .join(" · ")}
+                    </p>
+                  </div>
+                ) : null}
               </div>
             ) : null}
             {grouped?.map(([key, label]) => (
@@ -1433,6 +1472,24 @@ function Results({
                   <div key={dim.key} className="space-y-1">
                     <p className="text-sm text-foreground">{dim.label}</p>
                     <p className="text-xs text-muted-foreground">{unavailableLabel(dim.key)}</p>
+                  </div>
+                );
+              }
+
+              if (narcissistic) {
+                const subtype = narcissistic.subtypes.find((entry) => entry.key === dim.key)!;
+                return (
+                  <div key={dim.key} className="space-y-2">
+                    <Bar
+                      label={subtype.label}
+                      value={subtype.mean}
+                      max={5}
+                      caption={`${subtype.mean.toFixed(2)}/5 · ${subtype.percentage.toFixed(0)}%`}
+                      tone="primary"
+                    />
+                    <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs text-primary">
+                      {subtype.tier}
+                    </span>
                   </div>
                 );
               }
@@ -1613,6 +1670,20 @@ function Results({
       ) : null}
       {test.slug === "big-five" ? <BigFiveInsights scores={scores} /> : null}
       {test.slug === "dark-triad" ? <DarkTriadInsights test={test} scores={scores} /> : null}
+      {narcissistic ? (
+        <section className="panel space-y-3 p-6">
+          <h3 className="font-display text-xl text-gold">Understanding your subtype signature</h3>
+          <p className="text-sm leading-relaxed text-foreground/85">
+            {narcissistic.isMixed
+              ? "Your responses indicate co-elevated narcissistic patterns. Recognition, self-esteem protection and interpersonal validation operate through more than one reported pathway. Co-elevation describes the present response profile, not changes in behavior over time."
+              : "Your subtype signature describes the relative prominence of your reported self-esteem regulation patterns. The three dimensions remain distinct rather than defining a fixed personality type."}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Percentages represent position within the available score range, not population
+            percentiles.
+          </p>
+        </section>
+      ) : null}
 
       {test.slug === "mbti" && profileType ? (
         <MbtiPreferences test={test} answers={answers} type={profileType} />
@@ -1695,7 +1766,7 @@ function Results({
         </div>
       ) : null}
 
-      {dimensional ? (
+      {dimensional || narcissistic ? (
         <p className="text-center text-xs leading-relaxed text-muted-foreground">
           {test.disclaimer}
         </p>
@@ -2760,6 +2831,67 @@ const sd3Schema = {
     },
   ],
 };
+
+function NarcissisticDynamicsEducation() {
+  return (
+    <section className="panel space-y-6 p-6 sm:p-8">
+      <h2 className="font-display text-2xl text-gold">Three pathways of narcissistic expression</h2>
+      <p className="text-sm leading-relaxed text-foreground/85">
+        Narcissistic dynamics concern the regulation of self-esteem, personal significance and
+        recognition. These processes extend beyond the familiar stereotype of overt arrogance.
+      </p>
+      <div className="space-y-4">
+        {[
+          {
+            title: "Grandiose / Agentic",
+            text: "Self-enhancement through achievement, exceptionalism, admiration, status and interpersonal influence. Recognition reinforces a sense of personal significance.",
+          },
+          {
+            title: "Vulnerable / Covert",
+            text: "Self-esteem regulation organized around sensitivity to criticism, shame, perceived rejection, envy and withdrawal. Recognition is desired while exposure to evaluation feels threatening.",
+          },
+          {
+            title: "Communal",
+            text: "Self-enhancement through an identity of exceptional helpfulness, generosity or moral virtue. The distinction concerns the need for recognition through helping, rather than generosity itself.",
+          },
+        ].map((entry) => (
+          <div key={entry.title} className="rounded-lg border border-border p-4">
+            <h3 className="font-display text-xl text-foreground">{entry.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{entry.text}</p>
+          </div>
+        ))}
+      </div>
+      <h3 className="font-display text-xl text-foreground">Explore the underlying psychology</h3>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Psychodynamic perspectives associated with Heinz Kohut, James Masterson and Elinor Greenberg
+        offer additional frameworks for examining self-esteem regulation, defensive organization and
+        interpersonal recognition.
+      </p>
+      <div className="flex flex-wrap gap-3 text-sm text-primary">
+        <a href="/tests/dark-triad">Dark Triad</a>
+        <a href="/tests/dimensional-personality-style">Dimensional Personality Style</a>
+        <a href="/tests/defense-mechanisms">Defense Mechanisms</a>
+        <a href="/articles/clinical-personality-disorders">Personality Disorders</a>
+        <a href="/articles/personality-development-psychodynamic-theory">Personality Development</a>
+      </div>
+      <div className="space-y-2 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+        <h3 className="text-sm font-medium text-foreground">Research foundations</h3>
+        <p>
+          Pincus et al. (2009). Initial construction and validation of the Pathological Narcissism
+          Inventory. Psychological Assessment, 21(3), 365–379.
+        </p>
+        <p>
+          Miller et al. (2011). Grandiose and vulnerable narcissism: A nomological network analysis.
+          Journal of Personality, 79(5), 1013–1042.
+        </p>
+        <p>
+          Gebauer et al. (2012). Communal narcissism. Journal of Personality and Social Psychology,
+          103(5), 854–878.
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function DarkTriadEducation() {
   const rows = [

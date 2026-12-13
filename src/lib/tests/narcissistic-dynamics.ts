@@ -243,7 +243,7 @@ function buildProfile(rawScores: Record<NarcissisticSubtype, number>): Narcissis
     summary = `Your responses identify ${first.label.toLowerCase()} dynamics as your highest relative pattern. ${REGULATION_STRATEGIES[first.key]} contribute to your reported self-esteem regulation without reaching an elevated level.`;
   } else {
     profileLabel = `${first.label} Pattern`;
-    summary = `Your responses identify ${first.label.toLowerCase()} dynamics as your primary regulation signature. Your reported self-esteem strategy centers on ${REGULATION_STRATEGIES[first.key]}. ${first.interpretation}`;
+    summary = `Your responses identify ${first.label.toLowerCase()} dynamics as your primary regulation signature. Your reported self-esteem strategy centers on ${REGULATION_STRATEGIES[first.key]}.`;
   }
 
   return {

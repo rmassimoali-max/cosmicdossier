@@ -5,6 +5,7 @@ import { RELATIONAL_APPERCEPTION_TEST } from "./relational-apperception";
 import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
 import { DARK_TRIAD_TEST } from "./dark-triad";
+import { NARCISSISTIC_DYNAMICS_TEST } from "./narcissistic-dynamics";
 import { HSP_TEST } from "./highly-sensitive-person";
 import { COGNITIVE_FUNCTIONS_TEST } from "./cognitive-functions";
 import { MBTI_TEST } from "./mbti";
@@ -49,6 +50,7 @@ export const TESTS: TestDef[] = [
   LOVE_STYLES_TEST,
   REJECTION_SENSITIVITY_TEST,
   DARK_TRIAD_TEST,
+  NARCISSISTIC_DYNAMICS_TEST,
   HSP_TEST,
   EI_TEST,
   RESILIENCE_TEST,

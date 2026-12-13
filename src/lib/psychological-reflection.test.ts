@@ -203,3 +203,121 @@ describe("dimensional personality integration", () => {
     );
   });
 });
+
+describe("narcissistic dynamics integration", () => {
+  const narcissistic = {
+    grandiose: 22,
+    vulnerable: 56,
+    communal: 41,
+  };
+
+  test("counts narcissistic dynamics as a psychological domain", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "narcissistic-dynamics": narcissistic,
+      },
+    });
+
+    expect(p.psychometricDomainCount).toBe(1);
+  });
+
+  test("preserves the standalone subtype signature", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "narcissistic-dynamics": narcissistic,
+      },
+    });
+
+    expect(integratedRead(p)).toContain("self-esteem regulation");
+    expect(integratedRead(p).toLowerCase()).toContain("vulnerable");
+    expect(psychologicalReflection(p).connections).toHaveLength(0);
+  });
+
+  test("preserves the subtype signature in assessment-rich profiles", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        ...richResults,
+        "narcissistic-dynamics": narcissistic,
+      },
+    });
+
+    expect(integratedRead(p)).toContain("self-esteem regulation");
+    expect(integratedRead(p).split("\n\n")).toHaveLength(3);
+  });
+
+  test("distinguishes subtype expression from Dark Triad narcissism", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "narcissistic-dynamics": narcissistic,
+        "dark-triad": {
+          narcissism: 25,
+          machiavellianism: 50,
+          psychopathy: 25,
+        },
+      },
+    });
+
+    expect(psychologicalReflection(p).connections.join(" ")).toContain(
+      "distinguish self-esteem regulation",
+    );
+  });
+
+  test("compares vulnerable dynamics with dimensional traits", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "narcissistic-dynamics": narcissistic,
+        "dimensional-personality-style": {
+          negativeAffectivity: 53,
+          detachment: 93,
+          antagonism: 7,
+          disinhibition: 20,
+          psychoticism: 47,
+        },
+      },
+    });
+
+    const connections = psychologicalReflection(p).connections.join(" ");
+
+    expect(connections).toContain("dimensional negative affectivity");
+    expect(connections).toContain("dimensional detachment");
+  });
+
+  test("does not manufacture elevations from low scores", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "narcissistic-dynamics": {
+          grandiose: 0,
+          vulnerable: 0,
+          communal: 0,
+        },
+      },
+    });
+
+    const r = psychologicalReflection(p);
+
+    expect(r.connections).toHaveLength(0);
+    expect(r.emotional).toHaveLength(0);
+    expect(r.motivation).toHaveLength(0);
+    expect(integratedRead(p)).toContain("relatively little emphasis");
+  });
+
+  test("ignores incompatible historical snapshots", () => {
+    const p = buildProfile({
+      ...person,
+      assessmentResults: {
+        "narcissistic-dynamics": {
+          grandiose: 999,
+        },
+      },
+    });
+
+    expect(psychologicalReflection(p).connections).toHaveLength(0);
+    expect(() => integratedRead(p)).not.toThrow();
+  });
+});

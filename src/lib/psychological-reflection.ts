@@ -1,3 +1,4 @@
+import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import type { Profile } from "./profile";
 import { perceptualProfile, hasPerceptualCoverage } from "./tests/perceptual-inkblot";
@@ -198,6 +199,88 @@ export function psychologicalReflection(p: Profile) {
       "Strong values clarity coexists with social avoidance, highlighting the distinction between knowing which experiences matter and feeling comfortable pursuing them.",
     );
 
+  const narcissisticScores = results["narcissistic-dynamics"];
+
+  if (narcissisticScores) {
+    let narcissistic: ReturnType<typeof narcissisticDynamicsFromScores> | undefined;
+
+    try {
+      narcissistic = narcissisticDynamicsFromScores(narcissisticScores);
+    } catch {
+      // Ignore incompatible historical snapshots.
+    }
+
+    if (narcissistic) {
+      const elevated = (key: string) =>
+        narcissistic.subtypes.some((subtype) => subtype.key === key && subtype.mean >= 3.25);
+
+      const dark = results["dark-triad"];
+      const defenses = results["defense-mechanisms"];
+
+      if (elevated("grandiose")) {
+        motivation.push(
+          "Recognition and personal distinction occupy a prominent position in your reported self-esteem regulation.",
+        );
+        growth.push(
+          "Examine which sources of personal worth remain meaningful without external recognition.",
+        );
+      }
+
+      if (elevated("vulnerable")) {
+        emotional.push(
+          "Your responses place sensitivity to evaluation and protection of personal worth among your prominent emotional themes.",
+        );
+        growth.push(
+          "Distinguish criticism of a particular action from a judgment of your overall worth.",
+        );
+      }
+
+      if (elevated("communal")) {
+        motivation.push(
+          "Recognition for helpfulness and moral contribution features prominently in your reported motivation.",
+        );
+        growth.push(
+          "Reflect on the distinction between freely chosen generosity and helping that depends on acknowledgment.",
+        );
+      }
+
+      if (narcissistic.isMixed) {
+        emotional.push(
+          "Multiple self-esteem regulation pathways are co-elevated in your responses, rather than forming a single dominant pattern.",
+        );
+      }
+
+      if (
+        (elevated("grandiose") || elevated("vulnerable")) &&
+        typeof dark?.["narcissism"] === "number"
+      ) {
+        connections.push(
+          high(dark["narcissism"])
+            ? "Dark Triad narcissism and elevated narcissistic dynamics provide overlapping perspectives on self-enhancement and personal significance."
+            : "Your subtype elevations and less pronounced Dark Triad narcissism distinguish self-esteem regulation from broader narcissistic trait endorsement.",
+        );
+      }
+
+      if (elevated("vulnerable") && p.attachment) {
+        connections.push(
+          "Read your vulnerable narcissistic dynamics alongside your attachment result to distinguish sensitivity to personal evaluation from expectations of relational security.",
+        );
+      }
+
+      if (elevated("vulnerable") && high(defenses?.["immature"])) {
+        connections.push(
+          "Elevated vulnerable dynamics and endorsement of immature defenses invite reflection on how self-image is protected during emotional strain. These inventories do not establish a shared cause.",
+        );
+      }
+
+      if (elevated("communal") && p.attachment) {
+        connections.push(
+          "Your communal dynamics and attachment result offer distinct perspectives on recognition through contribution and the maintenance of interpersonal connection.",
+        );
+      }
+    }
+  }
+
   const dimensionalScores = results["dimensional-personality-style"];
 
   if (dimensionalScores) {
@@ -217,6 +300,34 @@ export function psychologicalReflection(p: Profile) {
         const value = mean(key);
         return value !== undefined && value < 0.8;
       };
+
+      if (narcissisticScores) {
+        try {
+          const profile = narcissisticDynamicsFromScores(narcissisticScores);
+          const subtypeElevated = (key: string) =>
+            profile.subtypes.some((entry) => entry.key === key && entry.mean >= 3.25);
+
+          if (subtypeElevated("vulnerable") && elevated("negativeAffectivity")) {
+            connections.push(
+              "Vulnerable narcissistic dynamics and dimensional negative affectivity distinguish sensitivity to personal evaluation from broader emotional reactivity.",
+            );
+          }
+
+          if (subtypeElevated("grandiose") && elevated("antagonism")) {
+            connections.push(
+              "Grandiose self-esteem regulation and dimensional antagonism offer complementary perspectives on personal distinction, interpersonal influence and reciprocity.",
+            );
+          }
+
+          if (subtypeElevated("vulnerable") && elevated("detachment")) {
+            connections.push(
+              "Vulnerable dynamics coexist with dimensional detachment, inviting reflection on the distinction between recognition needs and interpersonal distance.",
+            );
+          }
+        } catch {
+          // Ignore incompatible historical snapshots.
+        }
+      }
 
       if (elevated("negativeAffectivity")) {
         emotional.push(

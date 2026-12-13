@@ -1,3 +1,4 @@
+import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { validateRelationalScores } from "./tests/relational-apperception";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { psychologicalReflection } from "./psychological-reflection";
@@ -558,6 +559,32 @@ function lensSections(p: Profile): ReportSection[] {
           // Ignore invalid historical relational results.
         }
 
+        continue;
+      }
+
+      if (test.slug === "narcissistic-dynamics") {
+        try {
+          const profile = narcissisticDynamicsFromScores(scores);
+
+          out.push({
+            group: GROUPS.lenses,
+            title: "Narcissistic Dynamics & Subtypes — Assessment Lens",
+            body: [
+              "Source: self-reported assessment.",
+              `Primary signature: ${profile.profileLabel}.`,
+              `Overall Expression Index: ${profile.overallIndex.toFixed(2)}/5.00.`,
+              test.disclaimer,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            bullets: profile.subtypes.map(
+              (subtype) =>
+                `${subtype.label} (${subtype.mean.toFixed(2)}/5.00; ${subtype.percentage.toFixed(0)}%): ${subtype.tier}. ${subtype.interpretation}`,
+            ),
+          });
+        } catch {
+          // Ignore incompatible historical snapshots.
+        }
         continue;
       }
 

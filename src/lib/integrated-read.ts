@@ -1,3 +1,4 @@
+import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { relationalReflection } from "./relational-reflection";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { hasPerceptualCoverage, perceptualProfile } from "./tests/perceptual-inkblot";
@@ -17,6 +18,25 @@ export function integratedRead(p: Profile): string {
   const closing: string[] = [];
   const results = p.assessmentResults ?? {};
   const relational = relationalReflection(p);
+
+  const narcissistic = (() => {
+    const scores = results["narcissistic-dynamics"];
+    if (!scores) return undefined;
+    try {
+      return narcissisticDynamicsFromScores(scores);
+    } catch {
+      return undefined;
+    }
+  })();
+
+  const narcissisticRead = narcissistic
+    ? narcissistic.isMixed
+      ? "Your self-esteem regulation profile contains multiple co-elevated pathways to personal validation. Their coexistence describes the structure of your responses, not behavioral changes over time."
+      : narcissistic.subtypes.every((entry) => entry.mean < 2.25)
+        ? "Your narcissistic dynamics responses place relatively little emphasis on exceptional standing, shame-sensitive recognition or moral distinction as sources of personal worth."
+        : `Your self-esteem regulation profile identifies ${narcissistic.profileLabel.toLowerCase()} as its leading signature. Consider how recognition and personal worth interact with your broader emotional and interpersonal preferences.`
+    : undefined;
+
   const iu = results["intolerance-of-uncertainty"];
   const rs = results["rejection-sensitivity"];
   const high = (v: number | undefined) => typeof v === "number" && v >= 66;
@@ -703,6 +723,7 @@ export function integratedRead(p: Profile): string {
       }
     }
 
+    if (narcissisticRead) emotion.push(narcissisticRead);
     if (relational) emotion.push(relational);
 
     return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");
@@ -724,6 +745,7 @@ export function integratedRead(p: Profile): string {
     if (protectedFirst && index === 0) longest.splice(1, 1);
     else longest.splice(index, 1);
   }
+  if (narcissisticRead) dynamics.push(narcissisticRead);
   if (relational) dynamics.push(relational);
 
   return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");

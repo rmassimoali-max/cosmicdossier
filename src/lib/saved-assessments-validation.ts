@@ -1,3 +1,4 @@
+import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { z } from "zod";
 import { testBySlug } from "./tests";
 import { RELATIONAL_ITEMS, validateRelationalScores } from "./tests/relational-apperception";
@@ -130,6 +131,18 @@ export const saveAssessmentSchema = z
           code: "custom",
           path: ["scores"],
           message: "Invalid perceptual inventory result.",
+        });
+      }
+    }
+
+    if (data.assessmentSlug === "narcissistic-dynamics") {
+      try {
+        narcissisticDynamicsFromScores(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid narcissistic dynamics scores.",
         });
       }
     }
