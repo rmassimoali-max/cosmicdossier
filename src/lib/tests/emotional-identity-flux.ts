@@ -369,7 +369,7 @@ export const EMOTIONAL_IDENTITY_FLUX_TEST: TestDef = {
   background:
     "The Emotional & Identity Flux Inventory is an original Cosmic Dossier assessment informed by object-relations theory, attachment dynamics, and affective regulation frameworks. Its descriptive scoring bands have not undergone formal psychometric validation.",
   citation:
-    "Kernberg, O. F. (1984). Severe Personality Disorders: Psychotherapeutic Strategies. Yale University Press; Linehan, M. M. (1993). Cognitive-Behavioral Treatment of Borderline Personality Disorder. Guilford Press; Zanarini et al. (2003). Journal of Personality Disorders.",
+    "Kernberg, O. F. (1984). Severe Personality Disorders: Psychotherapeutic Strategies. Yale University Press; Linehan, M. M. (1993). Cognitive-Behavioral Treatment of Borderline Personality Disorder. Guilford Press.",
   minutes: "~4 minutes",
   scale: SCALE,
   disclaimer:

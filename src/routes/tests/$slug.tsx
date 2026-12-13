@@ -117,6 +117,74 @@ const narcissisticSchema = {
   ],
 };
 
+const fluxUrl = "https://www.cosmicdossier.com/tests/emotional-identity-flux";
+
+const fluxTitle = "Free Emotional & Identity Flux Inventory (24 Items) | Cosmic Dossier";
+
+const fluxDescription =
+  "Explore emotional intensity, identity continuity, relational splitting, and abandonment sensitivity with a free 24-item self-report inventory.";
+
+const fluxFaq = [
+  {
+    question: "What does the Emotional & Identity Flux Inventory measure?",
+    answer:
+      "It explores four dimensions: affective intensity and lability, identity continuity, polarized interpersonal evaluations, and abandonment sensitivity.",
+  },
+  {
+    question: "What is relational splitting?",
+    answer:
+      "Relational splitting describes a tendency toward polarized evaluations of other people, particularly when emotional or interpersonal distress makes it difficult to integrate positive and negative qualities.",
+  },
+  {
+    question: "What is identity diffusion?",
+    answer:
+      "Identity diffusion describes difficulties maintaining a coherent and continuous sense of self across changing emotional states, relationships, and circumstances.",
+  },
+  {
+    question: "How is the Overall Flux Index calculated?",
+    answer:
+      "The index is the mean of all 24 responses on a scale from 1 to 5. Each of the four dimensions contains six equally weighted items.",
+  },
+  {
+    question: "Can this assessment diagnose a personality disorder?",
+    answer:
+      "No. This original educational inventory has not undergone formal psychometric validation and cannot establish a clinical diagnosis.",
+  },
+  {
+    question: "Can I include my results in my Cosmic Dossier?",
+    answer:
+      "Yes. You can save your results to your account and add them to your personal dossier for integrated psychological reflection.",
+  },
+];
+
+const fluxSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Quiz",
+      "@id": fluxUrl + "#quiz",
+      name: "Emotional & Identity Flux Inventory",
+      url: fluxUrl,
+      description: fluxDescription,
+      isAccessibleForFree: true,
+      educationalUse: "Self-reflection",
+      inLanguage: "en",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": fluxUrl + "#faq",
+      mainEntity: fluxFaq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
+};
+
 const relationalUrl = "https://www.cosmicdossier.com/tests/relational-apperception";
 
 const relationalTitle = "Free Relational Apperception Inventory | Cosmic Dossier";
@@ -289,6 +357,29 @@ export const Route = createFileRoute("/tests/$slug")({
     if (!test) {
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
+    if (test.slug === "emotional-identity-flux") {
+      return {
+        links: [{ rel: "canonical", href: fluxUrl }],
+        scripts: [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify(fluxSchema),
+          },
+        ],
+        meta: [
+          { title: fluxTitle },
+          { name: "description", content: fluxDescription },
+          { property: "og:title", content: fluxTitle },
+          { property: "og:description", content: fluxDescription },
+          { property: "og:type", content: "website" },
+          { property: "og:url", content: fluxUrl },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:title", content: fluxTitle },
+          { name: "twitter:description", content: fluxDescription },
+        ],
+      };
+    }
+
     if (test.slug === "narcissistic-dynamics") {
       return {
         scripts: [
@@ -1095,6 +1186,22 @@ function TestFlow({
           </p>
         ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
+
+        {test.slug === "emotional-identity-flux" ? (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <SectionTitle kicker="COMMON QUESTIONS">Frequently Asked Questions</SectionTitle>
+            <div className="mt-5 divide-y divide-primary/15">
+              {fluxFaq.map(({ question, answer }) => (
+                <details key={question} className="py-4">
+                  <summary className="cursor-pointer text-sm font-medium text-gold">
+                    {question}
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {test.slug === "narcissistic-dynamics" ? (
           <section className="panel mt-8 p-6 sm:p-8">
