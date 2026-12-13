@@ -29,7 +29,6 @@ export const Route = createFileRoute("/assessments/evolutionary-personality-inve
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
       { property: "og:image", content: "https://www.cosmicdossier.com/social-card.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
@@ -37,7 +36,6 @@ export const Route = createFileRoute("/assessments/evolutionary-personality-inve
       { name: "twitter:image", content: "https://www.cosmicdossier.com/social-card.png" },
       ...(!loaderData?.indexable ? [{ name: "robots", content: "noindex,nofollow" }] : []),
     ],
-    links: [{ rel: "canonical", href: url }],
   }),
   component: InventoryRoute,
 });
