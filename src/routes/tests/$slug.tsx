@@ -359,7 +359,6 @@ export const Route = createFileRoute("/tests/$slug")({
     }
     if (test.slug === "emotional-identity-flux") {
       return {
-        links: [{ rel: "canonical", href: fluxUrl }],
         scripts: [
           {
             type: "application/ld+json",
@@ -372,7 +371,6 @@ export const Route = createFileRoute("/tests/$slug")({
           { property: "og:title", content: fluxTitle },
           { property: "og:description", content: fluxDescription },
           { property: "og:type", content: "website" },
-          { property: "og:url", content: fluxUrl },
           { name: "twitter:card", content: "summary_large_image" },
           { name: "twitter:title", content: fluxTitle },
           { name: "twitter:description", content: fluxDescription },
@@ -394,7 +392,6 @@ export const Route = createFileRoute("/tests/$slug")({
           { property: "og:title", content: narcissisticTitle },
           { property: "og:description", content: narcissisticDescription },
           { property: "og:type", content: "website" },
-          { property: "og:url", content: narcissisticUrl },
           { name: "twitter:card", content: "summary_large_image" },
           { name: "twitter:title", content: narcissisticTitle },
           { name: "twitter:description", content: narcissisticDescription },
@@ -446,7 +443,6 @@ export const Route = createFileRoute("/tests/$slug")({
         { property: "og:type", content: "website" },
         ...(test.slug === "relational-apperception"
           ? [
-              { property: "og:url", content: relationalUrl },
               { name: "twitter:title", content: relationalTitle },
               {
                 name: "twitter:description",

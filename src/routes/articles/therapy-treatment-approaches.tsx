@@ -50,7 +50,9 @@ function TherapyTopic() {
         <Link to="/articles" className="inline-flex min-h-11 items-center text-primary">
           ← Back to All Topics
         </Link>
-        <h1 className="mt-4 font-display text-4xl text-gold sm:text-5xl">{topic.label}</h1>
+        <h1 className="mt-4 font-display text-4xl text-gold sm:text-5xl">
+          Psychotherapy Articles &amp; Guides
+        </h1>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{topic.description}</p>
         <p className="mt-3 text-sm text-muted-foreground">{entries.length} guides</p>
         {groups.map((group) => (
