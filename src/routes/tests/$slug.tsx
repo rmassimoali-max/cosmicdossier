@@ -34,6 +34,88 @@ import { LEGACY_ENNEAGRAM_TEST } from "@/lib/tests/enneagram";
 import { attachmentQuadrant, LEGACY_ATTACHMENT_TEST } from "@/lib/tests/attachment-style";
 import { bandFor, decodeAnswers, encodeAnswers, scoreTest, type TestDef } from "@/lib/tests/types";
 
+const narcissisticUrl = "https://www.cosmicdossier.com/tests/narcissistic-dynamics";
+
+const narcissisticTitle = "Free Narcissism Test: Grandiose, Vulnerable & Communal | Cosmic Dossier";
+
+const narcissisticDescription =
+  "Explore grandiose, vulnerable, and communal narcissistic dynamics with a free 24-item self-report inventory and detailed self-esteem regulation profile.";
+
+const narcissisticFaq = [
+  {
+    question: "What are the three types of narcissism measured here?",
+    answer:
+      "The inventory explores grandiose, vulnerable, and communal narcissistic dynamics. These describe overlapping strategies for regulating self-esteem, recognition, and personal significance.",
+  },
+  {
+    question: "What is the difference between grandiose and vulnerable narcissism?",
+    answer:
+      "Grandiose narcissism emphasizes exceptional status, admiration, and interpersonal influence. Vulnerable narcissism emphasizes sensitivity to evaluation, shame, and protection of personal worth.",
+  },
+  {
+    question: "What is communal narcissism?",
+    answer:
+      "Communal narcissism describes self-enhancement through perceived generosity, helpfulness, moral distinction, or exceptional contributions to others. Generosity alone does not indicate narcissism.",
+  },
+  {
+    question: "Can someone express more than one narcissistic pattern?",
+    answer:
+      "Yes. Grandiose, vulnerable, and communal tendencies are overlapping dimensions rather than mutually exclusive categories.",
+  },
+  {
+    question: "How is this narcissism test scored?",
+    answer:
+      "The inventory contains 24 statements, with eight items per subtype rated from one to five. Results include three subtype means, descriptive expression tiers, and an overall expression index. Percentages are normalized scores, not population percentiles.",
+  },
+  {
+    question: "Can this test diagnose narcissistic personality disorder?",
+    answer:
+      "No. This is an original educational self-report inventory without established clinical validation. It does not diagnose narcissistic personality disorder.",
+  },
+  {
+    question: "Is the Narcissistic Dynamics and Subtypes Inventory free?",
+    answer:
+      "Yes. The inventory is free, takes approximately four minutes, and results can be saved to your account and included in your Cosmic Dossier and PDF.",
+  },
+];
+
+const narcissisticSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": narcissisticUrl + "#webpage",
+      url: narcissisticUrl,
+      name: narcissisticTitle,
+      description: narcissisticDescription,
+      inLanguage: "en",
+      mainEntity: { "@id": narcissisticUrl + "#quiz" },
+    },
+    {
+      "@type": "Quiz",
+      "@id": narcissisticUrl + "#quiz",
+      name: "Narcissistic Dynamics & Subtypes Inventory",
+      url: narcissisticUrl,
+      description: narcissisticDescription,
+      isAccessibleForFree: true,
+      educationalUse: "Self-reflection",
+      inLanguage: "en",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": narcissisticUrl + "#faq",
+      mainEntity: narcissisticFaq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
+};
+
 const relationalUrl = "https://www.cosmicdossier.com/tests/relational-apperception";
 
 const relationalTitle = "Free Relational Apperception Inventory | Cosmic Dossier";
@@ -206,6 +288,28 @@ export const Route = createFileRoute("/tests/$slug")({
     if (!test) {
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
+    if (test.slug === "narcissistic-dynamics") {
+      return {
+        scripts: [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify(narcissisticSchema),
+          },
+        ],
+        meta: [
+          { title: narcissisticTitle },
+          { name: "description", content: narcissisticDescription },
+          { property: "og:title", content: narcissisticTitle },
+          { property: "og:description", content: narcissisticDescription },
+          { property: "og:type", content: "website" },
+          { property: "og:url", content: narcissisticUrl },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:title", content: narcissisticTitle },
+          { name: "twitter:description", content: narcissisticDescription },
+        ],
+      };
+    }
+
     return {
       scripts:
         test.slug === "relational-apperception"
@@ -989,6 +1093,23 @@ function TestFlow({
           </p>
         ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
+
+        {test.slug === "narcissistic-dynamics" ? (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <SectionTitle kicker="COMMON QUESTIONS">Frequently Asked Questions</SectionTitle>
+            <div className="mt-5 divide-y divide-primary/15">
+              {narcissisticFaq.map(({ question, answer }) => (
+                <details key={question} className="py-4">
+                  <summary className="cursor-pointer text-sm font-medium text-gold">
+                    {question}
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {test.slug === "narcissistic-dynamics" ? <NarcissisticDynamicsEducation /> : null}
         {test.slug === "dimensional-personality-style" ? (
           <section className="panel mt-8 space-y-4 p-6">
