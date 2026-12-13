@@ -1,3 +1,4 @@
+import { SYMBOLIC_ITEMS, validateSymbolicScores } from "./tests/symbolic-metaphor";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { z } from "zod";
@@ -168,6 +169,20 @@ export const saveAssessmentSchema = z
           code: "custom",
           path: ["scores"],
           message: "Invalid dimensional personality trait scores.",
+        });
+      }
+    }
+
+    if (data.assessmentSlug === "symbolic-metaphor") {
+      expectedKeys.push(...SYMBOLIC_ITEMS.map((item) => item.id));
+
+      try {
+        validateSymbolicScores(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid or inconsistent symbolic metaphor responses.",
         });
       }
     }

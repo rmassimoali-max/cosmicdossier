@@ -2,6 +2,7 @@
 import type { TestDef } from "./types";
 import { PERCEPTUAL_INKBLOT_TEST } from "./perceptual-inkblot";
 import { RELATIONAL_APPERCEPTION_TEST } from "./relational-apperception";
+import { SYMBOLIC_METAPHOR_TEST } from "./symbolic-metaphor";
 import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
 import { DARK_TRIAD_TEST } from "./dark-triad";
@@ -68,6 +69,7 @@ export const TESTS: TestDef[] = [
   AQ_TEST,
   PERCEPTUAL_INKBLOT_TEST,
   RELATIONAL_APPERCEPTION_TEST,
+  SYMBOLIC_METAPHOR_TEST,
 ];
 
 export function testBySlug(slug: string): TestDef | undefined {

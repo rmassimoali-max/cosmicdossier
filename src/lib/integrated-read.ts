@@ -1,6 +1,7 @@
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { relationalReflection } from "./relational-reflection";
+import { symbolicReflection } from "./symbolic-reflection";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { hasPerceptualCoverage, perceptualProfile } from "./tests/perceptual-inkblot";
 import { perfectionismReflection } from "./tests/perfectionism";
@@ -19,6 +20,7 @@ export function integratedRead(p: Profile): string {
   const closing: string[] = [];
   const results = p.assessmentResults ?? {};
   const relational = relationalReflection(p);
+  const symbolic = symbolicReflection(p);
 
   const narcissistic = (() => {
     const scores = results["narcissistic-dynamics"];
@@ -768,6 +770,7 @@ export function integratedRead(p: Profile): string {
     if (narcissisticRead) emotion.push(narcissisticRead);
     if (fluxRead) emotion.push(fluxRead);
     if (relational) emotion.push(relational);
+    if (symbolic) perception.push(symbolic);
 
     return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");
   }
@@ -791,6 +794,7 @@ export function integratedRead(p: Profile): string {
   if (narcissisticRead) dynamics.push(narcissisticRead);
   if (fluxRead) dynamics.push(fluxRead);
   if (relational) dynamics.push(relational);
+  if (symbolic) dynamics.push(symbolic);
 
   return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
 }

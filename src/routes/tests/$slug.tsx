@@ -1,3 +1,5 @@
+import { SymbolicMetaphorAssessment } from "@/components/assessments/SymbolicMetaphorAssessment";
+import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
 import {
   narcissisticDynamicsFromScores,
   narcissisticTier,
@@ -586,6 +588,7 @@ function TestFlow({
     "dimensional-personality-style",
     "perceptual-inkblot",
     "relational-apperception",
+    "symbolic-metaphor",
     "intolerance-of-uncertainty",
     "rejection-sensitivity",
     "cognitive-functions",
@@ -825,8 +828,32 @@ function TestFlow({
           </div>
         ) : null}
 
+        {phase === "quiz" && test.slug === "symbolic-metaphor" ? (
+          <div className="mt-8 space-y-6">
+            <SectionTitle as="h1" kicker="12 symbolic choices · ~3 minutes">
+              {test.name}
+            </SectionTitle>
+
+            <SymbolicMetaphorAssessment
+              onComplete={(nextAnswers) => {
+                setAnswers(nextAnswers);
+
+                try {
+                  window.localStorage.setItem(storageKey, encodeAnswers(test.items, nextAnswers));
+                } catch {
+                  /* Results remain usable without local storage. */
+                }
+
+                setPhase("results");
+              }}
+            />
+          </div>
+        ) : null}
+
         {phase === "quiz" &&
-        !["perceptual-inkblot", "relational-apperception"].includes(test.slug) ? (
+        !["perceptual-inkblot", "relational-apperception", "symbolic-metaphor"].includes(
+          test.slug,
+        ) ? (
           <>
             <div className="mt-8">
               <SectionTitle as="h1" kicker={`${test.items.length} items · ${test.minutes}`}>
@@ -1077,6 +1104,87 @@ function TestFlow({
           </section>
         ) : null}
         {test.slug === "perceptual-inkblot" ? <InkblotEducation /> : null}
+
+        {test.slug === "symbolic-metaphor" ? (
+          <section className="panel mt-8 space-y-5 p-6">
+            <h2 className="font-display text-2xl text-gold">Understanding symbolic metaphor</h2>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Symbols provide a language for exploring personal meaning through imagery, narrative
+              and association. A fortress, a lantern or an open horizon can represent different
+              priorities depending on the person and context. This inventory examines the recurring
+              themes within your selected metaphors.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">Jungian symbolism and archetypes</h3>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Carl Jung explored archetypes as recurring patterns of symbolic experience. His
+              approach emphasized the relationship between conscious identity, imagination and less
+              acknowledged aspects of personality. The four orientations in this inventory are
+              original descriptive constructs inspired by that tradition, rather than
+              classifications established by Jung.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">
+              Implicit motives and symbolic preference
+            </h3>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Psychological research distinguishes implicit motives from consciously reported goals
+              and values. Symbolic imagery offers an interesting context for reflecting on
+              motivation, but selecting a metaphor does not establish the presence of an unconscious
+              motive. These results describe your selected themes within this session.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">
+              Understanding your archetypal signature
+            </h3>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Each of your twelve choices contributes to one of four symbolic orientations. The
+              distribution describes relative emphasis within your responses, not population
+              percentiles. Closely ranked orientations reveal overlapping themes, while equally
+              ranked orientations retain their shared position.
+            </p>
+
+            <h3 className="font-display text-xl text-gold">Explore related perspectives</h3>
+
+            <div className="flex flex-wrap gap-3 text-sm text-primary underline">
+              <a href="/tests/perceptual-inkblot">
+                Bilateral Perceptual &amp; Associative Style Inventory
+              </a>
+              <a href="/tests/relational-apperception">Relational Apperception Inventory</a>
+              <a href="/tests/cognitive-functions">Jungian Cognitive Functions</a>
+              <a href="/tests/enneagram">Enneagram Assessment</a>
+              <a href="/articles/personality-development-psychodynamic-theory">
+                Personality Development &amp; Psychodynamic Theory
+              </a>
+              <a href="/guides/personality-development">Personality Development Guide</a>
+              <a href="/guides/astrology-and-synastry">Astrology &amp; Synastry Guide</a>
+            </div>
+
+            <div className="space-y-3 border-t border-border pt-5">
+              <h3 className="font-display text-lg text-gold">Theoretical foundations</h3>
+
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Jung, C. G., et al. (1964).
+                <em> Man and His Symbols.</em>
+              </p>
+
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                McClelland, D. C., Koestner, R., &amp; Weinberger, J. (1989). How do self-attributed
+                and implicit motives differ?
+                <em> Psychological Review, 96</em>(4), 690–702.
+              </p>
+
+              <p className="text-xs text-muted-foreground">
+                These publications provide theoretical background, not validation evidence for this
+                original inventory.
+              </p>
+            </div>
+          </section>
+        ) : null}
 
         {test.slug === "relational-apperception" ? (
           <section className="panel mt-8 space-y-5 p-6">
@@ -1559,6 +1667,7 @@ function Results({
 
   const inkblot = test.slug === "perceptual-inkblot";
   const relational = test.slug === "relational-apperception";
+  const symbolic = test.slug === "symbolic-metaphor";
 
   const unavailableLabel = (key: string) =>
     inkblot ? perceptualUnavailableLabel(scores, key) : undefined;
@@ -1573,7 +1682,7 @@ function Results({
     .filter((article) => article != null);
   const estimates = test.resultEstimates?.(scores);
   const grouped = groupedProfiles[test.slug];
-  const details = grouped || relational ? undefined : test.resultDetails?.(scores);
+  const details = grouped || relational || symbolic ? undefined : test.resultDetails?.(scores);
   const profileType = test.resultProfileType?.(scores);
   const related = waveRelated[test.slug]
     ? waveRelated[test.slug]!.map(testBySlug).filter((t): t is TestDef => t != null)
@@ -1581,7 +1690,9 @@ function Results({
 
   return (
     <div className="mt-10 space-y-8">
-      {relational ? (
+      {symbolic ? (
+        <SymbolicMetaphorResults scores={scores} />
+      ) : relational ? (
         <RelationalApperceptionResults scores={scores} />
       ) : (
         <div className="panel animate-drift-in p-6 text-center sm:p-10">
@@ -2167,6 +2278,7 @@ function Results({
           "dimensional-personality-style",
           "perceptual-inkblot",
           "relational-apperception",
+          "symbolic-metaphor",
           "intolerance-of-uncertainty",
           "rejection-sensitivity",
           "cognitive-functions",
