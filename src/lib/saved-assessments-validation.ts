@@ -1,5 +1,6 @@
 import { SYMBOLIC_ITEMS, validateSymbolicScores } from "./tests/symbolic-metaphor";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
+import { psychopathyTraitsFromScores } from "./tests/psychopathy-traits";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { z } from "zod";
 import { testBySlug } from "./tests";
@@ -145,6 +146,18 @@ export const saveAssessmentSchema = z
           code: "custom",
           path: ["scores"],
           message: "Invalid emotional and identity flux scores.",
+        });
+      }
+    }
+
+    if (data.assessmentSlug === "psychopathy-traits") {
+      try {
+        psychopathyTraitsFromScores(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid primary and secondary psychopathy trait scores.",
         });
       }
     }

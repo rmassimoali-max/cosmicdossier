@@ -1,3 +1,4 @@
+import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
 import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
 import { emotionalIdentityFluxFromScores } from "@/lib/tests/emotional-identity-flux";
 import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
@@ -267,6 +268,14 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     return (
       <div className="mt-5">
         <SymbolicMetaphorResults scores={scores} />
+      </div>
+    );
+  }
+
+  if (test.slug === "psychopathy-traits") {
+    return (
+      <div className="mt-5">
+        <PsychopathyTraitsResults scores={scores} />
       </div>
     );
   }
