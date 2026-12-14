@@ -997,7 +997,7 @@ function innerWorld(p: Profile): ReportSection[] {
     ...psychologicalReflection(p).motivation,
     evolutionaryReflection(p)?.motivation,
     p.ennea
-      ? `${p.ennea.coreMotivation} Underneath it sits the fear of ${p.ennea.coreFear.toLowerCase().replace(/\.$/, "")}.`
+      ? `At a core motivational level, your primary drive is ${p.ennea.coreMotivation.trim().replace(/^To\b/, "to")} Underneath it sits the fear of ${p.ennea.coreFear.toLowerCase().replace(/\.$/, "")}.`
       : "",
     p.mbti ? p.mbti.core : "",
   ]);

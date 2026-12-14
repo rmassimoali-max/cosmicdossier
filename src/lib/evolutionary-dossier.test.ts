@@ -175,3 +175,21 @@ describe("persistent evolutionary privacy", () => {
     expect(JSON.parse(serializePersistentSession(ordinary))).toEqual(ordinary);
   });
 });
+
+describe("Enneagram motivation grammar", () => {
+  test("all nine types use a complete motivational sentence", () => {
+    for (const type of ["1", "2", "3", "4", "5", "6", "7", "8", "9"]) {
+      const report = dossierFor({
+        ...emptyPerson(),
+        name: "Example",
+        enneagramType: type,
+      });
+
+      const body = report.sections.find((s) => s.title === "Internal Motivation")?.body ?? "";
+
+      expect(body).toContain("At a core motivational level, your primary drive is to ");
+      expect(body).not.toContain("your primary drive is To ");
+      expect(body).toContain(". Underneath it sits the fear of ");
+    }
+  });
+});

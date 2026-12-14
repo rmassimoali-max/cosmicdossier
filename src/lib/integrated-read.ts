@@ -32,12 +32,56 @@ export function integratedRead(p: Profile): string {
     }
   })();
 
+  const dimensionalRead = (profile: ReturnType<typeof dimensionalPersonalityProfile>): string => {
+    const elevated = (key: string) =>
+      profile.domains.some((domain) => domain.key === key && domain.mean >= 1.5);
+
+    const themes: string[] = [];
+
+    if (elevated("detachment") && elevated("negativeAffectivity")) {
+      themes.push(
+        "Elevated Detachment and Negative Affectivity suggest that heightened private emotional sensitivity can coexist with reduced outward engagement.",
+      );
+    } else if (elevated("detachment")) {
+      themes.push(
+        "Elevated Detachment invites reflection on the distinction between restorative solitude and interpersonal withdrawal.",
+      );
+    } else if (elevated("negativeAffectivity")) {
+      themes.push(
+        "Elevated Negative Affectivity highlights the distinction between experiencing emotional distress and responding to it.",
+      );
+    }
+
+    if (elevated("antagonism")) {
+      themes.push(
+        "Personal priorities and interpersonal reciprocity warrant consideration together.",
+      );
+    }
+
+    if (elevated("disinhibition")) {
+      themes.push(
+        "Maintaining behavioral restraint and consistent follow-through may benefit from deliberate structure.",
+      );
+    }
+
+    if (elevated("psychoticism")) {
+      themes.push(
+        "Unconventional beliefs and perceptual experiences add another perspective to your interpretation of experience.",
+      );
+    }
+
+    return (
+      themes.join(" ") ||
+      "Your dimensional responses show no pronounced domain elevations, offering context for the broader personality patterns described here."
+    );
+  };
+
   const narcissisticRead = narcissistic
     ? narcissistic.isMixed
       ? "Your self-esteem regulation profile contains multiple co-elevated pathways to personal validation. Their coexistence describes the structure of your responses, not behavioral changes over time."
       : narcissistic.subtypes.every((entry) => entry.mean < 2.25)
         ? "Your narcissistic dynamics responses place relatively little emphasis on exceptional standing, shame-sensitive recognition or moral distinction as sources of personal worth."
-        : `Your self-esteem regulation profile identifies ${narcissistic.profileLabel.toLowerCase()} as its leading signature. Consider how recognition and personal worth interact with your broader emotional and interpersonal preferences.`
+        : `Your ${narcissistic.profileLabel.toLowerCase()} self-esteem regulation pattern invites reflection on how personal worth and recognition interact with your emotional responses and interpersonal preferences.`
     : undefined;
 
   const iu = results["intolerance-of-uncertainty"];
@@ -52,7 +96,45 @@ export function integratedRead(p: Profile): string {
       const elevated = (key: string) =>
         flux.dimensions.some((entry) => entry.key === key && entry.mean >= 3.25);
 
-      const parts = [flux.summary];
+      const parts: string[] = [];
+
+      const vulnerable = narcissistic?.subtypes.some(
+        (entry) => entry.key === "vulnerable" && entry.mean >= 3.25,
+      );
+
+      if (elevated("splitting") && vulnerable) {
+        parts.push(
+          "Sensitivity to personal evaluation and polarized relational judgments under stress make steady interpersonal pacing especially worth exploring.",
+        );
+      } else if (elevated("splitting")) {
+        parts.push(
+          "Holding positive and negative impressions of others simultaneously may help maintain relational perspective during emotional strain.",
+        );
+      }
+
+      if (elevated("affective")) {
+        parts.push(
+          "Fluctuations in emotional intensity make it useful to distinguish immediate feelings from longer-term intentions.",
+        );
+      }
+
+      if (elevated("identity")) {
+        parts.push(
+          "Maintaining a connection to personal values across changing emotional states may support a more consistent sense of direction.",
+        );
+      }
+
+      if (elevated("abandonment")) {
+        parts.push(
+          "Perceived threats to connection add an interpersonal dimension to emotional regulation.",
+        );
+      }
+
+      if (!parts.length) {
+        parts.push(
+          "Your responses show no pronounced elevations in emotional and identity flux, providing context for the other emotional patterns in your dossier.",
+        );
+      }
 
       if (elevated("abandonment") && (rs?.["overall"] ?? 0) >= 66) {
         parts.push(
@@ -463,7 +545,7 @@ export function integratedRead(p: Profile): string {
   if (dimensionalScores) {
     const profile = dimensionalPersonalityProfile(dimensionalScores);
 
-    core.push(profile.summary);
+    core.push(dimensionalRead(profile));
 
     const elevated = (key: string) =>
       profile.domains.some((domain) => domain.key === key && domain.mean >= 1.5);
@@ -740,7 +822,7 @@ export function integratedRead(p: Profile): string {
 
     if (dimensionalScores) {
       const profile = dimensionalPersonalityProfile(dimensionalScores);
-      emotion.push(profile.summary);
+      emotion.push(dimensionalRead(profile));
 
       const detachment = profile.domains.find((domain) => domain.key === "detachment");
 
