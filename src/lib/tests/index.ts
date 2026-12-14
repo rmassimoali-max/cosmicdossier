@@ -6,6 +6,7 @@ import { SYMBOLIC_METAPHOR_TEST } from "./symbolic-metaphor";
 import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
 import { DARK_TRIAD_TEST } from "./dark-triad";
+import { PSYCHOPATHY_TRAITS_TEST } from "./psychopathy-traits";
 import { NARCISSISTIC_DYNAMICS_TEST } from "./narcissistic-dynamics";
 import { EMOTIONAL_IDENTITY_FLUX_TEST } from "./emotional-identity-flux";
 import { HSP_TEST } from "./highly-sensitive-person";
@@ -53,6 +54,7 @@ export const TESTS: TestDef[] = [
   REJECTION_SENSITIVITY_TEST,
   DARK_TRIAD_TEST,
   NARCISSISTIC_DYNAMICS_TEST,
+  PSYCHOPATHY_TRAITS_TEST,
   HSP_TEST,
   EI_TEST,
   RESILIENCE_TEST,

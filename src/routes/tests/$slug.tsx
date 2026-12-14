@@ -1,3 +1,4 @@
+import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
 import { SymbolicMetaphorAssessment } from "@/components/assessments/SymbolicMetaphorAssessment";
 import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
 import {
@@ -558,6 +559,12 @@ const waveReading: Record<string, [string, string][]> = {
   ],
 };
 const waveRelated: Record<string, string[]> = {
+  "psychopathy-traits": [
+    "dark-triad",
+    "narcissistic-dynamics",
+    "emotional-identity-flux",
+    "dimensional-personality-style",
+  ],
   "relational-apperception": ["perceptual-inkblot", "attachment-style", "maladaptive-schemas"],
   "dimensional-personality-style": ["big-five", "attachment-style", "maladaptive-schemas"],
   "social-anxiety-traits": [
@@ -638,6 +645,7 @@ function TestFlow({
     ...waveTwoPrivate,
     "emotional-identity-flux",
     "narcissistic-dynamics",
+    "psychopathy-traits",
     "dimensional-personality-style",
     "perceptual-inkblot",
     "relational-apperception",
@@ -1721,6 +1729,7 @@ function Results({
   const inkblot = test.slug === "perceptual-inkblot";
   const relational = test.slug === "relational-apperception";
   const symbolic = test.slug === "symbolic-metaphor";
+  const psychopathy = test.slug === "psychopathy-traits";
 
   const unavailableLabel = (key: string) =>
     inkblot ? perceptualUnavailableLabel(scores, key) : undefined;
@@ -1735,7 +1744,8 @@ function Results({
     .filter((article) => article != null);
   const estimates = test.resultEstimates?.(scores);
   const grouped = groupedProfiles[test.slug];
-  const details = grouped || relational || symbolic ? undefined : test.resultDetails?.(scores);
+  const details =
+    grouped || relational || symbolic || psychopathy ? undefined : test.resultDetails?.(scores);
   const profileType = test.resultProfileType?.(scores);
   const related = waveRelated[test.slug]
     ? waveRelated[test.slug]!.map(testBySlug).filter((t): t is TestDef => t != null)
@@ -1743,7 +1753,9 @@ function Results({
 
   return (
     <div className="mt-10 space-y-8">
-      {symbolic ? (
+      {psychopathy ? (
+        <PsychopathyTraitsResults scores={scores} />
+      ) : symbolic ? (
         <SymbolicMetaphorResults scores={scores} />
       ) : relational ? (
         <RelationalApperceptionResults scores={scores} />
@@ -2148,7 +2160,29 @@ function Results({
         </section>
       ) : null}
       {test.slug === "big-five" ? <BigFiveInsights scores={scores} /> : null}
-      {test.slug === "dark-triad" ? <DarkTriadInsights test={test} scores={scores} /> : null}
+      {test.slug === "dark-triad" ? (
+        <>
+          <DarkTriadInsights test={test} scores={scores} />
+          <section className="panel space-y-3 p-6">
+            <h3 className="font-display text-xl text-gold">
+              Explore Primary &amp; Secondary Psychopathy Traits
+            </h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Dark Triad scores provide a broad overview of reported traits. Explore emotional
+              detachment, strategic orientation, impulsivity, and reactive antagonism separately
+              with our complementary 24-item educational inventory.
+            </p>
+            <Link
+              to="/tests/$slug"
+              params={{ slug: "psychopathy-traits" }}
+              search={{ r: undefined, person }}
+              className="inline-flex text-sm text-primary underline"
+            >
+              Explore the free assessment
+            </Link>
+          </section>
+        </>
+      ) : null}
       {narcissistic ? (
         <section className="panel space-y-3 p-6">
           <h3 className="font-display text-xl text-gold">Understanding your subtype signature</h3>
@@ -2195,7 +2229,7 @@ function Results({
       {inkblot ? <PerceptualFingerprint scores={scores} /> : null}
 
       {grouped ? <GroupedProfile test={test} scores={scores} /> : null}
-      {!grouped && (test.dimensions.length > 0 || details?.length) ? (
+      {!psychopathy && !grouped && (test.dimensions.length > 0 || details?.length) ? (
         <div className="panel p-6 sm:p-8">
           <p className="tracking-cosmic text-[0.65rem] text-primary/80">READING THE RESULT</p>
           <div className="mt-4 space-y-6">
@@ -2327,6 +2361,7 @@ function Results({
       <div className="flex flex-wrap items-center gap-3">
         {![
           ...waveTwoPrivate,
+          "psychopathy-traits",
           "emotional-identity-flux",
           "dimensional-personality-style",
           "perceptual-inkblot",

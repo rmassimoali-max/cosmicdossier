@@ -1,3 +1,4 @@
+import { psychopathyReflection } from "./psychopathy-reflection";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
@@ -27,6 +28,13 @@ export function psychologicalReflection(p: Profile) {
   const career: string[] = [];
   const growth: string[] = [];
   const connections: string[] = [];
+
+  const psychopathy = psychopathyReflection(p);
+
+  if (psychopathy) {
+    emotional.push(psychopathy.emotional);
+    if (psychopathy.stress) stress.push(psychopathy.stress);
+  }
 
   if (visual && visual.S >= 8) {
     cognitive.push(

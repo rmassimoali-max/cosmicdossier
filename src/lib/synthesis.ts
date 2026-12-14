@@ -1,3 +1,4 @@
+import { psychopathyReflection } from "./psychopathy-reflection";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validateRelationalScores } from "./tests/relational-apperception";
@@ -59,6 +60,21 @@ const R = (kind: RuleKind, when: Rule["when"], text: string | Rule["text"]): Rul
 });
 
 export const RULES: Rule[] = [
+  R(
+    "convergence",
+    (p) => Boolean(psychopathyReflection(p)?.convergence),
+    (p) => psychopathyReflection(p)?.convergence ?? "",
+  ),
+  R(
+    "convergence",
+    (p) => Boolean(psychopathyReflection(p)?.regulation),
+    (p) => psychopathyReflection(p)?.regulation ?? "",
+  ),
+  R(
+    "tension",
+    (p) => Boolean(psychopathyReflection(p)?.tension),
+    (p) => psychopathyReflection(p)?.tension ?? "",
+  ),
   /* ---- MBTI <-> Big Five ---- */
   R(
     "convergence",
@@ -524,6 +540,41 @@ function lensSections(p: Profile): ReportSection[] {
     for (const test of TESTS) {
       const scores = p.assessmentResults[test.slug];
       if (!scores) continue;
+
+      if (test.slug === "psychopathy-traits") {
+        const reflection = psychopathyReflection(p);
+
+        if (reflection) {
+          const profile = reflection.profile;
+
+          out.push({
+            group: GROUPS.lenses,
+            title: `${test.name} — Assessment Lens`,
+            body: [
+              `Core Pattern: ${profile.profileLabel}.`,
+              profile.summary,
+              "Scores represent normalized response ranges, not population percentiles.",
+              test.disclaimer,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            bullets: [
+              ...[profile.primary, profile.secondary].map(
+                (entry) => `${entry.label}: ${entry.percentage.toFixed(1)}/100 (${entry.tier}).`,
+              ),
+              ...profile.subscales.map(
+                (entry) =>
+                  `${entry.label}: ${entry.percentage.toFixed(1)}/100 (${entry.tier}). ${entry.interpretation}`,
+              ),
+              `Contextual Strengths: ${profile.strengths}`,
+              `Relational & Behavioral Watch-Outs: ${profile.watchOuts}`,
+              `Dossier Cross-Read: ${profile.crossRead}`,
+            ],
+          });
+        }
+
+        continue;
+      }
 
       if (test.slug === "symbolic-metaphor") {
         try {

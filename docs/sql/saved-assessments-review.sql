@@ -18,6 +18,7 @@ create table if not exists public.saved_assessments (
     check (assessment_slug in (
       'big-five', 'mbti', 'enneagram', 'hexaco', 'attachment-style',
       'love-styles', 'dark-triad', 'narcissistic-dynamics',
+      'psychopathy-traits',
       'highly-sensitive-person',
       'emotional-intelligence', 'resilience', 'adhd-traits',
       'autism-quotient', 'intolerance-of-uncertainty', 'rejection-sensitivity',
