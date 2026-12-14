@@ -187,6 +187,38 @@ const fluxSchema = {
   ],
 };
 
+const symbolicUrl = "https://www.cosmicdossier.com/tests/symbolic-metaphor";
+
+const symbolicTitle = "Free Symbolic Metaphor & Archetypal Projection Test | Cosmic Dossier";
+
+const symbolicDescription =
+  "Explore your archetypal signature through 12 symbolic choices. Discover your preferences for structure, meaning, connection and autonomy in this free assessment.";
+
+const symbolicSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": symbolicUrl + "#webpage",
+      url: symbolicUrl,
+      name: symbolicTitle,
+      description: symbolicDescription,
+      inLanguage: "en",
+      mainEntity: { "@id": symbolicUrl + "#quiz" },
+    },
+    {
+      "@type": "Quiz",
+      "@id": symbolicUrl + "#quiz",
+      name: "Symbolic Metaphor & Archetypal Projection",
+      url: symbolicUrl,
+      description: symbolicDescription,
+      isAccessibleForFree: true,
+      educationalUse: "Self-reflection",
+      inLanguage: "en",
+    },
+  ],
+};
+
 const relationalUrl = "https://www.cosmicdossier.com/tests/relational-apperception";
 
 const relationalTitle = "Free Relational Apperception Inventory | Cosmic Dossier";
@@ -376,6 +408,27 @@ export const Route = createFileRoute("/tests/$slug")({
           { name: "twitter:card", content: "summary_large_image" },
           { name: "twitter:title", content: fluxTitle },
           { name: "twitter:description", content: fluxDescription },
+        ],
+      };
+    }
+
+    if (test.slug === "symbolic-metaphor") {
+      return {
+        scripts: [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify(symbolicSchema),
+          },
+        ],
+        meta: [
+          { title: symbolicTitle },
+          { name: "description", content: symbolicDescription },
+          { property: "og:title", content: symbolicTitle },
+          { property: "og:description", content: symbolicDescription },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:title", content: symbolicTitle },
+          { name: "twitter:description", content: symbolicDescription },
         ],
       };
     }
