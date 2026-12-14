@@ -1,6 +1,7 @@
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validateRelationalScores } from "./tests/relational-apperception";
+import { validateSymbolicScores } from "./tests/symbolic-metaphor";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 import { psychologicalReflection } from "./psychological-reflection";
 import {
@@ -523,6 +524,41 @@ function lensSections(p: Profile): ReportSection[] {
     for (const test of TESTS) {
       const scores = p.assessmentResults[test.slug];
       if (!scores) continue;
+
+      if (test.slug === "symbolic-metaphor") {
+        try {
+          const profile = validateSymbolicScores(scores);
+
+          out.push({
+            group: GROUPS.lenses,
+            title: `${test.name} — Assessment Lens`,
+            body: [
+              "Source: self-reported symbolic choices.",
+              `Archetypal Signature: ${profile.label}.`,
+              profile.summary,
+              test.disclaimer,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            bullets: [
+              ...profile.ranked.map(
+                (orientation) =>
+                  `${orientation.label}: ${orientation.count}/12 (${orientation.percentage.toFixed(1)}%).`,
+              ),
+              ...[...profile.primary, ...profile.secondary].flatMap((orientation) => [
+                `${orientation.name}:`,
+                `Symbolic Gravity: ${orientation.gravity}`,
+                `Defensive Logic: ${orientation.defense}`,
+                `Shadow Integration: ${orientation.shadow}`,
+              ]),
+            ],
+          });
+        } catch {
+          // Ignore invalid or incomplete historical symbolic results.
+        }
+
+        continue;
+      }
 
       if (test.slug === "relational-apperception") {
         try {

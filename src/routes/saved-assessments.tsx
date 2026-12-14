@@ -1,3 +1,4 @@
+import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
 import { emotionalIdentityFluxFromScores } from "@/lib/tests/emotional-identity-flux";
 import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
 import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
@@ -261,6 +262,14 @@ function SavedResult({ item }: { item: SavedAssessment }) {
     );
   }
   const scores = validated.data.scores;
+
+  if (test.slug === "symbolic-metaphor") {
+    return (
+      <div className="mt-5">
+        <SymbolicMetaphorResults scores={scores} />
+      </div>
+    );
+  }
 
   if (test.slug === "relational-apperception") {
     return (
