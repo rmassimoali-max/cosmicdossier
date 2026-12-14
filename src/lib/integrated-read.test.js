@@ -45,3 +45,34 @@ describe("integrated read", () => {
     );
   });
 });
+
+describe("synthesis narrative regression", () => {
+  test("dimensional findings retain meaning without raw index summaries", () => {
+    const body = integratedRead(
+      buildProfile(
+        person({
+          assessmentResults: {
+            "dimensional-personality-style": {
+              negativeAffectivity: 53,
+              detachment: 93,
+              antagonism: 7,
+              disinhibition: 20,
+              psychoticism: 47,
+            },
+            "narcissistic-dynamics": {
+              grandiose: 22,
+              vulnerable: 56,
+              communal: 41,
+            },
+          },
+        }),
+      ),
+    );
+
+    expect(body).toContain("Detachment");
+    expect(body.toLowerCase()).toContain("vulnerable");
+    expect(body).not.toContain("Your overall Trait Elevation");
+    expect(body).not.toContain("Your self-esteem regulation profile identifies");
+    expect(body.split("\n\n")).toHaveLength(3);
+  });
+});
