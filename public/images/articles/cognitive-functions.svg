@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="800" height="520" viewBox="0 0 800 520"
+  role="img" aria-labelledby="title desc">
+  <title id="title">The Eight Cognitive Functions</title>
+  <desc id="desc">Eight functions grouped into perceiving and judging within Jungian and MBTI typology.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+      refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#C8AA72"/>
+    </marker>
+  </defs>
+  <rect width="800" height="520" rx="18" fill="#101827"/>
+  <rect x="12" y="12" width="776" height="496"
+    rx="12" fill="none" stroke="#C8AA72" stroke-opacity=".35"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="400" y="42" text-anchor="middle" font-size="15" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+    <text x="400" y="84" text-anchor="middle" font-size="30" fill="#F1E9DC" font-weight="600">The Eight Cognitive Functions</text>
+    <text x="220" y="130" text-anchor="middle" font-size="21" fill="#C8AA72" font-weight="600">PERCEIVING</text><text x="580" y="130" text-anchor="middle" font-size="21" fill="#C8AA72" font-weight="600">JUDGING</text><rect x="45" y="150" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="220" y="175" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Se</text><text x="220" y="199" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">External sensory experience</text><rect x="45" y="225" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="220" y="250" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Si</text><text x="220" y="274" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">Internal sensory reference</text><rect x="45" y="300" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="220" y="325" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Ne</text><text x="220" y="349" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">External possibilities</text><rect x="45" y="375" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="220" y="400" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Ni</text><text x="220" y="424" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">Internal patterns</text><rect x="405" y="150" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="580" y="175" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Te</text><text x="580" y="199" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">External organization</text><rect x="405" y="225" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="580" y="250" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Ti</text><text x="580" y="274" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">Internal logical consistency</text><rect x="405" y="300" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="580" y="325" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Fe</text><text x="580" y="349" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">Interpersonal values</text><rect x="405" y="375" width="350" height="65" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".7"/><text x="580" y="400" text-anchor="middle" font-size="24" fill="#C8AA72" font-weight="700">Fi</text><text x="580" y="424" text-anchor="middle" font-size="19" fill="#E8E3DA" font-weight="400">Personal values</text>
+    <path d="M40 464 H760" stroke="#C8AA72" stroke-opacity=".35"/>
+    <text x="400" y="490" text-anchor="middle" font-size="13" fill="#C8AA72" font-weight="400">VISUAL FIELD GUIDE  /  COSMICDOSSIER.COM</text>
+  </g>
+</svg>
