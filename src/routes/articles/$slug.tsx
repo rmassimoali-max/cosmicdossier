@@ -1,3 +1,5 @@
+import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
+import { articleIllustrations } from "@/lib/article-illustrations";
 import { MoodRelated } from "@/components/cosmic/MoodRelated";
 // Copyright (c) Lovable. All rights reserved.
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -784,6 +786,7 @@ export const Route = createFileRoute("/articles/$slug")({
 
 function ArticlePage() {
   const article = Route.useLoaderData();
+  const illustration = articleIllustrations[article.slug];
   const portrait = (portraits as Record<string, { file: string; caption: string; alt: string }>)[
     article.slug
   ];
@@ -980,6 +983,7 @@ function ArticlePage() {
 
         <div className="panel mt-10 p-6 sm:p-9">
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
+            {illustration && <ArticleFigure illustration={illustration} />}
             {article.content.map((paragraph, index) => {
               if (article.category === "Astrology & Synastry") {
                 const inline = (value: string) =>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+      width="800" height="520" viewBox="0 0 800 520"
+      role="img" aria-labelledby="title desc">
+      <title id="title">Emotional Object Constancy</title>
+      <desc id="desc">Two people share a connection when together. When apart, a symbolic heart and dotted line represent the continuing internal sense of connection.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="9" markerHeight="9"
+          refX="8" refY="4.5" orient="auto-start-reverse">
+          <path d="M0 0 L9 4.5 L0 9 Z" fill="#C8AA72"/>
+        </marker>
+      </defs>
+      <rect width="800" height="520" rx="18" fill="#101827"/>
+      <rect x="12" y="12" width="776" height="496"
+        rx="12" fill="none" stroke="#C8AA72" stroke-opacity=".35"/>
+      <g font-family="system-ui, sans-serif">
+        <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+        <text x="400" y="88" text-anchor="middle" font-size="35" fill="#F1E9DC" font-weight="600">Emotional Object Constancy</text>
+        <text x="205" y="143" text-anchor="middle" font-size="28" fill="#C8AA72" font-weight="600">TOGETHER</text><text x="595" y="143" text-anchor="middle" font-size="28" fill="#C8AA72" font-weight="600">APART</text><rect x="35" y="165" width="340" height="240" rx="14" fill="#C8AA72" fill-opacity=".10" stroke="#C8AA72" stroke-opacity=".65"/><rect x="425" y="165" width="340" height="240" rx="14" fill="#C8AA72" fill-opacity=".10" stroke="#C8AA72" stroke-opacity=".65"/>
+    <g transform="translate(130 265) scale(0.9)">
+      <circle cx="0" cy="-40" r="30"
+        fill="#C8AA72" fill-opacity=".19"
+        stroke="#C8AA72" stroke-width="3"/>
+      <circle cx="-10" cy="-44" r="2.5" fill="#C8AA72"/>
+      <circle cx="10" cy="-44" r="2.5" fill="#C8AA72"/>
+      <path d="M-11 -28 Q0 -16 11 -28" fill="none" stroke="#C8AA72"
+        stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-55 55 Q-55 -3 0 -3 Q55 -3 55 55Z"
+        fill="#C8AA72" fill-opacity=".19"
+        stroke="#C8AA72" stroke-width="3"/>
+    </g>
+
+    <g transform="translate(280 265) scale(0.9)">
+      <circle cx="0" cy="-40" r="30"
+        fill="#79BFB5" fill-opacity=".19"
+        stroke="#79BFB5" stroke-width="3"/>
+      <circle cx="-10" cy="-44" r="2.5" fill="#79BFB5"/>
+      <circle cx="10" cy="-44" r="2.5" fill="#79BFB5"/>
+      <path d="M-11 -28 Q0 -16 11 -28" fill="none" stroke="#79BFB5"
+        stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-55 55 Q-55 -3 0 -3 Q55 -3 55 55Z"
+        fill="#79BFB5" fill-opacity=".19"
+        stroke="#79BFB5" stroke-width="3"/>
+    </g>
+
+    <g transform="translate(495 265) scale(0.7)">
+      <circle cx="0" cy="-40" r="30"
+        fill="#C8AA72" fill-opacity=".19"
+        stroke="#C8AA72" stroke-width="3"/>
+      <circle cx="-10" cy="-44" r="2.5" fill="#C8AA72"/>
+      <circle cx="10" cy="-44" r="2.5" fill="#C8AA72"/>
+      <path d="M-10 -24 H10" fill="none" stroke="#C8AA72"
+        stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-55 55 Q-55 -3 0 -3 Q55 -3 55 55Z"
+        fill="#C8AA72" fill-opacity=".19"
+        stroke="#C8AA72" stroke-width="3"/>
+    </g>
+
+    <g transform="translate(695 265) scale(0.7)">
+      <circle cx="0" cy="-40" r="30"
+        fill="#79BFB5" fill-opacity=".19"
+        stroke="#79BFB5" stroke-width="3"/>
+      <circle cx="-10" cy="-44" r="2.5" fill="#79BFB5"/>
+      <circle cx="10" cy="-44" r="2.5" fill="#79BFB5"/>
+      <path d="M-10 -24 H10" fill="none" stroke="#79BFB5"
+        stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-55 55 Q-55 -3 0 -3 Q55 -3 55 55Z"
+        fill="#79BFB5" fill-opacity=".19"
+        stroke="#79BFB5" stroke-width="3"/>
+    </g>
+
+<path d="M535 252 Q595 170 655 252"
+  fill="none" stroke="#C8AA72" stroke-width="3"
+  stroke-dasharray="7 7"/>
+<path d="M595 239
+  C551 208 570 183 595 203
+  C620 183 639 208 595 239Z"
+  fill="#D68DB9"/>
+<text x="205" y="372" text-anchor="middle" font-size="25" fill="#F1E9DC" font-weight="400">Connection is felt</text><text x="595" y="372" text-anchor="middle" font-size="25" fill="#F1E9DC" font-weight="400">Connection remains</text><text x="400" y="442" text-anchor="middle" font-size="27" fill="#C8AA72" font-weight="400">Distance need not erase the bond.</text>
+        <path d="M40 464 H760"
+          stroke="#C8AA72" stroke-opacity=".35"/>
+        <text x="400" y="491" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+      </g>
+    </svg>
