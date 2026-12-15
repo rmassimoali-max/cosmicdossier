@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+      width="800" height="520" viewBox="0 0 800 520"
+      role="img" aria-labelledby="title desc">
+      <title id="title">The Drama Triangle</title>
+      <desc id="desc">A triangle connects the Rescuer, Victim and Persecutor roles, showing that people may shift between roles.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="9" markerHeight="9"
+          refX="8" refY="4.5" orient="auto-start-reverse">
+          <path d="M0 0 L9 4.5 L0 9 Z" fill="#D68DB9"/>
+        </marker>
+      </defs>
+      <rect width="800" height="520" rx="18" fill="#101827"/>
+      <rect x="12" y="12" width="776" height="496"
+        rx="12" fill="none" stroke="#D68DB9" stroke-opacity=".35"/>
+      <g font-family="system-ui, sans-serif">
+        <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+        <text x="400" y="88" text-anchor="middle" font-size="35" fill="#F1E9DC" font-weight="600">The Drama Triangle</text>
+        <path d="M270 210 L205 319" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M530 210 L595 319" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 370 H490" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="270" y="120" width="260" height="90" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".75"/><text x="400.0" y="157" text-anchor="middle" font-size="28" fill="#79BFB5" font-weight="600">Rescuer</text><text x="400.0" y="189" text-anchor="middle" font-size="22" fill="#F1E9DC" font-weight="400">I must fix this</text><rect x="45" y="319" width="265" height="90" rx="14" fill="#AA98D2" fill-opacity=".12" stroke="#AA98D2" stroke-opacity=".75"/><text x="177.5" y="356" text-anchor="middle" font-size="28" fill="#AA98D2" font-weight="600">Victim</text><text x="177.5" y="388" text-anchor="middle" font-size="22" fill="#F1E9DC" font-weight="400">I feel powerless</text><rect x="490" y="319" width="265" height="90" rx="14" fill="#D47781" fill-opacity=".12" stroke="#D47781" stroke-opacity=".75"/><text x="622.5" y="356" text-anchor="middle" font-size="28" fill="#D47781" font-weight="600">Persecutor</text><text x="622.5" y="388" text-anchor="middle" font-size="22" fill="#F1E9DC" font-weight="400">You are to blame</text><text x="400" y="272" text-anchor="middle" font-size="30" fill="#F1E9DC" font-weight="600">Roles can</text><text x="400" y="305" text-anchor="middle" font-size="30" fill="#F1E9DC" font-weight="600">change</text><text x="400" y="447" text-anchor="middle" font-size="24" fill="#D68DB9" font-weight="400">Patterns of interaction, not identities.</text>
+        <path d="M40 464 H760"
+          stroke="#D68DB9" stroke-opacity=".35"/>
+        <text x="400" y="491" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+      </g>
+    </svg>

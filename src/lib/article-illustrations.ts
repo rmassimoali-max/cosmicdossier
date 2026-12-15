@@ -80,4 +80,69 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+
+  "karpman-drama-triangle": {
+    src: "/images/articles/karpman-drama-triangle.svg",
+    alt: "A triangle connects the Rescuer, Victim and Persecutor roles, showing that people may shift between roles.",
+    caption:
+      "Karpman's Drama Triangle describes recurring interpersonal roles within transactional analysis. These are not fixed personality types, and the Victim role must not be confused with actual victimization or responsibility for abuse.",
+    width: 800,
+    height: 520,
+  },
+  "masterson-developmental-self-object-relations": {
+    src: "/images/articles/masterson-abandonment-depression.svg",
+    alt: "A three-stage cycle illustrates Real Self activation, painful abandonment-related feelings, and defensive responses that may interfere with further self-assertion.",
+    caption:
+      "Masterson's theoretical sequence describes how self-activation may evoke abandonment depression and subsequent defenses. This is a psychodynamic formulation, not a universal sequence or a diagnostic test.",
+    width: 800,
+    height: 520,
+  },
+  "erikson-stages-of-psychosocial-development": {
+    src: "/images/articles/erikson-eight-stages.svg",
+    alt: "Erikson's eight stages, from infancy to later adulthood: trust versus mistrust, autonomy versus shame and doubt, initiative versus guilt, industry versus inferiority, identity versus role confusion, intimacy versus isolation, generativity versus stagnation, and integrity versus despair.",
+    caption:
+      "Erikson's historical theory organizes development around psychosocial challenges throughout life. These themes can recur and do not establish fixed milestones or personal success.",
+    width: 800,
+    height: 520,
+  },
+  "what-actually-happens-during-an-attachment-trigger": {
+    src: "/images/articles/attachment-trigger-cycle.svg",
+    alt: "A delayed reply is interpreted as possible rejection, followed by distress and a protective response. These responses may influence subsequent interactions.",
+    caption:
+      "An illustrative attachment-related feedback loop. Interpretations, emotions and protective responses can interact in different orders. Actual threats and unsafe relationships require appropriate protective action.",
+    width: 800,
+    height: 520,
+  },
+  "cognitive-function-stacks": {
+    src: "/images/articles/cognitive-function-stack.svg",
+    alt: "An INFJ example shows four functions in order: dominant Introverted Intuition, auxiliary Extraverted Feeling, tertiary Introverted Thinking, and inferior Extraverted Sensing.",
+    caption:
+      "The INFJ stack illustrates the conventional four-function order in MBTI-derived typology. The widths indicate conceptual ordering, not measured abilities, brain activity or validated neurological structures.",
+    width: 800,
+    height: 520,
+  },
+  "internal-family-systems-ifs-therapy": {
+    src: "/images/articles/internal-family-systems.svg",
+    alt: "Self is shown at the center, connected to Managers, Firefighters and Exiles. Managers try to prevent pain, Firefighters respond to distress and Exiles carry painful experiences.",
+    caption:
+      "Internal Family Systems conceptualizes internal experiences as parts and emphasizes compassionate Self-led relationships with them. These are therapeutic metaphors, not separate identities or anatomical structures.",
+    width: 800,
+    height: 520,
+  },
+  "love-bombing-trauma-bonding-toxic-relationships": {
+    src: "/images/articles/trauma-bonding-cycle.svg",
+    alt: "An illustrative cycle of harm or control, temporary relief, affection or remorse, and renewed harm. Unpredictable relief may strengthen attachment within an abusive relationship.",
+    caption:
+      "Traumatic bonding may develop in relationships involving abuse, power imbalances and intermittent reinforcement. Not all abusive relationships follow this sequence, and responsibility for abuse lies with the person committing it.",
+    width: 800,
+    height: 520,
+  },
+  "avoidance-vs-healthy-independence": {
+    src: "/images/articles/independence-vs-avoidance.svg",
+    alt: "Two contrasting scenes show people maintaining connection while taking space, and people separated by a symbolic barrier representing protective emotional withdrawal.",
+    caption:
+      "Healthy independence can coexist with intimacy and support. Defensive avoidance may limit connection when vulnerability feels threatening. Solitude, introversion and protective distance in unsafe relationships do not establish attachment avoidance.",
+    width: 800,
+    height: 520,
+  },
 };
