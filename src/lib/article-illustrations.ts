@@ -145,4 +145,84 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+  "what-the-big-five-actually-measures": {
+    src: "/images/articles/big-five-dimensions.svg",
+    alt: "Five continuous scales represent openness, conscientiousness, extraversion, agreeableness and neuroticism, with illustrative low and high tendencies. No individual scores are plotted.",
+    caption:
+      "The Big Five describes continuous traits, not five personality types. The endpoint words are illustrative tendencies rather than exhaustive definitions or judgments of character.",
+    width: 800,
+    height: 520,
+  },
+  "the-orchid-hypothesis-sensitivity-as-temperament": {
+    src: "/images/articles/orchid-dandelion.svg",
+    alt: "A stylized orchid represents greater environmental sensitivity and a dandelion represents lower sensitivity. Both can benefit from supportive environments.",
+    caption:
+      "Differential susceptibility proposes that some people may be more affected by both adverse and supportive environments. The flowers are metaphors for a continuum, not fixed categories or a diagnosis.",
+    width: 800,
+    height: 520,
+  },
+  "what-hexaco-adds-to-the-big-five": {
+    src: "/images/articles/hexaco-six-dimensions.svg",
+    alt: "Six domains are named and illustrated with sample characteristics: Honesty–Humility, Emotionality, Extraversion, Agreeableness, Conscientiousness and Openness.",
+    caption:
+      "HEXACO is a six-dimensional trait model. Honesty–Humility is a distinguishing domain, and Emotionality and Agreeableness also differ in content from their approximate Big Five counterparts.",
+    width: 800,
+    height: 520,
+  },
+  "mbti-vs-big-five-whats-the-difference": {
+    src: "/images/articles/mbti-vs-big-five.svg",
+    alt: "MBTI preference pairs are contrasted with five unscored Big Five trait continua labeled OCEAN.",
+    caption:
+      "MBTI categorizes preferences into type combinations, while the Big Five describes continuous traits. The models are not interchangeable; the Big Five has substantially stronger empirical support as a trait framework.",
+    width: 800,
+    height: 520,
+  },
+  "schema-therapy": {
+    src: "/images/articles/schema-coping-responses.svg",
+    alt: "An activated schema branches into three possible coping responses: surrender, avoidance and overcompensation.",
+    caption:
+      "Schema therapy describes patterns of coping with early maladaptive schemas through surrender, avoidance or overcompensation. These responses may overlap or change with context; the diagram is a simplified clinical model, not a diagnosis.",
+    width: 800,
+    height: 520,
+  },
+  "codependency-vs-anxious-attachment": {
+    src: "/images/articles/codependency-anxious-attachment.svg",
+    alt: "Overlapping circles contrast codependency, including overfocus on others and self-neglect, with anxious attachment, including abandonment fears and reassurance seeking.",
+    caption:
+      "Codependency is a broad and variably defined relational concept; attachment anxiety is a studied dimension of attachment. Some behaviors overlap, but neither automatically implies the other. Circle sizes are conceptual, not prevalence estimates.",
+    width: 800,
+    height: 520,
+  },
+  "acceptance-and-commitment-therapy-act": {
+    src: "/images/articles/act-psychological-flexibility.svg",
+    alt: "Six ACT processes surround psychological flexibility: acceptance, cognitive defusion, present-moment awareness, self-as-context, values and committed action.",
+    caption:
+      "Acceptance and Commitment Therapy describes six interrelated processes supporting psychological flexibility. These are not sequential stages or instructions to accept unsafe circumstances.",
+    width: 800,
+    height: 520,
+  },
+  "dialectical-behavior-therapy-dbt": {
+    src: "/images/articles/dbt-four-skills.svg",
+    alt: "Four skill areas surround the dialectic of acceptance and change: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness.",
+    caption:
+      "Dialectical Behavior Therapy balances acceptance with change. Its four skills modules are mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Skills training is one component of comprehensive DBT.",
+    width: 800,
+    height: 520,
+  },
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": {
+    src: "/images/articles/psychopathy-sociopathy-aspd.svg",
+    alt: "Three columns distinguish psychopathy as a research and forensic construct, sociopathy as an informal term, and antisocial personality disorder as a clinical diagnosis.",
+    caption:
+      "These terms are related but not interchangeable. Psychopathy is a research and forensic construct, sociopathy has no agreed formal criteria, and ASPD requires professional assessment against diagnostic and developmental criteria. None of these labels alone establishes dangerousness.",
+    width: 800,
+    height: 520,
+  },
+  "the-psychology-of-people-pleasing": {
+    src: "/images/articles/people-pleasing-cycle.svg",
+    alt: "A possible loop connects fear of disapproval, automatic agreement, temporary relief, and accumulating costs such as exhaustion or resentment.",
+    caption:
+      "People-pleasing may function as a strategy for avoiding conflict or maintaining approval. This example is not universal: kindness, cultural expectations and safety considerations may also influence agreement. Boundary-setting should account for context and safety.",
+    width: 800,
+    height: 520,
+  },
 };
