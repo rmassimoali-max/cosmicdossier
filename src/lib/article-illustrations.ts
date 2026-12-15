@@ -225,4 +225,85 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+
+  "elinor-greenberg-personality-adaptations": {
+    src: "/images/articles/greenberg-personality-adaptations.svg",
+    alt: "Greenberg’s framework contrasts three relational priorities: love in borderline adaptation, admiration in narcissistic adaptation, and safety in schizoid adaptation.",
+    caption:
+      "Greenberg’s Gestalt-informed clinical framework describes different organizing concerns in relationships. The simplified themes are not diagnostic criteria, and ordinary needs for love, recognition or safety do not indicate a personality disorder.",
+    width: 800,
+    height: 520,
+  },
+  "loevinger-stages-of-ego-development": {
+    src: "/images/articles/loevinger-ego-development.svg",
+    alt: "Eight stages E2 to E9 follow a sequential path: impulsive, self-protective, conformist, self-aware, conscientious, individualistic, autonomous and integrated.",
+    caption:
+      "A simplified view of Loevinger’s proposed sequence, beginning with E2 rather than the earliest presocial or symbiotic phase. The framework describes increasingly complex meaning-making, not moral worth, intelligence or a guaranteed developmental timetable.",
+    width: 800,
+    height: 520,
+  },
+  "emotional-intelligence-what-it-is-and-isnt": {
+    src: "/images/articles/emotional-intelligence-abilities.svg",
+    alt: "Four related abilities in the Mayer and Salovey model: perceiving, using, understanding and managing emotions.",
+    caption:
+      "The four-branch ability model is one influential account of emotional intelligence. Other models define and measure it differently. Emotional skill is not the same as constant calm, agreeableness or a measure of personal worth.",
+    width: 800,
+    height: 520,
+  },
+  "what-resilience-really-means": {
+    src: "/images/articles/resilience-trajectories.svg",
+    alt: "Three illustrative trajectories after adversity show relatively stable functioning, gradual recovery, and variable recovery over time.",
+    caption:
+      "These conceptual curves are not data, forecasts or exhaustive categories. Resilience can involve maintaining or recovering functioning under adversity; distress and setbacks can coexist with adaptation. Support and circumstances matter.",
+    width: 800,
+    height: 520,
+  },
+  "why-anxious-and-avoidant-people-become-addicted-to-each-other": {
+    src: "/images/articles/anxious-avoidant-dynamics.svg",
+    alt: "Two partners illustrate possible competing protective needs: seeking closeness when distance feels threatening, and seeking space when pressure feels threatening. Opposing arrows indicate mutual influence.",
+    caption:
+      "Attachment-related pursuit and withdrawal can interact, but pairings do not inevitably become unstable or addictive. Roles can change, closeness and autonomy are legitimate needs, and actual mistreatment must not be excused as attachment insecurity.",
+    width: 800,
+    height: 520,
+  },
+  "why-some-people-need-reassurance-constantly": {
+    src: "/images/articles/reassurance-seeking-cycle.svg",
+    alt: "Uncertainty prompts reassurance seeking, temporary relief and potentially returning doubt, forming a feedback loop.",
+    caption:
+      "Repeated reassurance seeking can sometimes maintain anxiety when relief is brief and doubt returns. Ordinary requests for support are healthy; the cycle is illustrative and does not establish a disorder or imply that reassurance is always harmful.",
+    width: 800,
+    height: 520,
+  },
+  "introversion-vs-social-anxiety": {
+    src: "/images/articles/introversion-social-anxiety.svg",
+    alt: "Introversion is illustrated as a preference for quieter settings or solitude; social anxiety is illustrated as fear of evaluation that can lead to avoiding desired contact.",
+    caption:
+      "Introversion is a personality tendency; social anxiety concerns fear of scrutiny or negative evaluation. Introverts and extraverts can experience social anxiety, and solitude is not itself evidence of a disorder.",
+    width: 800,
+    height: 520,
+  },
+  "secure-attachment-vs-emotional-detachment": {
+    src: "/images/articles/security-emotional-detachment.svg",
+    alt: "Two pairs contrast maintaining connection while taking space with reduced emotional engagement, represented by a broken connecting line.",
+    caption:
+      "Secure attachment involves flexible closeness and autonomy, not a lack of emotional need. Detachment can have many causes and is not synonymous with avoidant attachment, introversion or a clinical diagnosis.",
+    width: 800,
+    height: 520,
+  },
+  "why-some-people-overanalyze-everything": {
+    src: "/images/articles/reflection-rumination.svg",
+    alt: "A difficult question branches into productive reflection, which may identify a next step, and rumination, which may repeatedly revisit the same concern.",
+    caption:
+      "Analytical thinking can help solve problems. Repetitive, difficult-to-disengage thinking may maintain distress, especially when it produces little new information. Not every form of prolonged thought is rumination, and this contrast is not diagnostic.",
+    width: 800,
+    height: 520,
+  },
+  "personality-traits-vs-personality-disorders": {
+    src: "/images/articles/traits-vs-personality-disorders.svg",
+    alt: "A continuous trait scale is contrasted with clinical considerations including persistence, inflexibility, and distress or impairment.",
+    caption:
+      "Personality disorders involve enduring patterns with clinically significant difficulties and specific diagnostic requirements; elevated traits alone are insufficient. Clinical assessment also considers context, development and other explanations.",
+    width: 800,
+    height: 520,
+  },
 };

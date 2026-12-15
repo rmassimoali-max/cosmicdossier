@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">Security and Emotional Detachment</title><desc id="desc">Two pairs contrast maintaining connection while taking space with reduced emotional engagement, represented by a broken connecting line.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#79BFB5"/></marker></defs>
+<rect width="800" height="520" rx="18" fill="#101827"/>
+<rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#79BFB5" stroke-opacity=".35"/>
+<g font-family="system-ui, sans-serif">
+<text x="400" y="42" font-size="16" font-weight="600" text-anchor="middle" fill="#C8AA72">COSMIC DOSSIER</text>
+<text x="400" y="88" font-size="34" font-weight="600" text-anchor="middle" fill="#F1E9DC">Security and Emotional Detachment</text>
+<rect x="35" y="120" width="355" height="290" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".8"/>
+<text x="212.5" y="157" font-size="27" font-weight="600" text-anchor="middle" fill="#79BFB5">Secure attachment</text>
+<text x="212.5" y="186" font-size="21" font-weight="400" text-anchor="middle" fill="#F1E9DC">Connection with autonomy</text>
+<g transform="translate(162.5 252) scale(0.75)"><circle cx="0" cy="-38" r="25" fill="#79BFB5" fill-opacity="0.14" stroke="#79BFB5" stroke-width="2"/>
+<path d="M-40 45 Q-40 -5 0 -5 Q40 -5 40 45 Z" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -31 Q0 -23 9 -31" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-8" cy="-43" r="2.5" fill="#79BFB5"/><circle cx="8" cy="-43" r="2.5" fill="#79BFB5"/></g>
+<g transform="translate(262.5 252) scale(0.75)"><circle cx="0" cy="-38" r="25" fill="#C8AA72" fill-opacity="0.14" stroke="#C8AA72" stroke-width="2"/>
+<path d="M-40 45 Q-40 -5 0 -5 Q40 -5 40 45 Z" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -31 Q0 -23 9 -31" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-8" cy="-43" r="2.5" fill="#C8AA72"/><circle cx="8" cy="-43" r="2.5" fill="#C8AA72"/></g>
+<text x="212.5" y="320" font-size="23" font-weight="400" text-anchor="middle" fill="#F1E9DC">I can rely on others</text>
+<text x="212.5" y="350" font-size="23" font-weight="400" text-anchor="middle" fill="#F1E9DC">and take space when needed.</text>
+<rect x="410" y="120" width="355" height="290" rx="14" fill="#829DBF" fill-opacity=".12" stroke="#829DBF" stroke-opacity=".8"/>
+<text x="587.5" y="157" font-size="27" font-weight="600" text-anchor="middle" fill="#829DBF">Emotional detachment</text>
+<text x="587.5" y="186" font-size="21" font-weight="400" text-anchor="middle" fill="#F1E9DC">Reduced emotional engagement</text>
+<g transform="translate(537.5 252) scale(0.75)"><circle cx="0" cy="-38" r="25" fill="#829DBF" fill-opacity="0.14" stroke="#829DBF" stroke-width="2"/>
+<path d="M-40 45 Q-40 -5 0 -5 Q40 -5 40 45 Z" fill="none" stroke="#829DBF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -31 Q0 -23 9 -31" fill="none" stroke="#829DBF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-8" cy="-43" r="2.5" fill="#829DBF"/><circle cx="8" cy="-43" r="2.5" fill="#829DBF"/></g>
+<g transform="translate(637.5 252) scale(0.75)"><circle cx="0" cy="-38" r="25" fill="#C8AA72" fill-opacity="0.14" stroke="#C8AA72" stroke-width="2"/>
+<path d="M-40 45 Q-40 -5 0 -5 Q40 -5 40 45 Z" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -31 Q0 -23 9 -31" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-8" cy="-43" r="2.5" fill="#C8AA72"/><circle cx="8" cy="-43" r="2.5" fill="#C8AA72"/></g>
+<text x="587.5" y="320" font-size="23" font-weight="400" text-anchor="middle" fill="#F1E9DC">I may feel distant</text>
+<text x="587.5" y="350" font-size="23" font-weight="400" text-anchor="middle" fill="#F1E9DC">or less emotionally involved.</text>
+<path d="M174 235 H251" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M549 235 H626" fill="none" stroke="#829DBF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="400" y="446" font-size="22" font-weight="400" text-anchor="middle" fill="#79BFB5">Calmness alone does not establish security.</text>
+
+<path d="M40 464 H760" stroke="#79BFB5" stroke-opacity=".45"/>
+<text x="400" y="490" font-size="16" font-weight="400" text-anchor="middle" fill="#C8AA72">COSMICDOSSIER.COM</text>
+</g></svg>
