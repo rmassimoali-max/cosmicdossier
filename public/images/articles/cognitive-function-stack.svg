@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+      width="800" height="520" viewBox="0 0 800 520"
+      role="img" aria-labelledby="title desc">
+      <title id="title">The Cognitive Function Stack</title>
+      <desc id="desc">An INFJ example shows four functions in order: dominant Introverted Intuition, auxiliary Extraverted Feeling, tertiary Introverted Thinking, and inferior Extraverted Sensing.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="9" markerHeight="9"
+          refX="8" refY="4.5" orient="auto-start-reverse">
+          <path d="M0 0 L9 4.5 L0 9 Z" fill="#C8AA72"/>
+        </marker>
+      </defs>
+      <rect width="800" height="520" rx="18" fill="#101827"/>
+      <rect x="12" y="12" width="776" height="496"
+        rx="12" fill="none" stroke="#C8AA72" stroke-opacity=".35"/>
+      <g font-family="system-ui, sans-serif">
+        <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+        <text x="400" y="88" text-anchor="middle" font-size="35" fill="#F1E9DC" font-weight="600">The Cognitive Function Stack</text>
+        <text x="400" y="124" text-anchor="middle" font-size="23" fill="#C8AA72" font-weight="600">INFJ EXAMPLE</text><rect x="80.0" y="145" width="640" height="64" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".75"/><text x="129.0" y="189" text-anchor="middle" font-size="35" fill="#C8AA72" font-weight="700">Ni</text><text x="420" y="172" text-anchor="middle" font-size="22" fill="#C8AA72" font-weight="600">Dominant</text><text x="420" y="198" text-anchor="middle" font-size="24" fill="#F1E9DC" font-weight="400">Introverted Intuition</text><rect x="115.0" y="215" width="570" height="64" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".75"/><text x="164.0" y="259" text-anchor="middle" font-size="35" fill="#79BFB5" font-weight="700">Fe</text><text x="420" y="242" text-anchor="middle" font-size="22" fill="#79BFB5" font-weight="600">Auxiliary</text><text x="420" y="268" text-anchor="middle" font-size="24" fill="#F1E9DC" font-weight="400">Extraverted Feeling</text><rect x="150.0" y="285" width="500" height="64" rx="14" fill="#AA98D2" fill-opacity=".12" stroke="#AA98D2" stroke-opacity=".75"/><text x="199.0" y="329" text-anchor="middle" font-size="35" fill="#AA98D2" font-weight="700">Ti</text><text x="420" y="312" text-anchor="middle" font-size="22" fill="#AA98D2" font-weight="600">Tertiary</text><text x="420" y="338" text-anchor="middle" font-size="24" fill="#F1E9DC" font-weight="400">Introverted Thinking</text><rect x="185.0" y="355" width="430" height="64" rx="14" fill="#829DBF" fill-opacity=".12" stroke="#829DBF" stroke-opacity=".75"/><text x="234.0" y="399" text-anchor="middle" font-size="35" fill="#829DBF" font-weight="700">Se</text><text x="420" y="382" text-anchor="middle" font-size="22" fill="#829DBF" font-weight="600">Inferior</text><text x="420" y="408" text-anchor="middle" font-size="24" fill="#F1E9DC" font-weight="400">Extraverted Sensing</text><text x="400" y="451" text-anchor="middle" font-size="23" fill="#C8AA72" font-weight="400">Theoretical order of preferences</text>
+        <path d="M40 464 H760"
+          stroke="#C8AA72" stroke-opacity=".35"/>
+        <text x="400" y="491" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+      </g>
+    </svg>
