@@ -33,6 +33,7 @@ import { Route as SupportInquiryRouteImport } from './routes/support-inquiry'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AnxietyDisordersIndexRouteImport } from './routes/anxiety-disorders/index'
 import { Route as AnxietyDisordersSlugRouteImport } from './routes/anxiety-disorders/$slug'
+import { Route as ArchetypeIndexRouteImport } from './routes/archetype/index'
 import { Route as ArchetypeSlugRouteImport } from './routes/archetype/$slug'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
@@ -191,6 +192,11 @@ const AnxietyDisordersIndexRoute = AnxietyDisordersIndexRouteImport.update({
 const AnxietyDisordersSlugRoute = AnxietyDisordersSlugRouteImport.update({
   id: '/anxiety-disorders/$slug',
   path: '/anxiety-disorders/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchetypeIndexRoute = ArchetypeIndexRouteImport.update({
+  id: '/archetype/',
+  path: '/archetype/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchetypeSlugRoute = ArchetypeSlugRouteImport.update({
@@ -456,6 +462,7 @@ export interface FileRoutesByFullPath {
   '/trauma/$slug': typeof TraumaSlugRoute
   '/zodiac/$slug': typeof ZodiacSlugRoute
   '/anxiety-disorders/': typeof AnxietyDisordersIndexRoute
+  '/archetype/': typeof ArchetypeIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
@@ -521,6 +528,7 @@ export interface FileRoutesByTo {
   '/trauma/$slug': typeof TraumaSlugRoute
   '/zodiac/$slug': typeof ZodiacSlugRoute
   '/anxiety-disorders': typeof AnxietyDisordersIndexRoute
+  '/archetype': typeof ArchetypeIndexRoute
   '/articles': typeof ArticlesIndexRoute
   '/attachment': typeof AttachmentIndexRoute
   '/mbti': typeof MbtiIndexRoute
@@ -587,6 +595,7 @@ export interface FileRoutesById {
   '/trauma/$slug': typeof TraumaSlugRoute
   '/zodiac/$slug': typeof ZodiacSlugRoute
   '/anxiety-disorders/': typeof AnxietyDisordersIndexRoute
+  '/archetype/': typeof ArchetypeIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/attachment/': typeof AttachmentIndexRoute
   '/mbti/': typeof MbtiIndexRoute
@@ -654,6 +663,7 @@ export interface FileRouteTypes {
     | '/trauma/$slug'
     | '/zodiac/$slug'
     | '/anxiety-disorders/'
+    | '/archetype/'
     | '/articles/'
     | '/attachment/'
     | '/mbti/'
@@ -719,6 +729,7 @@ export interface FileRouteTypes {
     | '/trauma/$slug'
     | '/zodiac/$slug'
     | '/anxiety-disorders'
+    | '/archetype'
     | '/articles'
     | '/attachment'
     | '/mbti'
@@ -784,6 +795,7 @@ export interface FileRouteTypes {
     | '/trauma/$slug'
     | '/zodiac/$slug'
     | '/anxiety-disorders/'
+    | '/archetype/'
     | '/articles/'
     | '/attachment/'
     | '/mbti/'
@@ -850,6 +862,7 @@ export interface RootRouteChildren {
   TraumaSlugRoute: typeof TraumaSlugRoute
   ZodiacSlugRoute: typeof ZodiacSlugRoute
   AnxietyDisordersIndexRoute: typeof AnxietyDisordersIndexRoute
+  ArchetypeIndexRoute: typeof ArchetypeIndexRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AttachmentIndexRoute: typeof AttachmentIndexRoute
   MbtiIndexRoute: typeof MbtiIndexRoute
@@ -1031,6 +1044,13 @@ declare module '@tanstack/react-router' {
       path: '/anxiety-disorders/$slug'
       fullPath: '/anxiety-disorders/$slug'
       preLoaderRoute: typeof AnxietyDisordersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archetype/': {
+      id: '/archetype/'
+      path: '/archetype'
+      fullPath: '/archetype/'
+      preLoaderRoute: typeof ArchetypeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archetype/$slug': {
@@ -1368,6 +1388,7 @@ const rootRouteChildren: RootRouteChildren = {
   TraumaSlugRoute: TraumaSlugRoute,
   ZodiacSlugRoute: ZodiacSlugRoute,
   AnxietyDisordersIndexRoute: AnxietyDisordersIndexRoute,
+  ArchetypeIndexRoute: ArchetypeIndexRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   AttachmentIndexRoute: AttachmentIndexRoute,
   MbtiIndexRoute: MbtiIndexRoute,

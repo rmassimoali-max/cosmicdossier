@@ -14,6 +14,7 @@ const PUBLIC_PATHS = new Set([
   "/mbti",
   "/attachment",
   "/zodiac",
+  "/archetype",
   "/archetype/the-empath",
   "/archetype/the-firestarter",
   "/archetype/the-harmonizer",
