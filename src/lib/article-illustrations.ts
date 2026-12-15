@@ -306,4 +306,12 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+  "psychological-reactance": {
+    src: "/images/articles/psychological-reactance.svg",
+    alt: "Two stick-figure scenes contrast choosing a task freely with resisting a demand, followed by a possible sequence of perceived freedom threat, resistance and attempts to restore choice.",
+    caption:
+      "An illustrative example of Brehm’s reactance theory. Threats to perceived freedom may motivate attempts to restore choice; opposition is only one possible response. The gesture is humorous, not a suggested way to communicate.",
+    width: 800,
+    height: 520,
+  },
 };
