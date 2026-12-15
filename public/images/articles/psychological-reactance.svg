@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Psychological reactance: when choice feels threatened</title>
+  <desc id="desc">Two scenes contrast freely choosing a task with resisting it after a controlling demand. A sequence connects perceived threat, resistance and attempts to restore choice.</desc>
+  <rect width="800" height="520" rx="18" fill="#101827"/>
+  <rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#AA98D2" stroke-opacity=".45"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="400" y="42" font-size="16" font-weight="600" fill="#C8AA72">COSMIC DOSSIER</text>
+    <text x="400" y="85" font-size="35" font-weight="600" fill="#F1E9DC">Psychological Reactance</text>
+    <rect x="35" y="108" width="355" height="237" rx="14" fill="#79BFB5" fill-opacity=".10" stroke="#79BFB5" stroke-opacity=".7"/>
+    <rect x="410" y="108" width="355" height="237" rx="14" fill="#D68DB9" fill-opacity=".10" stroke="#D68DB9" stroke-opacity=".7"/>
+    <text x="212.5" y="142" font-size="26" fill="#79BFB5" font-weight="600">Choice feels available</text>
+    <text x="587.5" y="142" font-size="26" fill="#D68DB9" font-weight="600">Choice feels threatened</text>
+    <rect x="104" y="157" width="217" height="41" rx="13" stroke="#79BFB5" fill="#101827"/>
+    <path d="M198 198 L212 212 L226 198" fill="#101827" stroke="#79BFB5" stroke-linejoin="round"/>
+    <text x="212.5" y="184" font-size="22" fill="#F1E9DC">I'll do it.</text>
+    <g stroke="#79BFB5" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="212" cy="241" r="23"/><path d="M203 247 Q212 256 221 247 M205 234 h1 M219 234 h1 M212 265 V298 M212 274 L182 285 M212 274 L242 283 M212 298 L190 315 M212 298 L234 315"/>
+    </g>
+    <rect x="436" y="157" width="146" height="43" rx="12" fill="#101827" stroke="#C8AA72"/>
+    <path d="M477 200 L487 212 L498 200" stroke="#C8AA72" fill="#101827" stroke-linejoin="round"/>
+    <text x="509" y="184" font-size="21" fill="#F1E9DC">You must!</text>
+    <rect x="594" y="157" width="149" height="43" rx="12" fill="#101827" stroke="#D68DB9"/>
+    <path d="M656 200 L668 212 L680 200" stroke="#D68DB9" fill="#101827" stroke-linejoin="round"/>
+    <text x="668.5" y="184" font-size="21" fill="#F1E9DC">Now? Nope.</text>
+    <g stroke="#C8AA72" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="487" cy="241" r="23"/><path d="M478 248 H496 M480 234 h1 M494 234 h1 M487 265 V298 M487 274 L520 263 L530 253 M487 274 L466 287 M487 298 L468 315 M487 298 L506 315"/>
+    </g>
+    <g stroke="#D68DB9" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="668" cy="241" r="23"/><path d="M659 250 Q668 243 677 250 M658 233 L664 236 M678 233 L672 236 M668 265 V298 M668 274 L688 285 M668 274 L644 280 L626 258 M668 298 L649 315 M668 298 L687 315"/>
+      <path d="M626 258 L619 250 L619 242 L623 239 L626 242 L626 225 Q630 220 634 225 L634 242 L638 240 Q644 240 644 246 L641 255 L634 260 Z" fill="#101827"/>
+    </g>
+    <g font-size="21" font-weight="600">
+      <rect x="35" y="370" width="214" height="57" rx="12" fill="#C8AA72" fill-opacity=".10" stroke="#C8AA72"/><text x="142" y="405" fill="#C8AA72">Freedom threat</text>
+      <rect x="293" y="370" width="214" height="57" rx="12" fill="#D68DB9" fill-opacity=".10" stroke="#D68DB9"/><text x="400" y="405" fill="#D68DB9">Resistance</text>
+      <rect x="551" y="370" width="214" height="57" rx="12" fill="#79BFB5" fill-opacity=".10" stroke="#79BFB5"/><text x="658" y="405" fill="#79BFB5">Restore choice</text>
+    </g>
+    <g stroke="#AA98D2" stroke-width="2.5" fill="#AA98D2"><path d="M250 398 H289 M281 392 L291 398 L281 404 Z"/><path d="M508 398 H547 M539 392 L549 398 L539 404 Z"/></g>
+    <text x="400" y="452" font-size="23" fill="#AA98D2">Opposition is one possible response, not a rule.</text>
+    <path d="M40 464 H760" stroke="#AA98D2" stroke-opacity=".35"/>
+    <text x="400" y="491" font-size="16" fill="#C8AA72">COSMICDOSSIER.COM</text>
+  </g>
+</svg>
