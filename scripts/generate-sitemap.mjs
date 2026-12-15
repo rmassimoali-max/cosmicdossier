@@ -56,6 +56,28 @@ const staticUrls = existingUrls.filter((url) => !url.startsWith(`${SITE_URL}/art
 
 const allUrls = new Set(staticUrls);
 
+// Rebuild published archetype URLs from the canonical registry.
+const archetypeSlugs = getArticleSlugs("src/lib/archetypes.ts");
+
+if (
+  archetypeSlugs.length !== 8 ||
+  new Set(archetypeSlugs).size !== 8 ||
+  archetypeSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+) {
+  throw new Error("Invalid archetype registry.");
+}
+
+for (const url of allUrls) {
+  if (url === `${SITE_URL}/archetype` || url.startsWith(`${SITE_URL}/archetype/`)) {
+    allUrls.delete(url);
+  }
+}
+
+allUrls.add(`${SITE_URL}/archetype`);
+for (const slug of archetypeSlugs) {
+  allUrls.add(`${SITE_URL}/archetype/${slug}`);
+}
+
 // Published free perceptual assessment.
 allUrls.add(`${SITE_URL}/tests/perceptual-inkblot`);
 

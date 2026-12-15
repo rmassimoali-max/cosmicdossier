@@ -248,6 +248,11 @@ function RootComponent() {
                 </Link>
               </li>
               <li>
+                <Link to="/archetype" className="hover:text-primary focus-visible:underline">
+                  Personality Archetypes
+                </Link>
+              </li>
+              <li>
                 <Link
                   to="/guides/astrology-and-synastry"
                   className="hover:text-primary focus-visible:underline"

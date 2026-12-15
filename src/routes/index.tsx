@@ -269,6 +269,14 @@ function Landing() {
             </li>
           ))}
         </ul>
+        <div className="mt-6 text-center">
+          <Link
+            to="/archetype"
+            className="inline-flex min-h-11 items-center rounded-full border border-primary/40 px-6 py-3 text-sm text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            Explore All Eight Archetypes
+          </Link>
+        </div>
       </section>
 
       <section className="relative mx-auto max-w-5xl px-5 pb-16">

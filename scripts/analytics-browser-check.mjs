@@ -65,8 +65,25 @@ try {
   await page.getByRole("button", { name: "Analytics preferences" }).click();
   await page.getByRole("button", { name: "Decline analytics" }).click();
   await page.waitForFunction(() => window["ga-disable-G-36J088Y83E"] === true);
+  console.log("Before declined reload:", {
+    requests: [...requests],
+    storage: await page.evaluate(() =>
+      Object.entries(localStorage).filter(([key]) => /analytics|consent/i.test(key)),
+    ),
+  });
+
   await page.reload();
   await page.getByRole("button", { name: "Analytics preferences" }).waitFor();
+
+  console.log("After declined reload:", {
+    requests: [...requests],
+    storage: await page.evaluate(() =>
+      Object.entries(localStorage).filter(([key]) => /analytics|consent/i.test(key)),
+    ),
+    disabled: await page.evaluate(() => window["ga-disable-G-36J088Y83E"]),
+    tagPresent: await page.evaluate(() => typeof window.gtag),
+  });
+
   assert.equal(requests.length, 1, "Decline persists across reload");
   await page.evaluate(() => localStorage.clear());
   defaultGranted = true;
