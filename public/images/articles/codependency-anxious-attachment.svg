@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Codependency and Attachment</title>
+  <desc id="desc">Overlapping circles contrast codependency, including overfocus on others and self-neglect, with anxious attachment, including abandonment fears and reassurance seeking.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7Z" fill="#D68DB9"/></marker></defs>
+  <rect width="800" height="520" rx="18" fill="#101827"/>
+  <rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#D68DB9" stroke-opacity=".35"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+    <text x="400" y="87" text-anchor="middle" font-size="34" fill="#F1E9DC" font-weight="600">Codependency and Attachment</text>
+    <circle cx="285" cy="258" r="163" fill="#D68DB9" fill-opacity="0.12" stroke="#D68DB9" stroke-width="2"/><circle cx="515" cy="258" r="163" fill="#79BFB5" fill-opacity="0.12" stroke="#79BFB5" stroke-width="2"/><text x="235" y="193" text-anchor="middle" font-size="27" fill="#D68DB9" font-weight="600">Codependency</text><text x="565" y="193" text-anchor="middle" font-size="27" fill="#79BFB5" font-weight="600">Anxious</text><text x="565" y="224" text-anchor="middle" font-size="27" fill="#79BFB5" font-weight="600">attachment</text><text x="220" y="268" text-anchor="middle" font-size="22" fill="#F1E9DC" font-weight="400">Overfocus on</text><text x="220" y="295" text-anchor="middle" font-size="22" fill="#F1E9DC" font-weight="400">others’ needs</text><text x="220" y="340" text-anchor="middle" font-size="23" fill="#F1E9DC" font-weight="400">Self-neglect</text><text x="580" y="268" text-anchor="middle" font-size="22" fill="#F1E9DC" font-weight="400">Fear of</text><text x="580" y="295" text-anchor="middle" font-size="22" fill="#F1E9DC" font-weight="400">abandonment</text><text x="580" y="340" text-anchor="middle" font-size="23" fill="#F1E9DC" font-weight="400">Reassurance</text><text x="400" y="249" text-anchor="middle" font-size="22" fill="#C8AA72" font-weight="600">May</text><text x="400" y="276" text-anchor="middle" font-size="22" fill="#C8AA72" font-weight="600">overlap</text>
+    <text x="400" y="450" text-anchor="middle" font-size="22" fill="#D68DB9" font-weight="500">Similar behaviors can have different meanings.</text>
+    <path d="M40 464 L760 464" fill="none" stroke="#D68DB9" stroke-width="1" stroke-linecap="round"/>
+    <text x="400" y="491" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+  </g>
+</svg>
