@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">Emotional Intelligence</title><desc id="desc">Four related abilities in the Mayer and Salovey model: perceiving, using, understanding and managing emotions.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#79BFB5"/></marker></defs>
+<rect width="800" height="520" rx="18" fill="#101827"/>
+<rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#79BFB5" stroke-opacity=".35"/>
+<g font-family="system-ui, sans-serif">
+<text x="400" y="42" font-size="16" font-weight="600" text-anchor="middle" fill="#C8AA72">COSMIC DOSSIER</text>
+<text x="400" y="88" font-size="34" font-weight="600" text-anchor="middle" fill="#F1E9DC">Emotional Intelligence</text>
+<text x="400" y="120" font-size="22" font-weight="400" text-anchor="middle" fill="#C8AA72">Mayer and Salovey’s ability model</text>
+<rect x="45" y="155" width="310" height="84" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".8"/>
+<text x="200.0" y="187" font-size="29" font-weight="600" text-anchor="middle" fill="#79BFB5">Perceive</text>
+<text x="200.0" y="217" font-size="20" font-weight="400" text-anchor="middle" fill="#F1E9DC">Recognize emotional cues</text>
+<rect x="445" y="155" width="310" height="84" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".8"/>
+<text x="600.0" y="187" font-size="29" font-weight="600" text-anchor="middle" fill="#C8AA72">Use</text>
+<text x="600.0" y="217" font-size="20" font-weight="400" text-anchor="middle" fill="#F1E9DC">Let feelings inform thought</text>
+<rect x="45" y="312" width="310" height="84" rx="14" fill="#AA98D2" fill-opacity=".12" stroke="#AA98D2" stroke-opacity=".8"/>
+<text x="200.0" y="344" font-size="29" font-weight="600" text-anchor="middle" fill="#AA98D2">Understand</text>
+<text x="200.0" y="374" font-size="20" font-weight="400" text-anchor="middle" fill="#F1E9DC">Interpret emotional meaning</text>
+<rect x="445" y="312" width="310" height="84" rx="14" fill="#D68DB9" fill-opacity=".12" stroke="#D68DB9" stroke-opacity=".8"/>
+<text x="600.0" y="344" font-size="29" font-weight="600" text-anchor="middle" fill="#D68DB9">Manage</text>
+<text x="600.0" y="374" font-size="20" font-weight="400" text-anchor="middle" fill="#F1E9DC">Regulate emotions flexibly</text>
+<path d="M355 197 H445" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 239 V312" fill="none" stroke="#AA98D2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M600 239 V312" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 354 H445" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="400" y="270" font-size="23" font-weight="600" text-anchor="middle" fill="#F1E9DC">Related</text>
+<text x="400" y="296" font-size="23" font-weight="600" text-anchor="middle" fill="#F1E9DC">abilities</text>
+<text x="400" y="446" font-size="22" font-weight="400" text-anchor="middle" fill="#79BFB5">Emotional skill involves more than staying calm.</text>
+
+<path d="M40 464 H760" stroke="#79BFB5" stroke-opacity=".45"/>
+<text x="400" y="490" font-size="16" font-weight="400" text-anchor="middle" fill="#C8AA72">COSMICDOSSIER.COM</text>
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">Reflection and Rumination</title><desc id="desc">A difficult question branches into productive reflection, which may identify a next step, and rumination, which may repeatedly revisit the same concern.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#AA98D2"/></marker></defs>
+<rect width="800" height="520" rx="18" fill="#101827"/>
+<rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#AA98D2" stroke-opacity=".35"/>
+<g font-family="system-ui, sans-serif">
+<text x="400" y="42" font-size="16" font-weight="600" text-anchor="middle" fill="#C8AA72">COSMIC DOSSIER</text>
+<text x="400" y="88" font-size="34" font-weight="600" text-anchor="middle" fill="#F1E9DC">Reflection and Rumination</text>
+<rect x="270" y="115" width="260" height="68" rx="14" fill="#C8AA72" fill-opacity=".12" stroke="#C8AA72" stroke-opacity=".8"/>
+<text x="400" y="158" font-size="27" font-weight="600" text-anchor="middle" fill="#C8AA72">A difficult question</text>
+<path d="M400 183 V208 H200 V230" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M400 208 H600 V230" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="40" y="230" width="320" height="180" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".8"/>
+<text x="200" y="265" font-size="29" font-weight="600" text-anchor="middle" fill="#79BFB5">Reflection</text>
+<text x="200" y="302" font-size="22" font-weight="400" text-anchor="middle" fill="#F1E9DC">Consider possibilities</text>
+<text x="200" y="337" font-size="22" font-weight="400" text-anchor="middle" fill="#F1E9DC">Identify a next step</text>
+<text x="200" y="372" font-size="22" font-weight="400" text-anchor="middle" fill="#F1E9DC">Return to other tasks</text>
+<rect x="440" y="230" width="320" height="180" rx="14" fill="#AA98D2" fill-opacity=".12" stroke="#AA98D2" stroke-opacity=".8"/>
+<text x="600" y="265" font-size="29" font-weight="600" text-anchor="middle" fill="#AA98D2">Rumination</text>
+<text x="600" y="302" font-size="22" font-weight="400" text-anchor="middle" fill="#F1E9DC">Repeat the same concern</text>
+<text x="600" y="337" font-size="22" font-weight="400" text-anchor="middle" fill="#F1E9DC">Seek an elusive answer</text>
+<text x="600" y="372" font-size="22" font-weight="400" text-anchor="middle" fill="#F1E9DC">Remain mentally stuck</text>
+<text x="400" y="446" font-size="22" font-weight="400" text-anchor="middle" fill="#AA98D2">More thinking is not always more clarity.</text>
+
+<path d="M40 464 H760" stroke="#AA98D2" stroke-opacity=".45"/>
+<text x="400" y="490" font-size="16" font-weight="400" text-anchor="middle" fill="#C8AA72">COSMICDOSSIER.COM</text>
+</g></svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">Personality Traits and Disorders</title><desc id="desc">A continuous trait scale is contrasted with clinical considerations including persistence, inflexibility, and distress or impairment.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#C8AA72"/></marker></defs>
+<rect width="800" height="520" rx="18" fill="#101827"/>
+<rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#C8AA72" stroke-opacity=".35"/>
+<g font-family="system-ui, sans-serif">
+<text x="400" y="42" font-size="16" font-weight="600" text-anchor="middle" fill="#C8AA72">COSMIC DOSSIER</text>
+<text x="400" y="88" font-size="34" font-weight="600" text-anchor="middle" fill="#F1E9DC">Personality Traits and Disorders</text>
+<text x="400" y="122" font-size="25" font-weight="600" text-anchor="middle" fill="#C8AA72">Traits vary continuously</text>
+<path d="M105 161 H695" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M105 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M223 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M341 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M577 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M636 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M695 154 V168" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="194" font-size="20" font-weight="400" text-anchor="start" fill="#F1E9DC">Less expressed</text>
+<text x="695" y="194" font-size="20" font-weight="400" text-anchor="end" fill="#F1E9DC">More expressed</text>
+<text x="400" y="233" font-size="23" font-weight="600" text-anchor="middle" fill="#C8AA72">Clinical assessment considers more than trait intensity</text>
+<rect x="35" y="264" width="236" height="88" rx="14" fill="#829DBF" fill-opacity=".12" stroke="#829DBF" stroke-opacity=".8"/>
+<text x="153.0" y="296" font-size="26" font-weight="600" text-anchor="middle" fill="#829DBF">Persistence</text>
+<text x="153.0" y="326" font-size="19" font-weight="400" text-anchor="middle" fill="#F1E9DC">Across time</text>
+<rect x="282" y="264" width="236" height="88" rx="14" fill="#AA98D2" fill-opacity=".12" stroke="#AA98D2" stroke-opacity=".8"/>
+<text x="400.0" y="296" font-size="26" font-weight="600" text-anchor="middle" fill="#AA98D2">Inflexibility</text>
+<text x="400.0" y="326" font-size="19" font-weight="400" text-anchor="middle" fill="#F1E9DC">Across contexts</text>
+<rect x="529" y="264" width="236" height="88" rx="14" fill="#D68DB9" fill-opacity=".12" stroke="#D68DB9" stroke-opacity=".8"/>
+<text x="647.0" y="296" font-size="26" font-weight="600" text-anchor="middle" fill="#D68DB9">Impact</text>
+<text x="647.0" y="326" font-size="19" font-weight="400" text-anchor="middle" fill="#F1E9DC">Distress or impairment</text>
+<text x="400" y="399" font-size="23" font-weight="400" text-anchor="middle" fill="#F1E9DC">Context and alternative explanations matter.</text>
+<text x="400" y="446" font-size="22" font-weight="400" text-anchor="middle" fill="#C8AA72">A high trait score is not a diagnosis.</text>
+
+<path d="M40 464 H760" stroke="#C8AA72" stroke-opacity=".45"/>
+<text x="400" y="490" font-size="16" font-weight="400" text-anchor="middle" fill="#C8AA72">COSMICDOSSIER.COM</text>
+</g></svg>

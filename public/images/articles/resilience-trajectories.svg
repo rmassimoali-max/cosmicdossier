@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">Resilience and Recovery</title><desc id="desc">Three illustrative trajectories after adversity show relatively stable functioning, gradual recovery, and variable recovery over time.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#79BFB5"/></marker></defs>
+<rect width="800" height="520" rx="18" fill="#101827"/>
+<rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#79BFB5" stroke-opacity=".35"/>
+<g font-family="system-ui, sans-serif">
+<text x="400" y="42" font-size="16" font-weight="600" text-anchor="middle" fill="#C8AA72">COSMIC DOSSIER</text>
+<text x="400" y="88" font-size="34" font-weight="600" text-anchor="middle" fill="#F1E9DC">Resilience and Recovery</text>
+<text x="400" y="121" font-size="22" font-weight="400" text-anchor="middle" fill="#C8AA72">Illustrative patterns after adversity</text>
+<path d="M95 158 V380 H735" fill="none" stroke="#829DBF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 157 V380" fill="none" stroke="#F1E9DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="230" y="149" font-size="20" font-weight="400" text-anchor="middle" fill="#F1E9DC">Adversity</text>
+<text x="95" y="405" font-size="20" font-weight="400" text-anchor="start" fill="#F1E9DC">Earlier</text>
+<text x="735" y="405" font-size="20" font-weight="400" text-anchor="end" fill="#F1E9DC">Later</text>
+<text x="56" y="275" font-size="20" text-anchor="middle" fill="#F1E9DC" transform="rotate(-90 56 275)">Functioning</text>
+<path d="M100 185 H225 C260 220 300 205 340 195 S470 183 520 185 H730" fill="none" stroke="#79BFB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 185 H225 C260 330 330 340 390 278 S500 214 570 220 S670 208 730 212" fill="none" stroke="#C8AA72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 185 H225 C265 345 310 290 360 325 S430 285 490 310 S600 265 730 275" fill="none" stroke="#AA98D2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="715" y="176" font-size="20" font-weight="600" text-anchor="end" fill="#79BFB5">Stable</text>
+<text x="715" y="241" font-size="20" font-weight="600" text-anchor="end" fill="#C8AA72">Gradual recovery</text>
+<text x="715" y="329" font-size="20" font-weight="600" text-anchor="end" fill="#AA98D2">Variable recovery</text>
+<text x="400" y="446" font-size="22" font-weight="400" text-anchor="middle" fill="#79BFB5">Recovery does not have to follow a straight line.</text>
+
+<path d="M40 464 H760" stroke="#79BFB5" stroke-opacity=".45"/>
+<text x="400" y="490" font-size="16" font-weight="400" text-anchor="middle" fill="#C8AA72">COSMICDOSSIER.COM</text>
+</g></svg>

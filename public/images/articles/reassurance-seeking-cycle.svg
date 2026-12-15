@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">The Reassurance Seeking Cycle</title><desc id="desc">Uncertainty prompts reassurance seeking, temporary relief and potentially returning doubt, forming a feedback loop.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#D68DB9"/></marker></defs>
+<rect width="800" height="520" rx="18" fill="#101827"/>
+<rect x="12" y="12" width="776" height="496" rx="12" fill="none" stroke="#D68DB9" stroke-opacity=".35"/>
+<g font-family="system-ui, sans-serif">
+<text x="400" y="42" font-size="16" font-weight="600" text-anchor="middle" fill="#C8AA72">COSMIC DOSSIER</text>
+<text x="400" y="88" font-size="34" font-weight="600" text-anchor="middle" fill="#F1E9DC">The Reassurance Seeking Cycle</text>
+<rect x="45" y="125" width="310" height="86" rx="14" fill="#AA98D2" fill-opacity=".12" stroke="#AA98D2" stroke-opacity=".8"/>
+<text x="200.0" y="157" font-size="27" font-weight="600" text-anchor="middle" fill="#AA98D2">Uncertainty</text>
+<text x="200.0" y="187" font-size="21" font-weight="400" text-anchor="middle" fill="#F1E9DC">What if something is wrong?</text>
+<rect x="445" y="125" width="310" height="86" rx="14" fill="#D68DB9" fill-opacity=".12" stroke="#D68DB9" stroke-opacity=".8"/>
+<text x="600.0" y="157" font-size="27" font-weight="600" text-anchor="middle" fill="#D68DB9">Seek reassurance</text>
+<text x="600.0" y="187" font-size="21" font-weight="400" text-anchor="middle" fill="#F1E9DC">Ask for certainty</text>
+<rect x="445" y="315" width="310" height="86" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".8"/>
+<text x="600.0" y="347" font-size="27" font-weight="600" text-anchor="middle" fill="#79BFB5">Temporary relief</text>
+<text x="600.0" y="377" font-size="21" font-weight="400" text-anchor="middle" fill="#F1E9DC">Distress may ease</text>
+<rect x="45" y="315" width="310" height="86" rx="14" fill="#829DBF" fill-opacity=".12" stroke="#829DBF" stroke-opacity=".8"/>
+<text x="200.0" y="347" font-size="27" font-weight="600" text-anchor="middle" fill="#829DBF">Doubt returns</text>
+<text x="200.0" y="377" font-size="21" font-weight="400" text-anchor="middle" fill="#F1E9DC">Certainty fades again</text>
+<path d="M355 168 H445" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 211 V315" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M445 358 H355" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M200 315 V211" fill="none" stroke="#D68DB9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="400" y="252" font-size="25" font-weight="600" text-anchor="middle" fill="#D68DB9">Possible</text>
+<text x="400" y="282" font-size="25" font-weight="600" text-anchor="middle" fill="#D68DB9">feedback loop</text>
+<text x="400" y="446" font-size="22" font-weight="400" text-anchor="middle" fill="#D68DB9">Support and absolute certainty are different things.</text>
+
+<path d="M40 464 H760" stroke="#D68DB9" stroke-opacity=".45"/>
+<text x="400" y="490" font-size="16" font-weight="400" text-anchor="middle" fill="#C8AA72">COSMICDOSSIER.COM</text>
+</g></svg>
