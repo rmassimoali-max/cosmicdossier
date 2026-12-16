@@ -314,4 +314,85 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+
+  "emotionally-focused-therapy-eft": {
+    src: "/images/articles/eft-underlying-emotions.svg",
+    alt: "A conceptual diagram distinguishes outward protective reactions from underlying vulnerable emotions and attachment needs.",
+    caption:
+      "Emotionally Focused Therapy explores the vulnerable emotions and attachment needs that may underlie protective reactions. Anger and withdrawal can have many causes, and underlying emotions should not be assumed.",
+    width: 800,
+    height: 520,
+  },
+  "emdr-therapy": {
+    src: "/images/articles/emdr-eight-phases.svg",
+    alt: "A diagram presents the eight phases of EMDR therapy, from history taking and preparation through reevaluation.",
+    caption:
+      "EMDR follows an eight-phase clinical framework. Phases may be revisited according to individual needs, readiness and clinical judgment. This overview is educational, not a self-treatment protocol.",
+    width: 800,
+    height: 520,
+  },
+  "existential-therapy": {
+    src: "/images/articles/existential-four-givens.svg",
+    alt: "Four existential concerns are represented: death, freedom, isolation and meaninglessness.",
+    caption:
+      "Yalom's existential framework explores four fundamental concerns of human existence. These themes are philosophical and therapeutic concepts, not symptoms or diagnostic categories.",
+    width: 800,
+    height: 520,
+  },
+  "exposure-therapy": {
+    src: "/images/articles/exposure-new-learning.svg",
+    alt: "A conceptual diagram illustrates how exposure can support new learning alongside existing fear associations.",
+    caption:
+      "Inhibitory learning models emphasize developing new associations that can compete with existing fear expectations. Anxiety need not disappear during exposure for learning to occur. Exposure should account for actual safety and individual clinical needs.",
+    width: 800,
+    height: 520,
+  },
+  "family-systems-therapy": {
+    src: "/images/articles/family-systems-triangulation.svg",
+    alt: "Three people illustrate how tension between two individuals may involve a third person in a relational triangle.",
+    caption:
+      "In Bowen's family systems framework, triangles may redistribute interpersonal tension without resolving its underlying source. Triangles are not inherently pathological, and the diagram does not assign blame.",
+    width: 800,
+    height: 520,
+  },
+  "gestalt-therapy": {
+    src: "/images/articles/gestalt-empty-chair.svg",
+    alt: "Two chairs and opposing arrows represent dialogue between a client and an imagined other.",
+    caption:
+      "The empty-chair technique can help clients explore unresolved feelings, relational experiences or internal conflicts. Its use depends on therapeutic goals, readiness and context.",
+    width: 800,
+    height: 520,
+  },
+  "person-centered-therapy-rogerian": {
+    src: "/images/articles/rogers-core-conditions.svg",
+    alt: "Empathy, congruence and unconditional positive regard converge on the therapeutic relationship.",
+    caption:
+      "These three therapist attitudes are central to Rogers' person-centered approach. Unconditional positive regard means valuing the person, not necessarily approving every behavior.",
+    width: 800,
+    height: 520,
+  },
+  "sigmund-freud-theories-explained": {
+    src: "/images/articles/freud-structural-model.svg",
+    alt: "The ego is shown mediating between the instinctual demands of the id and the internalized ideals of the superego.",
+    caption:
+      "Freud's structural model is a historically influential psychoanalytic theory. The id, ego and superego are conceptual constructs, not established anatomical or neurological structures.",
+    width: 800,
+    height: 520,
+  },
+  "carl-jung-theories-explained": {
+    src: "/images/articles/jung-conscious-unconscious.svg",
+    alt: "Three conceptual regions represent conscious awareness, the personal unconscious and the proposed collective unconscious.",
+    caption:
+      "Jung's analytical psychology distinguishes conscious experience, personal unconscious material and a proposed collective unconscious. These are historical theoretical constructs, not established neurological systems.",
+    width: 800,
+    height: 520,
+  },
+  "why-intermittent-reinforcement-makes-relationships-feel-addictive": {
+    src: "/images/articles/intermittent-reinforcement.svg",
+    alt: "Two rows contrast continuous reinforcement, where every response is rewarded, with intermittent reinforcement, where only some responses are rewarded.",
+    caption:
+      "Intermittent reinforcement can contribute to persistent responding. Its application to relationships is a conceptual explanation, not proof of addiction, intentional manipulation or abuse in any particular relationship.",
+    width: 800,
+    height: 520,
+  },
 };
