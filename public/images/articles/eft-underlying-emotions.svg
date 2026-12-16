@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="800" height="520" viewBox="0 0 800 520"
+ role="img" aria-labelledby="title desc">
+ <title id="title">Beneath the Protective Reaction</title>
+ <desc id="desc">Two examples of protective reactions and the vulnerable emotions that may underlie them in emotionally focused couples therapy.</desc>
+ <defs>
+  <marker id="arrow" markerWidth="9" markerHeight="9"
+   refX="8" refY="4.5" orient="auto">
+   <path d="M0 0 L9 4.5 L0 9 Z" fill="#79BFB5"/>
+  </marker>
+ </defs>
+ <rect width="800" height="520" rx="18" fill="#101827"/>
+ <rect x="12" y="12" width="776" height="496"
+  rx="12" fill="none" stroke="#79BFB5" stroke-opacity=".35"/>
+ <g font-family="system-ui, sans-serif">
+ <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+ <text x="400" y="88" text-anchor="middle" font-size="32" fill="#F1E9DC" font-weight="600">Beneath the Protective Reaction</text>
+ <text x="400" y="130" text-anchor="middle" font-size="23" fill="#C8AA72" font-weight="600">Visible protective reactions</text><rect x="45" y="150" width="340" height="100" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".65"/><text x="215.0" y="185" text-anchor="middle" font-size="23" fill="#79BFB5" font-weight="600">Criticism or pursuit</text><text x="215.0" y="215" text-anchor="middle" font-size="18" fill="#F1E9DC" font-weight="400">Seeking a response</text><rect x="415" y="150" width="340" height="100" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".65"/><text x="585.0" y="185" text-anchor="middle" font-size="23" fill="#79BFB5" font-weight="600">Silence or withdrawal</text><text x="585.0" y="215" text-anchor="middle" font-size="18" fill="#F1E9DC" font-weight="400">Seeking protection</text><path d="M215 250 L215 290" fill="none" stroke="#79BFB5" stroke-width="3" marker-end="url(#arrow)"/><path d="M585 250 L585 290" fill="none" stroke="#79BFB5" stroke-width="3" marker-end="url(#arrow)"/><rect x="45" y="290" width="340" height="125" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".65"/><text x="215.0" y="325" text-anchor="middle" font-size="23" fill="#79BFB5" font-weight="600">Possible vulnerability</text><text x="215.0" y="355" text-anchor="middle" font-size="18" fill="#F1E9DC" font-weight="400">Fear of disconnection</text><text x="215.0" y="379" text-anchor="middle" font-size="18" fill="#F1E9DC" font-weight="400">Loneliness or hurt</text><rect x="415" y="290" width="340" height="125" rx="14" fill="#79BFB5" fill-opacity=".12" stroke="#79BFB5" stroke-opacity=".65"/><text x="585.0" y="325" text-anchor="middle" font-size="23" fill="#79BFB5" font-weight="600">Possible vulnerability</text><text x="585.0" y="355" text-anchor="middle" font-size="18" fill="#F1E9DC" font-weight="400">Fear of failure</text><text x="585.0" y="379" text-anchor="middle" font-size="18" fill="#F1E9DC" font-weight="400">Shame or rejection</text><text x="400" y="447" text-anchor="middle" font-size="19" fill="#C8AA72" font-weight="400">EFT explores the emotions beneath the reactions.</text>
+ <path d="M40 464 H760" stroke="#79BFB5" stroke-opacity=".35"/>
+ <text x="400" y="491" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+ </g>
+</svg>
