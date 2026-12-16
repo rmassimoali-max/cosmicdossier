@@ -985,22 +985,35 @@ function ArticlePage() {
           <div className="space-y-6 text-[0.98rem] leading-8 text-foreground/90">
             {illustration && <ArticleFigure illustration={illustration} />}
             {article.content.map((paragraph, index) => {
-              if (article.category === "Astrology & Synastry") {
+              if (
+                article.category === "Astrology & Synastry" ||
+                article.slug === "why-some-people-have-extremely-strong-inner-worlds"
+              ) {
                 const inline = (value: string) =>
-                  value.split(/(\[[^\]]+\]\(\/[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
-                    const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
-                    if (match)
-                      return (
-                        <a key={i} href={match[2]} className="text-primary underline">
-                          {match[1]}
-                        </a>
-                      );
-                    if (part.startsWith("**") && part.endsWith("**"))
-                      return <strong key={i}>{part.slice(2, -2)}</strong>;
-                    if (part.startsWith("*") && part.endsWith("*"))
-                      return <em key={i}>{part.slice(1, -1)}</em>;
-                    return part;
-                  });
+                  value
+                    .split(/(\[[^\]]+\]\((?:\/(?!\/)|https:\/\/)[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g)
+                    .map((part, i) => {
+                      const match = /^\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)]+)\)$/.exec(part);
+                      if (match) {
+                        const external = match[2]?.startsWith("https://");
+                        return (
+                          <a
+                            key={i}
+                            href={match[2]}
+                            target={external ? "_blank" : undefined}
+                            rel={external ? "noreferrer" : undefined}
+                            className="text-primary underline"
+                          >
+                            {match[1]}
+                          </a>
+                        );
+                      }
+                      if (part.startsWith("**") && part.endsWith("**"))
+                        return <strong key={i}>{part.slice(2, -2)}</strong>;
+                      if (part.startsWith("*") && part.endsWith("*"))
+                        return <em key={i}>{part.slice(1, -1)}</em>;
+                      return part;
+                    });
                 if (paragraph.trim() === "---") return null;
                 if (paragraph.startsWith("|")) {
                   const [headers, ...rows] = paragraph

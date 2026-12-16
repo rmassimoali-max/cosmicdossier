@@ -56,11 +56,15 @@ function TestsHub() {
               An in-depth, scientifically grounded 33-scale psychological trait profile modeled on
               the PSY-5 framework. Includes detailed trait breakdowns and printable results.
             </p>
+            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-display text-2xl text-gold">$4.00</span>
+              <span className="text-xs text-muted-foreground">One-time assessment unlock</span>
+            </p>
             <a
               href="/assessments/comprehensive-psy5-personality-inventory"
               className="mt-5 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
             >
-              Unlock Full Assessment ($4.00)
+              Unlock Full Assessment →
             </a>
           </section>
         )}
@@ -73,11 +77,15 @@ function TestsHub() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Explore 15 personality styles, four recent distress domains, three motivational
               polarities and response-quality indicators. Complete the inventory for a free preview,
-              then optionally unlock your detailed report and printable PDF for $4.00.
+              then optionally unlock your detailed report and printable PDF.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               Account required. Original educational instrument without validated clinical
               thresholds; not a diagnosis.
+            </p>
+            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-display text-2xl text-gold">$4.00</span>
+              <span className="text-xs text-muted-foreground">One-time full report unlock</span>
             </p>
             <a
               href="/assessments/evolutionary-personality-inventory"
@@ -87,9 +95,7 @@ function TestsHub() {
             </a>
           </section>
         )}
-        {(available || evolutionaryAvailable) && (
-          <h2 className="mb-5 mt-10 font-display text-2xl text-gold">Free Assessments</h2>
-        )}
+        <h2 className="mb-5 mt-10 font-display text-2xl text-gold">Free Assessments</h2>
         <p className="-mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           All assessments listed below are free and can be completed without an account. They draw
           on published research and psychological frameworks, and are scored in your browser. If you
@@ -102,10 +108,12 @@ function TestsHub() {
           const tests = testsInCategory(category);
           if (tests.length === 0) return null;
           return (
-            <section key={category} className="mt-12">
-              <div className="flex items-center gap-3 text-xs text-primary/80">
-                <span className="tracking-cosmic">{category.toUpperCase()}</span>
-                <span className="h-px flex-1 bg-primary/20" />
+            <section key={category} data-assessment-category={category} className="mt-12">
+              <div className="flex items-center gap-3">
+                <h3 className="assessment-label tracking-cosmic font-sans text-xs font-medium">
+                  {category}
+                </h3>
+                <span aria-hidden="true" className="assessment-divider h-px flex-1" />
               </div>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {tests.map((test) => (
@@ -114,13 +122,13 @@ function TestsHub() {
                     to="/tests/$slug"
                     params={{ slug: test.slug }}
                     search={{ r: undefined, person: 1 }}
-                    className="panel flex flex-col p-6 transition-transform duration-300 hover:-translate-y-0.5"
+                    className="panel assessment-card flex flex-col p-6 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <h3 className="font-display text-2xl text-gold">{test.name}</h3>
+                    <h4 className="assessment-label font-display text-2xl">{test.name}</h4>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                       {test.tagline}
                     </p>
-                    <p className="mt-4 text-[0.7rem] uppercase tracking-widest text-primary/70">
+                    <p className="assessment-label mt-4 text-[0.7rem] uppercase tracking-widest">
                       {test.items.length} items · {test.minutes}
                     </p>
                   </Link>
