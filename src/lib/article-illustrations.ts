@@ -475,4 +475,84 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+  "can-your-mbti-type-change": {
+    src: "/images/articles/mbti-type-stability.svg",
+    alt: "Illustration distinguishing changing MBTI classifications from gradual personality development.",
+    caption:
+      "A changed MBTI result may reflect measurement variability, context or genuine trait development. These possibilities are not equivalent.",
+    width: 800,
+    height: 520,
+  },
+  "common-mbti-typing-mistakes": {
+    src: "/images/articles/mbti-typing-pitfalls.svg",
+    alt: "Common sources of error when interpreting MBTI personality types.",
+    caption:
+      "Self-report biases, stereotypes and situational behavior can influence personality typing. Treat type classifications as tentative.",
+    width: 800,
+    height: 520,
+  },
+  "enfp-vs-infp": {
+    src: "/images/articles/enfp-infp-comparison.svg",
+    alt: "Side-by-side comparison of the conventional ENFP and INFP cognitive function stacks.",
+    caption:
+      "ENFP and INFP share the same four proposed cognitive functions in different orders. These stacks are theoretical preference hierarchies, not measured cognitive abilities.",
+    width: 800,
+    height: 520,
+  },
+  "infj-vs-infp": {
+    src: "/images/articles/infj-infp-comparison.svg",
+    alt: "Side-by-side comparison of the conventional INFJ and INFP cognitive function stacks.",
+    caption:
+      "Despite sharing three MBTI letters, INFJ and INFP have different proposed function stacks within Jungian typology. These are theoretical constructs.",
+    width: 800,
+    height: 520,
+  },
+  "intj-vs-infj": {
+    src: "/images/articles/intj-infj-comparison.svg",
+    alt: "Side-by-side comparison of the conventional INTJ and INFJ cognitive function stacks.",
+    caption:
+      "INTJ and INFJ share proposed dominant and inferior functions but differ in their auxiliary and tertiary functions. This ordering belongs to typology theory.",
+    width: 800,
+    height: 520,
+  },
+  "is-mbti-scientifically-valid": {
+    src: "/images/articles/mbti-evidence-and-limitations.svg",
+    alt: "Comparison of the potential uses and scientific limitations of MBTI.",
+    caption:
+      "MBTI can provide a vocabulary for self-reflection, but its categorical structure, predictive validity and cognitive function theory have important empirical limitations.",
+    width: 800,
+    height: 520,
+  },
+  "typology-for-beginners": {
+    src: "/images/articles/typology-four-preference-pairs.svg",
+    alt: "The four MBTI preference pairs used to construct sixteen personality types.",
+    caption:
+      "MBTI organizes personality preferences into four pairs. Dimensional models instead represent individual differences along continuous scales.",
+    width: 800,
+    height: 520,
+  },
+  "why-your-mbti-type-isnt-your-personality": {
+    src: "/images/articles/personality-beyond-four-letters.svg",
+    alt: "Illustration showing personality as broader than a four-letter MBTI classification.",
+    caption:
+      "Personality encompasses traits, values, experiences, motivations and relational patterns that cannot be fully represented by a single type label.",
+    width: 800,
+    height: 520,
+  },
+  "why-two-people-with-the-same-mbti-type-can-be-completely-different": {
+    src: "/images/articles/same-mbti-different-people.svg",
+    alt: "Illustration of individual variation between people sharing the same MBTI type.",
+    caption:
+      "People with identical MBTI classifications can differ substantially in traits, experiences, emotional responses and behavior.",
+    width: 800,
+    height: 520,
+  },
+  "what-high-sensitivity-actually-is": {
+    src: "/images/articles/high-sensitivity-does.svg",
+    alt: "The DOES framework describing four commonly discussed aspects of sensory processing sensitivity.",
+    caption:
+      "The DOES framework summarizes depth of processing, overstimulation, emotional responsiveness and sensitivity to subtleties. Sensory processing sensitivity is not itself a clinical diagnosis.",
+    width: 800,
+    height: 520,
+  },
 };
