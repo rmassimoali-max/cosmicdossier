@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="800" height="520" viewBox="0 0 800 520"
+ role="img" aria-labelledby="title desc">
+ <title id="title">House Overlays Are Directional</title>
+ <desc id="desc">Two directional examples show Person A&#x27;s Venus entering Person B&#x27;s eighth house and Person B&#x27;s Venus entering Person A&#x27;s eleventh house.</desc>
+ <rect width="800" height="520" rx="18" fill="#101827"/>
+ <rect x="12" y="12" width="776" height="496" rx="12"
+ fill="none" stroke="#C8AA72" stroke-opacity=".35"/>
+ <g font-family="system-ui, sans-serif">
+ <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+ <text x="400" y="88" text-anchor="middle" font-size="30" fill="#F1E9DC" font-weight="600">House Overlays Are Directional</text>
+ <rect x="35" y="140" width="730" height="106" rx="14" fill="#79BFB5" fill-opacity=".07" stroke="#79BFB5" stroke-opacity=".65"/><text x="185" y="185" text-anchor="middle" font-size="22" fill="#79BFB5" font-weight="600">Person A&#x27;s Venus</text><text x="185" y="213" text-anchor="middle" font-size="16" fill="#F1E9DC" font-weight="400">Planetary function</text><line x1="310" y1="193" x2="420" y2="193" stroke="#C8AA72" stroke-width="2"/><path d="M409 186 L420 193 L409 200" fill="none" stroke="#C8AA72" stroke-width="2"/><text x="585" y="170" text-anchor="middle" font-size="18" fill="#79BFB5" font-weight="400">Person B</text><text x="585" y="197" text-anchor="middle" font-size="25" fill="#C8AA72" font-weight="600">8th house</text><text x="585" y="222" text-anchor="middle" font-size="16" fill="#F1E9DC" font-weight="400">Intimacy and vulnerability</text><rect x="35" y="282" width="730" height="106" rx="14" fill="#AA98D2" fill-opacity=".07" stroke="#AA98D2" stroke-opacity=".65"/><text x="185" y="327" text-anchor="middle" font-size="22" fill="#AA98D2" font-weight="600">Person B&#x27;s Venus</text><text x="185" y="355" text-anchor="middle" font-size="16" fill="#F1E9DC" font-weight="400">Planetary function</text><line x1="310" y1="335" x2="420" y2="335" stroke="#C8AA72" stroke-width="2"/><path d="M409 328 L420 335 L409 342" fill="none" stroke="#C8AA72" stroke-width="2"/><text x="585" y="312" text-anchor="middle" font-size="18" fill="#AA98D2" font-weight="400">Person A</text><text x="585" y="339" text-anchor="middle" font-size="25" fill="#C8AA72" font-weight="600">11th house</text><text x="585" y="364" text-anchor="middle" font-size="16" fill="#F1E9DC" font-weight="400">Friendship and shared aspirations</text>
+ <text x="400" y="448" text-anchor="middle" font-size="18" fill="#79BFB5" font-weight="500">Different receiving houses do not measure emotional investment.</text>
+ <path d="M40 464 H760" stroke="#C8AA72" stroke-opacity=".45"/>
+ <text x="400" y="490" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+ </g>
+</svg>

@@ -635,4 +635,52 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+  "astrology-symbolic-systems": {
+    src: "/images/articles/astrology-symbolic-architecture.svg",
+    alt: "Diagram illustrating the symbolic architecture of astrological interpretation.",
+    caption:
+      "Astrology combines symbolic interpretive layers for reflection rather than scientific personality classification.",
+    width: 800,
+    height: 520,
+  },
+  "hard-aspects-in-synastry": {
+    src: "/images/articles/synastry-hard-aspect-geometry.svg",
+    alt: "Geometric comparison of conjunctions, squares and oppositions at zero, ninety and one hundred eighty degrees.",
+    caption:
+      "Aspect geometry describes symbolic interaction. Friction and emotional intensity do not establish relationship compatibility.",
+    width: 800,
+    height: 520,
+  },
+  "saturn-chiron-nodes-synastry": {
+    src: "/images/articles/saturn-chiron-lunar-nodes.svg",
+    alt: "Diagram comparing the symbolic functions of Saturn, Chiron and the lunar nodes.",
+    caption:
+      "These placements introduce traditional interpretive themes involving responsibility, vulnerability and development without establishing relationship destiny.",
+    width: 800,
+    height: 520,
+  },
+  "sun-moon-rising-chart-rulers": {
+    src: "/images/articles/sun-moon-rising-chart-ruler.svg",
+    alt: "Four panels explaining the Sun, Moon, Ascendant and chart ruler within natal astrology.",
+    caption:
+      "The Sun, Moon, Ascendant and chart ruler represent distinct symbolic functions interpreted within the complete natal chart.",
+    width: 800,
+    height: 520,
+  },
+  "synastry-chart-explained": {
+    src: "/images/articles/synastry-chart-comparison.svg",
+    alt: "Two schematic natal charts combined into a concentric comparison diagram with illustrative interchart contacts.",
+    caption:
+      "Synastry compares planetary contacts, house overlays and chart angles rather than producing a definitive compatibility score.",
+    width: 800,
+    height: 520,
+  },
+  "synastry-house-overlays": {
+    src: "/images/articles/synastry-directional-house-overlays.svg",
+    alt: "Two directional examples comparing Venus overlays in the eighth and eleventh houses.",
+    caption:
+      "House overlays describe different receiving symbolic contexts. Their direction does not establish which person is more emotionally invested.",
+    width: 800,
+    height: 520,
+  },
 };

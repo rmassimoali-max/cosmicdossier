@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="800" height="520" viewBox="0 0 800 520"
+ role="img" aria-labelledby="title desc">
+ <title id="title">Four Functions of the Natal Chart</title>
+ <desc id="desc">Four panels describe the Sun, Moon, Ascendant and chart ruler. An arrow connects the Ascendant to the ruler of its sign.</desc>
+ <rect width="800" height="520" rx="18" fill="#101827"/>
+ <rect x="12" y="12" width="776" height="496" rx="12"
+ fill="none" stroke="#C8AA72" stroke-opacity=".35"/>
+ <g font-family="system-ui, sans-serif">
+ <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+ <text x="400" y="88" text-anchor="middle" font-size="30" fill="#F1E9DC" font-weight="600">Four Functions of the Natal Chart</text>
+ <rect x="50" y="123" width="330" height="130" rx="14" fill="#C8AA72" fill-opacity=".07" stroke="#C8AA72" stroke-opacity=".65"/><text x="215" y="166" text-anchor="middle" font-size="25" fill="#C8AA72" font-weight="600">Sun</text><text x="215" y="198" text-anchor="middle" font-size="20" fill="#F1E9DC" font-weight="400">Identity and direction</text><text x="215" y="225" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">Conscious self-expression</text><rect x="420" y="123" width="330" height="130" rx="14" fill="#AA98D2" fill-opacity=".07" stroke="#AA98D2" stroke-opacity=".65"/><text x="585" y="166" text-anchor="middle" font-size="25" fill="#AA98D2" font-weight="600">Moon</text><text x="585" y="198" text-anchor="middle" font-size="20" fill="#F1E9DC" font-weight="400">Emotional security</text><text x="585" y="225" text-anchor="middle" font-size="16" fill="#AA98D2" font-weight="400">Needs and habitual responses</text><rect x="50" y="273" width="330" height="130" rx="14" fill="#79BFB5" fill-opacity=".07" stroke="#79BFB5" stroke-opacity=".65"/><text x="215" y="316" text-anchor="middle" font-size="25" fill="#79BFB5" font-weight="600">Ascendant</text><text x="215" y="348" text-anchor="middle" font-size="20" fill="#F1E9DC" font-weight="400">Personal orientation</text><text x="215" y="375" text-anchor="middle" font-size="16" fill="#79BFB5" font-weight="400">Approach to experience</text><rect x="420" y="273" width="330" height="130" rx="14" fill="#D68DB9" fill-opacity=".07" stroke="#D68DB9" stroke-opacity=".65"/><text x="585" y="316" text-anchor="middle" font-size="25" fill="#D68DB9" font-weight="600">Chart ruler</text><text x="585" y="348" text-anchor="middle" font-size="20" fill="#F1E9DC" font-weight="400">Ruler of rising sign</text><text x="585" y="375" text-anchor="middle" font-size="16" fill="#D68DB9" font-weight="400">Placement adds context</text><line x1="380" y1="338" x2="420" y2="338" stroke="#C8AA72" stroke-width="2"/><path d="M411 332 L420 338 L411 344" fill="none" stroke="#C8AA72" stroke-width="2"/>
+ <text x="400" y="448" text-anchor="middle" font-size="18" fill="#79BFB5" font-weight="500">Interpret the complete chart rather than isolated placements.</text>
+ <path d="M40 464 H760" stroke="#C8AA72" stroke-opacity=".45"/>
+ <text x="400" y="490" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+ </g>
+</svg>
