@@ -146,15 +146,17 @@ function Landing() {
             <article
               className={`panel flex min-w-0 flex-col p-5 ${evolutionaryAvailable ? "" : "md:col-span-2"}`}
             >
-              <h3 className="font-display text-2xl text-gold">
-                216-Item Comprehensive Inventory ($4.00)
-              </h3>
+              <h3 className="font-display text-2xl text-gold">216-Item Comprehensive Inventory</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 Want a standalone clinical deep-dive? Take our 33-scale PSY-5 psychological trait
                 profile.
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
                 Educational, not a clinical diagnosis.
+              </p>
+              <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-display text-2xl text-gold">$4.00</span>
+                <span className="text-xs text-muted-foreground">One-time assessment unlock</span>
               </p>
               <a
                 href="/assessments/comprehensive-psy5-personality-inventory"
@@ -173,10 +175,15 @@ function Landing() {
               </h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 Explore personality styles, recent distress and motivational polarities in a
-                120-item inventory. Free results preview; detailed printable report $4.00.
+                120-item inventory with a free results preview and optional detailed printable
+                report.
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
                 Account required. Educational, not clinically validated or diagnostic.
+              </p>
+              <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-display text-2xl text-gold">$4.00</span>
+                <span className="text-xs text-muted-foreground">One-time full report unlock</span>
               </p>
               <a
                 href="/assessments/evolutionary-personality-inventory"

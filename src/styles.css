@@ -77,15 +77,13 @@
   --air: oklch(0.78 0.09 220);
   --water: oklch(0.66 0.13 265);
 
-  --gradient-cosmic: radial-gradient(
-      120% 90% at 50% -10%,
-      oklch(0.34 0.09 300 / 0.55) 0%,
-      transparent 60%
-    ),
+  --gradient-cosmic:
+    radial-gradient(120% 90% at 50% -10%, oklch(0.34 0.09 300 / 0.55) 0%, transparent 60%),
     radial-gradient(80% 60% at 90% 10%, oklch(0.4 0.1 250 / 0.35) 0%, transparent 70%),
     linear-gradient(180deg, oklch(0.16 0.032 278) 0%, oklch(0.13 0.028 275) 100%);
   --gradient-gold: linear-gradient(100deg, oklch(0.9 0.09 92) 0%, oklch(0.78 0.14 62) 100%);
-  --shadow-halo: 0 0 0 1px oklch(0.83 0.126 84 / 0.18), 0 18px 60px -20px oklch(0.83 0.126 84 / 0.25);
+  --shadow-halo:
+    0 0 0 1px oklch(0.83 0.126 84 / 0.18), 0 18px 60px -20px oklch(0.83 0.126 84 / 0.25);
   --shadow-panel: 0 24px 70px -30px oklch(0.06 0.02 278 / 0.9);
 }
 
@@ -176,7 +174,57 @@
 /* Keep native scrollbars consistent with the midnight theme. */
 :root {
   color-scheme: dark;
-  --scrollbar-track: oklch(0.20 0.032 278);
+  --scrollbar-track: oklch(0.2 0.032 278);
   --scrollbar-thumb: oklch(0.59 0.065 84);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Assessment category accents. The midnight surface and body copy stay unchanged. */
+[data-assessment-category] {
+  --assessment-accent: var(--primary);
+}
+
+[data-assessment-category="Personality"] {
+  --assessment-accent: oklch(0.79 0.12 190);
+}
+
+[data-assessment-category="Relationships & Attachment"] {
+  --assessment-accent: oklch(0.76 0.18 332);
+}
+
+[data-assessment-category="Dark Traits"] {
+  --assessment-accent: oklch(0.72 0.18 20);
+}
+
+[data-assessment-category="Sensitivity & Emotional Style"] {
+  --assessment-accent: oklch(0.81 0.12 75);
+}
+
+[data-assessment-category="Schemas & Defense Patterns"] {
+  --assessment-accent: oklch(0.77 0.14 307);
+}
+
+[data-assessment-category="Neurodiversity"] {
+  --assessment-accent: oklch(0.79 0.14 146);
+}
+
+[data-assessment-category="Projective, State & Perceptual Assessments"] {
+  --assessment-accent: oklch(0.77 0.12 258);
+}
+
+.assessment-label {
+  color: var(--assessment-accent, var(--primary));
+}
+
+.assessment-divider {
+  background-color: color-mix(in oklab, var(--assessment-accent) 30%, transparent);
+}
+
+.assessment-card {
+  border-color: color-mix(in oklab, var(--assessment-accent) 30%, var(--border));
+  border-inline-start: 3px solid var(--assessment-accent);
+}
+
+a.assessment-card:hover {
+  border-color: var(--assessment-accent);
 }

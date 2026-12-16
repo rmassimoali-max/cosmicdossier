@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
+import { BookOpen, ClipboardList, FolderOpen, Heart, Settings, Sparkles } from "lucide-react";
 import { canGenerateDossier, useSession } from "@/lib/session";
 import { useUnlocked } from "@/lib/unlock";
 import { downloadDossierPdf } from "@/lib/pdf";
-import { listSavedAssessments } from "@/lib/saved-assessments.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import {
   assessmentAvailability,
@@ -29,22 +29,32 @@ export const Route = createFileRoute("/dashboard")({
 
 const destinations = [
   {
-    title: "My Assessments",
-    description: "View saved assessment results, add them to your dossier, or delete them.",
-    to: "/saved-assessments",
-    action: "View saved assessments",
-  },
-  {
     title: "My Dossiers",
-    description: "Create or update a dossier. Cloud-saved reports are coming in a later release.",
+    description: "Create or update your integrated personality profile on this device.",
     to: "/build",
     action: "Build a dossier",
+    icon: BookOpen,
+  },
+  {
+    title: "Saved Assessments",
+    description: "View previous results, retake assessments, or add results to your dossier.",
+    to: "/saved-assessments",
+    action: "View Saved Assessments",
+    icon: FolderOpen,
+  },
+  {
+    title: "Explore Assessments",
+    description: "Browse the assessment library and discover new dimensions of your profile.",
+    to: "/tests",
+    action: "Browse Assessments",
+    icon: ClipboardList,
   },
   {
     title: "Relationship Insights",
     description: "Compare two profiles using the existing synastry experience.",
     to: "/input",
     action: "Explore synastry",
+    icon: Heart,
   },
   {
     title: "Purchases & Unlocks",
@@ -52,6 +62,7 @@ const destinations = [
       "Account-linked purchase history is coming soon. Existing receipts still work as before.",
     to: "/account",
     action: "Account settings",
+    icon: Settings,
   },
 ] as const;
 
@@ -59,9 +70,6 @@ function DashboardPage() {
   const session = useSession();
   const unlocked = useUnlocked();
   const getAccount = useServerFn(getCurrentAccount);
-  const loadSaved = useServerFn(listSavedAssessments);
-  const [saved, setSaved] = useState<Awaited<ReturnType<typeof listSavedAssessments>>>([]);
-  const [savedError, setSavedError] = useState(false);
   const availability = useServerFn(assessmentAvailability);
   const inventoryStatus = useServerFn(assessmentStatus);
   const [inventory, setInventory] = useState<
@@ -147,21 +155,6 @@ function DashboardPage() {
     };
   }, [status, evolutionaryRelease, loadEvolutionaryStatus]);
 
-  useEffect(() => {
-    if (status !== "signed-in") return;
-    let active = true;
-    void loadSaved()
-      .then((rows) => {
-        if (active) setSaved(rows);
-      })
-      .catch(() => {
-        if (active) setSavedError(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, [status, loadSaved]);
-
   if (status !== "signed-in") {
     return (
       <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-6 py-24">
@@ -211,6 +204,96 @@ function DashboardPage() {
           Manage account
         </Link>
       </header>
+
+      <section aria-labelledby="dashboard-explore" className="mt-8">
+        <h2 id="dashboard-explore" className="font-display text-3xl text-gold">
+          Your workspace
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Saved assessments can sync across devices. Dossiers and reports remain on this device for
+          now.
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {destinations.map((item) => (
+            <article
+              key={item.title}
+              className={`panel flex flex-col p-6 ${item.title === "My Dossiers" ? "border-primary/40 sm:col-span-2" : ""}`}
+            >
+              <item.icon aria-hidden="true" className="mb-3 size-6 text-primary" />
+              <h3 className="font-display text-2xl text-foreground">{item.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {item.description}
+              </p>
+              <Link
+                to={
+                  item.title === "My Dossiers" &&
+                  (session.dossier?.p1 ||
+                    (session.hasGeneratedDossier && canGenerateDossier(session)))
+                    ? "/report"
+                    : item.to
+                }
+                search={item.title === "Relationship Insights" ? { mode: "synastry" } : {}}
+                className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full border border-primary/40 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                {item.title === "My Dossiers"
+                  ? session.dossier?.p1
+                    ? "View My Dossier"
+                    : session.hasGeneratedDossier && canGenerateDossier(session)
+                      ? "View Updated Dossier"
+                      : session.p1.name.trim()
+                        ? "Continue Building"
+                        : "Build My Dossier"
+                  : item.action}{" "}
+                →
+              </Link>
+              {item.title === "My Dossiers" && unlocked && session.dossier?.p1 ? (
+                <button
+                  type="button"
+                  className="mt-3 text-left text-sm text-primary"
+                  onClick={() => {
+                    const dossier = session.dossier?.p1;
+                    if (dossier)
+                      void downloadDossierPdf({
+                        person: session.p1,
+                        chart: session.charts?.p1,
+                        dossier,
+                        synastry: session.dossier?.synastry,
+                        partner: session.p2,
+                      });
+                  }}
+                >
+                  Download PDF
+                </button>
+              ) : null}
+              {item.title === "My Dossiers" && session.p1.name.trim() ? (
+                <Link to="/input" className="mt-3 text-sm text-muted-foreground">
+                  Edit details
+                </Link>
+              ) : null}
+            </article>
+          ))}
+          <article className="panel flex flex-col p-6 sm:col-span-2">
+            <Sparkles aria-hidden="true" className="mb-3 size-6 text-primary" />
+            <h3 className="font-display text-2xl text-foreground">Natal Chart</h3>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+              {session.p1.dob && session.p1.birthPlace.trim()
+                ? "Birth details added to your local dossier."
+                : "Add an optional astrological profile to your dossier."}
+            </p>
+            <Link to="/input" search={{ mode: "natal" }} className="mt-5 text-sm text-primary">
+              {session.p1.dob && session.p1.birthPlace.trim()
+                ? "Edit Birth Details"
+                : "Generate Personal Chart"}{" "}
+              →
+            </Link>
+            {session.charts?.p1 && (
+              <Link to="/report" className="mt-3 text-sm text-primary">
+                View Chart in Dossier →
+              </Link>
+            )}
+          </article>
+        </div>
+      </section>
 
       {inventory !== "hidden" && (
         <section className="panel mt-8 p-6" aria-labelledby="saved-psy5">
@@ -310,123 +393,6 @@ function DashboardPage() {
           )}
         </section>
       )}
-
-      {(saved.length > 0 || savedError) && (
-        <section className="panel mt-8 p-6" aria-labelledby="dashboard-saved">
-          <h2 id="dashboard-saved" className="font-display text-2xl text-gold">
-            Saved Assessments
-          </h2>
-          {savedError ? (
-            <p className="mt-3 text-sm text-muted-foreground">Could not load saved assessments.</p>
-          ) : null}
-          <div className="mt-4 space-y-4">
-            {saved.map((item) => (
-              <article key={item.id} className="rounded-lg border border-border p-4">
-                <h3 className="font-display text-xl">
-                  {item.display_label ?? item.assessment_slug}
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-4 text-sm text-primary">
-                  <Link to="/saved-assessments" hash={`saved-${item.id}`}>
-                    View Results
-                  </Link>
-                  <Link
-                    to="/tests/$slug"
-                    params={{ slug: item.assessment_slug }}
-                    search={{ r: undefined, person: undefined, retake: true }}
-                  >
-                    Retake
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section aria-labelledby="dashboard-explore" className="mt-8">
-        <h2 id="dashboard-explore" className="font-display text-3xl text-gold">
-          Continue your exploration
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Saved assessments can sync across devices. Dossiers and reports remain on this device for
-          now.
-        </p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <article className="panel flex flex-col p-6">
-            <h3 className="font-display text-2xl text-foreground">Natal Chart</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-              {session.p1.dob && session.p1.birthPlace.trim()
-                ? "Birth details added to your local dossier."
-                : "Add an optional astrological profile to your dossier."}
-            </p>
-            <Link to="/input" search={{ mode: "natal" }} className="mt-5 text-sm text-primary">
-              {session.p1.dob && session.p1.birthPlace.trim()
-                ? "Edit Birth Details"
-                : "Generate Personal Chart"}{" "}
-              →
-            </Link>
-            {session.charts?.p1 && (
-              <Link to="/report" className="mt-3 text-sm text-primary">
-                View Chart in Dossier →
-              </Link>
-            )}
-          </article>
-          {destinations.map((item) => (
-            <article key={item.title} className="panel flex flex-col p-6">
-              <h3 className="font-display text-2xl text-foreground">{item.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
-              <Link
-                to={
-                  item.title === "My Dossiers" &&
-                  (session.dossier?.p1 ||
-                    (session.hasGeneratedDossier && canGenerateDossier(session)))
-                    ? "/report"
-                    : item.to
-                }
-                search={item.title === "Relationship Insights" ? { mode: "synastry" } : {}}
-                className="mt-5 inline-block text-sm text-primary"
-              >
-                {item.title === "My Dossiers"
-                  ? session.dossier?.p1
-                    ? "View My Dossier"
-                    : session.hasGeneratedDossier && canGenerateDossier(session)
-                      ? "View Updated Dossier"
-                      : session.p1.name.trim()
-                        ? "Continue Building"
-                        : "Build My Dossier"
-                  : item.action}{" "}
-                →
-              </Link>
-              {item.title === "My Dossiers" && unlocked && session.dossier?.p1 ? (
-                <button
-                  type="button"
-                  className="mt-3 text-left text-sm text-primary"
-                  onClick={() => {
-                    const dossier = session.dossier?.p1;
-                    if (dossier)
-                      void downloadDossierPdf({
-                        person: session.p1,
-                        chart: session.charts?.p1,
-                        dossier,
-                        synastry: session.dossier?.synastry,
-                        partner: session.p2,
-                      });
-                  }}
-                >
-                  Download PDF
-                </button>
-              ) : null}
-              {item.title === "My Dossiers" && session.p1.name.trim() ? (
-                <Link to="/input" className="mt-3 text-sm text-muted-foreground">
-                  Edit details
-                </Link>
-              ) : null}
-            </article>
-          ))}
-        </div>
-      </section>
     </main>
   );
 }

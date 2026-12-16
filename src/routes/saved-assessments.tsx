@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { deleteSavedAssessment, listSavedAssessments } from "@/lib/saved-assessments.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import { canGenerateDossier, setSession, useSession } from "@/lib/session";
-import { testBySlug } from "@/lib/tests";
+import { TEST_CATEGORIES, testBySlug } from "@/lib/tests";
 import { saveAssessmentSchema } from "@/lib/saved-assessments-validation";
 
 export const Route = createFileRoute("/saved-assessments")({
@@ -44,6 +44,7 @@ function SavedAssessmentsPage() {
   const remove = useServerFn(deleteSavedAssessment);
   const getAccount = useServerFn(getCurrentAccount);
   const [items, setItems] = useState<SavedAssessment[]>([]);
+  const [category, setCategory] = useState("all");
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState("");
   const [needsSignIn, setNeedsSignIn] = useState(false);
@@ -73,6 +74,11 @@ function SavedAssessmentsPage() {
       active = false;
     };
   }, [load, getAccount]);
+
+  const categoryFor = (item: SavedAssessment) =>
+    testBySlug(item.assessment_slug)?.category ?? "Other";
+  const filteredItems =
+    category === "all" ? items : items.filter((item) => categoryFor(item) === category);
 
   const restore = (item: SavedAssessment) => {
     const test = testBySlug(item.assessment_slug);
@@ -173,8 +179,52 @@ function SavedAssessmentsPage() {
         </div>
       ) : (
         <div className="mt-8 space-y-4">
-          {items.map((item) => (
-            <article key={item.id} id={`saved-${item.id}`} className="panel scroll-mt-24 p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="min-w-0 max-w-full">
+              <label htmlFor="saved-category" className="block text-sm text-muted-foreground">
+                Filter by category
+              </label>
+              <select
+                id="saved-category"
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+                className="mt-2 w-full max-w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground"
+              >
+                <option value="all">All categories</option>
+                {TEST_CATEGORIES.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+                {(category === "Other" || items.some((item) => categoryFor(item) === "Other")) && (
+                  <option value="Other">Other</option>
+                )}
+              </select>
+            </div>
+            <p role="status" className="text-sm text-muted-foreground">
+              {filteredItems.length} of {items.length} saved results
+            </p>
+          </div>
+          {filteredItems.length === 0 && (
+            <div className="panel p-6">
+              <p>No saved assessments in this category.</p>
+              <button
+                type="button"
+                onClick={() => setCategory("all")}
+                className="mt-3 text-sm text-primary"
+              >
+                Show all saved assessments
+              </button>
+            </div>
+          )}
+          {filteredItems.map((item) => (
+            <article
+              key={item.id}
+              id={`saved-${item.id}`}
+              data-assessment-category={categoryFor(item)}
+              className="panel assessment-card scroll-mt-24 p-6"
+            >
+              <p className="assessment-label tracking-cosmic mb-2 text-xs">{categoryFor(item)}</p>
               <h2 className="font-display text-2xl text-foreground">
                 {darkTriadSource(item) ??
                   item.display_label ??
