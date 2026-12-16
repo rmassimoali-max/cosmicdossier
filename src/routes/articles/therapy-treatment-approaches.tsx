@@ -1,3 +1,5 @@
+import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
+import { articleIllustrations } from "@/lib/article-illustrations";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { CaseCard } from "@/components/cosmic/ArticleTopics";
@@ -54,6 +56,14 @@ function TherapyTopic() {
           Psychotherapy Articles &amp; Guides
         </h1>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{topic.description}</p>
+        {(() => {
+          const illustration = articleIllustrations[topic.id];
+          return illustration ? (
+            <div className="max-w-3xl">
+              <ArticleFigure illustration={illustration} />
+            </div>
+          ) : null;
+        })()}
         <p className="mt-3 text-sm text-muted-foreground">{entries.length} guides</p>
         {groups.map((group) => (
           <section key={group.title} className="mt-8">

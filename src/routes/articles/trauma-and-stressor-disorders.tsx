@@ -1,3 +1,5 @@
+import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
+import { articleIllustrations } from "@/lib/article-illustrations";
 import { createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
@@ -54,6 +56,11 @@ function TraumaTopic() {
             diagnoses from broader developmental and relational frameworks.
           </p>
         </div>
+        {articleIllustrations["trauma-and-stressor-disorders"] && (
+          <div className="max-w-3xl">
+            <ArticleFigure illustration={articleIllustrations["trauma-and-stressor-disorders"]} />
+          </div>
+        )}
         <section className="panel mt-6 p-6 sm:p-8">
           <h2 className="font-display text-2xl text-gold">
             Understanding Trauma &amp; Stressor-Related Patterns

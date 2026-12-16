@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="800" height="520" viewBox="0 0 800 520"
+ role="img" aria-labelledby="title desc">
+ <title id="title">Exploring Therapeutic Approaches</title>
+ <desc id="desc">Examples of cognitive and behavioral, relational and depth-oriented, trauma-focused, and experiential therapy approaches.</desc>
+ <rect width="800" height="520" rx="18" fill="#101827"/>
+ <rect x="12" y="12" width="776" height="496" rx="12"
+ fill="none" stroke="#79BFB5" stroke-opacity=".35"/>
+ <g font-family="system-ui, sans-serif">
+ <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+ <text x="400" y="88" text-anchor="middle" font-size="30" fill="#F1E9DC" font-weight="600">Exploring Therapeutic Approaches</text>
+ <rect x="35" y="118" width="350" height="136" rx="14" fill="#79BFB5" fill-opacity=".09" stroke="#79BFB5" stroke-opacity=".65"/><text x="210.0" y="155" text-anchor="middle" font-size="23" fill="#79BFB5" font-weight="600">Cognitive and behavioral</text><text x="210.0" y="195" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">CBT, DBT and ACT</text><text x="210.0" y="222" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Skills, thoughts and actions</text><rect x="415" y="118" width="350" height="136" rx="14" fill="#AA98D2" fill-opacity=".09" stroke="#AA98D2" stroke-opacity=".65"/><text x="590.0" y="155" text-anchor="middle" font-size="23" fill="#AA98D2" font-weight="600">Relational and depth</text><text x="590.0" y="195" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Psychodynamic and IPT</text><text x="590.0" y="222" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Patterns and relationships</text><rect x="35" y="270" width="350" height="136" rx="14" fill="#D68DB9" fill-opacity=".09" stroke="#D68DB9" stroke-opacity=".65"/><text x="210.0" y="307" text-anchor="middle" font-size="23" fill="#D68DB9" font-weight="600">Trauma-focused</text><text x="210.0" y="347" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">EMDR, CPT and exposure</text><text x="210.0" y="374" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Processing trauma responses</text><rect x="415" y="270" width="350" height="136" rx="14" fill="#C8AA72" fill-opacity=".09" stroke="#C8AA72" stroke-opacity=".65"/><text x="590.0" y="307" text-anchor="middle" font-size="23" fill="#C8AA72" font-weight="600">Experiential</text><text x="590.0" y="347" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Gestalt and EFT</text><text x="590.0" y="374" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Emotion and awareness</text>
+ <text x="400" y="448" text-anchor="middle" font-size="19" fill="#79BFB5" font-weight="500">Approaches overlap; suitability depends on individual needs.</text>
+ <path d="M40 464 H760" stroke="#79BFB5" stroke-opacity=".45"/>
+ <text x="400" y="490" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+ </g>
+</svg>

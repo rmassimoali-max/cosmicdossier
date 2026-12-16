@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="800" height="520" viewBox="0 0 800 520"
+ role="img" aria-labelledby="title desc">
+ <title id="title">Personality Types and Traits</title>
+ <desc id="desc">A comparison between categorical personality type models and continuous dimensional trait models, using illustrative scores.</desc>
+ <rect width="800" height="520" rx="18" fill="#101827"/>
+ <rect x="12" y="12" width="776" height="496" rx="12"
+ fill="none" stroke="#79BFB5" stroke-opacity=".35"/>
+ <g font-family="system-ui, sans-serif">
+ <text x="400" y="42" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="600">COSMIC DOSSIER</text>
+ <text x="400" y="88" text-anchor="middle" font-size="30" fill="#F1E9DC" font-weight="600">Personality Types and Traits</text>
+ <rect x="35" y="120" width="350" height="260" rx="14" fill="#AA98D2" fill-opacity=".09" stroke="#AA98D2" stroke-opacity=".65"/><text x="210.0" y="157" text-anchor="middle" font-size="23" fill="#AA98D2" font-weight="600">Type models</text><text x="210.0" y="197" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Organize preferences</text><text x="210.0" y="224" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">into recognizable categories</text><rect x="415" y="120" width="350" height="260" rx="14" fill="#79BFB5" fill-opacity=".09" stroke="#79BFB5" stroke-opacity=".65"/><text x="590.0" y="157" text-anchor="middle" font-size="23" fill="#79BFB5" font-weight="600">Trait models</text><text x="590.0" y="197" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">Describe differences</text><text x="590.0" y="224" text-anchor="middle" font-size="19" fill="#F1E9DC" font-weight="400">along continuous dimensions</text><rect x="80" y="270" width="55" height="55" rx="9" fill="#AA98D2" fill-opacity=".15" stroke="#AA98D2"/><text x="107.5" y="306" text-anchor="middle" font-size="27" fill="#AA98D2" font-weight="600">I</text><rect x="155" y="270" width="55" height="55" rx="9" fill="#AA98D2" fill-opacity=".15" stroke="#AA98D2"/><text x="182.5" y="306" text-anchor="middle" font-size="27" fill="#AA98D2" font-weight="600">N</text><rect x="230" y="270" width="55" height="55" rx="9" fill="#AA98D2" fill-opacity=".15" stroke="#AA98D2"/><text x="257.5" y="306" text-anchor="middle" font-size="27" fill="#AA98D2" font-weight="600">F</text><rect x="305" y="270" width="55" height="55" rx="9" fill="#AA98D2" fill-opacity=".15" stroke="#AA98D2"/><text x="332.5" y="306" text-anchor="middle" font-size="27" fill="#AA98D2" font-weight="600">J</text><path d="M450 270 H730" stroke="#79BFB5" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><circle cx="520" cy="270" r="8" fill="#79BFB5"/><path d="M450 310 H730" stroke="#79BFB5" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><circle cx="675" cy="310" r="8" fill="#79BFB5"/><path d="M450 350 H730" stroke="#79BFB5" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><circle cx="585" cy="350" r="8" fill="#79BFB5"/>
+ <text x="400" y="448" text-anchor="middle" font-size="19" fill="#79BFB5" font-weight="500">Different frameworks describe different aspects of personality.</text>
+ <path d="M40 464 H760" stroke="#79BFB5" stroke-opacity=".45"/>
+ <text x="400" y="490" text-anchor="middle" font-size="16" fill="#C8AA72" font-weight="400">COSMICDOSSIER.COM</text>
+ </g>
+</svg>

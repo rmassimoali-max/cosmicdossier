@@ -555,4 +555,84 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+  "anxiety-disorders": {
+    src: "/images/articles/anxiety-disorder-families.svg",
+    alt: "Educational overview of anxiety disorder presentations.",
+    caption:
+      "Anxiety disorders involve different patterns of fear, worry and avoidance. Clinical assessment considers symptoms, context and impairment.",
+    width: 800,
+    height: 520,
+  },
+  "attachment-relationships": {
+    src: "/images/articles/attachment-relationships-overview.svg",
+    alt: "Four panels illustrating connection, autonomy, emotional regulation and relationship repair.",
+    caption:
+      "Healthy relationships accommodate both emotional connection and individual autonomy, supported by regulation and repair.",
+    width: 800,
+    height: 520,
+  },
+  "clinical-personality-disorders": {
+    src: "/images/articles/clinical-personality-models.svg",
+    alt: "Comparison of categorical models, personality functioning, dimensional traits and clinical context.",
+    caption:
+      "Personality disorder assessment involves more than elevated traits. Functioning, context and clinical impairment also matter.",
+    width: 800,
+    height: 520,
+  },
+  "personality-development-psychodynamic-theory": {
+    src: "/images/articles/personality-development-influences.svg",
+    alt: "Four influences on personality development: temperament, early relationships, psychological adaptations and ongoing experience.",
+    caption:
+      "Personality develops through interacting biological, relational and psychological influences throughout life.",
+    width: 800,
+    height: 520,
+  },
+  "personality-types-traits": {
+    src: "/images/articles/personality-types-and-traits.svg",
+    alt: "Side-by-side comparison of categorical personality types and continuous trait dimensions.",
+    caption:
+      "Type models organize preferences into categories, while trait models describe individual differences along continua. Scores shown are illustrative.",
+    width: 800,
+    height: 520,
+  },
+  "therapy-treatment-approaches": {
+    src: "/images/articles/therapy-approaches-map.svg",
+    alt: "Examples of cognitive and behavioral, relational and depth-oriented, trauma-focused and experiential therapies.",
+    caption:
+      "Therapeutic approaches differ in emphasis but frequently overlap. Treatment suitability depends on individual needs and clinical context.",
+    width: 800,
+    height: 520,
+  },
+  "trauma-and-stressor-disorders": {
+    src: "/images/articles/trauma-stress-responses.svg",
+    alt: "Four possible trauma-related responses: heightened arousal, avoidance, intrusive experiences and dissociation.",
+    caption:
+      "Trauma-related responses vary considerably between individuals. No single response establishes a diagnosis.",
+    width: 800,
+    height: 520,
+  },
+  "why-some-people-have-extremely-strong-inner-worlds": {
+    src: "/images/articles/strong-inner-worlds.svg",
+    alt: "Four panels exploring imagination, reflection, potential strengths and challenges of a rich inner world.",
+    caption:
+      "A rich inner world can support creativity and insight while sometimes competing with external engagement. Flexibility is important.",
+    width: 800,
+    height: 520,
+  },
+  "why-someone-can-love-you-and-still-push-you-away": {
+    src: "/images/articles/love-and-intimacy-capacity.svg",
+    alt: "Comparison of feeling affection and practicing emotional intimacy through communication, consistency and repair.",
+    caption:
+      "Love and emotional availability are distinct capacities. Withdrawal alone does not establish that someone feels love.",
+    width: 800,
+    height: 520,
+  },
+  "famous-historical-figures-mbti-types": {
+    src: "/images/articles/historical-mbti-speculation.svg",
+    alt: "Historical personality typing illustrated through evidence, uncertainty, interpretation and tentative hypotheses.",
+    caption:
+      "Retrospective MBTI assignments are speculative interpretations rather than verified personality assessment results.",
+    width: 800,
+    height: 520,
+  },
 };
