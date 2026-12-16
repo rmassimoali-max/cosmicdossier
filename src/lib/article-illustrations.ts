@@ -395,4 +395,84 @@ export const articleIllustrations: Record<string, ArticleIllustration | undefine
     width: 800,
     height: 520,
   },
+  "cognitive-processing-therapy": {
+    src: "/images/articles/cpt-stuck-points.svg",
+    alt: "Diagram contrasting trauma-related assimilation, overaccommodation and balanced accommodation.",
+    caption:
+      "Cognitive Processing Therapy examines rigid trauma-related interpretations and supports more accurate, flexible beliefs.",
+    width: 800,
+    height: 520,
+  },
+  "interpersonal-therapy-ipt": {
+    src: "/images/articles/ipt-four-problem-areas.svg",
+    alt: "Four interpersonal therapy problem areas: grief, role disputes, role transitions and interpersonal deficits.",
+    caption:
+      "IPT organizes treatment around interpersonal difficulties that may interact with mood and functioning.",
+    width: 800,
+    height: 520,
+  },
+  "jungian-therapy": {
+    src: "/images/articles/jungian-individuation.svg",
+    alt: "Illustration of Jungian individuation and the integration of conscious and unconscious aspects of personality.",
+    caption:
+      "Individuation is a theoretical concept in Jungian analytical psychology describing movement toward psychological integration.",
+    width: 800,
+    height: 520,
+  },
+  "psychodynamic-therapy": {
+    src: "/images/articles/psychodynamic-relational-patterns.svg",
+    alt: "Diagram connecting early relational experiences, internal expectations, recurring patterns and therapeutic awareness.",
+    caption:
+      "Psychodynamic therapy explores how earlier experiences may influence present relationships, while developing awareness and alternative responses.",
+    width: 800,
+    height: 520,
+  },
+  "somatic-experiencing-therapy": {
+    src: "/images/articles/somatic-titration-pendulation.svg",
+    alt: "Conceptual illustration of gradual engagement with distress and movement between uncomfortable and neutral or comfortable sensations.",
+    caption:
+      "Titration and pendulation are techniques used in Somatic Experiencing. The illustration represents therapeutic concepts, not established physiological mechanisms.",
+    width: 800,
+    height: 520,
+  },
+  "cultural-dimensions-theory": {
+    src: "/images/articles/hofstede-cultural-dimensions.svg",
+    alt: "Six dimensions of Hofstede's cultural framework, including power distance, individualism and uncertainty avoidance.",
+    caption:
+      "Hofstede's framework compares cultural tendencies at the group level. It should not be used to predict individual personality.",
+    width: 800,
+    height: 520,
+  },
+  "the-five-love-languages": {
+    src: "/images/articles/five-love-languages.svg",
+    alt: "Five categories of affection: affirmation, quality time, gifts, acts of service and physical touch.",
+    caption:
+      "The five love languages offer a popular vocabulary for discussing affection, although evidence for distinct love-language types is limited.",
+    width: 800,
+    height: 520,
+  },
+  "can-personality-really-change": {
+    src: "/images/articles/personality-stability-and-change.svg",
+    alt: "Diagram showing how existing personality traits may interact with experience, relationships and habits over time.",
+    caption:
+      "Personality traits demonstrate relative stability while remaining capable of gradual change. Individual trajectories vary.",
+    width: 800,
+    height: 520,
+  },
+  "why-avoidant-people-pull-away-when-they-care": {
+    src: "/images/articles/avoidant-closeness-distancing.svg",
+    alt: "A possible relationship cycle connecting closeness, perceived vulnerability, distancing and temporary relief.",
+    caption:
+      "Distancing can function as a protective response to perceived vulnerability. Withdrawal alone does not establish attachment style or hidden affection.",
+    width: 800,
+    height: 520,
+  },
+  "openness-neuroticism-and-the-overthinking-brain": {
+    src: "/images/articles/openness-neuroticism-overthinking.svg",
+    alt: "Diagram showing a possible interaction between imaginative thinking and sensitivity to distress.",
+    caption:
+      "Openness and neuroticism may contribute to different aspects of elaborate thinking and worry. Neither trait inevitably causes rumination.",
+    width: 800,
+    height: 520,
+  },
 };
