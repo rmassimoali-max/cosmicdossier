@@ -1,3 +1,5 @@
+import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
+import { articleIllustrations } from "@/lib/article-illustrations";
 import { Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { searchIndex, topics } from "@/lib/articleTopics";
@@ -47,6 +49,14 @@ export function TopicPage({ topic }: { topic: Topic }) {
         </Link>
         <h1 className="mt-4 font-display text-4xl text-gold sm:text-5xl">{topic.label}</h1>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{topic.description}</p>
+        {(() => {
+          const illustration = articleIllustrations[topic.id];
+          return illustration ? (
+            <div className="max-w-3xl">
+              <ArticleFigure illustration={illustration} />
+            </div>
+          ) : null;
+        })()}
         <section className="mt-8">
           <h2 className="mb-4 font-display text-2xl">Start here</h2>
           <GuideCard topic={topic} />

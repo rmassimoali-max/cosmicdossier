@@ -1,3 +1,5 @@
+import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
+import { articleIllustrations } from "@/lib/article-illustrations";
 import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -95,6 +97,14 @@ function AnxietyTopicPage() {
           patterns, medical conditions and life circumstances can influence anxiety without
           independently establishing a diagnosis.
         </p>
+        {(() => {
+          const illustration = articleIllustrations[topic.id];
+          return illustration ? (
+            <div className="max-w-3xl">
+              <ArticleFigure illustration={illustration} />
+            </div>
+          ) : null;
+        })()}
         <section className="mt-8">
           <h2 className="mb-4 font-display text-2xl">Start here</h2>
           <GuideCard topic={topic} />
