@@ -17,6 +17,7 @@ import {
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import { saveAssessment } from "@/lib/saved-assessments.functions";
 import { StarField } from "@/components/cosmic/StarField";
@@ -381,11 +382,15 @@ export const Route = createFileRoute("/tests/$slug")({
       ...(search["retake"] === true || search["retake"] === "true" ? { retake: true } : {}),
     };
   },
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     // Only the slug crosses the SSR boundary — the TestDef itself contains
     // functions, which cannot be serialized through a loader.
     if (!testBySlug(params.slug)) throw notFound();
-    return { slug: params.slug };
+    const evolutionaryAvailable =
+      params.slug === "dimensional-personality-style"
+        ? (await evolutionaryAvailability()).available
+        : false;
+    return { slug: params.slug, evolutionaryAvailable };
   },
   head: ({ loaderData }) => {
     const test = loaderData ? testBySlug(loaderData.slug) : undefined;
@@ -580,7 +585,7 @@ const waveRelated: Record<string, string[]> = {
 };
 
 function TestPage() {
-  const { slug } = Route.useLoaderData();
+  const { slug, evolutionaryAvailable } = Route.useLoaderData();
   const test = testBySlug(slug);
   if (!test) throw notFound();
   const { r, person, retake } = Route.useSearch();
@@ -593,6 +598,7 @@ function TestPage() {
     <TestFlow
       key={`${slug}:${r ?? ""}:${person ?? 1}:${retake ?? false}`}
       test={activeTest}
+      evolutionaryAvailable={evolutionaryAvailable}
       r={r}
       retake={retake ?? false}
       person={person ?? 1}
@@ -602,11 +608,13 @@ function TestPage() {
 
 function TestFlow({
   test,
+  evolutionaryAvailable,
   r,
   person,
   retake,
 }: {
   test: TestDef;
+  evolutionaryAvailable: boolean;
   r: string | undefined;
   person: 1 | 2;
   retake?: boolean;
@@ -1031,6 +1039,20 @@ function TestFlow({
             }}
           />
         ) : null}
+        <SampleItemsEducation test={test} />
+        {test.slug === "love-styles" && (
+          <section className="panel mt-8 space-y-3 p-6">
+            <h2 className="font-display text-xl text-gold">Love styles in relationship research</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Interpret your five scores as preferences, not fixed types or a compatibility
+              prediction. Research does not establish that matching a primary love language reliably
+              predicts relationship satisfaction.
+            </p>
+            <a href="/articles/the-five-love-languages" className="text-sm text-primary underline">
+              Read the full research breakdown →
+            </a>
+          </section>
+        )}
         {test.slug === "attachment-style" ? (
           <>
             <AttachmentEducation />
@@ -1421,6 +1443,11 @@ function TestFlow({
             </p>
             <div className="flex flex-wrap gap-3 text-sm text-primary underline">
               <a href="/articles/clinical-personality-disorders">Clinical personality disorders</a>
+              {evolutionaryAvailable && (
+                <a href="/assessments/evolutionary-personality-inventory">
+                  Evolutionary Personality &amp; Clinical Distress Inventory
+                </a>
+              )}
               <a href="/articles/personality-traits-vs-personality-disorders">
                 Personality traits versus personality disorders
               </a>
@@ -1454,6 +1481,70 @@ function TestFlow({
         ) : null}
       </div>
     </main>
+  );
+}
+
+const sampleEducation: Record<
+  string,
+  {
+    ids: string[];
+    low: string;
+    high: string;
+    companion?: [string, string];
+  }
+> = {
+  "highly-sensitive-person": {
+    ids: ["hs1", "hs2", "hs6"],
+    low: "Lower scores suggest fewer endorsed sensitivity experiences, not reduced empathy or awareness.",
+    high: "Higher scores suggest greater self-reported sensitivity to sensory or emotional stimulation. Context, stress and sensory needs matter; high sensitivity is not a disorder.",
+    companion: ["/articles/what-high-sensitivity-actually-is", "What High Sensitivity Actually Is"],
+  },
+  resilience: {
+    ids: ["rs2_1", "rs2_3", "rs2_10"],
+    low: "Lower scores may reflect fewer accessible coping resources right now, including limited support or ongoing strain. They do not establish weakness.",
+    high: "Higher scores suggest greater reported access to adaptation, recovery and support resources. They do not imply immunity to distress or fast recovery after every setback.",
+    companion: ["/articles/what-resilience-really-means", "What Resilience Really Means"],
+  },
+  "dimensional-personality-style": {
+    ids: ["dps-2", "dps-6", "dps-16"],
+    low: "Lower scores in a domain indicate less endorsement of that set of tendencies; they do not establish the absence of distress or a clinical condition.",
+    high: "Higher scores in a domain indicate stronger endorsement of its features. Read all five domains and their context together rather than equating any one elevation with a personality disorder.",
+  },
+};
+
+function SampleItemsEducation({ test }: { test: TestDef }) {
+  const education = sampleEducation[test.slug];
+  if (!education) return null;
+  const samples = test.items.filter((item) => education.ids.includes(item.id));
+  return (
+    <section className="panel mt-8 space-y-4 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
+      <h2 className="font-display text-2xl text-gold">Sample Items &amp; What Scores Mean</h2>
+      <p>These example statements illustrate the experiences you will reflect on:</p>
+      <ul className="list-disc space-y-2 pl-5 text-foreground">
+        {samples.map((item) => (
+          <li key={item.id}>“{item.text}”</li>
+        ))}
+      </ul>
+      <p>
+        <strong className="text-foreground">Lower scores:</strong> {education.low}
+      </p>
+      <p>
+        <strong className="text-foreground">Higher scores:</strong> {education.high}
+      </p>
+      <p>
+        Scores are descriptive self-report results, not population percentiles or diagnostic
+        cutoffs.
+      </p>
+      {education.companion && (
+        <p>
+          For research context and everyday examples, read{" "}
+          <a href={education.companion[0]} className="text-primary underline">
+            {education.companion[1]}
+          </a>
+          .
+        </p>
+      )}
+    </section>
   );
 }
 

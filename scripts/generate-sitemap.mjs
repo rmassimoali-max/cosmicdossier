@@ -1,10 +1,15 @@
 import { isAssessmentEnabled as isEvolutionaryEnabled } from "../src/lib/assessments/evolutionary/releaseConfig.mjs";
 import { isAssessmentEnabled } from "../src/lib/assessments/comprehensive-psy5/releaseConfig.mjs";
 import fs from "node:fs";
-import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const SITE_URL = "https://www.cosmicdossier.com";
 const SITEMAP_PATH = "public/sitemap.xml";
+const LASTMOD_PATH = new URL("./sitemap-lastmod.json", import.meta.url);
+const recordedLastmod = JSON.parse(fs.readFileSync(LASTMOD_PATH, "utf8"));
+const excludedPaths = new Set(["/account-data", "/billing"]);
+const articleSources = new Map();
+const articleLastmod = new Map();
 
 const ARTICLE_FILES = [
   "src/lib/articles.ts",
@@ -31,12 +36,19 @@ function getArticleSlugs(filePath) {
 const articleSlugs = new Set();
 
 for (const file of ARTICLE_FILES) {
+  const articleSource = fs.readFileSync(file, "utf8");
+  for (const match of articleSource.matchAll(
+    /(?:\bslug|"slug")\s*:\s*"([^"]+)"\s*,\s*dateModified\s*:\s*"([^"]+)"/g,
+  )) {
+    articleLastmod.set(match[1], match[2]);
+  }
   for (const slug of getArticleSlugs(file)) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       throw new Error(`Invalid article slug: ${slug}`);
     }
 
     articleSlugs.add(slug);
+    articleSources.set(slug, file);
   }
 }
 
@@ -52,7 +64,9 @@ if (existingUrls.length < 100) {
   throw new Error("Existing sitemap appears incomplete. Sitemap not modified.");
 }
 
-const staticUrls = existingUrls.filter((url) => !url.startsWith(`${SITE_URL}/articles/`));
+const staticUrls = existingUrls.filter(
+  (url) => !url.startsWith(`${SITE_URL}/articles/`) && !excludedPaths.has(new URL(url).pathname),
+);
 
 const allUrls = new Set(staticUrls);
 
@@ -191,8 +205,6 @@ for (const slug of [
   "faq",
   "privacy",
   "terms",
-  "billing",
-  "account-data",
   "references",
 ])
   allUrls.add(`${SITE_URL}/${slug}`);
@@ -219,10 +231,66 @@ if (allUrls.size < 100) {
   throw new Error("Generated sitemap unexpectedly small. Sitemap not modified.");
 }
 
+// A committed, URL-level editorial date ledger prevents shallow CI clones and unrelated shared
+// source changes from silently setting every page to the deployment date. Explicit article
+// dateModified values override the ledger. Newly introduced URLs without a ledger entry use
+// their source's latest Git commit date; add a ledger entry when intentionally refreshing a page.
+function sourceForPath(pathname) {
+  const [section, slug] = pathname.slice(1).split("/");
+  const candidates = [
+    ...(section === "articles" && slug && articleSources.has(slug)
+      ? [articleSources.get(slug)]
+      : []),
+    ...(section === "tests" && slug ? [`src/lib/tests/${slug}.ts`] : []),
+    ...(section === "assessments" && slug ? [`src/routes/assessments.${slug}.tsx`] : []),
+    `src/routes/${pathname === "/" ? "index" : pathname.slice(1)}.tsx`,
+    `src/routes/${pathname.slice(1)}/index.tsx`,
+    `src/lib/${section}.ts`,
+    `src/routes/${section}/${section === "mbti" ? "$type" : "$slug"}.tsx`,
+  ];
+  return candidates.find((candidate) => candidate && fs.existsSync(candidate));
+}
+
+function lastmodFor(url) {
+  const pathname = new URL(url).pathname;
+  const articleSlug = pathname.startsWith("/articles/") ? pathname.slice(10) : "";
+  let date = articleLastmod.get(articleSlug) ?? recordedLastmod[pathname];
+  if (!date) {
+    const source = sourceForPath(pathname);
+    if (source) {
+      try {
+        date = execFileSync("git", ["log", "-1", "--format=%cs", "--", source], {
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "ignore"],
+        }).trim();
+      } catch {
+        // CI may not include Git metadata. Never invent the current build date.
+      }
+    }
+  }
+  if (
+    typeof date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    !Number.isFinite(Date.parse(date)) ||
+    new Date(date).toISOString().slice(0, 10) !== date
+  ) {
+    throw new Error(
+      `Missing or invalid lastmod for ${pathname}; update scripts/sitemap-lastmod.json.`,
+    );
+  }
+  return date;
+}
+
+for (const url of allUrls) {
+  if (excludedPaths.has(new URL(url).pathname)) allUrls.delete(url);
+}
+
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...[...allUrls].sort().map((url) => `  <url><loc>${url}</loc></url>`),
+  ...[...allUrls]
+    .sort()
+    .map((url) => `  <url><loc>${url}</loc><lastmod>${lastmodFor(url)}</lastmod></url>`),
   "</urlset>",
   "",
 ].join("\n");

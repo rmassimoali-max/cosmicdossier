@@ -5,6 +5,7 @@ export const Route = createFileRoute("/account-data")({
   loader: () => getCompleteDossierAvailability(),
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Account & Data | Cosmic Dossier" },
       {
         name: "description",

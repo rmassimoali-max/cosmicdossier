@@ -294,6 +294,7 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     slug: "codependency-vs-anxious-attachment",
+    dateModified: "2026-12-17",
     title: "Codependency: What It Is, What It Isn't, and How It Relates to Anxious Attachment",
     seoTitle: "Codependency vs. Anxious Attachment: 8 Signs",
     category: "Attachment & Relationships",
@@ -328,6 +329,7 @@ export const SEO_BATCH_ONE_ARTICLES: (Article & { seoTitle: string })[] = [
       "### Where they differ",
       "- **Reassurance versus responsibility.** An anxiously attached person may repeatedly ask whether a partner still loves them without assuming responsibility for that partner's problems.\n- **Caretaking without pursuit.** A person with codependent tendencies may manage practical crises while avoiding emotional disclosure or requests for comfort.\n- **Different conceptual foundations.** Attachment anxiety is an extensively studied dimension within attachment theory. Codependency has less standardized definitions and a different research history.",
       "| Dimension | Codependency | Anxious Attachment |\n| --- | --- | --- |\n| Theoretical origin | Addiction treatment and relational research | Adult attachment theory |\n| Core fear | Loss of worth, safety, or connection if not needed | Rejection or unavailability of an attachment figure |\n| Primary strategy | Caretaking, fixing, self-sacrifice | Reassurance seeking and proximity |\n| Scope of relationships | Family, friendship, work, and romance | Relationships involving attachment bonds |\n| Can it pair with avoidance? | Yes, including emotionally distant caretaking | Yes, high anxiety and high avoidance can coexist |",
+      "These differences show up in daily interactions. Repeatedly asking whether a partner still cares may be an attempt to settle relationship uncertainty; see [why some people need reassurance constantly](/articles/why-some-people-need-reassurance-constantly). Agreeing to unwanted commitments to prevent disapproval may instead reflect [fear-driven people-pleasing](/articles/the-psychology-of-people-pleasing). Both strategies can occur in one person, but the immediate function and long-term cost may differ.",
       "### Codependency and avoidant attachment",
       "Someone with [dismissive-avoidant attachment](/attachment/dismissive-avoidant) may feel more comfortable providing practical help than receiving emotional support. Someone with [fearful-avoidant attachment](/attachment/fearful-avoidant) may alternate between intense caretaking and withdrawal when closeness becomes uncomfortable. Neither style inherently produces codependency.",
       "The Rescuer role in the [Karpman Drama Triangle](/articles/karpman-drama-triangle) offers another descriptive lens: helping can become habitual even when it undermines autonomy. It is a conceptual model, not a diagnosis or proof of hidden motives.",

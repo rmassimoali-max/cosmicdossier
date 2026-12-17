@@ -330,6 +330,26 @@ function AttachmentStylePage() {
             Explore how attachment patterns interact with emotional regulation, boundaries and
             communication in these practical psychology guides.
           </p>
+          {style.slug === "anxious" && (
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              Attachment anxiety can lead to{" "}
+              <a
+                href="/articles/why-some-people-need-reassurance-constantly"
+                className="text-primary underline"
+              >
+                repeated reassurance seeking
+              </a>{" "}
+              when closeness feels uncertain, or{" "}
+              <a
+                href="/articles/the-psychology-of-people-pleasing"
+                className="text-primary underline"
+              >
+                people-pleasing
+              </a>{" "}
+              when disagreement feels threatening. Neither strategy alone establishes an attachment
+              style; the context and recurring function matter.
+            </p>
+          )}
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <Link

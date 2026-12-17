@@ -1,6 +1,7 @@
 export type Article = {
   slug: string;
   seoTitle?: string;
+  dateModified?: string;
   title: string;
   category: string;
   excerpt: string;
@@ -378,6 +379,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "why-some-people-need-reassurance-constantly",
+    dateModified: "2026-12-17",
     title: "Why Some People Need Reassurance Constantly",
     category: "Attachment & Relationships",
     excerpt:
@@ -397,6 +399,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
       "Imagine that your partner seems distracted during dinner. You ask whether something is wrong, and they explain that they are tired. You feel better for several minutes, but then wonder whether they are concealing their feelings. You ask whether they still love you. They answer yes. Soon you begin evaluating the tone of that answer rather than its content.",
       "In this example, each response offers relief but does not settle the underlying uncertainty. The temporary reduction in distress can reinforce the behavior of asking again. This is a general learning mechanism, not proof of a particular diagnosis. Over time, the person may become increasingly reliant on obtaining another answer whenever discomfort returns.",
       "Mikulincer and Shaver (2016) describe attachment hyperactivation as heightened attention to potential threats and intensified efforts to secure proximity. Reassurance-seeking can be one expression of this strategy. Someone with [anxious attachment](/attachment/anxious) may find ambiguous signals particularly difficult, while another person may respond to similar uncertainty by withdrawing or minimizing their needs.",
+      "A reassurance loop is about repeatedly seeking confirmation of connection; a related but distinct pattern involves trying to manage another person's needs or moods to avoid losing the relationship. The guide to [codependency versus anxious attachment](/articles/codependency-vs-anxious-attachment) explains why the strategies can overlap without being interchangeable.",
       "## Early experiences and adult expectations",
       "Repeated experiences of inconsistent care may contribute to expectations that support is unreliable. A person who could not predict whether requests for comfort would be welcomed may become especially attentive to changes in another person's availability. But there is no universal childhood history behind adult reassurance-seeking. Temperament, current stress, previous betrayal and the behavior of a present partner can all influence the pattern.",
       "Someone who was comfortable in earlier relationships may begin seeking frequent reassurance after discovering infidelity. Another person may experience increased uncertainty during illness, unemployment or a major transition. It would be misleading to interpret these reactions exclusively as childhood wounds. Understanding when the pattern began and where it occurs is more useful than assuming its origin.",

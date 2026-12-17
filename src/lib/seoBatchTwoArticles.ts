@@ -167,6 +167,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     slug: "cognitive-functions-explained",
+    dateModified: "2026-12-17",
     title: "The Cognitive Functions Explained Simply",
     seoTitle: "Cognitive Functions Explained Simply: Ni, Ne, Si, Se, Ti, Te, Fi, Fe",
     excerpt:
@@ -210,6 +211,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
       "The model also says the dominant and auxiliary functions alternate between inward and outward, so that a person has both an inner and outer way of engaging with the world.",
       "The following lookup table uses the conventional four-function ordering found in contemporary MBTI typology. The order is a theoretical preference hierarchy, not a measured ranking of cognitive abilities.",
       "[[cognitive-function-stack-table]]",
+      "For a concrete comparison, [ESFP](/mbti/esfp) pairs dominant extraverted sensing with introverted feeling, whereas [ESFJ](/mbti/esfj) pairs dominant extraverted feeling with introverted sensing. Their similar four-letter labels do not imply identical ways of approaching everyday decisions in the traditional function model.",
       "[[cognitive-function-assessment-cta]]",
       "## How the Letters Map to the Functions",
       'The confusing part is that the J/P letter does not simply mean "organized vs. spontaneous." In the traditional model, the last letter points to which extraverted function a person uses to face the outer world. A "J" type shows a judging function (Te or Fe) outwardly, while a "P" type shows a perceiving function (Se or Ne) outwardly. This explains why an introverted type\'s first letters and function stack can feel counterintuitive.',
@@ -401,6 +403,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     slug: "cognitive-function-stacks",
+    dateModified: "2026-12-17",
     title: "Cognitive Function Stacks Explained: How the 4-Function Model Works",
     seoTitle: "Cognitive Function Stacks Explained: Dominant to Inferior",
     excerpt:
@@ -441,6 +444,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
       "**Worked example: ENFP.** The last letter is P with N, so the extraverted function is Ne. Because the first letter is E, Ne is dominant. The partner is an introverted judging function; with F, that's Fi (auxiliary). The opposite of Fi is Te (tertiary), and the opposite of Ne is Si (inferior). The stack is **Ne-Fi-Te-Si**.",
       "### 16 Types Function Stack Cheat Sheet",
       "| Type | Dominant | Auxiliary | Tertiary | Inferior |\n| ---- | -------- | --------- | -------- | -------- |\n| ISTJ | Si       | Te        | Fi       | Ne       |\n| ISFJ | Si       | Fe        | Ti       | Ne       |\n| INFJ | Ni       | Fe        | Ti       | Se       |\n| INTJ | Ni       | Te        | Fi       | Se       |\n| ISTP | Ti       | Se        | Ni       | Fe       |\n| ISFP | Fi       | Se        | Ni       | Te       |\n| INFP | Fi       | Ne        | Si       | Te       |\n| INTP | Ti       | Ne        | Si       | Fe       |\n| ESTP | Se       | Ti        | Fe       | Ni       |\n| ESFP | Se       | Fi        | Te       | Ni       |\n| ENFP | Ne       | Fi        | Te       | Si       |\n| ENTP | Ne       | Ti        | Fe       | Si       |\n| ESTJ | Te       | Si        | Ne       | Fi       |\n| ESFJ | Fe       | Si        | Ne       | Ti       |\n| ENFJ | Fe       | Ni        | Se       | Ti       |\n| ENTJ | Te       | Ni        | Se       | Fi       |",
+      "Compare [ESFP (Se–Fi–Te–Ni)](/mbti/esfp) with [ESFJ (Fe–Si–Ne–Ti)](/mbti/esfj). The types share E, S and F letters but differ in which function the stack model places first: present-moment sensing versus evaluating shared interpersonal needs. These are theoretical preferences, not measures of empathy or fixed behavioral predictions.",
       "## What About the Shadow Functions?",
       "Many models extend the stack to eight positions. The last four, positions five to eight, are called the **shadow functions**. In most versions, they are the mirror images of the main four, with the same letter but the opposite attitude. For an INTJ (Ni-Te-Fi-Se), the shadow stack is Ne, Ti, Fe, Si.",
       "Shadow functions are described as largely unconscious. People are said to use them clumsily or defensively, often in conflict, under heavy stress, or when reacting to someone who uses that function naturally.",

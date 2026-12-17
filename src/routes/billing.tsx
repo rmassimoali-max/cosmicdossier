@@ -5,6 +5,7 @@ export const Route = createFileRoute("/billing")({
   loader: () => getCompleteDossierAvailability(),
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Payments & Billing | Cosmic Dossier" },
       {
         name: "description",

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { evolutionaryFaq } from "@/lib/assessments/evolutionary/education";
 import { EvolutionaryAssessment } from "@/components/cosmic/evolutionary/EvolutionaryAssessment";
 import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
 
@@ -6,6 +7,15 @@ const title = "Evolutionary Personality & Clinical Distress Inventory | Cosmic D
 const description =
   "Explore 15 personality styles, four recent distress domains and three evolutionary polarities in a 120-item educational inventory. Free preview, optional $4 detailed report.";
 const url = "https://www.cosmicdossier.com/assessments/evolutionary-personality-inventory";
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: evolutionaryFaq.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 const structured = {
   "@context": "https://schema.org",
   "@type": ["Quiz", "WebApplication"],
@@ -53,7 +63,12 @@ function InventoryRoute() {
     );
   return (
     <>
-      {indexable && <script type="application/ld+json">{JSON.stringify(structured)}</script>}
+      {indexable && (
+        <>
+          <script type="application/ld+json">{JSON.stringify(structured)}</script>
+          <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        </>
+      )}
       <EvolutionaryAssessment />
     </>
   );
