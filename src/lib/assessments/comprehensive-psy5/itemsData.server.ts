@@ -84,7 +84,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 1155,
     scale: "Anxiousness",
     key: "+",
-    text: "Feel my anxiety overwhelms me.",
+    text: "Feel that my anxiety overwhelms me.",
   },
   {
     id: "cat_pd_011",
@@ -604,7 +604,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 2078,
     scale: "Cognitive Problems",
     key: "+",
-    text: "Often space out and lose track of what's going on.",
+    text: 'Often "space out" and lose track of what\'s going on.',
   },
   {
     id: "cat_pd_076",
@@ -1364,7 +1364,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 2046,
     scale: "Submissiveness",
     key: "+",
-    text: "Need others to help run my life",
+    text: "Need others to help run my life.",
   },
   {
     id: "cat_pd_171",
@@ -1580,7 +1580,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 2205,
     scale: "Non-Planfulness",
     key: "+",
-    text: "Prefer to 'live in the moment' rather than plan things out.",
+    text: 'Prefer to "live in the moment" rather than plan things out.',
   },
   {
     id: "cat_pd_198",
@@ -1708,7 +1708,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 1594,
     scale: "Self Harm",
     key: "+",
-    text: "I have intentionally done myself physical harm.",
+    text: "Have intentionally done myself physical harm.",
   },
   {
     id: "cat_pd_214",
@@ -1716,7 +1716,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 2855,
     scale: "Rudeness",
     key: "+",
-    text: "I am known for saying offensive things.",
+    text: "Am known for saying offensive things.",
   },
   {
     id: "cat_pd_215",
@@ -1724,7 +1724,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 1112,
     scale: "Unusual Experiences",
     key: "+",
-    text: "I feel as if my body, or a part of it, has disappeared.",
+    text: "Feel as if my body, or a part of it, has disappeared.",
   },
   {
     id: "cat_pd_216",
@@ -1732,7 +1732,7 @@ export const traitItems: readonly TraitItem[] = [
     catId: 1643,
     scale: "Self Harm",
     key: "+",
-    text: "I have no will to live.",
+    text: "Have no will to live.",
   },
 ];
 export { reliability } from "./reliabilityData";

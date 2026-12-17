@@ -1,10 +1,13 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { removeLocalEvolutionarySummary } from "@/lib/session";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { deleteAccount, getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
+import { notifyDossierAccessChanged } from "@/lib/unlock";
 
 export const Route = createFileRoute("/account")({
+  loader: () => getCompleteDossierAvailability(),
   head: () => ({
     meta: [
       { title: "My account | Cosmic Dossier" },
@@ -15,6 +18,7 @@ export const Route = createFileRoute("/account")({
 });
 
 function AccountPage() {
+  const { available: passAvailable } = Route.useLoaderData();
   const getAccount = useServerFn(getCurrentAccount);
   const signOut = useServerFn(signOutAccount);
   const removeAccount = useServerFn(deleteAccount);
@@ -52,12 +56,18 @@ function AccountPage() {
           <>
             <p className="mt-4 text-muted-foreground">Signed in as {email}</p>
             <p className="mt-4 text-sm text-muted-foreground">
-              Saved dossiers and purchase recovery are coming next. Signing in does not unlock a
-              paid report.
+              {passAvailable
+                ? "Your account can restore eligible purchases and retain premium access across devices. Integrated dossier data remains local to this device."
+                : "Saved dossiers and purchase recovery are coming next. Signing in does not unlock a paid report."}
             </p>
             <Link to="/dashboard" className="mt-5 inline-block text-sm text-primary">
               Open my dashboard
             </Link>
+            {passAvailable && (
+              <Link to="/pricing" className="mt-3 block text-sm text-primary">
+                Manage premium access and restore purchases
+              </Link>
+            )}
             <Link to="/input" className="mt-3 block text-sm text-primary">
               Continue building my dossier
             </Link>
@@ -66,7 +76,10 @@ function AccountPage() {
               className="mt-6 rounded-full border border-border px-5 py-3 text-sm"
               onClick={() => {
                 removeLocalEvolutionarySummary();
-                void signOut().then(() => setEmail(null));
+                void signOut().then(() => {
+                  setEmail(null);
+                  notifyDossierAccessChanged(true);
+                });
               }}
             >
               Sign out
@@ -96,6 +109,7 @@ function AccountPage() {
                   } catch {
                     // Browser storage may be unavailable.
                   }
+                  notifyDossierAccessChanged(true);
                   window.location.assign("/");
                 } catch {
                   setDeleteError("Could not delete your account. Please try again.");

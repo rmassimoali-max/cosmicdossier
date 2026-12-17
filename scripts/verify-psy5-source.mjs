@@ -37,7 +37,9 @@ for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
   );
   const header = cells
     .join(" ")
-    .match(/^(.+?)\s*\((\d+) items;\s*Comm\s*α\s*=\s*([.\d]+),\s*Pat\s*α\s*=\s*([.\d]+)\)/i);
+    .match(
+      /^(.+?)\s*\(\s*(\d+) items\s*;\s*Comm\s*α\s*=\s*([.\d]+)\s*,\s*Pat\s*α\s*=\s*([.\d]+)\s*\)/i,
+    );
   if (header) {
     scale = header[1];
     assert.ok(!coefficients.has(scale), "Duplicate scale");
@@ -58,17 +60,27 @@ assert.equal(expected.size, 216, "Source item count");
 assert.equal(coefficients.size, 33, "Source scale count");
 const actual = [
   ...bank.matchAll(
-    /id: "cat_pd_(\d+)",\s*sfId: (\d+),\s*catId: (\d+),\s*scale: "([^"]+)",\s*key: "([+-])",\s*text:\s*("(?:\\.|[^"\\])*"),/g,
+    /id: "cat_pd_(\d+)",\s*sfId: (\d+),\s*catId: (\d+),\s*scale: "([^"]+)",\s*key: "([+-])",\s*text:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'),/g,
   ),
 ];
 assert.equal(actual.length, 216);
+// Prettier may choose single quotes for items containing double quotes.
+const decodeItemWording = (literal) => {
+  if (literal.startsWith('"')) return JSON.parse(literal);
+  const escaped = literal.slice(1, -1).replace(/\\[\s\S]|"/g, (token) => {
+    if (token === "\\'") return "'";
+    if (token === '"') return '\\"';
+    return token;
+  });
+  return JSON.parse('"' + escaped + '"');
+};
 const seen = new Set();
 for (const [, id, sf, cat, name, key, wording] of actual) {
   assert.equal(Number(id), Number(sf));
   assert.ok(!seen.has(Number(sf)));
   seen.add(Number(sf));
   assert.deepEqual(
-    { cat: Number(cat), scale: name, key, text: JSON.parse(wording) },
+    { cat: Number(cat), scale: name, key, text: decodeItemWording(wording) },
     expected.get(Number(sf)),
     "Mismatch for static-form item " + sf,
   );

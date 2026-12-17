@@ -23,6 +23,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InputRouteImport } from './routes/input'
 import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReferencesRouteImport } from './routes/references'
 import { Route as ReportRouteImport } from './routes/report'
@@ -50,6 +51,7 @@ import { Route as AssessmentsComprehensivePsy5PersonalityInventoryRouteImport } 
 import { Route as AssessmentsEvolutionaryPersonalityInventoryRouteImport } from './routes/assessments.evolutionary-personality-inventory'
 import { Route as AttachmentIndexRouteImport } from './routes/attachment/index'
 import { Route as AttachmentSlugRouteImport } from './routes/attachment/$slug'
+import { Route as StripeDossierWebhookRouteImport } from './routes/stripe/dossier-webhook'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthConfirmedRouteImport } from './routes/auth/confirmed'
 import { Route as GuidesAstrologyAndSynastryRouteImport } from './routes/guides/astrology-and-synastry'
@@ -142,6 +144,11 @@ const InputRoute = InputRouteImport.update({
 const MethodologyRoute = MethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -289,6 +296,11 @@ const AttachmentSlugRoute = AttachmentSlugRouteImport.update({
   path: '/attachment/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StripeDossierWebhookRoute = StripeDossierWebhookRouteImport.update({
+  id: '/stripe/dossier-webhook',
+  path: '/stripe/dossier-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
@@ -424,6 +436,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
   '/methodology': typeof MethodologyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
@@ -447,6 +460,7 @@ export interface FileRoutesByFullPath {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
@@ -490,6 +504,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
   '/methodology': typeof MethodologyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
@@ -513,6 +528,7 @@ export interface FileRoutesByTo {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
@@ -557,6 +573,7 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
   '/methodology': typeof MethodologyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
@@ -580,6 +597,7 @@ export interface FileRoutesById {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
@@ -625,6 +643,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/input'
     | '/methodology'
+    | '/pricing'
     | '/privacy'
     | '/references'
     | '/report'
@@ -648,6 +667,7 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
+    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
@@ -691,6 +711,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/input'
     | '/methodology'
+    | '/pricing'
     | '/privacy'
     | '/references'
     | '/report'
@@ -714,6 +735,7 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
+    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
@@ -757,6 +779,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/input'
     | '/methodology'
+    | '/pricing'
     | '/privacy'
     | '/references'
     | '/report'
@@ -780,6 +803,7 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
+    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
@@ -824,6 +848,7 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   InputRoute: typeof InputRoute
   MethodologyRoute: typeof MethodologyRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReferencesRoute: typeof ReferencesRoute
   ReportRoute: typeof ReportRoute
@@ -847,6 +872,7 @@ export interface RootRouteChildren {
   AssessmentsComprehensivePsy5PersonalityInventoryRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   AssessmentsEvolutionaryPersonalityInventoryRoute: typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   AttachmentSlugRoute: typeof AttachmentSlugRoute
+  StripeDossierWebhookRoute: typeof StripeDossierWebhookRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmedRoute: typeof AuthConfirmedRoute
   GuidesAstrologyAndSynastryRoute: typeof GuidesAstrologyAndSynastryRoute
@@ -974,6 +1000,13 @@ declare module '@tanstack/react-router' {
       path: '/methodology'
       fullPath: '/methodology'
       preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1165,6 +1198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AttachmentSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stripe/dossier-webhook': {
+      id: '/stripe/dossier-webhook'
+      path: '/stripe/dossier-webhook'
+      fullPath: '/stripe/dossier-webhook'
+      preLoaderRoute: typeof StripeDossierWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/callback': {
       id: '/auth/callback'
       path: '/auth/callback'
@@ -1344,6 +1384,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   InputRoute: InputRoute,
   MethodologyRoute: MethodologyRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReferencesRoute: ReferencesRoute,
   ReportRoute: ReportRoute,
@@ -1373,6 +1414,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentsEvolutionaryPersonalityInventoryRoute:
     AssessmentsEvolutionaryPersonalityInventoryRoute,
   AttachmentSlugRoute: AttachmentSlugRoute,
+  StripeDossierWebhookRoute: StripeDossierWebhookRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmedRoute: AuthConfirmedRoute,
   GuidesAstrologyAndSynastryRoute: GuidesAstrologyAndSynastryRoute,

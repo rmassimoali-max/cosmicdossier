@@ -1,3 +1,4 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
@@ -19,6 +20,8 @@ export function StripeUnlockButton() {
   const createSession = useServerFn(createUnlockCheckout);
   const verify = useServerFn(verifyUnlockPayment);
   const getAccount = useServerFn(getCurrentAccount);
+  const getPassAvailability = useServerFn(getCompleteDossierAvailability);
+  const [passAvailable, setPassAvailable] = useState(false);
 
   const [cfg, setCfg] = useState<{
     publishableKey: string;
@@ -57,7 +60,14 @@ export function StripeUnlockButton() {
     setBusy(true);
     setError(null);
     try {
-      const account = await getAccount();
+      const [account, release] = await Promise.all([getAccount(), getPassAvailability()]);
+      setPassAvailable(release.available);
+
+      if (account.email && release.available) {
+        window.location.assign("/pricing");
+        return;
+      }
+
       if (account.email) {
         setShowAccountChoice(false);
         await start();
@@ -99,16 +109,25 @@ export function StripeUnlockButton() {
         <div className="mt-4 rounded-xl border border-border bg-background p-5">
           <h3 className="text-lg font-semibold text-foreground">Keep your Cosmic Dossier?</h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            Create a free account or sign in before checkout, or continue as a guest. Saved dossiers
-            and purchase recovery are not available yet.
+            {passAvailable
+              ? "Sign in for account-linked premium access and eligible purchase recovery, or continue with a $4 guest purchase. Your dossier data remains on this device."
+              : "Create a free account or sign in before checkout, or continue as a guest. Saved dossiers and purchase recovery are not available yet."}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
-              href="/sign-in"
+              href={passAvailable ? "/sign-in?next=pricing" : "/sign-in"}
               className="rounded-full border border-border px-4 py-2 text-sm text-primary"
             >
               Create account / Sign in
             </a>
+            {passAvailable && (
+              <a
+                href="/pricing"
+                className="rounded-full border border-primary/40 px-4 py-2 text-sm text-primary"
+              >
+                Compare premium options
+              </a>
+            )}
             <button
               type="button"
               className="rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground"

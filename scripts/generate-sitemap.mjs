@@ -163,6 +163,18 @@ const evolutionaryUrl = `${SITE_URL}/assessments/evolutionary-personality-invent
 allUrls.delete(evolutionaryUrl);
 if (isEvolutionaryEnabled(process.env)) allUrls.add(evolutionaryUrl);
 
+const pricingUrl = `${SITE_URL}/pricing`;
+allUrls.delete(pricingUrl);
+
+if (
+  process.env.COMPLETE_DOSSIER_ENABLED === "true" &&
+  process.env.VERCEL_ENV === "production" &&
+  isAssessmentEnabled(process.env) &&
+  isEvolutionaryEnabled(process.env)
+) {
+  allUrls.add(pricingUrl);
+}
+
 allUrls.add(`${SITE_URL}/tests/dimensional-personality-style`);
 allUrls.add(`${SITE_URL}/tests/relational-apperception`);
 allUrls.add(`${SITE_URL}/tests/symbolic-metaphor`);

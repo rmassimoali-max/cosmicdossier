@@ -1,3 +1,5 @@
+import { CompleteDossierLink } from "@/components/cosmic/CompleteDossierLink";
+import { notifyDossierAccessChanged } from "@/lib/unlock";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { loadStripe } from "@stripe/stripe-js";
@@ -207,6 +209,7 @@ export function AssessmentPage({
       const result = await checkout();
       if (result.alreadyPaid) {
         setPaid(true);
+        notifyDossierAccessChanged(true);
         return;
       }
       setPayment({
@@ -221,6 +224,7 @@ export function AssessmentPage({
       await confirm({ data: { sessionId: payment.sessionId } });
       setPayment(null);
       setPaid(true);
+      notifyDossierAccessChanged(true);
     });
   const choose = (id: string, value: number) => {
     if (busy) return;
@@ -322,6 +326,7 @@ export function AssessmentPage({
               Unlock Full Assessment ($4.00)
             </button>
           )}
+          {!paid && !busy && !payment && <CompleteDossierLink />}
           {!paid && !signedIn && (
             <a className="block text-primary" href="/sign-in">
               Sign in / Create account
