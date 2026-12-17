@@ -18,7 +18,8 @@ function requireAccessEnabled() {
 function requireOrigin() {
   const origin = getRequestHeader("origin");
 
-  if (!isDossierAccessOriginAllowed(process.env, origin)) throw new Error("Invalid request origin.");
+  if (!isDossierAccessOriginAllowed(process.env, origin))
+    throw new Error("Invalid request origin.");
 }
 
 async function requireAccount() {
