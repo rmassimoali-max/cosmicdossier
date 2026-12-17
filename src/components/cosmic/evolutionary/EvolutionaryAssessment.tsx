@@ -14,6 +14,7 @@ import {
 } from "@/lib/assessments/evolutionary/assessment.functions";
 import { EvolutionaryResults } from "./EvolutionaryResults";
 import { EvolutionaryEducation } from "./EvolutionaryEducation";
+import { EvolutionaryPreview } from "./EvolutionaryPreview";
 
 type Session = Awaited<ReturnType<typeof beginEvolutionary>>;
 type Report = Awaited<ReturnType<typeof evolutionaryReport>>;
@@ -192,6 +193,7 @@ export function EvolutionaryAssessment() {
               </button>
             </div>
           )}
+          {!report.paid && !report.verificationUnavailable && !payment && <EvolutionaryPreview />}
           {!report.paid && !report.verificationUnavailable && (
             <button
               disabled={busy}
@@ -238,6 +240,7 @@ export function EvolutionaryAssessment() {
           >
             Begin / Resume free assessment
           </button>
+          <EvolutionaryPreview />
         </section>
       ) : (
         <section className="mt-6">
