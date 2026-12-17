@@ -1,3 +1,4 @@
+import { DossierPreview } from "@/components/cosmic/DossierPreview";
 import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { CompleteDossierOffer } from "@/components/cosmic/CompleteDossierOffer";
 import { PremiumProductAccess } from "@/components/cosmic/PremiumProductAccess";
@@ -8,7 +9,6 @@ import {
   displayDollars,
   verifiedAccess,
 } from "@/lib/dossier-access/presentation";
-import { useRef, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { ARCHETYPES } from "@/lib/archetypes";
@@ -48,23 +48,6 @@ export const Route = createFileRoute("/")({
   },
   component: Landing,
 });
-const SAMPLE_EXCERPTS = [
-  {
-    quote:
-      "You build accurate maps of situations before you enter them. The cost is that you can understand a relationship more clearly than you allow yourself to feel it.",
-    source: "Sample dossier · Core Pattern",
-  },
-  {
-    quote:
-      "Your need for closeness and your need for control are the same need wearing two coats. Partners experience this as warmth that occasionally tightens.",
-    source: "Sample dossier · Attachment Lens",
-  },
-  {
-    quote:
-      "You don't avoid conflict because you're easygoing. You avoid it because you've already run the argument in your head and decided it isn't worth the mess.",
-    source: "Sample dossier · Growth Edges",
-  },
-];
 const TOPICS = [
   { id: "attachment-relationships", label: "Attachment & Relationships" },
   { id: "personality-types-traits", label: "Personality Types & Traits" },
@@ -86,8 +69,6 @@ function Landing() {
   const evolutionaryAccess = productAccessPresentation(snapshot, "evolutionary");
   const passPrice = displayedPassPrice(snapshot);
   const completeAccess = verifiedAccess(snapshot)?.hasCompleteAccess === true;
-  const [active, setActive] = useState(0);
-  const track = useRef<HTMLDivElement>(null);
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -228,62 +209,9 @@ function Landing() {
         </div>
       </section>
 
-      <section className="relative mx-auto max-w-5xl px-5 pb-12">
-        <h2 id="sample-dossier" className="mb-5 text-center font-display text-3xl">
-          Sample dossier excerpts
-        </h2>
-        <div
-          ref={track}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto md:grid md:grid-cols-3"
-          onScroll={(event) => {
-            const el = event.currentTarget;
-            const first = el.children.item(0);
-            const second = el.children.item(1);
-            if (!first || !second) return;
-            const width = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-            if (width > 0)
-              setActive(Math.min(SAMPLE_EXCERPTS.length - 1, Math.round(el.scrollLeft / width)));
-          }}
-        >
-          {SAMPLE_EXCERPTS.map((e) => (
-            <figure key={e.source} className="panel min-w-0 shrink-0 basis-full snap-start p-6">
-              <blockquote className="text-sm leading-relaxed text-foreground/90">
-                “{e.quote}”
-              </blockquote>
-              <figcaption className="mt-4 text-xs text-muted-foreground">{e.source}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className="flex justify-center md:hidden">
-          {SAMPLE_EXCERPTS.map((e, i) => (
-            <button
-              key={e.source}
-              type="button"
-              aria-label={`Show sample ${i + 1}`}
-              aria-pressed={active === i}
-              className="flex h-11 w-11 items-center justify-center"
-              onClick={() => {
-                const el = track.current;
-                const child = el?.children[i];
-                if (el && child)
-                  el.scrollTo({
-                    left:
-                      child.getBoundingClientRect().left -
-                      el.getBoundingClientRect().left +
-                      el.scrollLeft,
-                  });
-              }}
-            >
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${active === i ? "bg-primary" : "bg-muted-foreground/40"}`}
-              />
-            </button>
-          ))}
-        </div>
-        <p className="mt-3 text-center text-xs text-muted-foreground">
-          Fictional examples for illustration, not your actual results.
-        </p>
-      </section>
+      <div className="relative mx-auto max-w-5xl px-5 pb-12">
+        <DossierPreview />
+      </div>
 
       <section className="relative mx-auto max-w-5xl px-6 pb-12">
         <p className="tracking-cosmic text-center text-xs text-primary/80">Which one are you?</p>
