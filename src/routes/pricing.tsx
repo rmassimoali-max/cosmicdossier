@@ -14,7 +14,7 @@ import {
   startCompleteDossierCheckout,
   confirmCompleteDossierCheckout,
 } from "@/lib/dossier-access/access.functions";
-import type { CompleteDossierAccess } from "@/lib/complete-dossier-access";
+import { PREMIUM_PRODUCTS, type CompleteDossierAccess } from "@/lib/complete-dossier-access";
 import { getLegacyDossierReceipt, notifyDossierAccessChanged } from "@/lib/unlock";
 
 export const Route = createFileRoute("/pricing")({
@@ -265,6 +265,9 @@ function PricingPage() {
   }, [payment, checkPayment]);
 
   const passPrice = status === "ready" && access ? access.upgradePriceCents : 1000;
+  const ownedCount = access
+    ? PREMIUM_PRODUCTS.filter((product) => access.access[product]).length
+    : 0;
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden">
@@ -354,13 +357,23 @@ function PricingPage() {
 
             <h2 className="mt-4 font-display text-3xl">Individual Unlock</h2>
 
-            <p className="mt-4 font-display text-5xl text-gold">
-              $4
-              <span className="ml-2 font-sans text-sm text-muted-foreground">each</span>
-            </p>
+            {ownedCount > 0 ? (
+              <p className="mt-4 font-display text-3xl text-gold">
+                {access?.hasCompleteAccess ? "All three unlocked" : `${ownedCount} of 3 unlocked`}
+              </p>
+            ) : status === "ready" || status === "guest" ? (
+              <p className="mt-4 font-display text-5xl text-gold">
+                $4
+                <span className="ml-2 font-sans text-sm text-muted-foreground">each</span>
+              </p>
+            ) : (
+              <p className="mt-4 text-sm text-muted-foreground">Check your account access.</p>
+            )}
 
             <p className="mt-3 text-sm text-muted-foreground">
-              Choose the premium report most relevant to you.
+              {access?.hasCompleteAccess
+                ? "Your premium products are ready whenever you are."
+                : "Choose the premium report most relevant to you."}
             </p>
 
             <Features
@@ -372,7 +385,11 @@ function PricingPage() {
             />
 
             <p className="mt-4 text-xs text-muted-foreground">
-              Each product is purchased separately.
+              {access?.hasCompleteAccess
+                ? "No additional purchase is needed."
+                : ownedCount > 0
+                  ? "Remaining individual products are $4 each."
+                  : "Each product is purchased separately."}
             </p>
 
             <div className="mt-auto space-y-3 pt-6">
@@ -426,7 +443,9 @@ function PricingPage() {
             {access?.hasCompleteAccess ? (
               <p className="mt-4 font-display text-3xl text-gold">Already unlocked</p>
             ) : (
-              <p className="mt-4 font-display text-5xl text-gold">{dollars(passPrice)}</p>
+              <p className="mt-4 font-display text-5xl text-gold">
+                {status === "ready" || status === "guest" ? dollars(passPrice) : "—"}
+              </p>
             )}
 
             <p className="mt-3 text-sm text-muted-foreground">

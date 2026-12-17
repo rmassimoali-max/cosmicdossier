@@ -1,3 +1,5 @@
+import { usePremiumAccess } from "@/lib/dossier-access/presentation-context";
+import { productAccessPresentation } from "@/lib/dossier-access/presentation";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { StarField } from "@/components/cosmic/StarField";
@@ -304,6 +306,8 @@ function PersonCard({
 }
 
 function InputPage() {
+  const snapshot = usePremiumAccess();
+  const dossierAccess = productAccessPresentation(snapshot, "dossier");
   const { mode } = Route.useSearch();
   const session = useSession();
   const navigate = useNavigate();
@@ -360,7 +364,11 @@ function InputPage() {
         </h1>
         {mode === "synastry" && (
           <p className="mt-3 text-sm text-muted-foreground">
-            Free preview · Full relationship analysis with the existing $4 report unlock.
+            {dossierAccess === "owned"
+              ? "Full relationship analysis included with your unlocked Dossier."
+              : dossierAccess === "available"
+                ? "Free preview · Full relationship analysis with the existing $4 report unlock."
+                : "Free preview · Check full report access when you open your Dossier."}
           </p>
         )}
 

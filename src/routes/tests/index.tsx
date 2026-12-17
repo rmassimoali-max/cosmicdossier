@@ -1,5 +1,8 @@
 import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { CompleteDossierOffer } from "@/components/cosmic/CompleteDossierOffer";
+import { PremiumProductAccess } from "@/components/cosmic/PremiumProductAccess";
+import { usePremiumAccess } from "@/lib/dossier-access/presentation-context";
+import { productAccessPresentation } from "@/lib/dossier-access/presentation";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
@@ -46,6 +49,9 @@ export const Route = createFileRoute("/tests/")({
 
 function TestsHub() {
   const { available, evolutionaryAvailable, passAvailable } = Route.useLoaderData();
+  const snapshot = usePremiumAccess();
+  const psy5Access = productAccessPresentation(snapshot, "psy5");
+  const evolutionaryAccess = productAccessPresentation(snapshot, "evolutionary");
   return (
     <main className="relative min-h-screen">
       <StarField count={45} />
@@ -68,15 +74,16 @@ function TestsHub() {
               An in-depth, scientifically grounded 33-scale psychological trait profile modeled on
               the PSY-5 framework. Includes detailed trait breakdowns and printable results.
             </p>
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-2xl text-gold">$4.00</span>
-              <span className="text-xs text-muted-foreground">One-time assessment unlock</span>
-            </p>
+            <PremiumProductAccess product="psy5" large />
             <a
               href="/assessments/comprehensive-psy5-personality-inventory"
               className="mt-5 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
             >
-              Unlock Full Assessment →
+              {psy5Access === "owned"
+                ? "Open Full Assessment →"
+                : psy5Access === "available"
+                  ? "Unlock Full Assessment →"
+                  : "Open Assessment →"}
             </a>
           </section>
         )}
@@ -95,15 +102,12 @@ function TestsHub() {
               Account required. Original educational instrument without validated clinical
               thresholds; not a diagnosis.
             </p>
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-2xl text-gold">$4.00</span>
-              <span className="text-xs text-muted-foreground">One-time full report unlock</span>
-            </p>
+            <PremiumProductAccess product="evolutionary" large />
             <a
               href="/assessments/evolutionary-personality-inventory"
               className="mt-5 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
             >
-              Start Assessment →
+              {evolutionaryAccess === "available" ? "Start Assessment →" : "Open Assessment →"}
             </a>
           </section>
         )}

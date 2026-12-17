@@ -1,4 +1,5 @@
 import { CompleteDossierLink } from "@/components/cosmic/CompleteDossierLink";
+import { notifyDossierAccessChanged } from "@/lib/unlock";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { loadStripe } from "@stripe/stripe-js";
@@ -146,6 +147,7 @@ export function EvolutionaryAssessment() {
       const p = await checkout();
       if (p.alreadyPaid) {
         setReport(await read());
+        notifyDossierAccessChanged(true);
         return;
       }
       setPayment({
@@ -161,6 +163,7 @@ export function EvolutionaryAssessment() {
       if (!result?.paid) throw new Error("Payment not verified.");
       setReport(result);
       setPayment(null);
+      notifyDossierAccessChanged(true);
     });
   return (
     <main className="mx-auto max-w-4xl px-5 py-24">

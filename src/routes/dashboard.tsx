@@ -2,9 +2,23 @@ import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.func
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { BookOpen, ClipboardList, FolderOpen, Heart, Settings, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  CheckCircle2,
+  ClipboardList,
+  FolderOpen,
+  Heart,
+  Settings,
+  Sparkles,
+} from "lucide-react";
 import { canGenerateDossier, useSession } from "@/lib/session";
 import { useUnlocked } from "@/lib/unlock";
+import { usePremiumAccess } from "@/lib/dossier-access/presentation-context";
+import {
+  productAccessPresentation,
+  unlockedProductCount,
+  verifiedAccess,
+} from "@/lib/dossier-access/presentation";
 import { downloadDossierPdf } from "@/lib/pdf";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import {
@@ -70,6 +84,10 @@ const destinations = [
 
 function DashboardPage() {
   const { available: passAvailable } = Route.useLoaderData();
+  const snapshot = usePremiumAccess();
+  const access = verifiedAccess(snapshot);
+  const ownedCount = unlockedProductCount(snapshot);
+  const evolutionaryAccess = productAccessPresentation(snapshot, "evolutionary");
   const session = useSession();
   const unlocked = useUnlocked();
   const getAccount = useServerFn(getCurrentAccount);
@@ -200,6 +218,17 @@ function DashboardPage() {
         <p className="tracking-cosmic text-xs text-primary">Cosmic Dossier / Private Account</p>
         <h1 className="mt-3 font-display text-4xl text-gold sm:text-5xl">My Dashboard</h1>
         <p className="mt-3 text-muted-foreground">Your universe, organized.</p>
+        {passAvailable && ownedCount > 0 && (
+          <Link
+            to="/pricing"
+            className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-4 py-2 text-sm text-primary"
+          >
+            <CheckCircle2 className="size-4" aria-hidden="true" />
+            {access?.hasCompleteAccess
+              ? "Complete access active"
+              : `${ownedCount} of 3 premium products unlocked`}
+          </Link>
+        )}
         <p className="mt-6 text-sm text-foreground/90">
           Signed in as <span className="break-all text-primary">{email}</span>
         </p>
@@ -226,7 +255,9 @@ function DashboardPage() {
               <h3 className="font-display text-2xl text-foreground">{item.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {item.title === "Purchases & Unlocks" && passAvailable
-                  ? "Review your premium access, restore eligible purchases and see your personalized upgrade price."
+                  ? access?.hasCompleteAccess
+                    ? "All three premium products are unlocked on your account."
+                    : "Review your premium access, restore eligible purchases and see your personalized upgrade price."
                   : item.description}
               </p>
               <Link
@@ -356,7 +387,13 @@ function DashboardPage() {
             Evolutionary Personality &amp; Clinical Distress Inventory
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            120 items · Free preview · $4.00 full report · Account-saved assessment
+            120 items ·{" "}
+            {evolutionaryAccess === "owned"
+              ? "Full report unlocked"
+              : evolutionaryAccess === "available"
+                ? "Free preview · $4.00 full report"
+                : "Check report access"}{" "}
+            · Account-saved assessment
           </p>
           <p role="status" className="mt-4">
             {

@@ -1,4 +1,7 @@
-import { isCompleteDossierAccessEnabled as completeDossier } from "../src/lib/dossier-access/releaseConfig.mjs";
+import {
+  isCompleteDossierAccessEnabled as completeDossier,
+  isDossierAccessOriginAllowed,
+} from "../src/lib/dossier-access/releaseConfig.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -62,4 +65,41 @@ test("Production access requires the correct database and live Stripe keys", () 
   assert.equal(completeDossier(production), true);
   assert.equal(completeDossier({ ...production, SUPABASE_URL: env.SUPABASE_URL }), false);
   assert.equal(completeDossier({ ...production, STRIPE_SECRET_KEY: "sk_test_fixture" }), false);
+});
+
+test("only the exact deployment and branch preview origins are accepted", () => {
+  const preview = {
+    ...env,
+    VERCEL_URL: "cosmicdossier-preview.vercel.app",
+    VERCEL_BRANCH_URL: "cosmicdossier-git-feat-complete-dossier-pass-cosmicdossier.vercel.app",
+  };
+
+  assert.equal(isDossierAccessOriginAllowed(preview, "https://" + preview.VERCEL_URL), true);
+  assert.equal(isDossierAccessOriginAllowed(preview, "https://" + preview.VERCEL_BRANCH_URL), true);
+  assert.equal(isDossierAccessOriginAllowed(preview, "https://an-unrelated.vercel.app"), false);
+  assert.equal(
+    isDossierAccessOriginAllowed(preview, "https://" + preview.VERCEL_BRANCH_URL + ".evil.test"),
+    false,
+  );
+  assert.equal(isDossierAccessOriginAllowed(preview, undefined), false);
+  assert.equal(
+    isDossierAccessOriginAllowed(
+      { ...preview, VERCEL_GIT_COMMIT_REF: "another-branch" },
+      "https://" + preview.VERCEL_BRANCH_URL,
+    ),
+    false,
+  );
+});
+
+test("production does not accept a preview origin", () => {
+  const production = {
+    VERCEL_ENV: "production",
+    VERCEL_BRANCH_URL: "cosmicdossier-preview.vercel.app",
+  };
+
+  assert.equal(isDossierAccessOriginAllowed(production, "https://www.cosmicdossier.com"), true);
+  assert.equal(
+    isDossierAccessOriginAllowed(production, "https://" + production.VERCEL_BRANCH_URL),
+    false,
+  );
 });

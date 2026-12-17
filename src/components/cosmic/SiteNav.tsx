@@ -4,6 +4,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
 import { notifyDossierAccessChanged } from "@/lib/unlock";
+import { usePremiumAccess } from "@/lib/dossier-access/presentation-context";
+import { unlockedProductCount, verifiedAccess } from "@/lib/dossier-access/presentation";
 import { useEffect, useId, useRef, useState } from "react";
 import { CButton } from "@/components/cosmic/ui";
 
@@ -31,6 +33,9 @@ const SECTIONS: NavLink[] = [
 ];
 
 export function SiteNav() {
+  const snapshot = usePremiumAccess();
+  const completeAccess = verifiedAccess(snapshot)?.hasCompleteAccess === true;
+  const ownedCount = unlockedProductCount(snapshot);
   const [open, setOpen] = useState(false);
   const [passAvailable, setPassAvailable] = useState(false);
   const getPassAvailability = useServerFn(getCompleteDossierAvailability);
@@ -140,7 +145,7 @@ export function SiteNav() {
       }
       style={item.prominent ? { background: "var(--gradient-gold)" } : undefined}
     >
-      {item.label}
+      {item.to === "/pricing" && accountEmail && ownedCount > 0 ? "My Premium Access" : item.label}
     </Link>
   );
 
@@ -193,6 +198,13 @@ export function SiteNav() {
             >
               <span className="min-w-0">
                 <span className="block truncate">My Account</span>
+                {completeAccess ? (
+                  <span className="block text-[0.65rem] text-primary">Complete access</span>
+                ) : ownedCount > 0 ? (
+                  <span className="block text-[0.65rem] text-primary">
+                    {ownedCount} of 3 unlocked
+                  </span>
+                ) : null}
               </span>
               <span aria-hidden="true">⌄</span>
             </button>
@@ -205,6 +217,15 @@ export function SiteNav() {
                 <Link to="/dashboard" className="rounded px-3 py-2 text-sm hover:text-primary">
                   My Dashboard
                 </Link>
+                {(passAvailable || ownedCount > 0) && (
+                  <Link
+                    to="/pricing"
+                    onClick={() => setAccountOpen(false)}
+                    className="rounded px-3 py-2 text-sm hover:text-primary"
+                  >
+                    Manage premium access
+                  </Link>
+                )}
                 <a
                   href="/account"
                   onClick={() => setAccountOpen(false)}

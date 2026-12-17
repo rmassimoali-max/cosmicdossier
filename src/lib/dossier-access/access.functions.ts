@@ -1,4 +1,4 @@
-import { isCompleteDossierAccessEnabled } from "./releaseConfig.mjs";
+import { isCompleteDossierAccessEnabled, isDossierAccessOriginAllowed } from "./releaseConfig.mjs";
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie, getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
@@ -18,14 +18,7 @@ function requireAccessEnabled() {
 function requireOrigin() {
   const origin = getRequestHeader("origin");
 
-  const expected =
-    process.env["VERCEL_ENV"] === "preview"
-      ? "https://" + process.env["VERCEL_URL"]
-      : process.env["NODE_ENV"] === "development"
-        ? "http://localhost:8080"
-        : "https://www.cosmicdossier.com";
-
-  if (!origin || origin !== expected) throw new Error("Invalid request origin.");
+  if (!isDossierAccessOriginAllowed(process.env, origin)) throw new Error("Invalid request origin.");
 }
 
 async function requireAccount() {
@@ -74,6 +67,21 @@ export const getCompleteDossierAccess = createServerFn({
   const account = await requireAccount();
 
   return readAccountDossierAccess(account.userId);
+});
+
+/** Account-scoped display information; checkout and report gates verify independently. */
+export const getPremiumAccessDisplay = createServerFn({
+  method: "POST",
+}).handler(async () => {
+  if (!isCompleteDossierAccessEnabled(process.env)) return { status: "disabled" as const };
+
+  requireOrigin();
+
+  if (!getCookie("cd_auth_access") || getCookie("cd_auth_recovery"))
+    return { status: "guest" as const };
+
+  const account = await requireAccount();
+  return { status: "ready" as const, access: await readAccountDossierAccess(account.userId) };
 });
 
 export const restoreLegacyDossierPurchase = createServerFn({

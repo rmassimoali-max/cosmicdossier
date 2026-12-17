@@ -1,5 +1,13 @@
 import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { CompleteDossierOffer } from "@/components/cosmic/CompleteDossierOffer";
+import { PremiumProductAccess } from "@/components/cosmic/PremiumProductAccess";
+import { usePremiumAccess } from "@/lib/dossier-access/presentation-context";
+import {
+  productAccessPresentation,
+  displayedPassPrice,
+  displayDollars,
+  verifiedAccess,
+} from "@/lib/dossier-access/presentation";
 import { useRef, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -73,6 +81,11 @@ const TOPICS = [
 
 function Landing() {
   const { available, evolutionaryAvailable, passAvailable } = Route.useLoaderData();
+  const snapshot = usePremiumAccess();
+  const psy5Access = productAccessPresentation(snapshot, "psy5");
+  const evolutionaryAccess = productAccessPresentation(snapshot, "evolutionary");
+  const passPrice = displayedPassPrice(snapshot);
+  const completeAccess = verifiedAccess(snapshot)?.hasCompleteAccess === true;
   const [active, setActive] = useState(0);
   const track = useRef<HTMLDivElement>(null);
 
@@ -102,9 +115,15 @@ function Landing() {
           Build My Dossier →
         </Link>
         <p className="mt-4 text-xs text-muted-foreground">
-          {passAvailable
-            ? "Free preview · Individual unlocks from $4 · Complete Pass $10"
-            : "Free preview · $4 one-time full report unlock · no account required"}
+          {completeAccess
+            ? "Complete access active · All three premium products unlocked"
+            : passAvailable
+              ? passPrice === null
+                ? "Free preview · View your premium access"
+                : passPrice < 1000
+                  ? `Free preview · Your Complete Pass upgrade: ${displayDollars(passPrice)}`
+                  : "Free preview · Individual unlocks from $4 · Complete Pass $10"
+              : "Free preview · $4 one-time full report unlock · no account required"}
         </p>
       </section>
 
@@ -169,15 +188,16 @@ function Landing() {
               <p className="mt-2 text-xs text-muted-foreground">
                 Educational, not a clinical diagnosis.
               </p>
-              <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="font-display text-2xl text-gold">$4.00</span>
-                <span className="text-xs text-muted-foreground">One-time assessment unlock</span>
-              </p>
+              <PremiumProductAccess product="psy5" />
               <a
                 href="/assessments/comprehensive-psy5-personality-inventory"
                 className="mt-5 flex min-h-11 items-center text-primary"
               >
-                Unlock Full Assessment →
+                {psy5Access === "owned"
+                  ? "Open Full Assessment →"
+                  : psy5Access === "available"
+                    ? "Unlock Full Assessment →"
+                    : "Open Assessment →"}
               </a>
             </article>
           )}
@@ -196,15 +216,12 @@ function Landing() {
               <p className="mt-2 text-xs text-muted-foreground">
                 Account required. Educational, not clinically validated or diagnostic.
               </p>
-              <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="font-display text-2xl text-gold">$4.00</span>
-                <span className="text-xs text-muted-foreground">One-time full report unlock</span>
-              </p>
+              <PremiumProductAccess product="evolutionary" />
               <a
                 href="/assessments/evolutionary-personality-inventory"
                 className="mt-5 flex min-h-11 items-center text-primary"
               >
-                Start Assessment →
+                {evolutionaryAccess === "available" ? "Start Assessment →" : "Open Assessment →"}
               </a>
             </article>
           )}
