@@ -51,7 +51,7 @@ import { Route as AssessmentsComprehensivePsy5PersonalityInventoryRouteImport } 
 import { Route as AssessmentsEvolutionaryPersonalityInventoryRouteImport } from './routes/assessments.evolutionary-personality-inventory'
 import { Route as AttachmentIndexRouteImport } from './routes/attachment/index'
 import { Route as AttachmentSlugRouteImport } from './routes/attachment/$slug'
-import { Route as ApiStripeDossierWebhookRouteImport } from './routes/api/stripe/dossier-webhook'
+import { Route as StripeDossierWebhookRouteImport } from './routes/stripe/dossier-webhook'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthConfirmedRouteImport } from './routes/auth/confirmed'
 import { Route as GuidesAstrologyAndSynastryRouteImport } from './routes/guides/astrology-and-synastry'
@@ -296,9 +296,9 @@ const AttachmentSlugRoute = AttachmentSlugRouteImport.update({
   path: '/attachment/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiStripeDossierWebhookRoute = ApiStripeDossierWebhookRouteImport.update({
-  id: '/api/stripe/dossier-webhook',
-  path: '/api/stripe/dossier-webhook',
+const StripeDossierWebhookRoute = StripeDossierWebhookRouteImport.update({
+  id: '/stripe/dossier-webhook',
+  path: '/stripe/dossier-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -460,7 +460,7 @@ export interface FileRoutesByFullPath {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
-  '/api/stripe/dossier-webhook': typeof ApiStripeDossierWebhookRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
@@ -528,7 +528,7 @@ export interface FileRoutesByTo {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
-  '/api/stripe/dossier-webhook': typeof ApiStripeDossierWebhookRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
@@ -597,7 +597,7 @@ export interface FileRoutesById {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
-  '/api/stripe/dossier-webhook': typeof ApiStripeDossierWebhookRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
@@ -667,7 +667,7 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
-    | '/api/stripe/dossier-webhook'
+    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
@@ -735,7 +735,7 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
-    | '/api/stripe/dossier-webhook'
+    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
@@ -803,7 +803,7 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
-    | '/api/stripe/dossier-webhook'
+    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
@@ -872,7 +872,7 @@ export interface RootRouteChildren {
   AssessmentsComprehensivePsy5PersonalityInventoryRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   AssessmentsEvolutionaryPersonalityInventoryRoute: typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   AttachmentSlugRoute: typeof AttachmentSlugRoute
-  ApiStripeDossierWebhookRoute: typeof ApiStripeDossierWebhookRoute
+  StripeDossierWebhookRoute: typeof StripeDossierWebhookRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmedRoute: typeof AuthConfirmedRoute
   GuidesAstrologyAndSynastryRoute: typeof GuidesAstrologyAndSynastryRoute
@@ -1198,11 +1198,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AttachmentSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/stripe/dossier-webhook': {
-      id: '/api/stripe/dossier-webhook'
-      path: '/api/stripe/dossier-webhook'
-      fullPath: '/api/stripe/dossier-webhook'
-      preLoaderRoute: typeof ApiStripeDossierWebhookRouteImport
+    '/stripe/dossier-webhook': {
+      id: '/stripe/dossier-webhook'
+      path: '/stripe/dossier-webhook'
+      fullPath: '/stripe/dossier-webhook'
+      preLoaderRoute: typeof StripeDossierWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -1414,7 +1414,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentsEvolutionaryPersonalityInventoryRoute:
     AssessmentsEvolutionaryPersonalityInventoryRoute,
   AttachmentSlugRoute: AttachmentSlugRoute,
-  ApiStripeDossierWebhookRoute: ApiStripeDossierWebhookRoute,
+  StripeDossierWebhookRoute: StripeDossierWebhookRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmedRoute: AuthConfirmedRoute,
   GuidesAstrologyAndSynastryRoute: GuidesAstrologyAndSynastryRoute,

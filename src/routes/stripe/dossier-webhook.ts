@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/api/stripe/dossier-webhook")({
+export const Route = createFileRoute("/stripe/dossier-webhook")({
   server: {
     handlers: {
       GET: () => new Response(null, { status: 405, headers: { Allow: "POST" } }),
