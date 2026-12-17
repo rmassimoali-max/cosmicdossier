@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { evolutionaryFaq } from "@/components/cosmic/evolutionary/EvolutionaryEducation";
+import { evolutionaryFaq } from "@/lib/assessments/evolutionary/education";
 import { EvolutionaryAssessment } from "@/components/cosmic/evolutionary/EvolutionaryAssessment";
 import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
 
