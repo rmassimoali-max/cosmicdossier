@@ -83,6 +83,31 @@ function ArticlesIndex() {
             </button>
           )}
         </div>
+        {terms.length === 0 && (
+          <section className="panel mt-6 space-y-3 p-6">
+            <h2 className="font-display text-2xl text-gold">
+              Understanding attachment in everyday life
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Explore how relational uncertainty can lead to{" "}
+              <a
+                href="/articles/why-some-people-need-reassurance-constantly"
+                className="text-primary underline"
+              >
+                repeated reassurance seeking
+              </a>{" "}
+              and how fear of disapproval can contribute to{" "}
+              <a
+                href="/articles/the-psychology-of-people-pleasing"
+                className="text-primary underline"
+              >
+                people-pleasing and self-silencing
+              </a>
+              . These practical guides distinguish protective patterns from ordinary emotional
+              needs.
+            </p>
+          </section>
+        )}
         {terms.length === 0 ? (
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {topics.map((topic) => {

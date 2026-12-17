@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
 import { articleIllustrations } from "@/lib/article-illustrations";
 import { Link } from "@tanstack/react-router";
@@ -38,7 +39,7 @@ export function GuideCard({ topic }: { topic: Topic }) {
   );
 }
 
-export function TopicPage({ topic }: { topic: Topic }) {
+export function TopicPage({ topic, companion }: { topic: Topic; companion?: ReactNode }) {
   const entries = searchIndex.filter((entry) => entry.topic === topic.id);
   return (
     <main className="relative min-h-screen">
@@ -61,6 +62,7 @@ export function TopicPage({ topic }: { topic: Topic }) {
           <h2 className="mb-4 font-display text-2xl">Start here</h2>
           <GuideCard topic={topic} />
         </section>
+        {companion}
         <section className="mt-8">
           <h2 className="font-display text-2xl">Dossier Case Files</h2>
           {entries.length ? (

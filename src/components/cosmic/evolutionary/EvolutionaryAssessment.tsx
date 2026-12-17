@@ -13,6 +13,7 @@ import {
   confirmEvolutionaryCheckout,
 } from "@/lib/assessments/evolutionary/assessment.functions";
 import { EvolutionaryResults } from "./EvolutionaryResults";
+import { EvolutionaryEducation } from "./EvolutionaryEducation";
 
 type Session = Awaited<ReturnType<typeof beginEvolutionary>>;
 type Report = Awaited<ReturnType<typeof evolutionaryReport>>;
@@ -312,6 +313,7 @@ export function EvolutionaryAssessment() {
           </div>
         </section>
       )}
+      {!report && (!session || session.attempt.submitted) && <EvolutionaryEducation />}
       {error && (
         <p role="alert" className="mt-4 text-destructive">
           {error}

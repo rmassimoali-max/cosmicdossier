@@ -81,6 +81,7 @@ export const PERSONALITY_ARTICLES: Article[] = [
   },
   {
     slug: "the-psychology-of-people-pleasing",
+    dateModified: "2026-12-17",
     title: "The Psychology of People-Pleasing",
     category: "Personality & MBTI",
     excerpt:
@@ -137,6 +138,7 @@ export const PERSONALITY_ARTICLES: Article[] = [
       "Changing a longstanding pattern can require renegotiating expectations. Try: “I have often agreed to things without explaining what I actually wanted. I would like to be more direct so we can make decisions that work for both of us.” This acknowledges your contribution without assuming responsibility for someone else's disrespectful behavior.",
       "If you have already agreed to something you cannot manage, communicate promptly: “I said yes before checking my commitments. I need to revise that agreement. I can help for one hour, but not the entire day.” Where another person has reasonably relied on your promise, discuss practical ways to reduce the disruption.",
       "Relationships characterized by [secure attachment](/attachment/secure) generally allow room for negotiation and repair. Security does not mean that every boundary will be welcomed. It means that differences can be discussed without making continued acceptance conditional on constant compliance.",
+      "Repeated accommodation can resemble codependency when self-worth becomes tied to managing someone else's wellbeing. Reassurance seeking, by contrast, may focus on whether connection remains intact. Compare [codependency versus anxious attachment](/articles/codependency-vs-anxious-attachment) to distinguish these patterns without reducing a person to a label.",
       "## When additional support is useful",
       "If accommodation repeatedly interferes with work, health, finances or relationships, professional support may help identify the factors maintaining it. Therapy can provide a setting to examine feared consequences, practice communication and address related anxiety or trauma when appropriate. People-pleasing alone does not establish a mental health disorder.",
       "Explore the [attachment theory guide](/attachment) and [attachment style assessment](/tests/attachment-style) as educational resources. If you are in a relationship where asserting preferences leads to intimidation or violence, prioritize safety and confidential support rather than testing boundaries in circumstances that could put you at risk. The goal is not to become less caring. It is to make caring a choice that includes your own wellbeing.",

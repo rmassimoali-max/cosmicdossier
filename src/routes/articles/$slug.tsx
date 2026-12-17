@@ -730,6 +730,7 @@ export const Route = createFileRoute("/articles/$slug")({
             author: { "@type": "Organization", name: "Cosmic Dossier Editorial Team" },
           }
         : {}),
+      ...(loaderData.dateModified ? { dateModified: loaderData.dateModified } : {}),
     };
     const faq = articleFaq(loaderData.content);
     return {
@@ -828,37 +829,45 @@ function ArticlePage() {
           <p className="mt-4 text-xs text-muted-foreground">
             {article.readTime} ·{" "}
             {isTherapy ? "Cosmic Dossier Editorial Team" : "Cosmic Dossier Editorial"}
-            {clinicalContrasts[article.slug] && (
-              <div className="panel mt-8 space-y-3 p-5 text-sm leading-relaxed text-muted-foreground">
-                {(clinicalContrasts[article.slug] ?? []).map(([slug, before, after]) => {
-                  const pd = PERSONALITY_DISORDERS.find((item) => item.slug === slug);
-                  return pd ? (
-                    <p key={slug}>
-                      {before}{" "}
-                      <Link
-                        to="/personality-disorders/$slug"
-                        params={{ slug }}
-                        className="text-primary underline"
-                      >
-                        {pd.name}
-                      </Link>
-                      , {after}
-                    </p>
-                  ) : null;
-                })}
-                <p>
-                  These distinctions are educational, not a basis for diagnosing yourself or another
-                  person.
-                </p>
-              </div>
-            )}
-            {isTherapy && (
+            {(article.dateModified ?? (isTherapy ? therapyDate : undefined)) && (
               <>
                 {" "}
-                · Updated <time dateTime={therapyDate}>November 30, 2026</time>
+                · Updated{" "}
+                <time dateTime={article.dateModified ?? therapyDate}>
+                  {new Intl.DateTimeFormat("en-US", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }).format(new Date((article.dateModified ?? therapyDate) + "T00:00:00Z"))}
+                </time>
               </>
             )}
           </p>
+          {clinicalContrasts[article.slug] && (
+            <div className="panel mt-8 space-y-3 p-5 text-sm leading-relaxed text-muted-foreground">
+              {(clinicalContrasts[article.slug] ?? []).map(([slug, before, after]) => {
+                const pd = PERSONALITY_DISORDERS.find((item) => item.slug === slug);
+                return pd ? (
+                  <p key={slug}>
+                    {before}{" "}
+                    <Link
+                      to="/personality-disorders/$slug"
+                      params={{ slug }}
+                      className="text-primary underline"
+                    >
+                      {pd.name}
+                    </Link>
+                    , {after}
+                  </p>
+                ) : null;
+              })}
+              <p>
+                These distinctions are educational, not a basis for diagnosing yourself or another
+                person.
+              </p>
+            </div>
+          )}
         </header>
 
         {isTherapy && (
@@ -1557,7 +1566,13 @@ function ArticlePage() {
                           {stacks.map(([type, ...functions]) => (
                             <tr key={type} className="border-b border-primary/10">
                               <th scope="row" className="px-2 py-2 font-medium">
-                                {type}
+                                <Link
+                                  to="/mbti/$type"
+                                  params={{ type: type?.toLowerCase() ?? "" }}
+                                  className="text-primary underline"
+                                >
+                                  {type}
+                                </Link>
                               </th>
                               {functions.map((fn) => (
                                 <td key={fn} className="px-2 py-2">
@@ -1728,6 +1743,34 @@ function ArticlePage() {
             })}
           </div>
         </div>
+
+        {article.slug === "the-five-love-languages" && (
+          <aside className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-2xl text-gold">Explore your affection preferences</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Use the free Love Styles assessment to compare five forms of affection. Treat scores
+              as a conversation starter, not a compatibility prediction or a clinical measure.
+            </p>
+            <a
+              href="/tests/love-styles"
+              className="mt-4 inline-block rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
+            >
+              Take the free Love Styles assessment →
+            </a>
+          </aside>
+        )}
+        {article.slug === "what-resilience-really-means" && (
+          <aside className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">Reflect on your coping resources</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              The free original 12-item reflection explores self-reported adaptation, support and
+              recovery. It is not a standardized or diagnostic resilience scale.
+            </p>
+            <a href="/tests/resilience" className="mt-3 inline-block text-primary underline">
+              Take the free Resilience assessment →
+            </a>
+          </aside>
+        )}
 
         {isTherapy && (
           <section className="panel mt-8 p-5">
