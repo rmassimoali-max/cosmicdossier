@@ -1,7 +1,9 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { reconcileEvolutionaryAccount, removeLocalEvolutionarySummary } from "@/lib/session";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
+import { notifyDossierAccessChanged } from "@/lib/unlock";
 import { useEffect, useId, useRef, useState } from "react";
 import { CButton } from "@/components/cosmic/ui";
 
@@ -15,6 +17,7 @@ const SECTIONS: NavLink[] = [
   { label: "Home", to: "/" },
   { label: "My Dashboard", to: "/dashboard" },
   { label: "Assessments", to: "/tests" },
+  { label: "Pricing & Complete Pass", to: "/pricing" },
   { label: "Archetypes", to: "/archetype" },
   { label: "Astrology & Synastry", to: "/systems/$slug", params: { slug: "astrology" } },
   { label: "Articles", to: "/articles" },
@@ -29,6 +32,25 @@ const SECTIONS: NavLink[] = [
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
+  const [passAvailable, setPassAvailable] = useState(false);
+  const getPassAvailability = useServerFn(getCompleteDossierAvailability);
+
+  useEffect(() => {
+    if (!open) return;
+    let active = true;
+
+    void getPassAvailability()
+      .then((result) => {
+        if (active) setPassAvailable(result.available);
+      })
+      .catch(() => {
+        if (active) setPassAvailable(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [open, getPassAvailability]);
   const [checkoutActive, setCheckoutActive] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
@@ -49,6 +71,7 @@ export function SiteNav() {
         reconcileEvolutionaryAccount(account.accountId);
         setAccountEmail(account.email);
         setAccountStatus("ready");
+        notifyDossierAccessChanged();
       })
       .catch(() => {
         if (active) setAccountStatus("error");
@@ -197,6 +220,7 @@ export function SiteNav() {
                     void signOut()
                       .then(() => {
                         setAccountEmail(null);
+                        notifyDossierAccessChanged(true);
                         setAccountOpen(false);
                       })
                       .catch(() => setAccountStatus("error"));
@@ -228,7 +252,10 @@ export function SiteNav() {
             className="h-auto w-full"
           />
         </Link>
-        {SECTIONS.filter((item) => item.to !== "/dashboard" || accountEmail).map(renderLink)}
+        {SECTIONS.filter(
+          (item) =>
+            (item.to !== "/dashboard" || accountEmail) && (item.to !== "/pricing" || passAvailable),
+        ).map(renderLink)}
       </nav>
     </div>
   );

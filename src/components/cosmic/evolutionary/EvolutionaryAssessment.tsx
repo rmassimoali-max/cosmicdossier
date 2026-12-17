@@ -1,3 +1,4 @@
+import { CompleteDossierLink } from "@/components/cosmic/CompleteDossierLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { loadStripe } from "@stripe/stripe-js";
@@ -195,6 +196,9 @@ export function EvolutionaryAssessment() {
             >
               Unlock full report ($4.00)
             </button>
+          )}
+          {!report.paid && !report.verificationUnavailable && !busy && !payment && (
+            <CompleteDossierLink />
           )}
           {payment && (
             <>

@@ -2,6 +2,10 @@ import { readSupabasePublicConfig } from "../../supabase-config";
 import { orderedItems, pages, pairs } from "./itemsData.server";
 import { scoreAssessment, type Responses } from "./scoringEngine";
 import { resumeAssessmentCheckout, verifyAssessmentPayment } from "./payment.server";
+import {
+  completeDossierAccessEnabled,
+  findVerifiedPassSession,
+} from "../../dossier-access/access.server";
 
 type Result = ReturnType<typeof scoreAssessment>;
 export interface Attempt {
@@ -112,7 +116,23 @@ export async function findPaidSession(userId: string): Promise<string | null> {
       return checkout.session_id;
     }
   }
-  return null;
+  const passSession = await findVerifiedPassSession(userId);
+
+  if (!passSession) return null;
+
+  // Preserve the existing attempt-to-purchase foreign key using
+  // the actual verified Stripe pass session.
+  if (!purchases.some((purchase) => purchase.session_id === passSession)) {
+    await database<Purchase[]>(
+      "psy5_purchases",
+      { on_conflict: "session_id" },
+      "POST",
+      { user_id: userId, session_id: passSession },
+      "resolution=ignore-duplicates,return=representation",
+    );
+  }
+
+  return passSession;
 }
 async function ownedAttempt(userId: string, id: string): Promise<Attempt> {
   if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Invalid attempt.");
@@ -122,8 +142,13 @@ async function ownedAttempt(userId: string, id: string): Promise<Attempt> {
     limit: "1",
   });
   const attempt = rows[0];
-  if (!attempt || !(await verifyAssessmentPayment(userId, attempt.session_id)))
-    throw new Error("Assessment access denied.");
+  if (!attempt || attempt.user_id !== userId) throw new Error("Assessment access denied.");
+
+  const authorized = completeDossierAccessEnabled()
+    ? Boolean(await findPaidSession(userId))
+    : await verifyAssessmentPayment(userId, attempt.session_id);
+
+  if (!authorized) throw new Error("Assessment access denied.");
   return attempt;
 }
 export async function loadLatestAttempt(userId: string) {
@@ -131,11 +156,15 @@ export async function loadLatestAttempt(userId: string) {
   if (!session) return null;
   const rows = await database<Attempt[]>("psy5_attempts", {
     user_id: "eq." + userId,
-    session_id: "eq." + session,
+    ...(completeDossierAccessEnabled() ? {} : { session_id: "eq." + session }),
     order: "started_at.desc",
     limit: "1",
   });
-  return rows[0] ?? null;
+  const attempt = rows[0];
+
+  if (attempt && attempt.user_id !== userId) throw new Error("Assessment ownership mismatch.");
+
+  return attempt ?? null;
 }
 export async function beginAttempt(userId: string) {
   const existing = await loadLatestAttempt(userId);

@@ -23,6 +23,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InputRouteImport } from './routes/input'
 import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReferencesRouteImport } from './routes/references'
 import { Route as ReportRouteImport } from './routes/report'
@@ -142,6 +143,11 @@ const InputRoute = InputRouteImport.update({
 const MethodologyRoute = MethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -424,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
   '/methodology': typeof MethodologyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
@@ -490,6 +497,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
   '/methodology': typeof MethodologyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
@@ -557,6 +565,7 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/input': typeof InputRoute
   '/methodology': typeof MethodologyRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/references': typeof ReferencesRoute
   '/report': typeof ReportRoute
@@ -625,6 +634,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/input'
     | '/methodology'
+    | '/pricing'
     | '/privacy'
     | '/references'
     | '/report'
@@ -691,6 +701,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/input'
     | '/methodology'
+    | '/pricing'
     | '/privacy'
     | '/references'
     | '/report'
@@ -757,6 +768,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/input'
     | '/methodology'
+    | '/pricing'
     | '/privacy'
     | '/references'
     | '/report'
@@ -824,6 +836,7 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   InputRoute: typeof InputRoute
   MethodologyRoute: typeof MethodologyRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReferencesRoute: typeof ReferencesRoute
   ReportRoute: typeof ReportRoute
@@ -974,6 +987,13 @@ declare module '@tanstack/react-router' {
       path: '/methodology'
       fullPath: '/methodology'
       preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1344,6 +1364,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   InputRoute: InputRoute,
   MethodologyRoute: MethodologyRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReferencesRoute: ReferencesRoute,
   ReportRoute: ReportRoute,

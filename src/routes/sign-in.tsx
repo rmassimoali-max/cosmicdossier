@@ -1,9 +1,11 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { registerAccount, signInWithPassword } from "@/lib/auth.functions";
 
 export const Route = createFileRoute("/sign-in")({
+  loader: () => getCompleteDossierAvailability(),
   head: () => ({
     meta: [{ title: "Sign in | Cosmic Dossier" }, { name: "robots", content: "noindex, nofollow" }],
   }),
@@ -11,6 +13,7 @@ export const Route = createFileRoute("/sign-in")({
 });
 
 function SignInPage() {
+  const { available: passAvailable } = Route.useLoaderData();
   const register = useServerFn(registerAccount);
   const signIn = useServerFn(signInWithPassword);
   const [mode, setMode] = useState<"sign-in" | "register">("sign-in");
@@ -22,6 +25,11 @@ function SignInPage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const destination =
+      new URLSearchParams(window.location.search).get("next") === "pricing"
+        ? "/pricing"
+        : "/dashboard";
+
     if (pending) return;
     setPending(true);
     setError("");
@@ -30,7 +38,7 @@ function SignInPage() {
       if (mode === "register") {
         const result = await register({ data: { email, password } });
         if (result.signedIn) {
-          window.location.assign("/dashboard");
+          window.location.assign(destination);
           return;
         }
         setMessage(
@@ -39,7 +47,7 @@ function SignInPage() {
         setMode("sign-in");
       } else {
         await signIn({ data: { email, password } });
-        window.location.assign("/dashboard");
+        window.location.assign(destination);
       }
     } catch {
       setError(
@@ -126,7 +134,9 @@ function SignInPage() {
           {mode === "register" ? "Already have an account? Sign in" : "New here? Create an account"}
         </button>
         <p className="mt-5 text-xs text-muted-foreground">
-          Accounts do not yet save dossiers or restore purchases. Those features are coming next.
+          {passAvailable
+            ? "Your account saves eligible assessment results and premium access. Integrated dossier data remains on your device."
+            : "Accounts do not yet save dossiers or restore purchases. Those features are coming next."}
         </p>
         <Link to="/tests" className="mt-4 block text-sm text-primary">
           Explore free assessments instead

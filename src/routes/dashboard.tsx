@@ -1,3 +1,4 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -17,6 +18,7 @@ import {
 } from "@/lib/assessments/evolutionary/assessment.functions";
 
 export const Route = createFileRoute("/dashboard")({
+  loader: () => getCompleteDossierAvailability(),
   head: () => ({
     meta: [
       { title: "My Dashboard | Cosmic Dossier" },
@@ -67,6 +69,7 @@ const destinations = [
 ] as const;
 
 function DashboardPage() {
+  const { available: passAvailable } = Route.useLoaderData();
   const session = useSession();
   const unlocked = useUnlocked();
   const getAccount = useServerFn(getCurrentAccount);
@@ -222,7 +225,9 @@ function DashboardPage() {
               <item.icon aria-hidden="true" className="mb-3 size-6 text-primary" />
               <h3 className="font-display text-2xl text-foreground">{item.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {item.description}
+                {item.title === "Purchases & Unlocks" && passAvailable
+                  ? "Review your premium access, restore eligible purchases and see your personalized upgrade price."
+                  : item.description}
               </p>
               <Link
                 to={
@@ -230,7 +235,9 @@ function DashboardPage() {
                   (session.dossier?.p1 ||
                     (session.hasGeneratedDossier && canGenerateDossier(session)))
                     ? "/report"
-                    : item.to
+                    : item.title === "Purchases & Unlocks" && passAvailable
+                      ? "/pricing"
+                      : item.to
                 }
                 search={item.title === "Relationship Insights" ? { mode: "synastry" } : {}}
                 className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full border border-primary/40 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring"
@@ -243,7 +250,9 @@ function DashboardPage() {
                       : session.p1.name.trim()
                         ? "Continue Building"
                         : "Build My Dossier"
-                  : item.action}{" "}
+                  : item.title === "Purchases & Unlocks" && passAvailable
+                    ? "Manage premium access"
+                    : item.action}{" "}
                 →
               </Link>
               {item.title === "My Dossiers" && unlocked && session.dossier?.p1 ? (

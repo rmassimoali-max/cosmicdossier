@@ -1,3 +1,5 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
+import { CompleteDossierOffer } from "@/components/cosmic/CompleteDossierOffer";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
@@ -7,11 +9,16 @@ import { TEST_CATEGORIES, testsInCategory } from "@/lib/tests";
 
 export const Route = createFileRoute("/tests/")({
   loader: async () => {
-    const [psy5, evolutionary] = await Promise.all([
+    const [psy5, evolutionary, pass] = await Promise.all([
       assessmentAvailability(),
       evolutionaryAvailability(),
+      getCompleteDossierAvailability(),
     ]);
-    return { available: psy5.available, evolutionaryAvailable: evolutionary.available };
+    return {
+      available: psy5.available,
+      evolutionaryAvailable: evolutionary.available,
+      passAvailable: pass.available,
+    };
   },
   head: () => ({
     meta: [
@@ -38,7 +45,7 @@ export const Route = createFileRoute("/tests/")({
 });
 
 function TestsHub() {
-  const { available, evolutionaryAvailable } = Route.useLoaderData();
+  const { available, evolutionaryAvailable, passAvailable } = Route.useLoaderData();
   return (
     <main className="relative min-h-screen">
       <StarField count={45} />
@@ -46,6 +53,11 @@ function TestsHub() {
         <SectionTitle as="h1" kicker="THE TEST LIBRARY">
           Know the instrument.
         </SectionTitle>
+        {passAvailable && (
+          <div className="mt-6">
+            <CompleteDossierOffer />
+          </div>
+        )}
         {available && (
           <section className="panel mt-6 border border-primary/40 p-6 sm:p-8">
             <p className="tracking-cosmic text-xs text-primary">PREMIUM ASSESSMENT</p>

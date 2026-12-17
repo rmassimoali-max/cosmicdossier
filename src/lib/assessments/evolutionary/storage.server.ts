@@ -6,6 +6,7 @@ import {
   type EvolutionaryResult,
 } from "../../../utils/scoreEvolutionaryInventory";
 import { resumeAssessmentCheckout, verifyAssessmentPayment } from "./payment.server";
+import { findVerifiedPassSession } from "../../dossier-access/access.server";
 
 interface Purchase {
   user_id: string;
@@ -112,7 +113,7 @@ export async function findPaidSession(userId: string): Promise<string | null> {
       return checkout.session_id;
     }
   }
-  return null;
+  return findVerifiedPassSession(userId);
 }
 
 async function loadAttempt(userId: string) {

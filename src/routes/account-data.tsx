@@ -1,6 +1,8 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/account-data")({
+  loader: () => getCompleteDossierAvailability(),
   head: () => ({
     meta: [
       { title: "Account & Data | Cosmic Dossier" },
@@ -14,6 +16,7 @@ export const Route = createFileRoute("/account-data")({
 });
 
 function Page() {
+  const { available: passAvailable } = Route.useLoaderData();
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">
       <p className="mb-3 text-xs uppercase tracking-widest text-primary">Cosmic Dossier</p>
@@ -32,6 +35,19 @@ function Page() {
             result does not necessarily remove copies you have downloaded or shared.
           </p>
         </section>
+        {passAvailable && (
+          <section>
+            <h2 className="mb-3 text-xl text-primary">Premium access and dossier storage</h2>
+            <p className="leading-relaxed text-muted-foreground">
+              Account-linked premium access can be verified when you sign in on another device. This
+              does not transfer locally stored dossier data. Keep your exported reports and use the
+              same account to access eligible saved assessments and premium purchases.
+            </p>
+            <a href="/pricing" className="mt-3 inline-block text-primary underline">
+              Manage premium access
+            </a>
+          </section>
+        )}
         <section>
           <h2 className="mb-3 text-xl text-primary">Your privacy choices</h2>
           <p className="leading-relaxed text-muted-foreground">

@@ -71,6 +71,12 @@ function withSecurityHeaders(response: Response): Response {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (new URL(request.url).pathname === "/api/stripe/dossier-webhook") {
+        const { handleDossierWebhook } = await import("./lib/dossier-access/webhook.server");
+
+        return withSecurityHeaders(await handleDossierWebhook(request));
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return withSecurityHeaders(await normalizeCatastrophicSsrResponse(request, response));

@@ -1,6 +1,8 @@
+import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/billing")({
+  loader: () => getCompleteDossierAvailability(),
   head: () => ({
     meta: [
       { title: "Payments & Billing | Cosmic Dossier" },
@@ -14,6 +16,7 @@ export const Route = createFileRoute("/billing")({
 });
 
 function Page() {
+  const { available: passAvailable } = Route.useLoaderData();
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">
       <p className="mb-3 text-xs uppercase tracking-widest text-primary">Cosmic Dossier</p>
@@ -26,6 +29,19 @@ function Page() {
             processes payments; never send card details to support.
           </p>
         </section>
+        {passAvailable && (
+          <section>
+            <h2 className="mb-3 text-xl text-primary">Complete Dossier Pass</h2>
+            <p className="leading-relaxed text-muted-foreground">
+              Individual premium unlocks cost $4 each. The Complete Dossier Pass includes all three
+              for a standard one-time price of $10. Eligible verified previous payments reduce your
+              upgrade price. Account-linked access requires signing in.
+            </p>
+            <a href="/pricing" className="mt-3 inline-block text-primary underline">
+              View pricing, existing access and purchase recovery
+            </a>
+          </section>
+        )}
         <section>
           <h2 className="mb-3 text-xl text-primary">Trouble accessing a purchase</h2>
           <p className="leading-relaxed text-muted-foreground">
