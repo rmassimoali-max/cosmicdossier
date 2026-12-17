@@ -1,3 +1,4 @@
+import { ResultsPreview } from "./ResultsPreview";
 import { CompleteDossierLink } from "@/components/cosmic/CompleteDossierLink";
 import { notifyDossierAccessChanged } from "@/lib/unlock";
 import { useEffect, useRef, useState } from "react";
@@ -303,10 +304,7 @@ export function AssessmentPage({
             216 trait questions, four response validity checks, five domains and a detailed
             printable profile.
           </p>
-          <div aria-label="Sample trait result">
-            <p>Sample: Affective Lability · 65% · Elevated</p>
-            <progress className="w-full" max={100} value={65} />
-          </div>
+          {!payment && <ResultsPreview />}
           <p className="text-sm text-muted-foreground">{attribution}</p>
           <p className="text-sm text-muted-foreground">{disclaimer}</p>
           {paid ? (
