@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { evolutionaryFaq } from "@/lib/assessments/evolutionary/education";
 import { EvolutionaryAssessment } from "@/components/cosmic/evolutionary/EvolutionaryAssessment";
+import { EvolutionaryPreview } from "@/components/cosmic/evolutionary/EvolutionaryPreview";
 import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
 
 const title = "Evolutionary Personality & Clinical Distress Inventory | Cosmic Dossier";
@@ -51,6 +52,15 @@ export const Route = createFileRoute("/assessments/evolutionary-personality-inve
 });
 function InventoryRoute() {
   const { available, indexable } = Route.useLoaderData();
+  if (!available && import.meta.env.DEV)
+    return (
+      <main className="mx-auto max-w-4xl px-5 py-24">
+        <p className="mb-4 text-sm text-muted-foreground">
+          Development-only visual preview. Assessment and checkout are disabled.
+        </p>
+        <EvolutionaryPreview />
+      </main>
+    );
   if (!available)
     return (
       <main className="mx-auto max-w-3xl px-6 py-24">
