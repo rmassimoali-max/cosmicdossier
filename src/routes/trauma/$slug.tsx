@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { ClinicalClassificationCard } from "@/components/cosmic/ClinicalClassificationCard";
+import { buildMedicalConditions } from "@/lib/clinical-classification";
 import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { createFileRoute, notFound } from "@tanstack/react-router";
@@ -8,13 +11,6 @@ import { traumaTopics } from "@/lib/trauma";
 import { traumaGuides } from "@/lib/trauma-guides";
 
 const base = "https://www.cosmicdossier.com";
-const diagnoses = new Set([
-  "post-traumatic-stress-disorder",
-  "complex-ptsd",
-  "acute-stress-disorder",
-  "adjustment-disorders",
-]);
-
 export const Route = createFileRoute("/trauma/$slug")({
   loader: ({ params }) => {
     const topic = traumaTopics.find((entry) => entry.slug === params.slug);
@@ -29,14 +25,14 @@ export const Route = createFileRoute("/trauma/$slug")({
     const schemas = [
       {
         "@context": "https://schema.org",
-        "@type": diagnoses.has(topic.slug) ? "MedicalWebPage" : "Article",
+        "@type": topic.isDiagnosableCondition ? "MedicalWebPage" : "Article",
         name: topic.name,
         headline: topic.name,
         description: guide.description,
         url,
         mainEntityOfPage: url,
-        ...(diagnoses.has(topic.slug)
-          ? { about: { "@type": "MedicalCondition", name: topic.name } }
+        ...(topic.isDiagnosableCondition
+          ? { about: buildMedicalConditions(topic, url, guide.description) }
           : {}),
       },
       {
@@ -122,18 +118,17 @@ function TraumaPage() {
           </ul>
         </nav>
         {guide.sections.map((section, index) => (
-          <section
-            id={"section-" + (index + 1)}
-            key={section.heading}
-            className="panel mt-6 scroll-mt-24 p-6 sm:p-8"
-          >
-            <h2 className="font-display text-xl text-gold">{section.heading}</h2>
-            {section.paragraphs.map((p) => (
-              <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
-                {p}
-              </p>
-            ))}
-          </section>
+          <Fragment key={section.heading}>
+            {index === 1 && <ClinicalClassificationCard classification={topic} />}
+            <section id={"section-" + (index + 1)} className="panel mt-6 scroll-mt-24 p-6 sm:p-8">
+              <h2 className="font-display text-xl text-gold">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </section>
+          </Fragment>
         ))}
         <div id="comparisons" className="scroll-mt-24">
           {guide.comparisons.map((comparison) => (

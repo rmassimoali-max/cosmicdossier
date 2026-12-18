@@ -1,3 +1,5 @@
+import { getClinicalClassification } from "./clinical-classification";
+
 export const traumaGroups = [
   {
     id: "clinical",
@@ -13,7 +15,7 @@ export const traumaGroups = [
   },
 ] as const;
 
-export const traumaTopics = [
+const traumaTopicsData = [
   {
     slug: "post-traumatic-stress-disorder",
     group: "clinical",
@@ -77,5 +79,10 @@ export const traumaTopics = [
     classification: "Relational framework, not a standalone diagnosis",
   },
 ] as const;
+
+export const traumaTopics = traumaTopicsData.map((topic) => ({
+  ...topic,
+  ...getClinicalClassification("trauma", topic.slug),
+}));
 
 export type TraumaSlug = (typeof traumaTopics)[number]["slug"];

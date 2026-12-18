@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { ClinicalClassificationCard } from "@/components/cosmic/ClinicalClassificationCard";
+import { buildMedicalConditions } from "@/lib/clinical-classification";
 import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -7,22 +10,6 @@ import { neurodevelopmentalTopics } from "@/lib/neurodevelopmental";
 import { neurodevelopmentalGuides } from "@/lib/neurodevelopmental-guides";
 
 const base = "https://www.cosmicdossier.com";
-const conditionNames: Record<string, string[]> = {
-  "tic-disorders-and-tourette-syndrome": [
-    "Tourette syndrome",
-    "Persistent motor or vocal tic disorder",
-    "Provisional tic disorder",
-  ],
-  "communication-and-motor-disorders": [
-    "Language disorder",
-    "Childhood-onset fluency disorder",
-    "Developmental coordination disorder",
-  ],
-};
-const diagnoses = new Set<string>(
-  neurodevelopmentalTopics.filter((topic) => topic.group === "clinical").map((topic) => topic.slug),
-);
-
 export const Route = createFileRoute("/neurodevelopmental/$slug")({
   loader: ({ params }) => {
     const topic = neurodevelopmentalTopics.find((entry) => entry.slug === params.slug);
@@ -37,19 +24,14 @@ export const Route = createFileRoute("/neurodevelopmental/$slug")({
     const schemas = [
       {
         "@context": "https://schema.org",
-        "@type": diagnoses.has(topic.slug) ? "MedicalWebPage" : "Article",
+        "@type": topic.isDiagnosableCondition ? "MedicalWebPage" : "Article",
         name: topic.name,
         headline: topic.name,
         description: guide.description,
         url,
         mainEntityOfPage: url,
-        ...(diagnoses.has(topic.slug)
-          ? {
-              about: (conditionNames[topic.slug] ?? [topic.name]).map((name) => ({
-                "@type": "MedicalCondition",
-                name,
-              })),
-            }
+        ...(topic.isDiagnosableCondition
+          ? { about: buildMedicalConditions(topic, url, guide.description) }
           : {}),
       },
       {
@@ -143,18 +125,17 @@ function NeurodevelopmentalPage() {
           </ul>
         </nav>
         {guide.sections.map((section, index) => (
-          <section
-            id={"section-" + (index + 1)}
-            key={section.heading}
-            className="panel mt-6 scroll-mt-24 p-6 sm:p-8"
-          >
-            <h2 className="font-display text-xl text-gold">{section.heading}</h2>
-            {section.paragraphs.map((p) => (
-              <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
-                {p}
-              </p>
-            ))}
-          </section>
+          <Fragment key={section.heading}>
+            {index === 1 && <ClinicalClassificationCard classification={topic} />}
+            <section id={"section-" + (index + 1)} className="panel mt-6 scroll-mt-24 p-6 sm:p-8">
+              <h2 className="font-display text-xl text-gold">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </section>
+          </Fragment>
         ))}
         <div id="comparisons" className="scroll-mt-24">
           {guide.comparisons.map((comparison) => (

@@ -1,3 +1,5 @@
+import { getClinicalClassification } from "./clinical-classification";
+
 export const anxietyGroups = [
   {
     id: "core",
@@ -19,7 +21,7 @@ export const anxietyGroups = [
   },
 ] as const;
 
-export const anxietyDisorders = [
+const anxietyDisordersData = [
   {
     slug: "generalized-anxiety-disorder",
     group: "core",
@@ -89,6 +91,11 @@ export const anxietyDisorders = [
     tagline: "My body still reacts as if the past threat is happening right now.",
   },
 ] as const;
+
+export const anxietyDisorders = anxietyDisordersData.map((topic) => ({
+  ...topic,
+  ...getClinicalClassification("anxiety-disorders", topic.slug),
+}));
 
 export type AnxietySlug = (typeof anxietyDisorders)[number]["slug"];
 

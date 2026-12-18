@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { ClinicalClassificationCard } from "@/components/cosmic/ClinicalClassificationCard";
+import { buildMedicalConditions } from "@/lib/clinical-classification";
 import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
@@ -44,7 +47,9 @@ export const Route = createFileRoute("/anxiety-disorders/$slug")({
         name: disorder.name,
         description: guide.description,
         url,
-        about: { "@type": "MedicalCondition", name: disorder.name },
+        ...(disorder.isDiagnosableCondition
+          ? { about: buildMedicalConditions(disorder, url, guide.description) }
+          : {}),
         audience: { "@type": "MedicalAudience", audienceType: "Patient" },
       },
       {
@@ -114,59 +119,62 @@ function AnxietyPage() {
           </p>
         </header>
         {guide.sections.map((section, index) => (
-          <section key={section.heading} className="panel mt-6 p-6 sm:p-8">
-            <h2 className="font-display text-xl text-gold">{section.heading}</h2>
-            {section.paragraphs.map((p) => (
-              <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
-                {p}
-              </p>
-            ))}
-            {index === 1 && (
-              <div className="mt-6 overflow-x-auto">
-                <h3 className="font-display text-lg text-gold">
-                  Everyday traits vs. clinical threshold
-                </h3>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Broad educational contrasts, not a self-scoring checklist.
+          <Fragment key={section.heading}>
+            {index === 1 && <ClinicalClassificationCard classification={disorder} />}
+            <section className="panel mt-6 p-6 sm:p-8">
+              <h2 className="font-display text-xl text-gold">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
+                  {p}
                 </p>
-                <table className="mt-3 w-full min-w-[560px] border-collapse text-left text-xs leading-6 text-muted-foreground">
-                  <thead>
-                    <tr className="border-b border-primary/20 text-foreground">
-                      <th scope="col" className="p-3">
-                        Dimension
-                      </th>
-                      <th scope="col" className="p-3">
-                        Everyday / Healthy-Range Stress
-                      </th>
-                      <th scope="col" className="p-3">
-                        Clinical Disorder Threshold
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {guide.comparison.map(([dimension, everyday, clinical]) => (
-                      <tr key={dimension} className="border-b border-border/60 last:border-0">
-                        <th scope="row" className="p-3 text-foreground">
-                          {dimension}
+              ))}
+              {index === 1 && (
+                <div className="mt-6 overflow-x-auto">
+                  <h3 className="font-display text-lg text-gold">
+                    Everyday traits vs. clinical threshold
+                  </h3>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Broad educational contrasts, not a self-scoring checklist.
+                  </p>
+                  <table className="mt-3 w-full min-w-[560px] border-collapse text-left text-xs leading-6 text-muted-foreground">
+                    <thead>
+                      <tr className="border-b border-primary/20 text-foreground">
+                        <th scope="col" className="p-3">
+                          Dimension
                         </th>
-                        <td className="p-3">{everyday}</td>
-                        <td className="p-3">{clinical}</td>
+                        <th scope="col" className="p-3">
+                          Everyday / Healthy-Range Stress
+                        </th>
+                        <th scope="col" className="p-3">
+                          Clinical Disorder Threshold
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {section.heading === "Differential diagnosis and overlap" && (
-              <div className="mt-4 flex flex-wrap gap-3">
-                {guide.related.map((link) => (
-                  <a key={link.href} href={link.href} className="text-sm text-primary underline">
-                    {link.label} →
-                  </a>
-                ))}
-              </div>
-            )}
-          </section>
+                    </thead>
+                    <tbody>
+                      {guide.comparison.map(([dimension, everyday, clinical]) => (
+                        <tr key={dimension} className="border-b border-border/60 last:border-0">
+                          <th scope="row" className="p-3 text-foreground">
+                            {dimension}
+                          </th>
+                          <td className="p-3">{everyday}</td>
+                          <td className="p-3">{clinical}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {section.heading === "Differential diagnosis and overlap" && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {guide.related.map((link) => (
+                    <a key={link.href} href={link.href} className="text-sm text-primary underline">
+                      {link.label} →
+                    </a>
+                  ))}
+                </div>
+              )}
+            </section>
+          </Fragment>
         ))}
         <section className="panel mt-6 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Frequently asked questions</h2>

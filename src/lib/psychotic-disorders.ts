@@ -1,4 +1,6 @@
-export const psychoticTopics = [
+import { getClinicalClassification } from "./clinical-classification";
+
+const psychoticTopicsData = [
   {
     slug: "schizophrenia",
     name: "Schizophrenia",
@@ -84,6 +86,11 @@ export const psychoticTopics = [
     group: "supporting",
   },
 ] as const;
+
+export const psychoticTopics = psychoticTopicsData.map((topic) => ({
+  ...topic,
+  ...getClinicalClassification("psychotic-disorders", topic.slug),
+}));
 
 export type PsychoticSlug = (typeof psychoticTopics)[number]["slug"];
 

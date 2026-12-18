@@ -1,3 +1,5 @@
+import { getClinicalClassification } from "./clinical-classification";
+
 import { seasonalAffectiveGuide } from "./mood-seasonal-affective";
 import { mixedFeaturesGuide } from "./mood-mixed-features";
 import { anhedoniaGuide } from "./mood-anhedonia";
@@ -11,7 +13,7 @@ import { majorDepressiveGuide } from "./mood-major-depressive";
 import { persistentDepressiveGuide } from "./mood-persistent-depressive";
 import { premenstrualDysphoricGuide } from "./mood-premenstrual-dysphoric";
 
-export const moodTopics = [
+const moodTopicsData = [
   {
     slug: "major-depressive-disorder",
     name: "Major Depressive Disorder (MDD)",
@@ -97,6 +99,11 @@ export const moodTopics = [
     group: "supporting",
   },
 ] as const;
+
+export const moodTopics = moodTopicsData.map((topic) => ({
+  ...topic,
+  ...getClinicalClassification("mood-disorders", topic.slug),
+}));
 
 export type MoodSlug = (typeof moodTopics)[number]["slug"];
 
