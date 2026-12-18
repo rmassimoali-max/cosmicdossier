@@ -1,3 +1,5 @@
+import { ClinicalClassificationCard } from "@/components/cosmic/ClinicalClassificationCard";
+import { buildMedicalConditions } from "@/lib/clinical-classification";
 import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { NeurodevelopmentalRelated } from "@/components/cosmic/NeurodevelopmentalRelated";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -74,7 +76,7 @@ export const Route = createFileRoute("/personality-disorders/$slug")({
       name: loaderData.name,
       description,
       url,
-      about: { "@type": "MedicalCondition", name: loaderData.name },
+      about: buildMedicalConditions(loaderData, url, loaderData.overview),
       audience: { "@type": "MedicalAudience", audienceType: "Patient" },
       isPartOf: {
         "@type": "WebSite",
@@ -149,6 +151,8 @@ function PDPage() {
           <p className="mt-3 text-[0.98rem] leading-8 text-foreground/90">{pd.overview}</p>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">{clinical.overview}</p>
         </section>
+
+        <ClinicalClassificationCard classification={pd} />
 
         <section className="panel mt-6 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Core features</h2>

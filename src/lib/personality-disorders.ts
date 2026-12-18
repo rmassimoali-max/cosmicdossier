@@ -1,6 +1,8 @@
+import { getClinicalClassification, type ClinicalClassification } from "./clinical-classification";
+
 export type PDCluster = "A" | "B" | "C" | "other";
 
-export type PersonalityDisorder = {
+type PersonalityDisorderBase = {
   slug: string;
   name: string;
   cluster: PDCluster;
@@ -36,7 +38,7 @@ export const CLUSTER_INFO: Record<PDCluster, { label: string; description: strin
   },
 };
 
-export const PERSONALITY_DISORDERS: PersonalityDisorder[] = [
+const personalityDisorderData: PersonalityDisorderBase[] = [
   {
     slug: "paranoid",
     name: "Paranoid Personality Disorder",
@@ -280,6 +282,12 @@ export const PERSONALITY_DISORDERS: PersonalityDisorder[] = [
       "Treatment is generally tailored to the specific trait domains involved rather than a fixed protocol — the flexibility of this category is actually clinically useful, letting care target the actual pattern rather than forcing a fit.",
   },
 ];
+
+export type PersonalityDisorder = PersonalityDisorderBase & ClinicalClassification;
+
+export const PERSONALITY_DISORDERS: PersonalityDisorder[] = personalityDisorderData.map(
+  (topic) => ({ ...topic, ...getClinicalClassification("personality-disorders", topic.slug) }),
+);
 
 export function pdBySlug(slug: string): PersonalityDisorder | undefined {
   return PERSONALITY_DISORDERS.find((p) => p.slug === slug);

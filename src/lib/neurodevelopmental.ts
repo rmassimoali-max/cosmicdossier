@@ -1,3 +1,5 @@
+import { getClinicalClassification } from "./clinical-classification";
+
 export const neurodevelopmentalGroups = [
   {
     id: "clinical",
@@ -13,7 +15,7 @@ export const neurodevelopmentalGroups = [
   },
 ] as const;
 
-export const neurodevelopmentalTopics = [
+const neurodevelopmentalTopicsData = [
   {
     slug: "adhd",
     group: "clinical",
@@ -79,5 +81,10 @@ export const neurodevelopmentalTopics = [
     classification: "Descriptive framework, not a standalone diagnosis",
   },
 ] as const;
+
+export const neurodevelopmentalTopics = neurodevelopmentalTopicsData.map((topic) => ({
+  ...topic,
+  ...getClinicalClassification("neurodevelopmental", topic.slug),
+}));
 
 export type NeurodevelopmentalSlug = (typeof neurodevelopmentalTopics)[number]["slug"];

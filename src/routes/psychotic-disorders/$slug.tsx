@@ -1,13 +1,12 @@
+import { Fragment } from "react";
+import { ClinicalClassificationCard } from "@/components/cosmic/ClinicalClassificationCard";
+import { buildMedicalConditions } from "@/lib/clinical-classification";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle, GoldLink } from "@/components/cosmic/ui";
 import { psychoticTopics, psychoticGuides } from "@/lib/psychotic-disorders";
 
 const base = "https://www.cosmicdossier.com";
-const diagnoses = new Set<string>(
-  psychoticTopics.filter((topic) => topic.group === "clinical").map((topic) => topic.slug),
-);
-
 export const Route = createFileRoute("/psychotic-disorders/$slug")({
   loader: ({ params }) => {
     const topic = psychoticTopics.find((entry) => entry.slug === params.slug);
@@ -24,19 +23,14 @@ export const Route = createFileRoute("/psychotic-disorders/$slug")({
     const schemas = [
       {
         "@context": "https://schema.org",
-        "@type": diagnoses.has(topic.slug) ? "MedicalWebPage" : "Article",
+        "@type": topic.isDiagnosableCondition ? "MedicalWebPage" : "Article",
         name: topic.name,
         headline: topic.name,
         description: guide.description,
         url,
         mainEntityOfPage: url,
-        ...(diagnoses.has(topic.slug)
-          ? {
-              about: [topic.name].map((name) => ({
-                "@type": "MedicalCondition",
-                name,
-              })),
-            }
+        ...(topic.isDiagnosableCondition
+          ? { about: buildMedicalConditions(topic, url, guide.description) }
           : {}),
       },
       {
@@ -141,18 +135,17 @@ function PsychoticPage() {
           </ul>
         </nav>
         {guide.sections.map((section, index) => (
-          <section
-            id={"section-" + (index + 1)}
-            key={section.heading}
-            className="panel mt-6 scroll-mt-24 p-6 sm:p-8"
-          >
-            <h2 className="font-display text-xl text-gold">{section.heading}</h2>
-            {section.paragraphs.map((p) => (
-              <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
-                {p}
-              </p>
-            ))}
-          </section>
+          <Fragment key={section.heading}>
+            {index === 1 && <ClinicalClassificationCard classification={topic} />}
+            <section id={"section-" + (index + 1)} className="panel mt-6 scroll-mt-24 p-6 sm:p-8">
+              <h2 className="font-display text-xl text-gold">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p key={p} className="mt-3 text-sm leading-7 text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </section>
+          </Fragment>
         ))}
         <div id="comparisons" className="scroll-mt-24">
           {guide.comparisons.map((comparison) => (
