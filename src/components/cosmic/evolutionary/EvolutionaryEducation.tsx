@@ -117,7 +117,7 @@ export function EvolutionaryEducation() {
             free Dimensional Personality Style assessment
           </a>{" "}
           for a separate five-domain perspective. Our{" "}
-          <a href="/articles/clinical-personality-disorders" className="text-primary underline">
+          <a href="/personality-disorders" className="text-primary underline">
             clinical personality disorders library
           </a>{" "}
           explains why trait endorsements alone cannot establish personality pathology.

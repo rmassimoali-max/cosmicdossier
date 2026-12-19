@@ -1442,7 +1442,7 @@ function TestFlow({
               experiences and beliefs; it is distinct from a psychotic disorder.
             </p>
             <div className="flex flex-wrap gap-3 text-sm text-primary underline">
-              <a href="/articles/clinical-personality-disorders">Clinical personality disorders</a>
+              <a href="/personality-disorders">Clinical personality disorders</a>
               {evolutionaryAvailable && (
                 <a href="/assessments/evolutionary-personality-inventory">
                   Evolutionary Personality &amp; Clinical Distress Inventory
@@ -3478,7 +3478,7 @@ function NarcissisticDynamicsEducation() {
         <a href="/tests/dark-triad">Dark Triad</a>
         <a href="/tests/dimensional-personality-style">Dimensional Personality Style</a>
         <a href="/tests/defense-mechanisms">Defense Mechanisms</a>
-        <a href="/articles/clinical-personality-disorders">Personality Disorders</a>
+        <a href="/personality-disorders">Personality Disorders</a>
         <a href="/articles/personality-development-psychodynamic-theory">Personality Development</a>
       </div>
       <div className="space-y-2 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">

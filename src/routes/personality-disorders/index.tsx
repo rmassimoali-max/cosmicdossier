@@ -1,3 +1,5 @@
+import { CaseCard } from "@/components/cosmic/ArticleTopics";
+import { searchIndex, topics } from "@/lib/articleTopics";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
@@ -25,6 +27,7 @@ export const Route = createFileRoute("/personality-disorders/")({
   component: PDLanding,
 });
 
+const clinicalEntries = searchIndex.filter((entry) => entry.topic === topics[2].id);
 const CLUSTERS: PDCluster[] = ["A", "B", "C"];
 
 function PDLanding() {
@@ -75,10 +78,7 @@ function PDLanding() {
             Learn how different therapies work, what sessions may involve, and where the evidence
             for personality disorders is strong or limited.
           </p>
-          <Link
-            to="/articles/therapy-treatment-approaches"
-            className="mt-4 inline-block text-primary underline"
-          >
+          <Link to="/therapy" className="mt-4 inline-block text-primary underline">
             Explore therapy guides →
           </Link>
         </section>
@@ -137,6 +137,29 @@ function PDLanding() {
                   <p className="mt-1 text-xs text-muted-foreground">{pd.tagline}</p>
                 </div>
               </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="panel mt-6 p-6">
+          <h2 className="font-display text-xl text-gold">Explore dimensional personality traits</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Trait dimensions can describe individual differences without assigning a diagnostic
+            category. Our original educational questionnaire explores five broad domains of the
+            DSM-5 alternative personality model; it cannot establish a personality disorder.
+          </p>
+          <a
+            href="/tests/dimensional-personality-style"
+            className="mt-3 inline-block text-primary underline"
+          >
+            Take the free Dimensional Personality Style assessment →
+          </a>
+        </section>
+        <section className="mt-12">
+          <h2 className="font-display text-2xl text-gold">Dossier Case Files</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {clinicalEntries.map((entry) => (
+              <CaseCard key={entry.article.slug} {...entry} />
             ))}
           </div>
         </section>

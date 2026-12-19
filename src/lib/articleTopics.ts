@@ -1,4 +1,8 @@
 import { articles } from "@/lib/articles";
+import { publishedAnxietySlugs } from "@/lib/anxiety-disorders";
+import { traumaTopics } from "@/lib/trauma";
+import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
+import { neurodevelopmentalTopics } from "@/lib/neurodevelopmental";
 import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 export const topics = [
@@ -107,3 +111,27 @@ export const searchIndex = allArticles.map((article, index) => ({
     .join(" ")
     .toLowerCase(),
 }));
+
+type Topic = (typeof topics)[number];
+
+// Clinical hubs include the core overview and their published spokes, not just article case files.
+const spokeCounts: Partial<Record<Topic["id"], number>> = {
+  "clinical-personality-disorders": PERSONALITY_DISORDERS.length,
+  "anxiety-disorders": publishedAnxietySlugs.length,
+  "trauma-and-stressor-disorders": traumaTopics.length,
+  "neurodevelopmental-conditions": neurodevelopmentalTopics.length,
+};
+
+export function topicLibraryHref(topic: Topic): string {
+  return topic.id in spokeCounts || topic.id === "therapy-treatment-approaches"
+    ? topic.href
+    : "/articles/" + topic.id;
+}
+
+export function topicLibraryCount(topic: Topic): number {
+  return (
+    1 +
+    (spokeCounts[topic.id] ?? 0) +
+    searchIndex.filter((entry) => entry.topic === topic.id).length
+  );
+}

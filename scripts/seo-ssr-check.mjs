@@ -21,7 +21,7 @@ const love = "/tests/love-styles";
 const loveArticle = "/articles/the-five-love-languages";
 const hspArticle = "/articles/what-high-sensitivity-actually-is";
 const resilienceArticle = "/articles/what-resilience-really-means";
-const clinical = "/articles/clinical-personality-disorders";
+const clinical = "/personality-disorders";
 const mbtiLinks = ["/mbti/esfp", "/mbti/esfj"];
 const attachmentLinks = ["/tests/attachment-style", "/attachment/anxious", codependency];
 

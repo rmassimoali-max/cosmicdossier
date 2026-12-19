@@ -11,6 +11,7 @@ const PUBLIC_PATHS = new Set([
   "/articles/personality-types-traits",
   "/articles/psychology-research-guides",
   "/articles/therapy-treatment-approaches",
+  "/therapy",
   "/mbti",
   "/attachment",
   "/zodiac",

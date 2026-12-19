@@ -879,10 +879,7 @@ function ArticlePage() {
             <p className="mt-2">
               Sample sessions are fictional composites for teaching, not real clients.
             </p>
-            <a
-              className="mt-3 inline-block text-primary"
-              href="/articles/therapy-treatment-approaches"
-            >
+            <a className="mt-3 inline-block text-primary" href="/therapy">
               ← All therapy guides
             </a>
           </aside>
@@ -1812,7 +1809,7 @@ function ArticlePage() {
               </p>
             )}
             <p className="mt-3">
-              <a href="/articles/therapy-treatment-approaches" className="text-primary underline">
+              <a href="/therapy" className="text-primary underline">
                 All therapy and treatment approaches
               </a>
             </p>

@@ -72,7 +72,6 @@ const representativeExclusions = [
   "/",
   "/therapy",
   "/articles/emdr-therapy",
-  "/articles/clinical-personality-disorders",
   "/mbti",
   "/attachment",
   "/systems/enneagram",
@@ -187,3 +186,5 @@ assert.ok(redirected.headers.get("location").endsWith("/trauma/post-traumatic-st
 console.log(
   "Verified 42 clinical cards, 46 named condition nodes, FAQ/breadcrumb preservation, card placement, visible code parity, exclusions and PTSD redirect.",
 );
+
+await import("./hub-library-ssr-check.mjs");

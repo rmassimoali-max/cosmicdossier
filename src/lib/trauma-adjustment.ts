@@ -177,6 +177,6 @@ export const adjustmentGuide: TraumaGuide = {
     ...traumaRelated["adjustment-disorders"],
     { label: "Acute Stress Disorder", href: "/trauma/acute-stress-disorder" },
     { label: "PTSD", href: "/trauma/post-traumatic-stress-disorder" },
-    { label: "Therapy & Treatment Approaches", href: "/articles/therapy-treatment-approaches" },
+    { label: "Therapy & Treatment Approaches", href: "/therapy" },
   ],
 };

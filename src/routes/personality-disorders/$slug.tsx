@@ -372,10 +372,7 @@ function PDPage() {
                 </li>
               ))}
             </ul>
-            <Link
-              to="/articles/therapy-treatment-approaches"
-              className="mt-4 inline-block text-primary underline"
-            >
+            <Link to="/therapy" className="mt-4 inline-block text-primary underline">
               Explore all therapy guides
             </Link>
           </section>

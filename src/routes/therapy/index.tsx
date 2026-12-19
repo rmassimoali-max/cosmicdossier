@@ -1,9 +1,51 @@
+import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
+import { articleIllustrations } from "@/lib/article-illustrations";
+import { CaseCard } from "@/components/cosmic/ArticleTopics";
+import { searchIndex, topics, topicLibraryCount } from "@/lib/articleTopics";
 import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { createFileRoute } from "@tanstack/react-router";
 import { TherapyFocusWidget } from "@/components/cosmic/TherapyFocusWidget";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
 import { THERAPY_ARTICLES } from "@/lib/therapyArticles";
+
+const topic = topics[4];
+const illustration = articleIllustrations[topic.id];
+const groups = [
+  {
+    title: "Systemic & Relational",
+    slugs: [
+      "family-systems-therapy",
+      "internal-family-systems-ifs-therapy",
+      "emotionally-focused-therapy-eft",
+      "interpersonal-therapy-ipt",
+    ],
+  },
+  {
+    title: "Humanistic & Experiential",
+    slugs: ["gestalt-therapy", "person-centered-therapy-rogerian", "existential-therapy"],
+  },
+  {
+    title: "Cognitive & Behavioral",
+    slugs: [
+      "cognitive-behavioral-therapy-cbt",
+      "dialectical-behavior-therapy-dbt",
+      "acceptance-and-commitment-therapy-act",
+      "exposure-therapy",
+      "schema-therapy",
+    ],
+  },
+  { title: "Psychodynamic & Depth", slugs: ["psychodynamic-therapy", "jungian-therapy"] },
+  {
+    title: "Trauma-Focused & Somatic",
+    slugs: ["emdr-therapy", "somatic-experiencing-therapy", "cognitive-processing-therapy"],
+  },
+];
+
+const entries = searchIndex.filter((entry) => entry.topic === topic.id);
+const ungrouped = entries.filter(
+  (entry) => !groups.some((group) => group.slugs.includes(entry.article.slug)),
+);
 
 const base = "https://www.cosmicdossier.com";
 const title = "Therapy & Treatment Approaches | Cosmic Dossier";
@@ -96,7 +138,15 @@ function TherapyDirectory() {
             where the evidence is strongest. Treatment depends on the condition, individual
             preferences, current safety, and professional assessment.
           </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {topicLibraryCount(topic)} guides · Core overview + {entries.length} modality guides
+          </p>
         </header>
+        {illustration && (
+          <div className="max-w-3xl">
+            <ArticleFigure illustration={illustration} />
+          </div>
+        )}
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Trauma and complex PTSD</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
@@ -125,20 +175,29 @@ function TherapyDirectory() {
         </section>
         <TherapyFocusWidget />
         <section className="mt-10">
-          <h2 className="font-display text-2xl text-gold">Treatment library</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {THERAPY_ARTICLES.map((article) => (
-              <a
-                key={article.slug}
-                href={"/articles/" + article.slug}
-                className="panel p-5 hover:border-primary/40"
-              >
-                <h3 className="font-display text-lg text-gold">{article.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{article.excerpt}</p>
-                <p className="mt-3 text-xs text-primary">Read guide →</p>
-              </a>
-            ))}
-          </div>
+          <p className="text-xs tracking-cosmic text-primary/80">TREATMENT LIBRARY</p>
+          {groups.map((group) => (
+            <section key={group.title} className="mt-8">
+              <h2 className="font-display text-2xl text-gold">{group.title}</h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {entries
+                  .filter((entry) => group.slugs.includes(entry.article.slug))
+                  .map((entry) => (
+                    <CaseCard key={entry.article.slug} {...entry} />
+                  ))}
+              </div>
+            </section>
+          ))}
+          {ungrouped.length > 0 && (
+            <section className="mt-8">
+              <h2 className="font-display text-2xl text-gold">Additional approaches</h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {ungrouped.map((entry) => (
+                  <CaseCard key={entry.article.slug} {...entry} />
+                ))}
+              </div>
+            </section>
+          )}
         </section>
         <section className="panel mt-8 p-6 sm:p-8">
           <h2 className="font-display text-xl text-gold">Frequently asked questions</h2>
