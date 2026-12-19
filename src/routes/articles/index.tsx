@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
-import { searchIndex, topics } from "@/lib/articleTopics";
+import { searchIndex, topics, topicLibraryCount, topicLibraryHref } from "@/lib/articleTopics";
 import { CaseCard, GuideCard } from "@/components/cosmic/ArticleTopics";
 
 const title = "Psychology Articles & Guides | Cosmic Dossier";
@@ -21,10 +21,7 @@ const schema = {
       "@type": "ListItem",
       position: index + 1,
       name: topic.label,
-      url:
-        topic.id === "neurodevelopmental-conditions"
-          ? "https://www.cosmicdossier.com" + topic.href
-          : url + "/" + topic.id,
+      url: "https://www.cosmicdossier.com" + topicLibraryHref(topic),
     })),
   },
 };
@@ -111,19 +108,11 @@ function ArticlesIndex() {
         {terms.length === 0 ? (
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {topics.map((topic) => {
-              const count =
-                topic.id === "neurodevelopmental-conditions"
-                  ? 9
-                  : searchIndex.filter((entry) => entry.topic === topic.id).length +
-                    (topic.guide ? 1 : 0);
+              const count = topicLibraryCount(topic);
               return (
                 <a
                   key={topic.id}
-                  href={
-                    topic.id === "neurodevelopmental-conditions"
-                      ? topic.href
-                      : "/articles/" + topic.id
-                  }
+                  href={topicLibraryHref(topic)}
                   className="panel group flex min-w-0 flex-col p-6"
                 >
                   <h2 className="font-display text-2xl text-gold">{topic.label}</h2>
@@ -133,7 +122,15 @@ function ArticlesIndex() {
                   <p className="mt-4 text-sm text-muted-foreground">
                     {count === 1
                       ? "1 guide"
-                      : count + (topic.guide ? " guides & case files" : " guides")}
+                      : count +
+                        ([
+                          "therapy-treatment-approaches",
+                          "anxiety-disorders",
+                          "trauma-and-stressor-disorders",
+                          "neurodevelopmental-conditions",
+                        ].includes(topic.id)
+                          ? " guides"
+                          : " guides & case files")}
                   </p>
                   <span className="mt-4 text-primary">Explore topic →</span>
                 </a>

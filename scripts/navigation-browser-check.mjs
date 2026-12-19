@@ -12,7 +12,10 @@ const clinical = [
   "/psychotic-disorders",
   "/therapy",
 ];
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
+});
 
 async function newPage(options) {
   const page = await browser.newPage(options);
@@ -152,6 +155,62 @@ try {
     await main.getByRole("link", { name: "Therapy", exact: true }).getAttribute("aria-current"),
     "page",
   );
+  await desktop.goto(base + "/tests");
+  await desktop.waitForLoadState("networkidle");
+  const free = desktop.locator("#free-assessments");
+  const cards = free.locator("a.assessment-card");
+  const slugs = async () =>
+    cards.evaluateAll((links) =>
+      links.map((link) => new URL(link.href).pathname.split("/").pop()).sort(),
+    );
+  assert.equal(await cards.count(), 29);
+  const badges = free.getByText("Recommended for Dossier", { exact: true });
+  assert.equal(await badges.count(), 5);
+  assert.deepEqual(
+    await badges.evaluateAll((items) =>
+      items.map((badge) => new URL(badge.closest("a").href).pathname.split("/").pop()).sort(),
+    ),
+    [
+      "attachment-style",
+      "big-five",
+      "defense-mechanisms",
+      "dimensional-personality-style",
+      "maladaptive-schemas",
+    ],
+  );
+  for (const [label, expected] of [
+    ["Exploring Identity & Core Traits", ["big-five", "enneagram"]],
+    [
+      "Understanding Relationship Patterns",
+      ["attachment-style", "rejection-sensitivity", "relational-apperception"],
+    ],
+    [
+      "Mapping Defenses & Shadow Dynamics",
+      ["defense-mechanisms", "dimensional-personality-style", "maladaptive-schemas"],
+    ],
+  ]) {
+    const button = desktop.getByRole("button", { name: label });
+    await button.click();
+    await desktop.waitForFunction(
+      (count) => document.querySelectorAll("#free-assessments a.assessment-card").length === count,
+      expected.length,
+    );
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    assert.deepEqual(await slugs(), expected);
+    if (label.startsWith("Exploring")) {
+      assert.equal(
+        await desktop
+          .getByRole("link", { name: "Explore Personality Archetypes" })
+          .getAttribute("href"),
+        "/archetype",
+      );
+    }
+    await desktop.getByRole("button", { name: "Show all 29 tests" }).click();
+    await desktop.waitForFunction(
+      () => document.querySelectorAll("#free-assessments a.assessment-card").length === 29,
+    );
+  }
+  console.log("PASS: all three assessment paths, 29-test reset, five badges, and archetype link.");
   await desktop.close();
 
   console.log(
