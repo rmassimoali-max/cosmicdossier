@@ -7,7 +7,7 @@ const base =
 const canonical = "https://www.cosmicdossier.com";
 const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
 const hubs = [
-  ["/articles/therapy-treatment-approaches", "/therapy", "18 guides"],
+  ["/articles/therapy-treatment-approaches", "/therapy", "20 guides"],
   ["/articles/anxiety-disorders", "/anxiety-disorders", "12 guides"],
   ["/articles/trauma-and-stressor-disorders", "/trauma", "11 guides"],
   [
@@ -46,10 +46,15 @@ const main = therapy.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
 const modalityLinks = [...main.matchAll(/<a\b[^>]*href="(\/articles\/[^"]+)"[^>]*>[\s\S]*?<\/a>/g)]
   .filter(([card]) => card.includes("Dossier #"))
   .map(([, href]) => href);
-assert.equal(modalityLinks.length, 17);
-assert.equal(new Set(modalityLinks).size, 17);
-assert.ok(main.replace(/<!--[\s\S]*?-->/g, "").includes("18 guides"));
-for (const slug of ["/articles/schema-therapy", "/articles/cognitive-processing-therapy"]) {
+assert.equal(modalityLinks.length, 19);
+assert.equal(new Set(modalityLinks).size, 19);
+assert.ok(main.replace(/<!--[\s\S]*?-->/g, "").includes("20 guides"));
+for (const slug of [
+  "/articles/schema-therapy",
+  "/articles/cognitive-processing-therapy",
+  "/articles/mentalization-based-treatment-mbt",
+  "/articles/transference-focused-psychotherapy-tfp",
+]) {
   assert.ok(modalityLinks.includes(slug));
 }
 for (const path of modalityLinks) {
@@ -67,7 +72,7 @@ for (const path of [
 ]) {
   assert.ok(clinical.includes('href="' + path + '"'), path);
 }
-console.log("PASS: canonical hubs, 301 aliases, sitemap, all hub counts and 17 therapy guides.");
+console.log("PASS: canonical hubs, 301 aliases, sitemap, all hub counts and 19 therapy guides.");
 
 const schemaPath = "/articles/schema-therapy";
 const didPath = "/trauma/dissociative-identity-disorder";
@@ -149,4 +154,88 @@ console.log(
   "PASS: Schema Therapy dossier #" +
     schemaNumber +
     ", assessment and reciprocal links, DID and DPDR routes, schema, canonical URLs and crisis resources.",
+);
+
+const mbtPath = "/articles/mentalization-based-treatment-mbt";
+const tfpPath = "/articles/transference-focused-psychotherapy-tfp";
+const bridgePath = "/articles/karpman-drama-triangle-vs-object-relations";
+const attachmentHub = "/articles/attachment-relationships";
+const developmentHub = "/articles/personality-development-psychodynamic-theory";
+
+for (const [path, number] of [
+  [mbtPath, 77],
+  [tfpPath, 78],
+  [bridgePath, 79],
+]) {
+  const html = await readPage(path);
+  assert.ok(withoutComments(html).includes("DOSSIER #" + number), path + " dossier number");
+  assert.ok(html.includes('rel="canonical" href="' + canonical + path + '"'), path);
+  assert.ok(sitemap.includes("<loc>" + canonical + path + "</loc>"), path);
+  const schemas = [
+    ...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+  ].map(([, content]) => JSON.parse(content));
+  assert.ok(
+    schemas.some((node) => node["@type"] === "Article"),
+    path + " Article",
+  );
+  assert.ok(
+    schemas.some((node) => node["@type"] === "FAQPage"),
+    path + " FAQPage",
+  );
+}
+
+for (const path of [attachmentHub, developmentHub]) {
+  assertLink(await readPage(path), bridgePath);
+}
+assert.ok(withoutComments(await readPage(attachmentHub)).includes("17 guides &amp; case files"));
+const attachmentTile = [...articles.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].find(
+  ([link]) => link.includes('href="' + attachmentHub + '"') && link.includes("Explore topic"),
+)?.[0];
+assert.ok(attachmentTile?.includes("17 guides &amp; case files"), attachmentHub + " count");
+
+for (const [path, relatedPaths] of [
+  [
+    mbtPath,
+    [
+      "/attachment",
+      "/personality-disorders/borderline",
+      "/articles/psychodynamic-therapy",
+      "/articles/dialectical-behavior-therapy-dbt",
+      "/tests/attachment-style",
+      "/tests/emotional-identity-flux",
+    ],
+  ],
+  [
+    tfpPath,
+    [
+      mbtPath,
+      "/personality-disorders/borderline",
+      "/personality-disorders/narcissistic",
+      "/articles/kernberg-levels-of-personality-organization",
+      "/articles/elinor-greenberg-personality-adaptations",
+      "/articles/masterson-developmental-self-object-relations",
+    ],
+  ],
+  [
+    bridgePath,
+    [
+      "/articles/karpman-drama-triangle",
+      "/articles/codependency-vs-anxious-attachment",
+      "/articles/kernberg-levels-of-personality-organization",
+      "/articles/masterson-developmental-self-object-relations",
+      "/articles/defense-mechanisms-examples",
+      "/tests/relational-apperception",
+      "/tests/defense-mechanisms",
+      "/tests/maladaptive-schemas",
+    ],
+  ],
+]) {
+  for (const relatedPath of relatedPaths) {
+    assertLink(await readPage(path), relatedPath);
+    assertLink(await readPage(relatedPath), path);
+  }
+}
+assert.ok((await readPage(tfpPath)).includes("<table"), "TFP comparison table");
+console.log(
+  "PASS: dossiers 77–79, hub placement, counts, schema, reciprocal links and comparison table.",
 );
