@@ -7,7 +7,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TherapyFocusWidget } from "@/components/cosmic/TherapyFocusWidget";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
-import { THERAPY_ARTICLES } from "@/lib/therapyArticles";
+import { therapyGuideArticles } from "@/lib/articles";
 
 const topic = topics[4];
 const illustration = articleIllustrations[topic.id];
@@ -35,7 +35,15 @@ const groups = [
       "schema-therapy",
     ],
   },
-  { title: "Psychodynamic & Depth", slugs: ["psychodynamic-therapy", "jungian-therapy"] },
+  {
+    title: "Psychodynamic & Depth",
+    slugs: [
+      "psychodynamic-therapy",
+      "jungian-therapy",
+      "mentalization-based-treatment-mbt",
+      "transference-focused-psychotherapy-tfp",
+    ],
+  },
   {
     title: "Trauma-Focused & Somatic",
     slugs: ["emdr-therapy", "somatic-experiencing-therapy", "cognitive-processing-therapy"],
@@ -91,7 +99,7 @@ export const Route = createFileRoute("/therapy/")({
         url: base + "/therapy",
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: THERAPY_ARTICLES.map((article, index) => ({
+          itemListElement: therapyGuideArticles.map((article, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: article.title,

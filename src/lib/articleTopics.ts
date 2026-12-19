@@ -1,9 +1,8 @@
-import { articles } from "@/lib/articles";
+import { dossierArticles } from "@/lib/articles";
 import { publishedAnxietySlugs } from "@/lib/anxiety-disorders";
 import { traumaTopics } from "@/lib/trauma";
 import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
 import { neurodevelopmentalTopics } from "@/lib/neurodevelopmental";
-import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
 
 export const topics = [
   {
@@ -80,11 +79,7 @@ export const topics = [
   },
 ] as const;
 
-const allArticles = Array.from(
-  new Map(
-    [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
-  ).values(),
-);
+const allArticles = dossierArticles;
 
 function topicFor(article: (typeof allArticles)[number]) {
   if (article.category === "Anxiety & Anxiety Disorders") return topics[6].id;

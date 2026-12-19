@@ -595,6 +595,8 @@ import { SEO_BATCH_ONE_ARTICLES } from "./seoBatchOneArticles";
 import { SEO_BATCH_TWO_ARTICLES } from "./seoBatchTwoArticles";
 
 import { THERAPY_ARTICLES } from "./therapyArticles";
+import { STANDALONE_TEST_ARTICLES } from "./standaloneTestArticles";
+import { DEPTH_GUIDES } from "./depthGuides";
 
 const PERSONALITY_DEVELOPMENT_ARTICLES: Article[] = [
   {
@@ -1884,7 +1886,7 @@ export const ASTROLOGY_SYNASTRY_ARTICLES: Article[] = [
   },
 ];
 
-export const articles = [
+const originalArticles = [
   ...ATTACHMENT_ARTICLES,
   ...PERSONALITY_ARTICLES,
   ...TEST_ARTICLES,
@@ -1895,6 +1897,21 @@ export const articles = [
   ...ASTROLOGY_SYNASTRY_ARTICLES,
 ];
 
+export const articles = [...originalArticles, ...DEPTH_GUIDES];
+
+// Preserve the published numbering: newly added dossiers follow the standalone companion files.
+export const dossierArticles = Array.from(
+  new Map(
+    [...originalArticles, ...STANDALONE_TEST_ARTICLES, ...DEPTH_GUIDES].map((article) => [
+      article.slug,
+      article,
+    ]),
+  ).values(),
+);
+export const therapyGuideArticles = dossierArticles.filter(
+  (article) => article.category === "Therapy & Treatment Approaches",
+);
+
 export function articleBySlug(slug: string) {
-  return articles.find((article) => article.slug === slug);
+  return dossierArticles.find((article) => article.slug === slug);
 }
