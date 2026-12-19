@@ -64,11 +64,11 @@ export const topics = [
   },
   {
     id: "trauma-and-stressor-disorders",
-    label: "Trauma & Stressor-Related Disorders",
-    guide: "Understanding Trauma & Stressor-Related Patterns",
+    label: "Trauma, Stressor-Related & Dissociative Disorders",
+    guide: "Understanding Trauma, Stressor-Related & Dissociative Patterns",
     href: "/trauma",
     description:
-      "Explore PTSD, complex PTSD, dissociation, developmental trauma, and protective adaptations through clinically grounded guides.",
+      "Explore PTSD, complex PTSD, dissociation, DID, DPDR, developmental trauma, and protective adaptations through clinically grounded guides.",
   },
   {
     id: "neurodevelopmental-conditions",

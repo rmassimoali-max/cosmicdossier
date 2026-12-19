@@ -388,8 +388,17 @@ function AttachmentLanding() {
                 Internal Family Systems
               </Link>{" "}
               offers a different framework for exploring protective responses, but its evidence base
-              for changing attachment classifications is more limited. Treatment should be
-              individualized rather than selected solely from an attachment label.
+              for changing attachment classifications is more limited.{" "}
+              <Link
+                to="/articles/$slug"
+                params={{ slug: "schema-therapy" }}
+                className="text-primary underline"
+              >
+                Schema Therapy
+              </Link>{" "}
+              explores enduring emotional needs, relational expectations and protective coping.
+              Treatment should be individualized rather than selected solely from an attachment
+              label.
             </p>
           </div>
         </section>

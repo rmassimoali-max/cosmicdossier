@@ -59,7 +59,7 @@ const readingOptions = [
     ],
   },
   {
-    label: "Feeling detached from your body, surroundings, or automatic survival reactions",
+    label: "Feeling detached from your body, surroundings, identity or memory",
     guides: [
       {
         title: "Dissociation, Depersonalization & Derealization",
@@ -68,9 +68,29 @@ const readingOptions = [
           "Explores disruptions in the experience of self, surroundings, or continuity of awareness.",
       },
       {
+        title: "Depersonalization / Derealization Disorder (DPDR)",
+        href: "/trauma/depersonalization-derealization-disorder",
+        summary: "Explores persistent unreality and detachment with intact reality testing.",
+      },
+      {
+        title: "Dissociative Identity Disorder (DID)",
+        href: "/trauma/dissociative-identity-disorder",
+        summary: "Explores clinically significant disruption of identity, agency and memory.",
+      },
+    ],
+  },
+  {
+    label: "Automatic survival reactions such as freezing or appeasing",
+    guides: [
+      {
         title: "Fight, Flight, Freeze & Fawn Responses",
         href: "/trauma/nervous-system-and-trauma-responses",
         summary: "Examines broad defensive response patterns rather than diagnostic categories.",
+      },
+      {
+        title: "Dissociation, Depersonalization & Derealization",
+        href: "/trauma/dissociation-and-dissociative-responses",
+        summary: "Explores disruptions in awareness that can accompany overwhelming experiences.",
       },
     ],
   },
@@ -93,9 +113,9 @@ const readingOptions = [
   },
 ] satisfies readonly ReadingOption[];
 
-const title = "Trauma & Stressor-Related Disorders | Cosmic Dossier";
+const title = "Trauma, Stressor-Related & Dissociative Disorders | Cosmic Dossier";
 const description =
-  "Explore PTSD, complex PTSD, acute stress, adjustment disorders, dissociation and relational trauma through clinically grounded educational guides.";
+  "Explore PTSD, complex PTSD, acute stress, adjustment disorders, DID, DPDR and relational trauma through clinically grounded educational guides.";
 
 export const Route = createFileRoute("/trauma/")({
   head: () => ({
@@ -157,13 +177,16 @@ function TraumaLanding() {
         </a>
         <header className="mt-10 max-w-3xl">
           <SectionTitle as="h1" kicker="The Dossier Files">
-            Understanding Trauma &amp; Stressor-Related Patterns
+            Understanding Trauma, Stressor-Related &amp; Dissociative Patterns
           </SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Trauma is not understood solely through what happened. Overwhelming experiences can
             exceed a person's available resources for coping and integration, affecting threat
             perception, memory, identity, and relationships. Responses vary widely, and distress
             after adversity does not inevitably become a disorder.
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {traumaTopics.length + 1} guides · Core overview + {traumaTopics.length} spoke guides
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             The broad psychological concept of trauma is distinct from the specific exposure

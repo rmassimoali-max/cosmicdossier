@@ -5,7 +5,13 @@ export const traumaGroups = [
     id: "clinical",
     label: "Clinical Trauma & Stressor-Related Diagnoses and Related Symptoms",
     description:
-      "Formal diagnoses and related dissociative phenomena. Classification and diagnostic requirements differ.",
+      "Formal trauma- and stressor-related diagnoses. Classification and diagnostic requirements differ.",
+  },
+  {
+    id: "dissociation",
+    label: "Dissociation & Dissociative Disorders",
+    description:
+      "Dissociative experiences and formal dissociative diagnoses, which are classified separately from trauma- and stressor-related disorders.",
   },
   {
     id: "adaptations",
@@ -49,10 +55,25 @@ const traumaTopicsData = [
   },
   {
     slug: "dissociation-and-dissociative-responses",
-    group: "clinical",
+    group: "dissociation",
     name: "Dissociation, Depersonalization & Derealization",
     tagline: "When overwhelm hits, I can feel disconnected from my body or surroundings.",
     classification: "Transdiagnostic symptoms and related dissociative disorders",
+  },
+  {
+    slug: "dissociative-identity-disorder",
+    group: "dissociation",
+    name: "Dissociative Identity Disorder (DID): Structural Dissociation, Criteria & Clinical Context",
+    tagline:
+      "My sense of identity and the continuity of my memories can shift in ways I cannot fully account for.",
+    classification: "DSM-5-TR and ICD-11 dissociative disorder",
+  },
+  {
+    slug: "depersonalization-derealization-disorder",
+    group: "dissociation",
+    name: "Depersonalization / Derealization Disorder (DPDR): Chronic Detachment & Unreality Explained",
+    tagline: "I know the world is real, but I feel as though I am watching it through glass.",
+    classification: "DSM-5-TR and ICD-11 dissociative disorder",
   },
   {
     slug: "attachment-trauma",

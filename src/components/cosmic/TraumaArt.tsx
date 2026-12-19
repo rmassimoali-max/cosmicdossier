@@ -22,6 +22,14 @@ const motifs: Record<TraumaSlug, { color: string; path: string }> = {
     color: "#a9c6ed",
     path: "M90 30 A70 70 0 0 0 90 170 M110 30 A70 70 0 0 1 110 170 M100 45 V155",
   },
+  "dissociative-identity-disorder": {
+    color: "#c3b3e8",
+    path: "M35 100 Q65 35 100 100 T165 100 M35 100 Q65 165 100 100 T165 100 M100 62 V138",
+  },
+  "depersonalization-derealization-disorder": {
+    color: "#a9c6ed",
+    path: "M45 40 H155 V160 H45 Z M65 60 H135 V140 H65 Z M80 100 Q100 78 120 100 Q100 122 80 100",
+  },
   "attachment-trauma": {
     color: "#9bd4c6",
     path: "M30 100 A35 35 0 1 0 100 100 A35 35 0 1 0 170 100 M65 65 Q100 20 135 65",

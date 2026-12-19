@@ -35,6 +35,8 @@ const expected = {
     "complex-ptsd",
     "acute-stress-disorder",
     "adjustment-disorders",
+    "dissociative-identity-disorder",
+    "depersonalization-derealization-disorder",
   ],
   neurodevelopmental: [
     "adhd",
@@ -177,14 +179,14 @@ for (const pathname of [...paths, ...representativeExclusions]) {
     }
   }
 }
-assert.equal(count, 42);
+assert.equal(count, 44);
 const redirected = await fetch(base + "/anxiety-disorders/post-traumatic-stress-disorder", {
   redirect: "manual",
 });
 assert.equal(redirected.status, 301);
 assert.ok(redirected.headers.get("location").endsWith("/trauma/post-traumatic-stress-disorder"));
 console.log(
-  "Verified 42 clinical cards, 46 named condition nodes, FAQ/breadcrumb preservation, card placement, visible code parity, exclusions and PTSD redirect.",
+  "Verified 44 clinical cards, 48 named condition nodes, FAQ/breadcrumb preservation, card placement, visible code parity, exclusions and PTSD redirect.",
 );
 
 await import("./hub-library-ssr-check.mjs");

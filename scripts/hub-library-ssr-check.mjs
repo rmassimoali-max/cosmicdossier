@@ -9,7 +9,7 @@ const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), 
 const hubs = [
   ["/articles/therapy-treatment-approaches", "/therapy", "18 guides"],
   ["/articles/anxiety-disorders", "/anxiety-disorders", "12 guides"],
-  ["/articles/trauma-and-stressor-disorders", "/trauma", "9 guides"],
+  ["/articles/trauma-and-stressor-disorders", "/trauma", "11 guides"],
   [
     "/articles/clinical-personality-disorders",
     "/personality-disorders",
@@ -68,3 +68,85 @@ for (const path of [
   assert.ok(clinical.includes('href="' + path + '"'), path);
 }
 console.log("PASS: canonical hubs, 301 aliases, sitemap, all hub counts and 17 therapy guides.");
+
+const schemaPath = "/articles/schema-therapy";
+const didPath = "/trauma/dissociative-identity-disorder";
+const dpdrPath = "/trauma/depersonalization-derealization-disorder";
+const paths = [schemaPath, didPath, dpdrPath];
+const pages = new Map();
+async function readPage(path) {
+  if (!pages.has(path)) {
+    const response = await fetch(base + path, { redirect: "manual" });
+    assert.equal(response.status, 200, path);
+    pages.set(path, await response.text());
+  }
+  return pages.get(path);
+}
+function assertLink(html, path) {
+  assert.ok(html.includes('href="' + path + '"'), path + " link");
+}
+
+for (const path of paths) {
+  const html = await readPage(path);
+  assert.ok(html.includes('rel="canonical" href="' + canonical + path + '"'), path);
+  assert.ok(sitemap.includes("<loc>" + canonical + path + "</loc>"), path);
+  const schemas = [
+    ...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+  ].map(([, content]) => JSON.parse(content));
+  assert.ok(
+    schemas.some((node) => node["@type"] === "Article"),
+    path + " Article",
+  );
+  assert.ok(
+    schemas.some((node) => node["@type"] === "FAQPage"),
+    path + " FAQPage",
+  );
+  assert.ok(html.includes("Crisis Text Line"), path + " crisis resources");
+}
+const schemaPage = await readPage(schemaPath);
+const withoutComments = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
+const schemaNumber = withoutComments(schemaPage).match(/DOSSIER #(\d+)/)?.[1];
+const schemaCard = [
+  ...main.matchAll(/<a\b[^>]*href="\/articles\/schema-therapy"[^>]*>[\s\S]*?<\/a>/g),
+].find(([card]) => card.includes("Dossier #"))?.[0];
+assert.ok(
+  schemaNumber && schemaCard && withoutComments(schemaCard).includes("Dossier #" + schemaNumber),
+  "Schema Therapy retains card number",
+);
+for (const path of [
+  "/tests/maladaptive-schemas",
+  "/attachment",
+  "/articles/internal-family-systems-ifs-therapy",
+  "/articles/gestalt-therapy",
+  "/personality-disorders/avoidant",
+  "/personality-disorders/borderline",
+  "/personality-disorders/dependent",
+  "/personality-disorders/narcissistic",
+  "/personality-disorders/obsessive-compulsive",
+]) {
+  assertLink(schemaPage, path);
+  assertLink(await readPage(path), schemaPath);
+}
+for (const path of [
+  "/articles",
+  "/trauma",
+  "/trauma/complex-ptsd",
+  "/trauma/dissociation-and-dissociative-responses",
+  "/articles/internal-family-systems-ifs-therapy",
+  "/personality-disorders/borderline",
+  "/personality-disorders/schizoid",
+  "/personality-disorders/schizotypal",
+]) {
+  const html = await readPage(path);
+  // Verify body links independently of the shared navigation.
+  const body = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  assertLink(body, didPath);
+  assertLink(body, dpdrPath);
+}
+assertLink(await readPage(didPath), dpdrPath);
+assertLink(await readPage(dpdrPath), didPath);
+console.log(
+  "PASS: Schema Therapy dossier #" +
+    schemaNumber +
+    ", assessment and reciprocal links, DID and DPDR routes, schema, canonical URLs and crisis resources.",
+);

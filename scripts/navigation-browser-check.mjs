@@ -7,6 +7,8 @@ const clinical = [
   "/personality-disorders",
   "/anxiety-disorders",
   "/trauma",
+  "/trauma/dissociative-identity-disorder",
+  "/trauma/depersonalization-derealization-disorder",
   "/neurodevelopmental",
   "/mood-disorders",
   "/psychotic-disorders",

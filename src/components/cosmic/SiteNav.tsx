@@ -40,7 +40,19 @@ const EXPLORE: NavLink[] = [
 const CLINICAL: NavLink[] = [
   { label: "Personality Disorders", to: "/personality-disorders" },
   { label: "Anxiety Disorders", to: "/anxiety-disorders" },
-  { label: "Trauma", to: "/trauma" },
+  { label: "Trauma & Dissociation", to: "/trauma" },
+  {
+    label: "Dissociative Identity Disorder (DID)",
+    to: "/trauma/$slug",
+    params: { slug: "dissociative-identity-disorder" },
+    activePaths: ["/trauma/dissociative-identity-disorder"],
+  },
+  {
+    label: "Depersonalization / Derealization (DPDR)",
+    to: "/trauma/$slug",
+    params: { slug: "depersonalization-derealization-disorder" },
+    activePaths: ["/trauma/depersonalization-derealization-disorder"],
+  },
   { label: "Neurodevelopmental", to: "/neurodevelopmental" },
   { label: "Mood Disorders", to: "/mood-disorders" },
   { label: "Psychotic Disorders", to: "/psychotic-disorders" },
@@ -217,7 +229,7 @@ export function SiteNav() {
     const exactPath = item.params ? item.to.replace("$slug", item.params.slug) : item.to;
     return (
       <Link
-        key={item.to}
+        key={exactPath}
         to={item.to}
         {...(item.params ? { params: item.params } : {})}
         onClick={closeMenus}

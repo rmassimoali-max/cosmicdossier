@@ -38,6 +38,15 @@ export const traumaRelated: Record<TraumaSlug, { label: string; href: string }[]
     { label: "Complex PTSD", href: "/trauma/complex-ptsd" },
   ],
   "complex-ptsd": [
+    {
+      label: "Dissociative Identity Disorder (DID)",
+      href: "/trauma/dissociative-identity-disorder",
+    },
+    {
+      label: "Depersonalization / Derealization Disorder (DPDR)",
+      href: "/trauma/depersonalization-derealization-disorder",
+    },
+
     { label: "Borderline Personality Disorder", href: "/personality-disorders/borderline" },
     { label: "Avoidant Personality Disorder", href: "/personality-disorders/avoidant" },
     { label: "Schizoid Personality Disorder", href: "/personality-disorders/schizoid" },
@@ -51,8 +60,61 @@ export const traumaRelated: Record<TraumaSlug, { label: string; href: string }[]
   "acute-stress-disorder": [{ label: "PTSD", href: "/trauma/post-traumatic-stress-disorder" }],
   "adjustment-disorders": [{ label: "Anxiety disorders", href: "/anxiety-disorders" }],
   "dissociation-and-dissociative-responses": [
+    {
+      label: "Dissociative Identity Disorder (DID)",
+      href: "/trauma/dissociative-identity-disorder",
+    },
+    {
+      label: "Depersonalization / Derealization Disorder (DPDR)",
+      href: "/trauma/depersonalization-derealization-disorder",
+    },
+
     { label: "Complex PTSD", href: "/trauma/complex-ptsd" },
     { label: "Panic Disorder", href: "/anxiety-disorders/panic-disorder" },
+  ],
+  "dissociative-identity-disorder": [
+    {
+      label: "Dissociation and dissociative responses",
+      href: "/trauma/dissociation-and-dissociative-responses",
+    },
+    { label: "Complex PTSD", href: "/trauma/complex-ptsd" },
+    { label: "Borderline Personality Disorder", href: "/personality-disorders/borderline" },
+    { label: "Schizoid Personality Disorder", href: "/personality-disorders/schizoid" },
+    { label: "Schizotypal Personality Disorder", href: "/personality-disorders/schizotypal" },
+    { label: "Psychosis vs. dissociation", href: "/psychotic-disorders/psychosis-vs-dissociation" },
+    {
+      label: "Internal Family Systems (IFS)",
+      href: "/articles/internal-family-systems-ifs-therapy",
+    },
+    {
+      label: "Depersonalization / Derealization Disorder (DPDR)",
+      href: "/trauma/depersonalization-derealization-disorder",
+    },
+  ],
+  "depersonalization-derealization-disorder": [
+    {
+      label: "Dissociation and dissociative responses",
+      href: "/trauma/dissociation-and-dissociative-responses",
+    },
+    {
+      label: "Dissociative Identity Disorder (DID)",
+      href: "/trauma/dissociative-identity-disorder",
+    },
+    { label: "Complex PTSD", href: "/trauma/complex-ptsd" },
+    { label: "Borderline Personality Disorder", href: "/personality-disorders/borderline" },
+    { label: "Panic Disorder", href: "/anxiety-disorders/panic-disorder" },
+    { label: "Schizoid Personality Disorder", href: "/personality-disorders/schizoid" },
+    { label: "Schizotypal Personality Disorder", href: "/personality-disorders/schizotypal" },
+    { label: "Psychosis vs. dissociation", href: "/psychotic-disorders/psychosis-vs-dissociation" },
+    { label: "Cognitive Behavioral Therapy", href: "/articles/cognitive-behavioral-therapy-cbt" },
+    {
+      label: "Acceptance and Commitment Therapy",
+      href: "/articles/acceptance-and-commitment-therapy-act",
+    },
+    {
+      label: "Internal Family Systems (IFS)",
+      href: "/articles/internal-family-systems-ifs-therapy",
+    },
   ],
   "attachment-trauma": [
     { label: "Secure attachment", href: "/attachment/secure" },

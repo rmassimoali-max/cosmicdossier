@@ -60,6 +60,7 @@ const pd = (
   );
 const anxiety = "DSM-5-TR Section II — Anxiety Disorders";
 const trauma = "DSM-5-TR Section II — Trauma- and Stressor-Related Disorders";
+const dissociation = "DSM-5-TR Section II — Dissociative Disorders";
 const neuro = "DSM-5-TR Section II — Neurodevelopmental Disorders";
 const depression = "DSM-5-TR Section II — Depressive Disorders";
 const bipolar = "DSM-5-TR Section II — Bipolar and Related Disorders";
@@ -297,6 +298,33 @@ export const clinicalClassifications: Readonly<
     ],
   },
   trauma: {
+    "dissociative-identity-disorder": [
+      condition(
+        "Dissociative identity disorder",
+        [code("F44.81", "Dissociative identity disorder")],
+        [
+          code("6B64", "Dissociative identity disorder"),
+          code("6B65", "Partial dissociative identity disorder", true),
+        ],
+        dissociation,
+        "DSM-5-TR requires disruption of identity involving at least two distinct states, recurrent memory gaps beyond ordinary forgetting, and significant distress or impairment. The presentation is not explained by substances, medical conditions, accepted cultural or religious practice, or ordinary childhood fantasy play.",
+        {
+          alternateName: ["DID"],
+          icd11Note:
+            "ICD-11 DID focuses on recurrent executive control by at least two states. Partial DID (6B65) is a related, distinct ICD-11 diagnosis, not an equivalent code.",
+        },
+      ),
+    ],
+    "depersonalization-derealization-disorder": [
+      condition(
+        "Depersonalization/derealization disorder",
+        [code("F48.1", "Depersonalization-derealization syndrome")],
+        [code("6B66", "Depersonalization-derealization disorder")],
+        dissociation,
+        "Persistent or recurrent depersonalization, derealization or both occur with intact reality testing and clinically significant distress or impairment. Symptoms are not attributable to substances or a medical condition or better explained by another mental disorder.",
+        { alternateName: ["DPDR", "DDD"] },
+      ),
+    ],
     "post-traumatic-stress-disorder": [
       condition(
         "Posttraumatic stress disorder",
