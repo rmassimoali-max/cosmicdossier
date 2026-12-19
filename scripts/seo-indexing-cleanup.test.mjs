@@ -53,6 +53,15 @@ function runFixture(t, env = {}) {
     assert.equal(new Date(date).toISOString().slice(0, 10), date);
     assert.equal(date, ledger[new URL(url).pathname], url);
   }
+  for (const [alias, target] of [
+    ["/articles/anxiety-disorders", "/anxiety-disorders"],
+    ["/articles/trauma-and-stressor-disorders", "/trauma"],
+    ["/articles/clinical-personality-disorders", "/personality-disorders"],
+    ["/articles/therapy-treatment-approaches", "/therapy"],
+  ]) {
+    assert.ok(!entries.has(base + alias), alias + " excluded");
+    assert.ok(entries.has(base + target), target + " canonical");
+  }
   assert.ok(!entries.has(base + "/billing"));
   assert.ok(!entries.has(base + "/account-data"));
   run();

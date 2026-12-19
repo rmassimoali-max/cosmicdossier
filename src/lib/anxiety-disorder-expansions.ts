@@ -94,7 +94,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Obsessive-compulsive personality disorder",
       },
       { href: "/attachment/anxious", label: "Anxious attachment" },
-      { href: "/articles/therapy-treatment-approaches", label: "Therapy and treatment approaches" },
+      { href: "/therapy", label: "Therapy and treatment approaches" },
     ],
     faq: [
       {
@@ -222,7 +222,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Generalized anxiety disorder",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -369,7 +369,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Personality development",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -504,7 +504,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Generalized anxiety disorder",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -639,7 +639,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Social anxiety disorder",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -787,7 +787,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Generalized anxiety disorder",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -927,7 +927,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Personality development",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -1062,7 +1062,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Generalized anxiety disorder",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -1205,7 +1205,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Generalized anxiety disorder",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -1353,7 +1353,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Specific phobias",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],
@@ -1512,7 +1512,7 @@ export const anxietyGuides: Partial<Record<string, AnxietyGuide>> = {
         label: "Obsessive-compulsive disorder",
       },
       {
-        href: "/articles/therapy-treatment-approaches",
+        href: "/therapy",
         label: "Therapy and treatment approaches",
       },
     ],

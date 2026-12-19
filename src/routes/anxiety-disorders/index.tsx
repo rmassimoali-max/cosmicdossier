@@ -1,3 +1,5 @@
+import { CaseCard } from "@/components/cosmic/ArticleTopics";
+import { searchIndex } from "@/lib/articleTopics";
 import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { ReadingRouter, type ReadingOption } from "@/components/cosmic/ReadingRouter";
 import { AnxietyArt } from "@/components/cosmic/AnxietyArt";
@@ -5,6 +7,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { SectionTitle } from "@/components/cosmic/ui";
 import { anxietyDisorders, anxietyGroups, publishedAnxietySlugs } from "@/lib/anxiety-disorders";
+
+const relatedSlugs = [
+  "personality-traits-vs-personality-disorders",
+  "what-actually-happens-during-an-attachment-trigger",
+  "the-two-dimensions-of-attachment",
+];
+const related = searchIndex.filter(({ article }) => relatedSlugs.includes(article.slug));
 
 const url = "https://www.cosmicdossier.com/anxiety-disorders";
 const readingOptions = [
@@ -300,6 +309,14 @@ function AnxietyLanding() {
             </div>
           </section>
         ))}
+        <section className="mt-10">
+          <h2 className="font-display text-2xl text-gold">Related Dossier Case Files</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {related.map((entry) => (
+              <CaseCard key={entry.article.slug} {...entry} />
+            ))}
+          </div>
+        </section>
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
           This collection focuses on selected named diagnoses. DSM-5-TR also includes other
           specified and unspecified anxiety disorder categories.

@@ -213,12 +213,8 @@ allUrls.add(`${SITE_URL}/guides/astrology-and-synastry`);
 for (const slug of [
   "attachment-relationships",
   "personality-types-traits",
-  "clinical-personality-disorders",
   "astrology-symbolic-systems",
-  "therapy-treatment-approaches",
   "personality-development-psychodynamic-theory",
-  "anxiety-disorders",
-  "trauma-and-stressor-disorders",
 ]) {
   allUrls.add(`${SITE_URL}/articles/${slug}`);
 }
