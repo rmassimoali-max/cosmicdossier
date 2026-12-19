@@ -32,6 +32,7 @@ import {
 } from "@/lib/cognitive-function-reflection";
 import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
+import { depthGuideAssessments } from "@/lib/depthGuides";
 import { canGenerateDossier, getSession, setSession, useSession } from "@/lib/session";
 import { TESTS, testBySlug } from "@/lib/tests";
 import { LEGACY_MBTI_TEST } from "@/lib/tests/mbti";
@@ -1549,6 +1550,10 @@ function SampleItemsEducation({ test }: { test: TestDef }) {
 }
 
 function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
+  const depthGuides = Object.entries(depthGuideAssessments)
+    .filter(([, slugs]) => slugs.includes(test.slug))
+    .map(([slug]) => articleBySlug(slug))
+    .filter((article) => article !== undefined);
   return (
     <div className="mt-10">
       <SectionTitle as="h1" kicker={test.category.toUpperCase()}>
@@ -1606,6 +1611,24 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
       <div className="mt-8">
         <CButton onClick={onStart}>Begin the test</CButton>
       </div>
+      {depthGuides.length > 0 && (
+        <section className="panel mt-8 p-5">
+          <h2 className="font-display text-xl text-gold">Related educational guides</h2>
+          <ul className="mt-3 space-y-3 text-sm">
+            {depthGuides.map((article) => (
+              <li key={article.slug}>
+                <Link
+                  to="/articles/$slug"
+                  params={{ slug: article.slug }}
+                  className="text-primary underline"
+                >
+                  {article.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

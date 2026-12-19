@@ -5,13 +5,20 @@ export const therapyDisorderLinks: Record<string, string[]> = {
   schizotypal: ["cognitive-behavioral-therapy-cbt"],
   antisocial: ["cognitive-behavioral-therapy-cbt"],
   borderline: [
+    "mentalization-based-treatment-mbt",
+    "transference-focused-psychotherapy-tfp",
     "schema-therapy",
     "dialectical-behavior-therapy-dbt",
     "psychodynamic-therapy",
     "family-systems-therapy",
   ],
   histrionic: ["psychodynamic-therapy", "cognitive-behavioral-therapy-cbt"],
-  narcissistic: ["psychodynamic-therapy", "cognitive-behavioral-therapy-cbt", "schema-therapy"],
+  narcissistic: [
+    "transference-focused-psychotherapy-tfp",
+    "psychodynamic-therapy",
+    "cognitive-behavioral-therapy-cbt",
+    "schema-therapy",
+  ],
   avoidant: [
     "schema-therapy",
     "cognitive-behavioral-therapy-cbt",

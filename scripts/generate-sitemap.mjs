@@ -19,6 +19,7 @@ const ARTICLE_FILES = [
   "src/lib/seoBatchOneArticles.ts",
   "src/lib/seoBatchTwoArticles.ts",
   "src/lib/therapyArticles.ts",
+  "src/lib/depthGuides.ts",
 ];
 
 function getArticleSlugs(filePath) {

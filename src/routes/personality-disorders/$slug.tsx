@@ -8,7 +8,7 @@ import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { PDArt } from "@/components/cosmic/PDArt";
 import { CLUSTER_INFO, pdBySlug, PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
 import { getClinicalExpansion } from "@/lib/personality-disorder-expansions";
-import { THERAPY_ARTICLES } from "@/lib/therapyArticles";
+import { therapyGuideArticles } from "@/lib/articles";
 import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 
 const anxietyComparisons: Record<string, { slug: string; label: string; context: string }[]> = {
@@ -120,7 +120,7 @@ export const Route = createFileRoute("/personality-disorders/$slug")({
 function PDPage() {
   const pd = Route.useLoaderData();
   const clinical = getClinicalExpansion(pd);
-  const therapies = THERAPY_ARTICLES.filter((article) =>
+  const therapies = therapyGuideArticles.filter((article) =>
     (therapyDisorderLinks[pd.slug] ?? []).includes(article.slug),
   );
   const related = PERSONALITY_DISORDERS.filter(

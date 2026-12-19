@@ -295,6 +295,15 @@ function AttachmentLanding() {
             <li>
               <Link
                 to="/articles/$slug"
+                params={{ slug: "mentalization-based-treatment-mbt" }}
+                className="text-primary underline"
+              >
+                Mentalization-Based Treatment (MBT): understanding minds under attachment stress
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
                 params={{ slug: "what-actually-happens-during-an-attachment-trigger" }}
                 className="text-primary underline"
               >

@@ -3,7 +3,7 @@ import { ArticleFigure } from "@/components/cosmic/ArticleFigure";
 import { articleIllustrations } from "@/lib/article-illustrations";
 import { Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
-import { searchIndex, topics } from "@/lib/articleTopics";
+import { searchIndex, topics, topicLibraryCount } from "@/lib/articleTopics";
 
 type Topic = (typeof topics)[number];
 type Entry = (typeof searchIndex)[number];
@@ -50,6 +50,11 @@ export function TopicPage({ topic, companion }: { topic: Topic; companion?: Reac
         </Link>
         <h1 className="mt-4 font-display text-4xl text-gold sm:text-5xl">{topic.label}</h1>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{topic.description}</p>
+        {topic.id === "attachment-relationships" && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            {topicLibraryCount(topic)} guides &amp; case files
+          </p>
+        )}
         {(() => {
           const illustration = articleIllustrations[topic.id];
           return illustration ? (

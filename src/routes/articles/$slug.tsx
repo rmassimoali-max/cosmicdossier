@@ -5,10 +5,11 @@ import { MoodRelated } from "@/components/cosmic/MoodRelated";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
-import { articleBySlug, articles, type Article } from "@/lib/articles";
+import { articleBySlug, dossierArticles } from "@/lib/articles";
 import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
 import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
-import { STANDALONE_TEST_ARTICLES } from "@/lib/standaloneTestArticles";
+import { DEPTH_GUIDES, depthGuideAssessments, depthGuideRelatedSlugs } from "@/lib/depthGuides";
+import { TESTS } from "@/lib/tests";
 
 const imageDimensions: Record<string, { width: number; height: number }> = {
   "1d506ddb-0db9-4396-91e8-22f26b306009.webp": { width: 1774, height: 887 },
@@ -89,11 +90,8 @@ const compactArticleTitles: Record<string, string> = {
 
 const therapyCategory = "Therapy & Treatment Approaches";
 const therapyDate = "2026-11-30";
-const allArticles = Array.from(
-  new Map(
-    [...articles, ...STANDALONE_TEST_ARTICLES].map((article) => [article.slug, article]),
-  ).values(),
-);
+const allArticles = dossierArticles;
+const depthGuideSlugs = new Set(DEPTH_GUIDES.map((article) => article.slug));
 const clinicalContrasts: Record<string, [string, string, string][]> = {
   "what-actually-happens-during-an-attachment-trigger": [
     [
@@ -701,9 +699,7 @@ function articleFaq(content: string[]) {
 
 export const Route = createFileRoute("/articles/$slug")({
   loader: ({ params }) => {
-    const article: Article | undefined =
-      articleBySlug(params.slug) ??
-      STANDALONE_TEST_ARTICLES.find((item) => item.slug === params.slug);
+    const article = articleBySlug(params.slug);
     if (!article) throw notFound();
     return article;
   },
@@ -733,6 +729,7 @@ export const Route = createFileRoute("/articles/$slug")({
             author: { "@type": "Organization", name: "Cosmic Dossier Editorial Team" },
           }
         : {}),
+      ...(depthGuideSlugs.has(loaderData.slug) ? { datePublished: loaderData.dateModified } : {}),
       ...(loaderData.dateModified ? { dateModified: loaderData.dateModified } : {}),
     };
     const faq = articleFaq(loaderData.content);
@@ -811,7 +808,9 @@ function ArticlePage() {
         ]
       : candidates
   ).slice(0, 3);
-  const contextualRelated = (relatedSlugs[article.slug] ?? [])
+  const contextualRelated = [
+    ...new Set([...(relatedSlugs[article.slug] ?? []), ...depthGuideRelatedSlugs(article.slug)]),
+  ]
     .map((slug) => allArticles.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
 
@@ -915,6 +914,40 @@ function ArticlePage() {
                 Browse all assessments
               </Link>
             </p>
+          </section>
+        )}
+
+        {depthGuideAssessments[article.slug] && (
+          <section className="panel mt-6 border-primary/40 p-6 sm:p-8">
+            <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
+            <h2 className="mt-2 font-display text-2xl text-gold">
+              Explore your relationship patterns
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              These educational assessments are starting points for reflection, not clinical tools
+              for diagnosing personality disorders, measuring mentalizing, or identifying
+              unconscious object relations.
+            </p>
+            <ul className="mt-4 space-y-3 text-sm">
+              {depthGuideAssessments[article.slug]?.map((slug) => {
+                const test = TESTS.find((item) => item.slug === slug);
+                return test ? (
+                  <li key={slug}>
+                    <Link
+                      to="/tests/$slug"
+                      params={{ slug }}
+                      search={{ r: undefined, person: undefined }}
+                      className="text-primary underline"
+                    >
+                      {test.name} →
+                    </Link>
+                  </li>
+                ) : null;
+              })}
+            </ul>
+            <Link to="/tests" className="mt-4 inline-block text-sm text-primary underline">
+              Browse all assessments
+            </Link>
           </section>
         )}
 
@@ -1026,6 +1059,7 @@ function ArticlePage() {
             {article.content.map((paragraph, index) => {
               if (
                 article.category === "Astrology & Synastry" ||
+                depthGuideSlugs.has(article.slug) ||
                 article.slug === "why-some-people-have-extremely-strong-inner-worlds"
               ) {
                 const inline = (value: string) =>
