@@ -553,6 +553,9 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "schema-therapy": ["internal-family-systems-ifs-therapy", "gestalt-therapy"],
+  "internal-family-systems-ifs-therapy": ["schema-therapy"],
+  "gestalt-therapy": ["schema-therapy"],
   "why-two-people-with-the-same-mbti-type-can-be-completely-different": [
     "mbti-vs-big-five-whats-the-difference",
     "is-mbti-scientifically-valid",
@@ -876,6 +879,15 @@ function ArticlePage() {
               This article is educational and is not a diagnosis or a substitute for care from a
               licensed mental health professional. If you are in crisis in the US, call or text 988.
             </p>
+            {article.slug === "schema-therapy" && (
+              <p className="mt-2">
+                In the US, you can also text HOME to 741741 through{" "}
+                <a href="https://www.crisistextline.org/" className="text-primary underline">
+                  Crisis Text Line
+                </a>
+                . Call 911 for immediate danger or a medical emergency.
+              </p>
+            )}
             <p className="mt-2">
               Sample sessions are fictional composites for teaching, not real clients.
             </p>
@@ -883,6 +895,27 @@ function ArticlePage() {
               ← All therapy guides
             </a>
           </aside>
+        )}
+
+        {article.slug === "schema-therapy" && (
+          <section className="panel mt-6 border-primary/40 p-6 sm:p-8">
+            <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
+            <h2 className="mt-2 font-display text-2xl text-gold">Explore your schema patterns</h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              Our free, original 90-item Early Maladaptive Schemas assessment explores 18 patterns
+              across the five classic domains. It is an educational reflection, not the clinical
+              Young Schema Questionnaire, a diagnostic tool, or evidence of a particular childhood
+              event.
+            </p>
+            <GoldLink to="/tests/maladaptive-schemas" className="mt-5 inline-flex">
+              Take the 90-item assessment →
+            </GoldLink>
+            <p className="mt-3 text-sm">
+              <Link to="/tests" className="text-primary underline">
+                Browse all assessments
+              </Link>
+            </p>
+          </section>
         )}
 
         {therapyPhotos && (
@@ -1800,6 +1833,37 @@ function ArticlePage() {
                   ))}
                 </ul>
               </>
+            )}
+            {article.slug === "schema-therapy" && (
+              <p className="mt-3">
+                <Link to="/attachment" className="text-primary underline">
+                  Attachment Theory
+                </Link>
+              </p>
+            )}
+            {article.slug === "internal-family-systems-ifs-therapy" && (
+              <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <p>
+                  Therapeutic parts language is not a diagnostic test for dissociation. Explore the
+                  clinical distinctions:
+                </p>
+                <p>
+                  <a
+                    href="/trauma/dissociative-identity-disorder"
+                    className="text-primary underline"
+                  >
+                    Dissociative Identity Disorder (DID)
+                  </a>
+                </p>
+                <p>
+                  <a
+                    href="/trauma/depersonalization-derealization-disorder"
+                    className="text-primary underline"
+                  >
+                    Depersonalization / Derealization Disorder (DPDR)
+                  </a>
+                </p>
+              </div>
             )}
             {article.slug === "jungian-therapy" && (
               <p className="mt-3">

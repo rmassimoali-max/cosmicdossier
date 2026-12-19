@@ -181,7 +181,9 @@ function PDPage() {
             Differential diagnosis: What it looks like vs. what it isn't
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{clinical.differential}</p>
-          {["borderline", "avoidant", "dependent", "paranoid", "schizotypal"].includes(pd.slug) && (
+          {["borderline", "avoidant", "dependent", "paranoid", "schizotypal", "schizoid"].includes(
+            pd.slug,
+          ) && (
             <div className="mt-5 rounded-lg border border-primary/20 p-4 text-sm leading-7 text-muted-foreground">
               <h3 className="font-display text-lg text-gold">Trauma-related distinctions</h3>
               <p className="mt-2">
@@ -196,6 +198,8 @@ function PDPage() {
                         "Appeasement and reliance on others may be protective responses to danger rather than evidence of a pervasive dependent personality pattern.",
                       paranoid:
                         "Vigilance following betrayal or ongoing danger should be distinguished from pervasive, disproportionate suspiciousness.",
+                      schizoid:
+                        "Interpersonal detachment differs from the subjective sense of unreality or disruptions of identity and memory found in dissociative disorders.",
                       schizotypal:
                         "Dissociation and trauma-related perceptual experiences require assessment distinct from enduring schizotypal patterns.",
                     } as Record<string, string>
@@ -224,6 +228,22 @@ function PDPage() {
                   >
                     Betrayal trauma
                   </a>
+                )}
+                {["borderline", "schizoid", "schizotypal"].includes(pd.slug) && (
+                  <>
+                    <a
+                      href="/trauma/dissociative-identity-disorder"
+                      className="text-primary underline"
+                    >
+                      Dissociative Identity Disorder (DID)
+                    </a>
+                    <a
+                      href="/trauma/depersonalization-derealization-disorder"
+                      className="text-primary underline"
+                    >
+                      Depersonalization / Derealization Disorder (DPDR)
+                    </a>
+                  </>
                 )}
                 {pd.slug === "schizotypal" && (
                   <a

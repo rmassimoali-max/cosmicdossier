@@ -22,6 +22,9 @@ export const Route = createFileRoute("/trauma/$slug")({
     const { topic, guide } = loaderData;
     const url = base + "/trauma/" + topic.slug;
     const title = topic.name + " | Cosmic Dossier";
+    const isDissociativeGuide =
+      topic.slug === "dissociative-identity-disorder" ||
+      topic.slug === "depersonalization-derealization-disorder";
     const schemas = [
       {
         "@context": "https://schema.org",
@@ -35,6 +38,21 @@ export const Route = createFileRoute("/trauma/$slug")({
           ? { about: buildMedicalConditions(topic, url, guide.description) }
           : {}),
       },
+      ...(isDissociativeGuide
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: topic.name,
+              description: guide.description,
+              mainEntityOfPage: url,
+              author: { "@type": "Organization", name: "Cosmic Dossier Editorial Team" },
+              publisher: { "@type": "Organization", name: "Cosmic Dossier" },
+              datePublished: "2026-12-19",
+              dateModified: "2026-12-19",
+            },
+          ]
+        : []),
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
