@@ -3,7 +3,8 @@ import { removeLocalEvolutionarySummary } from "@/lib/session";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { deleteAccount, getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
+import { deleteAccount, getCurrentAccount } from "@/lib/auth.functions";
+import { useSignOut } from "@/lib/use-sign-out";
 import { notifyDossierAccessChanged } from "@/lib/unlock";
 
 export const Route = createFileRoute("/account")({
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/account")({
 function AccountPage() {
   const { available: passAvailable } = Route.useLoaderData();
   const getAccount = useServerFn(getCurrentAccount);
-  const signOut = useServerFn(signOutAccount);
+  const signOut = useSignOut();
   const removeAccount = useServerFn(deleteAccount);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -74,19 +75,19 @@ function AccountPage() {
             <button
               type="button"
               className="mt-6 rounded-full border border-border px-5 py-3 text-sm"
-              onClick={() => {
-                removeLocalEvolutionarySummary();
-                void signOut().then(() => {
-                  setEmail(null);
-                  notifyDossierAccessChanged(true);
-                });
-              }}
+              disabled={signOut.pending || deleting}
+              onClick={() => void signOut.submit()}
             >
-              Sign out
+              {signOut.pending ? "Signing out…" : "Sign out"}
             </button>
+            {signOut.error && (
+              <p role="alert" className="mt-3 text-sm text-destructive">
+                {signOut.error}
+              </p>
+            )}
             <button
               type="button"
-              disabled={deleting}
+              disabled={deleting || signOut.pending}
               className="mt-6 block text-sm text-destructive"
               onClick={async () => {
                 if (

@@ -1,8 +1,9 @@
 import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
-import { reconcileEvolutionaryAccount, removeLocalEvolutionarySummary } from "@/lib/session";
+import { reconcileEvolutionaryAccount } from "@/lib/session";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { getCurrentAccount, signOutAccount } from "@/lib/auth.functions";
+import { getCurrentAccount } from "@/lib/auth.functions";
+import { useSignOut } from "@/lib/use-sign-out";
 import { notifyDossierAccessChanged } from "@/lib/unlock";
 import { usePremiumAccess } from "@/lib/dossier-access/presentation-context";
 import { unlockedProductCount, verifiedAccess } from "@/lib/dossier-access/presentation";
@@ -90,7 +91,7 @@ export function SiteNav() {
   const [accountStatus, setAccountStatus] = useState<"loading" | "ready" | "error">("loading");
   const getPassAvailability = useServerFn(getCompleteDossierAvailability);
   const getAccount = useServerFn(getCurrentAccount);
-  const signOut = useServerFn(signOutAccount);
+  const signOut = useSignOut();
   const drawerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const desktopGroupRef = useRef<HTMLDivElement>(null);
@@ -431,19 +432,16 @@ export function SiteNav() {
                   <button
                     type="button"
                     className={cn(row, "text-left text-muted-foreground", focus)}
-                    onClick={() => {
-                      removeLocalEvolutionarySummary();
-                      void signOut()
-                        .then(() => {
-                          setAccountEmail(null);
-                          notifyDossierAccessChanged(true);
-                          setAccountOpen(false);
-                        })
-                        .catch(() => setAccountStatus("error"));
-                    }}
+                    disabled={signOut.pending}
+                    onClick={() => void signOut.submit()}
                   >
-                    Sign out
+                    {signOut.pending ? "Signing out…" : "Sign out"}
                   </button>
+                  {signOut.error && (
+                    <p role="alert" className="px-3 py-2 text-xs text-destructive">
+                      {signOut.error}
+                    </p>
+                  )}
                 </nav>
               </>
             )}
