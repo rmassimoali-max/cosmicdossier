@@ -29,7 +29,7 @@ create table if not exists public.saved_assessments (
       'dimensional-personality-style',
       'relational-apperception',
       'emotional-identity-flux',
-      'symbolic-metaphor'
+      'symbolic-metaphor', 'locus-of-control-agency'
     )),
   constraint saved_assessments_version_check check (result_version = 1),
   constraint saved_assessments_label_check

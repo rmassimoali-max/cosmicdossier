@@ -1,3 +1,4 @@
+import { Bar } from "@/components/cosmic/ui";
 import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
 import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
 import { emotionalIdentityFluxFromScores } from "@/lib/tests/emotional-identity-flux";
@@ -441,6 +442,34 @@ function SavedResult({ item }: { item: SavedAssessment }) {
               </p>
             </div>
           ))}
+        </div>
+      ) : test.slug === "locus-of-control-agency" ? (
+        <div className="space-y-5">
+          {test.dimensions.map((dimension) => {
+            const score = scores[dimension.key]!;
+            const band = perceptualBandFor(dimension, score);
+            return (
+              <div key={dimension.key} className="space-y-2">
+                <Bar
+                  label={dimension.label}
+                  value={score}
+                  max={100}
+                  caption={`${score}/100 · ${band.label}`}
+                  tone="primary"
+                />
+                <p className="text-sm leading-relaxed text-muted-foreground">{band.text}</p>
+              </div>
+            );
+          })}
+          <div className="space-y-3 border-t border-border pt-4">
+            <h4 className="font-display text-lg text-gold">Blind Spot &amp; Leverage</h4>
+            {test.resultDetails?.(scores).map((detail) => (
+              <div key={detail.label}>
+                <h5 className="text-sm font-medium text-primary">{detail.label}</h5>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       ) : inkblot ? (
         <div className="space-y-5">

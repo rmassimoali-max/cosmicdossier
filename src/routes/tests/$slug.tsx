@@ -463,19 +463,45 @@ export const Route = createFileRoute("/tests/$slug")({
 
     return {
       scripts:
-        test.slug === "relational-apperception"
-          ? [{ type: "application/ld+json", children: JSON.stringify(relationalSchema) }]
-          : test.slug === "dimensional-personality-style"
-            ? [{ type: "application/ld+json", children: JSON.stringify(dimensionalSchema) }]
-            : test.slug === "perceptual-inkblot"
-              ? [{ type: "application/ld+json", children: JSON.stringify(inkblotFaqSchema) }]
-              : test.slug === "attachment-style"
-                ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
-                : test.slug === "big-five"
-                  ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
-                  : test.slug === "dark-triad"
-                    ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
-                    : [],
+        test.slug === "locus-of-control-agency"
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@graph": [
+                    {
+                      "@type": "WebApplication",
+                      name: test.name,
+                      url: "https://www.cosmicdossier.com/tests/locus-of-control-agency",
+                      applicationCategory: "EducationalApplication",
+                      operatingSystem: "Any",
+                      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+                    },
+                    {
+                      "@type": "Quiz",
+                      name: test.name,
+                      educationalUse: "Non-diagnostic self-reflection",
+                      about: test.dimensions.map((dimension) => dimension.label),
+                      isAccessibleForFree: true,
+                    },
+                  ],
+                }),
+              },
+            ]
+          : test.slug === "relational-apperception"
+            ? [{ type: "application/ld+json", children: JSON.stringify(relationalSchema) }]
+            : test.slug === "dimensional-personality-style"
+              ? [{ type: "application/ld+json", children: JSON.stringify(dimensionalSchema) }]
+              : test.slug === "perceptual-inkblot"
+                ? [{ type: "application/ld+json", children: JSON.stringify(inkblotFaqSchema) }]
+                : test.slug === "attachment-style"
+                  ? [{ type: "application/ld+json", children: JSON.stringify(attachmentFaqSchema) }]
+                  : test.slug === "big-five"
+                    ? [{ type: "application/ld+json", children: JSON.stringify(bigFiveFaqSchema) }]
+                    : test.slug === "dark-triad"
+                      ? [{ type: "application/ld+json", children: JSON.stringify(sd3Schema) }]
+                      : [],
       meta: [
         {
           title:
@@ -530,6 +556,11 @@ const waveTwoPrivate = [
 ];
 
 const waveReading: Record<string, [string, string][]> = {
+  "locus-of-control-agency": [
+    ["/articles/psychological-reactance", "Psychological Reactance"],
+    ["/articles/what-resilience-really-means", "What Resilience Really Means"],
+    ["/articles/why-some-people-overanalyze-everything", "Why Some People Overanalyze Everything"],
+  ],
   "social-anxiety-traits": [
     ["/anxiety-disorders/social-anxiety-disorder", "Social anxiety disorder"],
     ["/articles/introversion-vs-social-anxiety", "Introversion versus social anxiety"],
@@ -565,6 +596,12 @@ const waveReading: Record<string, [string, string][]> = {
   ],
 };
 const waveRelated: Record<string, string[]> = {
+  "locus-of-control-agency": [
+    "big-five",
+    "psychological-flexibility",
+    "intolerance-of-uncertainty",
+    "defense-mechanisms",
+  ],
   "psychopathy-traits": [
     "dark-triad",
     "narcissistic-dynamics",
@@ -660,6 +697,7 @@ function TestFlow({
     "relational-apperception",
     "symbolic-metaphor",
     "intolerance-of-uncertainty",
+    "locus-of-control-agency",
     "rejection-sensitivity",
     "cognitive-functions",
     "perfectionism",
@@ -1880,7 +1918,9 @@ function Results({
               ? "PRIMARY SUBTYPE SIGNATURE"
               : dimensional
                 ? "PRIMARY TRAIT SIGNATURE"
-                : "YOUR RESULT"}
+                : test.slug === "locus-of-control-agency"
+                  ? "AGENCY ORIENTATION PROFILE"
+                  : "YOUR RESULT"}
           </p>
           {label ? (
             <h2 className="mt-2 font-display text-4xl text-gold sm:text-5xl">{label}</h2>
@@ -2138,7 +2178,7 @@ function Results({
                   caption={
                     test.slug === "dark-triad"
                       ? `${sd3Mean(test, answers, dim.key).toFixed(2)}/5 · ${score}% · ${band.label}`
-                      : `${score}${["big-five", "cognitive-functions", "perfectionism"].includes(test.slug) ? "/100" : "%"} · ${band.label}`
+                      : `${score}${["big-five", "cognitive-functions", "perfectionism", "locus-of-control-agency"].includes(test.slug) ? "/100" : "%"} · ${band.label}`
                   }
                   tone="primary"
                 />
@@ -2345,7 +2385,11 @@ function Results({
       {grouped ? <GroupedProfile test={test} scores={scores} /> : null}
       {!psychopathy && !grouped && (test.dimensions.length > 0 || details?.length) ? (
         <div className="panel p-6 sm:p-8">
-          <p className="tracking-cosmic text-[0.65rem] text-primary/80">READING THE RESULT</p>
+          <p className="tracking-cosmic text-[0.65rem] text-primary/80">
+            {test.slug === "locus-of-control-agency"
+              ? "BLIND SPOT & LEVERAGE"
+              : "READING THE RESULT"}
+          </p>
           <div className="mt-4 space-y-6">
             {details?.map((detail) => (
               <div key={detail.label}>
@@ -2434,6 +2478,9 @@ function Results({
 
       <div className="panel p-6 sm:p-8">
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">THE DOSSIER CONNECTION</p>
+        {test.slug === "locus-of-control-agency" ? (
+          <p className="mt-3 text-sm leading-relaxed text-foreground/85">{note.text}</p>
+        ) : null}
         {archetypes.length > 0 ? (
           <>
             <p className="mt-3 text-sm leading-relaxed text-foreground/85">{note.text}</p>
@@ -2482,6 +2529,7 @@ function Results({
           "relational-apperception",
           "symbolic-metaphor",
           "intolerance-of-uncertainty",
+          "locus-of-control-agency",
           "rejection-sensitivity",
           "cognitive-functions",
           "perfectionism",

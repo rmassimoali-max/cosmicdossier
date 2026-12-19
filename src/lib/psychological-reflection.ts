@@ -1,3 +1,4 @@
+import { agencyReflection } from "./agency-reflection";
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
@@ -28,6 +29,15 @@ export function psychologicalReflection(p: Profile) {
   const career: string[] = [];
   const growth: string[] = [];
   const connections: string[] = [];
+
+  const agency = agencyReflection(p);
+  if (agency) {
+    motivation.push(agency.motivation);
+    strengths.push(agency.orientation.strength);
+    blind.push(agency.orientation.blindSpot);
+    growth.push(agency.orientation.leverage);
+    connections.push(...agency.connections);
+  }
 
   const psychopathy = psychopathyReflection(p);
 

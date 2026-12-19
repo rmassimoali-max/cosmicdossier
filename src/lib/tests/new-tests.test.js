@@ -7,7 +7,7 @@ import { scoreTest } from "./types";
 
 const all = (t, v) => Object.fromEntries(t.items.map((i) => [i.id, v]));
 describe("new tests", () => {
-  test("registry has 29 tests", () => expect(TESTS).toHaveLength(29));
+  test("registry has 30 tests", () => expect(TESTS).toHaveLength(30));
 
   test("narcissistic dynamics is registered after Dark Triad", () => {
     const index = TESTS.findIndex((entry) => entry.slug === "narcissistic-dynamics");

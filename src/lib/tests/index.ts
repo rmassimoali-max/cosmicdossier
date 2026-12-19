@@ -17,6 +17,7 @@ import { EI_TEST } from "./emotional-intelligence";
 import { REJECTION_SENSITIVITY_TEST } from "./rejection-sensitivity";
 import { LOVE_STYLES_TEST } from "./love-styles";
 import { UNCERTAINTY_TEST } from "./intolerance-of-uncertainty";
+import { LOCUS_OF_CONTROL_AGENCY_TEST } from "./locus-of-control-agency";
 import { RESILIENCE_TEST } from "./resilience";
 import { ADHD_TEST } from "./adhd-traits";
 import { AQ_TEST } from "./autism-quotient";
@@ -59,6 +60,7 @@ export const TESTS: TestDef[] = [
   EI_TEST,
   RESILIENCE_TEST,
   UNCERTAINTY_TEST,
+  LOCUS_OF_CONTROL_AGENCY_TEST,
   PERFECTIONISM_TEST,
   SOCIAL_ANXIETY_TEST,
   SELF_COMPASSION_TEST,

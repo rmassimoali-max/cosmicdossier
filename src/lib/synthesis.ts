@@ -1,3 +1,4 @@
+import { agencyProfile, validAgencyScores } from "./tests/locus-of-control-agency";
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
@@ -540,6 +541,27 @@ function lensSections(p: Profile): ReportSection[] {
     for (const test of TESTS) {
       const scores = p.assessmentResults[test.slug];
       if (!scores) continue;
+
+      if (test.slug === "locus-of-control-agency") {
+        if (!validAgencyScores(scores)) continue;
+        const profile = agencyProfile(scores);
+        out.push({
+          group: GROUPS.lenses,
+          title: `${test.name} — Assessment Lens`,
+          body: `Agency Orientation Profile: ${profile.label}. ${profile.summary} ${test.disclaimer ?? ""}`,
+          bullets: [
+            ...test.dimensions.map((dimension) => {
+              const value = scores[dimension.key]!;
+              const band = bandFor(dimension, value);
+              return `${dimension.label} (${value}/100): ${band.label}. ${band.text}`;
+            }),
+            ...(test.resultDetails?.(scores) ?? []).map(
+              (detail) => `${detail.label}: ${detail.text}`,
+            ),
+          ],
+        });
+        continue;
+      }
 
       if (test.slug === "psychopathy-traits") {
         const reflection = psychopathyReflection(p);
