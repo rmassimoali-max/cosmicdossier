@@ -65,6 +65,7 @@ export const PERSONALITY_ARTICLES: Article[] = [
   },
   {
     slug: "why-some-people-overanalyze-everything",
+    dateModified: "2026-12-19",
     title: "Why Some People Overanalyze Everything",
     category: "Personality & MBTI",
     excerpt:

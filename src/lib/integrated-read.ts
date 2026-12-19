@@ -1,3 +1,4 @@
+import { agencyReflection } from "./agency-reflection";
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
@@ -23,6 +24,7 @@ export function integratedRead(p: Profile): string {
   const relational = relationalReflection(p);
   const symbolic = symbolicReflection(p);
   const psychopathyRead = psychopathyReflection(p)?.integrated;
+  const agency = agencyReflection(p);
 
   const narcissistic = (() => {
     const scores = results["narcissistic-dynamics"];
@@ -703,6 +705,7 @@ export function integratedRead(p: Profile): string {
     "psychological-flexibility",
     "maladaptive-schemas",
     "resilience",
+    "locus-of-control-agency",
   ].filter((slug) => Boolean(results[slug])).length;
 
   if (reflectionDomains >= 3 && !evolutionary) {
@@ -856,6 +859,7 @@ export function integratedRead(p: Profile): string {
     if (psychopathyRead) emotion.push(psychopathyRead);
     if (relational) emotion.push(relational);
     if (symbolic) perception.push(symbolic);
+    if (agency) direction.push(agency.motivation, ...agency.connections.slice(0, 2));
 
     return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");
   }
@@ -881,6 +885,7 @@ export function integratedRead(p: Profile): string {
   if (psychopathyRead) dynamics.push(psychopathyRead);
   if (relational) dynamics.push(relational);
   if (symbolic) dynamics.push(symbolic);
+  if (agency) dynamics.push(agency.motivation, ...agency.connections.slice(0, 2));
 
   return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
 }

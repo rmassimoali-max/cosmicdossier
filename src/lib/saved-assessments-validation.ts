@@ -2,6 +2,7 @@ import { SYMBOLIC_ITEMS, validateSymbolicScores } from "./tests/symbolic-metapho
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { psychopathyTraitsFromScores } from "./tests/psychopathy-traits";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
+import { validAgencyScores } from "./tests/locus-of-control-agency";
 import { z } from "zod";
 import { testBySlug } from "./tests";
 import { RELATIONAL_ITEMS, validateRelationalScores } from "./tests/relational-apperception";
@@ -45,6 +46,13 @@ export const saveAssessmentSchema = z
       ].includes(data.assessmentSlug)
     )
       expectedKeys.push("overall");
+    if (data.assessmentSlug === "locus-of-control-agency" && !validAgencyScores(data.scores)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["scores"],
+        message: "Invalid agency inventory scores.",
+      });
+    }
     if (data.assessmentSlug === "defense-mechanisms")
       expectedKeys.push("mature", "neurotic", "immature");
     if (data.assessmentSlug === "maladaptive-schemas")

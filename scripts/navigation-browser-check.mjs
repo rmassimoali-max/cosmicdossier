@@ -58,6 +58,20 @@ try {
   await ssr.goto(base);
   await assertClinicalLinks(ssr.locator('header nav[aria-label="Site"]'));
   await assertClinicalLinks(ssr.locator('header nav[aria-label="Main navigation"]'));
+  const agencyPath = "/tests/locus-of-control-agency";
+  const agencyArticles = [
+    "/articles/psychological-reactance",
+    "/articles/what-resilience-really-means",
+    "/articles/why-some-people-overanalyze-everything",
+  ];
+  assert.equal((await ssr.goto(base + agencyPath)).status(), 200);
+  for (const article of agencyArticles) {
+    assert.ok(await ssr.locator(`a[href="${article}"]`).count(), article);
+  }
+  for (const article of agencyArticles) {
+    assert.equal((await ssr.goto(base + article)).status(), 200);
+    assert.ok(await ssr.locator(`a[href="${agencyPath}"]`).count(), article);
+  }
   await ssr.close();
 
   const mobile = await newPage({
@@ -165,7 +179,7 @@ try {
     cards.evaluateAll((links) =>
       links.map((link) => new URL(link.href).pathname.split("/").pop()).sort(),
     );
-  assert.equal(await cards.count(), 29);
+  assert.equal(await cards.count(), 30);
   const badges = free.getByText("Recommended for Dossier", { exact: true });
   assert.equal(await badges.count(), 5);
   assert.deepEqual(
@@ -207,12 +221,12 @@ try {
         "/archetype",
       );
     }
-    await desktop.getByRole("button", { name: "Show all 29 tests" }).click();
+    await desktop.getByRole("button", { name: "Show all 30 tests" }).click();
     await desktop.waitForFunction(
-      () => document.querySelectorAll("#free-assessments a.assessment-card").length === 29,
+      () => document.querySelectorAll("#free-assessments a.assessment-card").length === 30,
     );
   }
-  console.log("PASS: all three assessment paths, 29-test reset, five badges, and archetype link.");
+  console.log("PASS: all three assessment paths, 30-test reset, five badges, and archetype link.");
   await desktop.close();
 
   console.log(

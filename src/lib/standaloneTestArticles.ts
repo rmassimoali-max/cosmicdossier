@@ -173,7 +173,7 @@ export const STANDALONE_TEST_ARTICLES: Article[] = [
   },
   {
     slug: "what-resilience-really-means",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-19",
     title: "What Resilience Really Means",
     category: "Sensitivity & Emotional Style",
     excerpt:

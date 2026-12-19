@@ -793,6 +793,7 @@ function ArticlePage() {
   ];
   const therapyPhotos = therapyPortraits[article.slug];
   const isTherapy = article.category === therapyCategory;
+  const agencyInventory = TESTS.find((test) => test.slug === "locus-of-control-agency");
   const relatedDisorders = PERSONALITY_DISORDERS.filter((pd) =>
     (therapyDisorderLinks[pd.slug] ?? []).includes(article.slug),
   );
@@ -1823,6 +1824,28 @@ function ArticlePage() {
             </a>
           </aside>
         )}
+        {agencyInventory?.articleSlugs?.includes(article.slug) && (
+          <aside className="panel mt-8 p-6 sm:p-8">
+            <h2 className="font-display text-xl text-gold">Explore your sense of agency</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {article.slug === "psychological-reactance"
+                ? "Distinguish confidence in deliberate action from the urge to protect autonomy under pressure."
+                : article.slug === "what-resilience-really-means"
+                  ? "Reflect on where you perceive influence and where you protect independence. Resilience can involve accepting help as well as taking action."
+                  : "Explore the distinction between strategic preparation, uncertainty attribution and defensive control."}{" "}
+              This original 16-item reflection is educational, not a validated clinical measure.
+            </p>
+            <Link
+              to="/tests/$slug"
+              params={{ slug: agencyInventory.slug }}
+              search={{ r: undefined, person: undefined }}
+              className="mt-3 inline-block text-primary underline"
+            >
+              Take the free {agencyInventory.name} →
+            </Link>
+          </aside>
+        )}
+
         {article.slug === "what-resilience-really-means" && (
           <aside className="panel mt-8 p-6 sm:p-8">
             <h2 className="font-display text-xl text-gold">Reflect on your coping resources</h2>

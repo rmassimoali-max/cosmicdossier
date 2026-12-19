@@ -473,6 +473,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     slug: "psychological-reactance",
+    dateModified: "2026-12-19",
     title: "Psychological Reactance: Why Being Told What to Do Makes You Want to Do the Opposite",
     seoTitle: "Psychological Reactance: Why We Resist Being Told What to Do",
     category: "Psychology & Personality",
