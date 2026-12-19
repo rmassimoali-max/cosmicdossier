@@ -179,7 +179,7 @@ try {
     cards.evaluateAll((links) =>
       links.map((link) => new URL(link.href).pathname.split("/").pop()).sort(),
     );
-  assert.equal(await cards.count(), 29);
+  assert.equal(await cards.count(), 30);
   const badges = free.getByText("Recommended for Dossier", { exact: true });
   assert.equal(await badges.count(), 5);
   assert.deepEqual(
