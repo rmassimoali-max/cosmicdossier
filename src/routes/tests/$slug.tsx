@@ -2496,7 +2496,7 @@ function Results({
                   <ArchetypeEmblem
                     archetype={a.emblem}
                     variant="sigil"
-                    className="h-8 w-8 shrink-0"
+                    className="h-11 w-11 shrink-0"
                   />
                   {a.name}
                 </Link>

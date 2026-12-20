@@ -185,7 +185,7 @@ export async function downloadDossierPdf(args: {
     ensure(emblemH + 12);
     doc.setFillColor(11, 13, 20);
     doc.rect(emblemX, y, emblemW, emblemH, "F");
-    doc.addImage(emblem, "PNG", emblemX, y, emblemW, emblemH);
+    doc.addImage(emblem, "PNG", emblemX, y, emblemW, emblemH, undefined, "FAST");
     lastContentPage = doc.getNumberOfPages();
     y += emblemH + 12;
   }
