@@ -3,6 +3,7 @@ import type { Dossier, PersonInput } from "./session";
 import { ageFrom } from "./session";
 import type { NatalChart } from "./astro";
 import { isValidEnneagramWing } from "./enneagram-wing";
+import { archetypeEmblemForHeadline } from "./archetypes";
 
 type Block = { heading?: string; text?: string; gap?: number };
 
@@ -104,32 +105,54 @@ export async function downloadDossierPdf(args: {
     y += 18;
   };
 
-  // Rasterize the approved SVG locally; keep report text selectable.
+  // Rasterize SVGs locally; keep all report text selectable.
+  const rasterizeSvg = async (blob: Blob, pixelWidth = 1200): Promise<string | undefined> => {
+    const url = URL.createObjectURL(blob);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = pixelWidth;
+      canvas.height = Math.round((pixelWidth * image.naturalHeight) / image.naturalWidth);
+      const context = canvas.getContext("2d");
+      if (!context) return undefined;
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/png");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+
   const loadBrand = async (): Promise<string | undefined> => {
     try {
       const response = await fetch("/brand/full-signature.svg");
-      if (!response.ok) return undefined;
-      const url = URL.createObjectURL(await response.blob());
-      try {
-        const image = new Image();
-        image.src = url;
-        await image.decode();
-        const canvas = document.createElement("canvas");
-        canvas.width = 1200;
-        canvas.height = Math.round((1200 * image.naturalHeight) / image.naturalWidth);
-        const context = canvas.getContext("2d");
-        if (!context) return undefined;
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        return canvas.toDataURL("image/png");
-      } finally {
-        URL.revokeObjectURL(url);
-      }
+      return response.ok ? await rasterizeSvg(await response.blob()) : undefined;
     } catch {
       return undefined;
     }
   };
 
-  const brand = await loadBrand();
+  const loadEmblem = async (): Promise<string | undefined> => {
+    const emblem = archetypeEmblemForHeadline(args.dossier?.headline ?? "");
+    if (!emblem) return undefined;
+    try {
+      const [{ createElement }, { renderToStaticMarkup }, { ArchetypeEmblem }] = await Promise.all([
+        import("react"),
+        import("react-dom/server"),
+        import("@/components/cosmic/ArchetypeEmblem"),
+      ]);
+      // Standalone image dimensions establish the intrinsic aspect ratio for canvas.
+      const markup = renderToStaticMarkup(
+        createElement(ArchetypeEmblem, { archetype: emblem, variant: "medallion" }),
+      ).replace("<svg ", '<svg width="200" height="240" ');
+      return await rasterizeSvg(new Blob([markup], { type: "image/svg+xml" }), 800);
+    } catch {
+      return undefined;
+    }
+  };
+
+  const [brand, emblem] = await Promise.all([loadBrand(), loadEmblem()]);
   const p = args.person;
   const age = ageFrom(p.dob);
 
@@ -155,6 +178,18 @@ export async function downloadDossierPdf(args: {
   doc.setTextColor(11, 13, 20);
   write(p.name || "Anonymous", 18, "italic", 4);
   if (args.dossier?.headline) write(args.dossier.headline, 13, "italic", 8);
+  if (emblem) {
+    const emblemW = 120;
+    const emblemH = 144;
+    const emblemX = (pageW - emblemW) / 2;
+    ensure(emblemH + 12);
+    doc.setFillColor(11, 13, 20);
+    doc.rect(emblemX, y, emblemW, emblemH, "F");
+    doc.addImage(emblem, "PNG", emblemX, y, emblemW, emblemH, undefined, "FAST");
+    lastContentPage = doc.getNumberOfPages();
+    y += emblemH + 12;
+  }
+
   write(
     "A personal exploration of psychological patterns, perceptual preferences and self-reported experience. This educational report is not a clinical evaluation, diagnosis or substitute for professional care.",
     10,

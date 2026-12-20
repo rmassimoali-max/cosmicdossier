@@ -1,3 +1,4 @@
+import { ArchetypeEmblem } from "@/components/cosmic/ArchetypeEmblem";
 import { canonicalUrl } from "@/lib/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -132,9 +133,11 @@ function ArchetypeDirectory() {
                   className="panel flex h-full flex-col p-6 transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <div className="text-center">
-                    <span className="text-4xl" aria-hidden="true">
-                      {archetype.symbol}
-                    </span>
+                    <ArchetypeEmblem
+                      archetype={archetype.emblem}
+                      variant="sigil"
+                      className="mx-auto h-12 w-12"
+                    />
 
                     <h3 className="mt-4 font-display text-2xl text-gold">{archetype.name}</h3>
 

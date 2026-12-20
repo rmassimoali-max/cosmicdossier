@@ -1,3 +1,4 @@
+import { ArchetypeEmblem } from "@/components/cosmic/ArchetypeEmblem";
 import { DossierPreview } from "@/components/cosmic/DossierPreview";
 import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { CompleteDossierOffer } from "@/components/cosmic/CompleteDossierOffer";
@@ -229,7 +230,7 @@ function Landing() {
                 params={{ slug: a.slug }}
                 className="panel flex h-full flex-col items-center gap-2 px-3 py-4 text-center transition-transform duration-300 hover:-translate-y-1"
               >
-                <span className="text-2xl">{a.symbol}</span>
+                <ArchetypeEmblem archetype={a.emblem} variant="sigil" className="h-12 w-12" />
                 <span className="font-display text-base text-foreground">{a.name}</span>
                 <span className="text-[0.7rem] leading-snug text-muted-foreground">
                   {a.tagline}

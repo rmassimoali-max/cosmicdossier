@@ -1,3 +1,4 @@
+import { ArchetypeEmblem } from "@/components/cosmic/ArchetypeEmblem";
 import { canonicalUrl } from "@/lib/site";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
@@ -147,9 +148,11 @@ function ArchetypePage() {
         </nav>
 
         <header className="mx-auto mt-10 max-w-3xl text-center">
-          <div className="mb-4 text-5xl" aria-hidden="true">
-            {archetype.symbol}
-          </div>
+          <ArchetypeEmblem
+            archetype={archetype.emblem}
+            variant="medallion"
+            className="mx-auto mb-4 h-auto w-40 max-w-full sm:w-44"
+          />
 
           <SectionTitle as="h1" kicker="Cosmic Dossier Archetypes">
             {archetype.name}
@@ -340,9 +343,11 @@ function ArchetypePage() {
                     params={{ slug: related.slug }}
                     className="panel block p-6 text-center transition-colors hover:border-primary/60"
                   >
-                    <span className="text-3xl" aria-hidden="true">
-                      {related.symbol}
-                    </span>
+                    <ArchetypeEmblem
+                      archetype={related.emblem}
+                      variant="sigil"
+                      className="mx-auto h-12 w-12"
+                    />
                     <h3 className="mt-3 font-display text-xl text-gold">{related.name}</h3>
                     <p className="mt-2 text-sm italic text-muted-foreground">{related.tagline}</p>
                   </Link>
