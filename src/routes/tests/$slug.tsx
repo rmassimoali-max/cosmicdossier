@@ -1,3 +1,4 @@
+import { ArchetypeEmblem } from "@/components/cosmic/ArchetypeEmblem";
 import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
 import { SymbolicMetaphorAssessment } from "@/components/assessments/SymbolicMetaphorAssessment";
 import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
@@ -2490,8 +2491,13 @@ function Results({
                   key={a.slug}
                   to="/archetype/$slug"
                   params={{ slug: a.slug }}
-                  className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs text-foreground hover:border-primary/70"
+                  className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs text-foreground hover:border-primary/70"
                 >
+                  <ArchetypeEmblem
+                    archetype={a.emblem}
+                    variant="sigil"
+                    className="h-8 w-8 shrink-0"
+                  />
                   {a.name}
                 </Link>
               ))}

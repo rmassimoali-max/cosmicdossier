@@ -1,3 +1,5 @@
+import { ArchetypeResultArtwork } from "./ResultCard";
+
 type Preview = {
   file: string;
   title: string;
@@ -36,13 +38,6 @@ const individual: Preview[] = [
     alt: "Example element balance, modalities, dominant planets, chart shape and aspects",
     width: 1012,
     height: 544,
-  },
-  {
-    file: "shareable-archetype.webp",
-    title: "Shareable archetype",
-    alt: "Example shareable Interior Pattern-Reader Observer archetype card",
-    width: 724,
-    height: 504,
   },
 ];
 
@@ -150,6 +145,19 @@ export function DossierPreview() {
           {individual.slice(1).map((preview) => (
             <PreviewImage key={preview.file} preview={preview} />
           ))}
+          <figure className="min-w-0 space-y-2">
+            <ArchetypeResultArtwork
+              dossier={{
+                headline: "The Interior Pattern-Reader Observer",
+                synthesis:
+                  "A reflective profile that looks for underlying patterns before entering the conversation.",
+                dominantTraits: ["Independent reflection", "Pattern recognition", "Curiosity"],
+              }}
+            />
+            <figcaption className="text-sm text-muted-foreground">
+              Shareable archetype (illustrative live preview)
+            </figcaption>
+          </figure>
         </div>
       </details>
 

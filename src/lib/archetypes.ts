@@ -1,7 +1,17 @@
+export type ArchetypeId =
+  | "strategist"
+  | "empath"
+  | "firestarter"
+  | "warden"
+  | "maverick"
+  | "observer"
+  | "harmonizer"
+  | "visionary";
+
 export type Archetype = {
   slug: string;
   name: string;
-  symbol: string;
+  emblem: ArchetypeId;
   tagline: string;
   description: string;
   coreTraits: string[];
@@ -18,7 +28,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-strategist",
     name: "The Strategist",
-    symbol: "🏛️",
+    emblem: "strategist",
     tagline: "I build the structure before I trust the feeling.",
     description:
       "You default to systems. Given a problem, your instinct is to model it before you act on it — and you're usually right more often than the people who skipped that step. The cost is that you can build an extremely accurate map of a situation without ever entering it.",
@@ -45,7 +55,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-empath",
     name: "The Empath",
-    symbol: "🌊",
+    emblem: "empath",
     tagline: "I notice what a room is feeling before it says so.",
     description:
       "You read emotional undercurrents fast and carry them longer than the people who produced them. This makes you unusually good in a crisis and unusually tired afterward — the sensitivity that makes you valuable to others rarely gets budgeted for your own recovery.",
@@ -71,7 +81,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-firestarter",
     name: "The Firestarter",
-    symbol: "🔥",
+    emblem: "firestarter",
     tagline: "Momentum is how I outrun the hard feeling.",
     description:
       "New ideas, new rooms, new momentum — you're energized by what's next in a way that can look like scattered enthusiasm from the outside but functions, internally, as fuel. The risk is that stillness is where your unresolved stuff actually lives, and you're very good at not stopping.",
@@ -98,7 +108,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-warden",
     name: "The Warden",
-    symbol: "🛡️",
+    emblem: "warden",
     tagline: "I'd rather be steady than impressive.",
     description:
       "You're the person people quietly rely on — not because you announced it, but because you consistently show up. Security matters more to you than novelty, and you'll do the unglamorous, necessary work that keeps things from falling apart.",
@@ -120,7 +130,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-maverick",
     name: "The Maverick",
-    symbol: "⚡",
+    emblem: "maverick",
     tagline: "I trust my own read over the room's consensus.",
     description:
       "You don't default to agreement, and you're comfortable being the person who says the uncomfortable true thing. That directness is a genuine asset in situations that need it — and a liability in the ones that just needed you to listen a little longer first.",
@@ -142,7 +152,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-observer",
     name: "The Observer",
-    symbol: "🔭",
+    emblem: "observer",
     tagline: "I notice more than I reveal.",
     description:
       "You process privately and share selectively — by the time you say something out loud, you've usually already turned it over from several angles. People underestimate how much you're tracking, largely because you rarely announce it.",
@@ -168,7 +178,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-harmonizer",
     name: "The Harmonizer",
-    symbol: "🕊️",
+    emblem: "harmonizer",
     tagline: "I'll go along with a lot — until I won't.",
     description:
       "You're easy to be around because you genuinely don't need to win most arguments. The exception is the line you didn't know was there until someone crossed it — and by then you've usually already checked out rather than said so.",
@@ -195,7 +205,7 @@ export const ARCHETYPES: Archetype[] = [
   {
     slug: "the-visionary",
     name: "The Visionary",
-    symbol: "🧭",
+    emblem: "visionary",
     tagline: "I can already see where this goes.",
     description:
       "You think in outcomes and drive toward them, often before others have finished framing the problem. That forward orientation is genuinely rare — the risk is treating the destination as the only part that matters, and the people or process along the way as secondary.",
@@ -223,4 +233,31 @@ export const ARCHETYPES: Archetype[] = [
 
 export function archetypeBySlug(slug: string): Archetype | undefined {
   return ARCHETYPES.find((a) => a.slug === slug);
+}
+
+// Dossier headlines retain their existing synthesis labels. These aliases select
+// artwork only; they do not classify a profile or change assessment scoring.
+const headlineEmblems: Record<string, ArchetypeId> = {
+  perfecter: "strategist",
+  caretaker: "empath",
+  performer: "visionary",
+  individualist: "visionary",
+  observer: "observer",
+  sentinel: "warden",
+  seeker: "firestarter",
+  protector: "maverick",
+  harmoniser: "harmonizer",
+  empath: "empath",
+  strategist: "strategist",
+  firestarter: "firestarter",
+  warden: "warden",
+  maverick: "maverick",
+  harmonizer: "harmonizer",
+  visionary: "visionary",
+};
+
+export function archetypeEmblemForHeadline(headline: string): ArchetypeId | undefined {
+  if (!headline.startsWith("The ")) return undefined;
+  const noun = headline.trim().split(/\s+/).at(-1)?.toLowerCase();
+  return noun && Object.hasOwn(headlineEmblems, noun) ? headlineEmblems[noun] : undefined;
 }
