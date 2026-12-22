@@ -245,17 +245,21 @@ const persuasionPath = "/articles/the-architecture-of-covert-persuasion";
 const statusPath = "/articles/dominance-vs-prestige-status-psychology";
 const impressionPath = "/articles/impression-management-and-social-camouflage";
 const empathyPath = "/articles/cold-empathy-vs-hot-empathy";
+const resistancePath = "/articles/psychological-reactance-and-autonomy-threat";
+const agencyPath = "/tests/locus-of-control-agency";
 const socialHub = await readPage(socialHubPath);
 const persuasion = await readPage(persuasionPath);
 const statusPage = await readPage(statusPath);
 const impression = await readPage(impressionPath);
 const empathy = await readPage(empathyPath);
+const resistance = await readPage(resistancePath);
 for (const [path, html] of [
   [socialHubPath, socialHub],
   [persuasionPath, persuasion],
   [statusPath, statusPage],
   [impressionPath, impression],
   [empathyPath, empathy],
+  [resistancePath, resistance],
 ]) {
   assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, path);
   assert.ok(html.includes('rel="canonical" href="' + canonical + path + '"'), path);
@@ -268,15 +272,41 @@ assertLink(socialHub, statusPath);
 assertLink(statusPage, socialHubPath);
 assertLink(statusPage, persuasionPath);
 assertLink(persuasion, statusPath);
-assert.ok(withoutComments(socialHub).includes("5 guides &amp; case files"));
+assert.ok(withoutComments(socialHub).includes("6 guides &amp; case files"));
 const socialTile = [...articles.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].find(
   ([link]) => link.includes('href="' + socialHubPath + '"') && link.includes("Explore topic"),
 )?.[0];
-assert.ok(socialTile?.includes("5 guides &amp; case files"), "Social Mechanics directory count");
+assert.ok(socialTile?.includes("6 guides &amp; case files"), "Social Mechanics directory count");
 assert.ok(!socialHub.includes("The Hidden Architecture of Status"));
 assert.ok(!socialHub.includes("Impression Management: The Psychology of Social Performance"));
 assertLink(socialHub, impressionPath);
 assertLink(socialHub, empathyPath);
+assertLink(socialHub, resistancePath);
+assertLink(resistance, socialHubPath);
+assert.ok(withoutComments(resistance).includes("DOSSIER #84"));
+assert.equal(
+  [...resistance.matchAll(/<table\b/g)].length,
+  3,
+  "Resistance process, matrix and comparison tables",
+);
+assert.ok(
+  resistance.includes("Independent Judgment") &&
+    resistance.includes("Externally Controlled Compliance"),
+);
+assertLink(resistance, agencyPath);
+assertLink(await readPage(agencyPath), resistancePath);
+assertLink(resistance, "/tests/dimensional-personality-style");
+for (const path of [
+  persuasionPath,
+  statusPath,
+  impressionPath,
+  empathyPath,
+  "/articles/psychological-reactance",
+]) {
+  assertLink(resistance, path);
+  assertLink(await readPage(path), resistancePath);
+}
+
 assertLink(empathy, socialHubPath);
 assert.ok(!socialHub.includes("Cognitive Empathy Without Emotional Resonance"));
 assert.ok(withoutComments(empathy).includes("DOSSIER #83"));
@@ -370,6 +400,7 @@ assert.deepEqual(
     canonical + statusPath,
     canonical + impressionPath,
     canonical + empathyPath,
+    canonical + resistancePath,
   ],
 );
 assert.ok(socialSchemas.some((node) => node["@type"] === "BreadcrumbList"));
@@ -388,16 +419,19 @@ const empathySchemas = schemaNodes(empathy);
 assert.ok(empathySchemas.some((node) => node["@type"] === "Article"));
 assert.ok(empathySchemas.some((node) => node["@type"] === "BreadcrumbList"));
 assert.equal(empathySchemas.find((node) => node["@type"] === "FAQPage")?.mainEntity.length, 4);
+const resistanceSchemas = schemaNodes(resistance);
+assert.ok(resistanceSchemas.some((node) => node["@type"] === "Article"));
+assert.ok(resistanceSchemas.some((node) => node["@type"] === "BreadcrumbList"));
+assert.equal(resistanceSchemas.find((node) => node["@type"] === "FAQPage")?.mainEntity.length, 4);
 for (const unpublished of [
   "the-hidden-architecture-of-status",
   "impression-management-and-social-performance",
   "cognitive-empathy-and-reading-people",
-  "psychological-reactance-and-autonomy-threat",
   "manufactured-consensus-and-social-pressure",
 ]) {
   assert.ok(!sitemap.includes("<loc>" + canonical + "/articles/" + unpublished + "</loc>"));
   assert.ok(!socialHub.includes('href="/articles/' + unpublished + '"'));
 }
 console.log(
-  "PASS: Social Mechanics hub, dossiers #80–83, reciprocal links, canonical URLs, schema, and published-only sitemap.",
+  "PASS: Social Mechanics hub, dossiers #80–84, reciprocal links, canonical URLs, schema, and published-only sitemap.",
 );

@@ -191,6 +191,7 @@ export const LOCUS_OF_CONTROL_AGENCY_TEST: TestDef = {
     text: "Autonomy protection may be a useful lens on defensive distance or strategic self-sufficiency, but it does not determine an attachment style or archetype.",
   }),
   articleSlugs: [
+    "psychological-reactance-and-autonomy-threat",
     "psychological-reactance",
     "what-resilience-really-means",
     "why-some-people-overanalyze-everything",

@@ -553,6 +553,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 
 const relatedSlugs: Record<string, string[]> = {
   "the-architecture-of-covert-persuasion": [
+    "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
     "dominance-vs-prestige-status-psychology",
     "impression-management-and-social-camouflage",
@@ -560,6 +561,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "dominance-vs-prestige-status-psychology": [
+    "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
     "impression-management-and-social-camouflage",
@@ -567,6 +569,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "impression-management-and-social-camouflage": [
+    "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
@@ -575,13 +578,22 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "cold-empathy-vs-hot-empathy": [
+    "psychological-reactance-and-autonomy-threat",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
     "impression-management-and-social-camouflage",
     "psychological-reactance",
     "understanding-the-dark-triad",
   ],
+  "psychological-reactance-and-autonomy-threat": [
+    "psychological-reactance",
+    "the-architecture-of-covert-persuasion",
+    "dominance-vs-prestige-status-psychology",
+    "impression-management-and-social-camouflage",
+    "cold-empathy-vs-hot-empathy",
+  ],
   "psychological-reactance": [
+    "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
@@ -1921,11 +1933,13 @@ function ArticlePage() {
           <aside className="panel mt-8 p-6 sm:p-8">
             <h2 className="font-display text-xl text-gold">Explore your sense of agency</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              {article.slug === "psychological-reactance"
-                ? "Distinguish confidence in deliberate action from the urge to protect autonomy under pressure."
-                : article.slug === "what-resilience-really-means"
-                  ? "Reflect on where you perceive influence and where you protect independence. Resilience can involve accepting help as well as taking action."
-                  : "Explore the distinction between strategic preparation, uncertainty attribution and defensive control."}{" "}
+              {article.slug === "psychological-reactance-and-autonomy-threat"
+                ? "Explore the distinction between self-directed decisions, external control, and defensive autonomy protection."
+                : article.slug === "psychological-reactance"
+                  ? "Distinguish confidence in deliberate action from the urge to protect autonomy under pressure."
+                  : article.slug === "what-resilience-really-means"
+                    ? "Reflect on where you perceive influence and where you protect independence. Resilience can involve accepting help as well as taking action."
+                    : "Explore the distinction between strategic preparation, uncertainty attribution and defensive control."}{" "}
               This original 16-item reflection is educational, not a validated clinical measure.
             </p>
             <Link
