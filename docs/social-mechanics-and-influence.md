@@ -29,10 +29,11 @@ The collection focuses on observable structures of influence, defensive behavior
    - Summary: Distinguishes mental-state inference, emotional resonance, and empathic concern. Examines empathy asymmetry, personal distress, interpretive overconfidence, and the role of regulated empathy in negotiations and relationships.
    - Links: Social Mechanics & Influence hub, Covert Persuasion, Dominance vs. Prestige, Impression Management, Psychological Reactance, Dark Triad, Dimensional Personality Style.
 
-5. **The Psychology of Resistance: Psychological Reactance, Autonomy Threat, and Compliance** — `/articles/psychological-reactance-and-autonomy-threat` (planned; no live route).
-   - Search intent: Autonomy threats; resistance to persuasion; why people resist being told what to do.
-   - Anchor: Brehm's reactance theory; Hong Psychological Reactance Scale; self-determination theory.
-   - Summary: Examines the motivational response that can emerge when individuals perceive their behavioral freedom as threatened. Distinguishes independent judgment from reflexive opposition and explains why resistance does not necessarily indicate immunity to social influence.
+5. **The Psychology of Resistance: Psychological Reactance, Autonomy Threat, and Compliance** — `/articles/psychological-reactance-and-autonomy-threat` (Dossier #84, published).
+   - Search intent: Psychology of resistance; autonomy threat; psychological reactance and autonomy; defensive compliance; resistance to persuasion.
+   - Anchor: Brehm's reactance theory; the Hong Psychological Reactance Scale; self-determination theory; meta-analytic research on reactance and message effects.
+   - Summary: Examines autonomy threats in language, workplaces, and relationships. Distinguishes independently evaluated decisions from reflexive opposition and externally controlled compliance, without inferring motives from behavior alone.
+   - Links: Social Mechanics & Influence hub, Covert Persuasion, Dominance vs. Prestige, Impression Management, Cold vs. Hot Empathy, foundational Psychological Reactance article, Locus of Control & Agency, and Dimensional Personality Style.
 
 6. **Manufactured Consensus: Social Proof, Conformity, and the Psychology of Group Pressure** — `/articles/manufactured-consensus-and-social-pressure` (planned; no live route).
    - Search intent: Social proof; group conformity; workplace groupthink; false consensus.
@@ -44,7 +45,7 @@ The collection focuses on observable structures of influence, defensive behavior
 - Status → covert persuasion, psychological reactance, Dark Triad, Dimensional Personality Style; planned lateral links to impression management and consensus.
 - Impression management → status, cognitive empathy, Dimensional Personality Style.
 - Cognitive empathy → impression management, covert persuasion, status, psychological reactance, Dark Triad, Dimensional Personality Style.
-- Resistance → covert persuasion, consensus, existing Psychological Reactance article and Locus of Control & Agency.
+- Resistance → covert persuasion, status, impression management, cognitive empathy, existing Psychological Reactance article, Locus of Control & Agency, Dimensional Personality Style; planned lateral link to consensus.
 - Consensus → status, resistance, cultural dimensions theory.
 
-Each new completed article should be appended to the shared dossier registry without renumbering existing articles, linked on the hub and article directory, and included in published-only schema and sitemap. Planned routes must not receive links or sitemap entries before their articles are ready. The existing Psychological Reactance article remains the canonical source for foundational reactance content; the planned resistance spoke should focus on autonomy threat and compliance without duplicating it.
+Each new completed article should be appended to the shared dossier registry without renumbering existing articles, linked on the hub and article directory, and included in published-only schema and sitemap. Planned routes must not receive links or sitemap entries before their articles are ready. The existing Psychological Reactance article remains the canonical source for foundational reactance content; the published resistance spoke focuses on autonomy threat and compliance without duplicating it.
