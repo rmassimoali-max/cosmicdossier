@@ -26,11 +26,6 @@ const overview = [
 
 const plannedSpokes = [
   {
-    title: "The Hidden Architecture of Status: Dominance, Prestige, and Social Hierarchies",
-    description:
-      "Differentiates authority acquired through intimidation or control from status conferred voluntarily through demonstrated competence. Examines how deference, institutional position, and informal hierarchies influence group behavior without necessarily reflecting genuine expertise.",
-  },
-  {
     title: "Impression Management: The Psychology of Social Performance and Reputation Control",
     description:
       "Investigates how individuals selectively present information about themselves according to audience, context, and reputational objectives. Distinguishes ordinary social adaptation from persistent discrepancies between publicly presented identity and observable private conduct.",
