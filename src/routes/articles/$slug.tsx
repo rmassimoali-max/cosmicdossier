@@ -553,6 +553,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 
 const relatedSlugs: Record<string, string[]> = {
   "the-architecture-of-covert-persuasion": [
+    "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
     "dominance-vs-prestige-status-psychology",
@@ -561,6 +562,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "dominance-vs-prestige-status-psychology": [
+    "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
@@ -569,6 +571,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "impression-management-and-social-camouflage": [
+    "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
@@ -578,6 +581,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "cold-empathy-vs-hot-empathy": [
+    "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
@@ -586,11 +590,20 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "psychological-reactance-and-autonomy-threat": [
+    "manufactured-consensus-and-social-pressure",
     "psychological-reactance",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
     "impression-management-and-social-camouflage",
     "cold-empathy-vs-hot-empathy",
+  ],
+  "manufactured-consensus-and-social-pressure": [
+    "the-architecture-of-covert-persuasion",
+    "dominance-vs-prestige-status-psychology",
+    "impression-management-and-social-camouflage",
+    "cold-empathy-vs-hot-empathy",
+    "psychological-reactance-and-autonomy-threat",
+    "cultural-dimensions-theory",
   ],
   "psychological-reactance": [
     "psychological-reactance-and-autonomy-threat",
@@ -676,7 +689,10 @@ const relatedSlugs: Record<string, string[]> = {
     "is-mbti-scientifically-valid",
     "cognitive-functions-explained",
   ],
-  "cultural-dimensions-theory": ["typology-for-beginners"],
+  "cultural-dimensions-theory": [
+    "manufactured-consensus-and-social-pressure",
+    "typology-for-beginners",
+  ],
   "disorganized-fearful-avoidant-attachment": [
     "codependency-vs-anxious-attachment",
     "love-bombing-trauma-bonding-toxic-relationships",
