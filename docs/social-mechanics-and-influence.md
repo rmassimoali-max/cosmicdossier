@@ -2,7 +2,7 @@
 
 Hub: `/guides/social-mechanics-and-influence`
 
-The collection focuses on observable structures of influence, defensive behavioral literacy, and evidence-based social cognition. It does not infer hidden intentions or offer manipulation instructions. The original six-spoke cluster is complete (Dossiers #80–85), with a cornerstone hub and six published articles.
+The collection focuses on observable structures of influence, defensive behavioral literacy, and evidence-based social cognition. It does not infer hidden intentions or offer manipulation instructions. The expanded seven-spoke cluster is complete (Dossiers #80–86), with a cornerstone hub and seven published articles.
 
 ## Publication sequence
 
@@ -41,9 +41,15 @@ The collection focuses on observable structures of influence, defensive behavior
    - Summary: Investigates how perceived collective agreement influences individual judgment when the distribution of private beliefs remains unknown. Distinguishes independent corroboration from repeated information, and provides observable criteria for evaluating apparent unanimity.
    - Links: Social Mechanics & Influence hub, all five preceding spokes, Cultural Dimensions Theory, Locus of Control & Agency, and Dimensional Personality Style.
 
+7. **Strategic Reciprocity & Engineered Obligation: How Unsolicited Favors Create Invisible Leverage** — `/articles/strategic-reciprocity-and-engineered-obligation` (Dossier #86, published).
+   - Search intent: Norm of reciprocity psychology; strategic reciprocity; unsolicited favors; engineered obligation; door-in-the-face technique; social exchange and power dependence.
+   - Anchor: Gouldner's reciprocity norm; Mauss's gift-exchange scholarship; Regan's favor-and-compliance experiment; Cialdini et al.'s reciprocal concessions research; Emerson's power-dependence theory.
+   - Summary: Distinguishes voluntary reciprocal cooperation from perceived indebtedness and retrospectively imposed conditions. Examines the structure of asymmetric exchanges, recurring behavioral patterns, and autonomy-preserving responses without inferring intent from isolated acts.
+   - Links: Social Mechanics & Influence hub, all six preceding spokes, Locus of Control & Agency, and Dimensional Personality Style.
+
 ## Internal linking
 
-All six spokes contain reciprocal contextual links to one another and return links to the cornerstone hub. Existing article and assessment cross-links are retained.
+All seven spokes contain reciprocal contextual links to one another and return links to the cornerstone hub. Existing article and assessment cross-links are retained.
 
 - Covert persuasion → Psychological Reactance, Dark Triad, Dimensional Personality Style.
 - Status → Psychological Reactance, Dark Triad, Dimensional Personality Style.
