@@ -23,10 +23,11 @@ The collection focuses on observable structures of influence, defensive behavior
    - Summary: Investigates how individuals selectively present information about themselves according to audience and reputational objectives. Examines recurring behavioral discrepancies without treating hesitation, social adaptation, or isolated nonverbal cues as reliable evidence of deception.
    - Links: Social Mechanics & Influence hub, Covert Persuasion, Dominance vs. Prestige, Cognitive Function Stacks, Psychological Reactance, Dark Triad, and Dimensional Personality Style.
 
-4. **Cognitive Empathy Without Emotional Resonance: The Psychology of Reading People** — `/articles/cognitive-empathy-and-reading-people` (planned; no live route).
-   - Search intent: Cognitive versus emotional empathy; empathic accuracy; hypermentalizing.
-   - Anchor: Theory of mind; Interpersonal Reactivity Index; mentalization and empathic accuracy.
-   - Summary: Explores the distinction between understanding another person's mental state and experiencing an emotional response to it. Examines the limitations of interpersonal inference, including projection, hypermentalizing, and interpretive overconfidence.
+4. **Cold Empathy vs. Hot Empathy: The Psychology of Cognitive Detachment and Strategic Perspective-Taking** — `/articles/cold-empathy-vs-hot-empathy` (Dossier #83, published).
+   - Search intent: Cold empathy vs hot empathy; cognitive vs affective empathy; emotional detachment; perspective-taking and emotional contagion.
+   - Anchor: Theory of Mind; Davis's Interpersonal Reactivity Index; Baron-Cohen and Wheelwright's Empathy Quotient; neuropsychological and Dark Triad empathy research.
+   - Summary: Distinguishes mental-state inference, emotional resonance, and empathic concern. Examines empathy asymmetry, personal distress, interpretive overconfidence, and the role of regulated empathy in negotiations and relationships.
+   - Links: Social Mechanics & Influence hub, Covert Persuasion, Dominance vs. Prestige, Impression Management, Psychological Reactance, Dark Triad, Dimensional Personality Style.
 
 5. **The Psychology of Resistance: Psychological Reactance, Autonomy Threat, and Compliance** — `/articles/psychological-reactance-and-autonomy-threat` (planned; no live route).
    - Search intent: Autonomy threats; resistance to persuasion; why people resist being told what to do.
@@ -42,7 +43,7 @@ The collection focuses on observable structures of influence, defensive behavior
 
 - Status → covert persuasion, psychological reactance, Dark Triad, Dimensional Personality Style; planned lateral links to impression management and consensus.
 - Impression management → status, cognitive empathy, Dimensional Personality Style.
-- Cognitive empathy → impression management, covert persuasion, mentalization-based treatment.
+- Cognitive empathy → impression management, covert persuasion, status, psychological reactance, Dark Triad, Dimensional Personality Style.
 - Resistance → covert persuasion, consensus, existing Psychological Reactance article and Locus of Control & Agency.
 - Consensus → status, resistance, cultural dimensions theory.
 
