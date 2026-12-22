@@ -558,6 +558,10 @@ const waveTwoPrivate = [
 
 const waveReading: Record<string, [string, string][]> = {
   "locus-of-control-agency": [
+    [
+      "/articles/psychological-reactance-and-autonomy-threat",
+      "The Psychology of Resistance: Autonomy Threat and Compliance",
+    ],
     ["/articles/psychological-reactance", "Psychological Reactance"],
     ["/articles/what-resilience-really-means", "What Resilience Really Means"],
     ["/articles/why-some-people-overanalyze-everything", "Why Some People Overanalyze Everything"],
