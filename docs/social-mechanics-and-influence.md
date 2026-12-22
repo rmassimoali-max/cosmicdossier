@@ -17,10 +17,11 @@ The collection focuses on observable structures of influence, defensive behavior
    - Summary: Distinguishes coercive leverage from voluntarily conferred deference, including their contextual costs, personality correlates, and observable group-level dynamics. Examines hybrid strategies, access to information, and the difference between compliance and genuine commitment.
    - Links: Social Mechanics & Influence hub, Covert Persuasion, Psychological Reactance, Dark Triad, Dimensional Personality Style.
 
-3. **Impression Management: The Psychology of Social Performance and Reputation Control** — `/articles/impression-management-and-social-performance` (planned; no live route).
-   - Search intent: Impression management psychology; public versus private behavior; strategic self-presentation.
-   - Anchor: Goffman's dramaturgical model; self-monitoring; Leary and Kowalski's impression-management framework.
-   - Summary: Investigates how individuals selectively present information about themselves according to audience, context, and reputational objectives. Distinguishes ordinary social adaptation from persistent discrepancies between publicly presented identity and observable private conduct.
+3. **Impression Management & Social Camouflage: How People Curate Personas and Where the Mask Slips** — `/articles/impression-management-and-social-camouflage` (Dossier #82, published).
+   - Search intent: Impression management psychology; high self-monitoring; selective vulnerability; public versus private behavior; behavioral observation.
+   - Anchor: Goffman's dramaturgical sociology; Snyder's self-monitoring theory; Jones and Pittman's original five-strategy taxonomy; research on disclosure and behavioral cues to deception.
+   - Summary: Investigates how individuals selectively present information about themselves according to audience and reputational objectives. Examines recurring behavioral discrepancies without treating hesitation, social adaptation, or isolated nonverbal cues as reliable evidence of deception.
+   - Links: Social Mechanics & Influence hub, Covert Persuasion, Dominance vs. Prestige, Cognitive Function Stacks, Psychological Reactance, Dark Triad, and Dimensional Personality Style.
 
 4. **Cognitive Empathy Without Emotional Resonance: The Psychology of Reading People** — `/articles/cognitive-empathy-and-reading-people` (planned; no live route).
    - Search intent: Cognitive versus emotional empathy; empathic accuracy; hypermentalizing.

@@ -26,11 +26,6 @@ const overview = [
 
 const plannedSpokes = [
   {
-    title: "Impression Management: The Psychology of Social Performance and Reputation Control",
-    description:
-      "Investigates how individuals selectively present information about themselves according to audience, context, and reputational objectives. Distinguishes ordinary social adaptation from persistent discrepancies between publicly presented identity and observable private conduct.",
-  },
-  {
     title: "Cognitive Empathy Without Emotional Resonance: The Psychology of Reading People",
     description:
       "Explores the distinction between understanding another person's mental state and experiencing an emotional response to it. Examines the limitations of interpersonal inference, including projection, hypermentalizing, and interpretive overconfidence.",

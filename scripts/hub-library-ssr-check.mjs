@@ -243,13 +243,16 @@ console.log(
 const socialHubPath = "/guides/social-mechanics-and-influence";
 const persuasionPath = "/articles/the-architecture-of-covert-persuasion";
 const statusPath = "/articles/dominance-vs-prestige-status-psychology";
+const impressionPath = "/articles/impression-management-and-social-camouflage";
 const socialHub = await readPage(socialHubPath);
 const persuasion = await readPage(persuasionPath);
 const statusPage = await readPage(statusPath);
+const impression = await readPage(impressionPath);
 for (const [path, html] of [
   [socialHubPath, socialHub],
   [persuasionPath, persuasion],
   [statusPath, statusPage],
+  [impressionPath, impression],
 ]) {
   assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, path);
   assert.ok(html.includes('rel="canonical" href="' + canonical + path + '"'), path);
@@ -262,12 +265,43 @@ assertLink(socialHub, statusPath);
 assertLink(statusPage, socialHubPath);
 assertLink(statusPage, persuasionPath);
 assertLink(persuasion, statusPath);
-assert.ok(withoutComments(socialHub).includes("3 guides &amp; case files"));
+assert.ok(withoutComments(socialHub).includes("4 guides &amp; case files"));
 const socialTile = [...articles.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].find(
   ([link]) => link.includes('href="' + socialHubPath + '"') && link.includes("Explore topic"),
 )?.[0];
-assert.ok(socialTile?.includes("3 guides &amp; case files"), "Social Mechanics directory count");
+assert.ok(socialTile?.includes("4 guides &amp; case files"), "Social Mechanics directory count");
 assert.ok(!socialHub.includes("The Hidden Architecture of Status"));
+assert.ok(!socialHub.includes("Impression Management: The Psychology of Social Performance"));
+assertLink(socialHub, impressionPath);
+assertLink(impression, socialHubPath);
+assertLink(impression, persuasionPath);
+assertLink(impression, statusPath);
+assertLink(persuasion, impressionPath);
+assertLink(statusPage, impressionPath);
+assert.ok(withoutComments(impression).includes("DOSSIER #82"));
+assert.equal(
+  [...impression.matchAll(/<table\b/g)].length,
+  2,
+  "Impression management comparison tables",
+);
+assert.ok(
+  impression.includes("Underlying Social Lever") && impression.includes("Tell When Incongruent"),
+);
+for (const path of [
+  "/articles/cognitive-function-stacks",
+  "/articles/psychological-reactance",
+  "/articles/understanding-the-dark-triad",
+  "/tests/dimensional-personality-style",
+]) {
+  assertLink(impression, path);
+}
+for (const path of [
+  "/articles/cognitive-function-stacks",
+  "/articles/psychological-reactance",
+  "/articles/understanding-the-dark-triad",
+]) {
+  assertLink(await readPage(path), impressionPath);
+}
 assert.ok(withoutComments(statusPage).includes("DOSSIER #81"));
 assert.equal([...statusPage.matchAll(/<table\b/g)].length, 3, "Status comparison tables");
 assert.ok(statusPage.includes("Dominance Strategy") && statusPage.includes("Prestige Strategy"));
@@ -309,7 +343,7 @@ const socialCollection = socialSchemas.find((node) => node["@type"] === "Collect
 assert.ok(socialCollection);
 assert.deepEqual(
   socialCollection.mainEntity.itemListElement.map((entry) => entry.url),
-  [canonical + persuasionPath, canonical + statusPath],
+  [canonical + persuasionPath, canonical + statusPath, canonical + impressionPath],
 );
 assert.ok(socialSchemas.some((node) => node["@type"] === "BreadcrumbList"));
 assert.ok(persuasionSchemas.some((node) => node["@type"] === "Article"));
@@ -319,6 +353,10 @@ const statusSchemas = schemaNodes(statusPage);
 assert.ok(statusSchemas.some((node) => node["@type"] === "Article"));
 assert.ok(statusSchemas.some((node) => node["@type"] === "BreadcrumbList"));
 assert.equal(statusSchemas.find((node) => node["@type"] === "FAQPage")?.mainEntity.length, 4);
+const impressionSchemas = schemaNodes(impression);
+assert.ok(impressionSchemas.some((node) => node["@type"] === "Article"));
+assert.ok(impressionSchemas.some((node) => node["@type"] === "BreadcrumbList"));
+assert.equal(impressionSchemas.find((node) => node["@type"] === "FAQPage")?.mainEntity.length, 4);
 for (const unpublished of [
   "the-hidden-architecture-of-status",
   "impression-management-and-social-performance",
@@ -330,5 +368,5 @@ for (const unpublished of [
   assert.ok(!socialHub.includes('href="/articles/' + unpublished + '"'));
 }
 console.log(
-  "PASS: Social Mechanics hub, dossiers #80–81, reciprocal links, canonical URLs, schema, and published-only sitemap.",
+  "PASS: Social Mechanics hub, dossiers #80–82, reciprocal links, canonical URLs, schema, and published-only sitemap.",
 );

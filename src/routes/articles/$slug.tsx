@@ -554,21 +554,32 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 const relatedSlugs: Record<string, string[]> = {
   "the-architecture-of-covert-persuasion": [
     "dominance-vs-prestige-status-psychology",
+    "impression-management-and-social-camouflage",
     "psychological-reactance",
     "understanding-the-dark-triad",
   ],
   "dominance-vs-prestige-status-psychology": [
     "the-architecture-of-covert-persuasion",
+    "impression-management-and-social-camouflage",
+    "psychological-reactance",
+    "understanding-the-dark-triad",
+  ],
+  "impression-management-and-social-camouflage": [
+    "the-architecture-of-covert-persuasion",
+    "dominance-vs-prestige-status-psychology",
+    "cognitive-function-stacks",
     "psychological-reactance",
     "understanding-the-dark-triad",
   ],
   "psychological-reactance": [
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
+    "impression-management-and-social-camouflage",
   ],
   "understanding-the-dark-triad": [
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
+    "impression-management-and-social-camouflage",
   ],
   "schema-therapy": ["internal-family-systems-ifs-therapy", "gestalt-therapy"],
   "internal-family-systems-ifs-therapy": ["schema-therapy"],
@@ -623,6 +634,7 @@ const relatedSlugs: Record<string, string[]> = {
     "enfp-vs-infp",
   ],
   "cognitive-function-stacks": [
+    "impression-management-and-social-camouflage",
     "is-mbti-scientifically-valid",
     "common-mbti-typing-mistakes",
     "typology-for-beginners",
