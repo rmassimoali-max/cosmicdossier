@@ -553,30 +553,42 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 
 const relatedSlugs: Record<string, string[]> = {
   "the-architecture-of-covert-persuasion": [
+    "cold-empathy-vs-hot-empathy",
     "dominance-vs-prestige-status-psychology",
     "impression-management-and-social-camouflage",
     "psychological-reactance",
     "understanding-the-dark-triad",
   ],
   "dominance-vs-prestige-status-psychology": [
+    "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
     "impression-management-and-social-camouflage",
     "psychological-reactance",
     "understanding-the-dark-triad",
   ],
   "impression-management-and-social-camouflage": [
+    "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
     "cognitive-function-stacks",
     "psychological-reactance",
     "understanding-the-dark-triad",
   ],
+  "cold-empathy-vs-hot-empathy": [
+    "the-architecture-of-covert-persuasion",
+    "dominance-vs-prestige-status-psychology",
+    "impression-management-and-social-camouflage",
+    "psychological-reactance",
+    "understanding-the-dark-triad",
+  ],
   "psychological-reactance": [
+    "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
     "impression-management-and-social-camouflage",
   ],
   "understanding-the-dark-triad": [
+    "cold-empathy-vs-hot-empathy",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
     "impression-management-and-social-camouflage",
