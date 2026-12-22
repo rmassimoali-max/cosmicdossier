@@ -553,6 +553,7 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 
 const relatedSlugs: Record<string, string[]> = {
   "the-architecture-of-covert-persuasion": [
+    "strategic-reciprocity-and-engineered-obligation",
     "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
@@ -562,6 +563,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "dominance-vs-prestige-status-psychology": [
+    "strategic-reciprocity-and-engineered-obligation",
     "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
@@ -571,6 +573,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "impression-management-and-social-camouflage": [
+    "strategic-reciprocity-and-engineered-obligation",
     "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "cold-empathy-vs-hot-empathy",
@@ -581,6 +584,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "cold-empathy-vs-hot-empathy": [
+    "strategic-reciprocity-and-engineered-obligation",
     "manufactured-consensus-and-social-pressure",
     "psychological-reactance-and-autonomy-threat",
     "the-architecture-of-covert-persuasion",
@@ -590,6 +594,7 @@ const relatedSlugs: Record<string, string[]> = {
     "understanding-the-dark-triad",
   ],
   "psychological-reactance-and-autonomy-threat": [
+    "strategic-reciprocity-and-engineered-obligation",
     "manufactured-consensus-and-social-pressure",
     "psychological-reactance",
     "the-architecture-of-covert-persuasion",
@@ -598,12 +603,21 @@ const relatedSlugs: Record<string, string[]> = {
     "cold-empathy-vs-hot-empathy",
   ],
   "manufactured-consensus-and-social-pressure": [
+    "strategic-reciprocity-and-engineered-obligation",
     "the-architecture-of-covert-persuasion",
     "dominance-vs-prestige-status-psychology",
     "impression-management-and-social-camouflage",
     "cold-empathy-vs-hot-empathy",
     "psychological-reactance-and-autonomy-threat",
     "cultural-dimensions-theory",
+  ],
+  "strategic-reciprocity-and-engineered-obligation": [
+    "the-architecture-of-covert-persuasion",
+    "dominance-vs-prestige-status-psychology",
+    "impression-management-and-social-camouflage",
+    "cold-empathy-vs-hot-empathy",
+    "psychological-reactance-and-autonomy-threat",
+    "manufactured-consensus-and-social-pressure",
   ],
   "psychological-reactance": [
     "psychological-reactance-and-autonomy-threat",
