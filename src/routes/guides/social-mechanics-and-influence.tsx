@@ -26,11 +26,6 @@ const overview = [
 
 const plannedSpokes = [
   {
-    title: "Cognitive Empathy Without Emotional Resonance: The Psychology of Reading People",
-    description:
-      "Explores the distinction between understanding another person's mental state and experiencing an emotional response to it. Examines the limitations of interpersonal inference, including projection, hypermentalizing, and interpretive overconfidence.",
-  },
-  {
     title: "The Psychology of Resistance: Psychological Reactance, Autonomy Threat, and Compliance",
     description:
       "Examines the motivational response that can emerge when individuals perceive their behavioral freedom as threatened. Distinguishes independent judgment from reflexive opposition and explains why resistance does not necessarily indicate immunity to social influence.",
