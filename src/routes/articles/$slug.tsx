@@ -6,6 +6,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { articleBySlug, dossierArticles } from "@/lib/articles";
+import { SOCIAL_MECHANICS_CATEGORY } from "@/lib/socialMechanicsArticles";
 import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
 import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 import { DEPTH_GUIDES, depthGuideAssessments, depthGuideRelatedSlugs } from "@/lib/depthGuides";
@@ -551,6 +552,12 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "the-architecture-of-covert-persuasion": [
+    "psychological-reactance",
+    "understanding-the-dark-triad",
+  ],
+  "psychological-reactance": ["the-architecture-of-covert-persuasion"],
+  "understanding-the-dark-triad": ["the-architecture-of-covert-persuasion"],
   "schema-therapy": ["internal-family-systems-ifs-therapy", "gestalt-therapy"],
   "internal-family-systems-ifs-therapy": ["schema-therapy"],
   "gestalt-therapy": ["schema-therapy"],
@@ -733,12 +740,53 @@ export const Route = createFileRoute("/articles/$slug")({
       ...(loaderData.dateModified ? { dateModified: loaderData.dateModified } : {}),
     };
     const faq = articleFaq(loaderData.content);
+    const socialMechanicsBreadcrumb =
+      loaderData.category === SOCIAL_MECHANICS_CATEGORY
+        ? {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://www.cosmicdossier.com/",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Articles",
+                item: "https://www.cosmicdossier.com/articles",
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: SOCIAL_MECHANICS_CATEGORY,
+                item: "https://www.cosmicdossier.com/guides/social-mechanics-and-influence",
+              },
+              {
+                "@type": "ListItem",
+                position: 4,
+                name: loaderData.title,
+                item: canonical,
+              },
+            ],
+          }
+        : null;
     return {
       scripts: [
         {
           type: "application/ld+json",
           children: JSON.stringify(structuredArticle).replace(/</g, "\\u003c"),
         },
+        ...(socialMechanicsBreadcrumb
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify(socialMechanicsBreadcrumb).replace(/</g, "\\u003c"),
+              },
+            ]
+          : []),
         ...(faq.length
           ? [
               {
@@ -822,6 +870,14 @@ function ArticlePage() {
         <Link to="/articles" className="text-xs text-muted-foreground hover:text-primary">
           ← All Dossier Files
         </Link>
+        {article.category === SOCIAL_MECHANICS_CATEGORY && (
+          <a
+            href="/guides/social-mechanics-and-influence"
+            className="ml-4 text-xs text-primary underline"
+          >
+            Social Mechanics &amp; Influence
+          </a>
+        )}
 
         <header className="mt-10">
           <p className="tracking-cosmic text-xs text-primary/80">
@@ -1060,6 +1116,7 @@ function ArticlePage() {
             {article.content.map((paragraph, index) => {
               if (
                 article.category === "Astrology & Synastry" ||
+                article.category === SOCIAL_MECHANICS_CATEGORY ||
                 depthGuideSlugs.has(article.slug) ||
                 article.slug === "why-some-people-have-extremely-strong-inner-worlds"
               ) {

@@ -51,11 +51,11 @@ import { Route as AssessmentsComprehensivePsy5PersonalityInventoryRouteImport } 
 import { Route as AssessmentsEvolutionaryPersonalityInventoryRouteImport } from './routes/assessments.evolutionary-personality-inventory'
 import { Route as AttachmentIndexRouteImport } from './routes/attachment/index'
 import { Route as AttachmentSlugRouteImport } from './routes/attachment/$slug'
-import { Route as StripeDossierWebhookRouteImport } from './routes/stripe/dossier-webhook'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthConfirmedRouteImport } from './routes/auth/confirmed'
 import { Route as GuidesAstrologyAndSynastryRouteImport } from './routes/guides/astrology-and-synastry'
 import { Route as GuidesPersonalityDevelopmentRouteImport } from './routes/guides/personality-development'
+import { Route as GuidesSocialMechanicsAndInfluenceRouteImport } from './routes/guides/social-mechanics-and-influence'
 import { Route as MbtiIndexRouteImport } from './routes/mbti/index'
 import { Route as MbtiTypeRouteImport } from './routes/mbti/$type'
 import { Route as MoodDisordersIndexRouteImport } from './routes/mood-disorders/index'
@@ -66,6 +66,7 @@ import { Route as PersonalityDisordersIndexRouteImport } from './routes/personal
 import { Route as PersonalityDisordersSlugRouteImport } from './routes/personality-disorders/$slug'
 import { Route as PsychoticDisordersIndexRouteImport } from './routes/psychotic-disorders/index'
 import { Route as PsychoticDisordersSlugRouteImport } from './routes/psychotic-disorders/$slug'
+import { Route as StripeDossierWebhookRouteImport } from './routes/stripe/dossier-webhook'
 import { Route as SystemsSlugRouteImport } from './routes/systems/$slug'
 import { Route as TestsIndexRouteImport } from './routes/tests/index'
 import { Route as TestsSlugRouteImport } from './routes/tests/$slug'
@@ -296,11 +297,6 @@ const AttachmentSlugRoute = AttachmentSlugRouteImport.update({
   path: '/attachment/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StripeDossierWebhookRoute = StripeDossierWebhookRouteImport.update({
-  id: '/stripe/dossier-webhook',
-  path: '/stripe/dossier-webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
@@ -321,6 +317,12 @@ const GuidesPersonalityDevelopmentRoute =
   GuidesPersonalityDevelopmentRouteImport.update({
     id: '/guides/personality-development',
     path: '/guides/personality-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesSocialMechanicsAndInfluenceRoute =
+  GuidesSocialMechanicsAndInfluenceRouteImport.update({
+    id: '/guides/social-mechanics-and-influence',
+    path: '/guides/social-mechanics-and-influence',
     getParentRoute: () => rootRouteImport,
   } as any)
 const MbtiIndexRoute = MbtiIndexRouteImport.update({
@@ -373,6 +375,11 @@ const PsychoticDisordersIndexRoute = PsychoticDisordersIndexRouteImport.update({
 const PsychoticDisordersSlugRoute = PsychoticDisordersSlugRouteImport.update({
   id: '/psychotic-disorders/$slug',
   path: '/psychotic-disorders/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StripeDossierWebhookRoute = StripeDossierWebhookRouteImport.update({
+  id: '/stripe/dossier-webhook',
+  path: '/stripe/dossier-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SystemsSlugRoute = SystemsSlugRouteImport.update({
@@ -460,16 +467,17 @@ export interface FileRoutesByFullPath {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
-  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
+  '/guides/social-mechanics-and-influence': typeof GuidesSocialMechanicsAndInfluenceRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
   '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/psychotic-disorders/$slug': typeof PsychoticDisordersSlugRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
   '/therapy/$slug': typeof TherapySlugRoute
@@ -528,16 +536,17 @@ export interface FileRoutesByTo {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
-  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
+  '/guides/social-mechanics-and-influence': typeof GuidesSocialMechanicsAndInfluenceRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
   '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/psychotic-disorders/$slug': typeof PsychoticDisordersSlugRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
   '/therapy/$slug': typeof TherapySlugRoute
@@ -597,16 +606,17 @@ export interface FileRoutesById {
   '/assessments/comprehensive-psy5-personality-inventory': typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   '/assessments/evolutionary-personality-inventory': typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   '/attachment/$slug': typeof AttachmentSlugRoute
-  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
+  '/guides/social-mechanics-and-influence': typeof GuidesSocialMechanicsAndInfluenceRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
   '/neurodevelopmental/$slug': typeof NeurodevelopmentalSlugRoute
   '/personality-disorders/$slug': typeof PersonalityDisordersSlugRoute
   '/psychotic-disorders/$slug': typeof PsychoticDisordersSlugRoute
+  '/stripe/dossier-webhook': typeof StripeDossierWebhookRoute
   '/systems/$slug': typeof SystemsSlugRoute
   '/tests/$slug': typeof TestsSlugRoute
   '/therapy/$slug': typeof TherapySlugRoute
@@ -667,16 +677,17 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
-    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
+    | '/guides/social-mechanics-and-influence'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
     | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/psychotic-disorders/$slug'
+    | '/stripe/dossier-webhook'
     | '/systems/$slug'
     | '/tests/$slug'
     | '/therapy/$slug'
@@ -735,16 +746,17 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
-    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
+    | '/guides/social-mechanics-and-influence'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
     | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/psychotic-disorders/$slug'
+    | '/stripe/dossier-webhook'
     | '/systems/$slug'
     | '/tests/$slug'
     | '/therapy/$slug'
@@ -803,16 +815,17 @@ export interface FileRouteTypes {
     | '/assessments/comprehensive-psy5-personality-inventory'
     | '/assessments/evolutionary-personality-inventory'
     | '/attachment/$slug'
-    | '/stripe/dossier-webhook'
     | '/auth/callback'
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
+    | '/guides/social-mechanics-and-influence'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
     | '/neurodevelopmental/$slug'
     | '/personality-disorders/$slug'
     | '/psychotic-disorders/$slug'
+    | '/stripe/dossier-webhook'
     | '/systems/$slug'
     | '/tests/$slug'
     | '/therapy/$slug'
@@ -872,16 +885,17 @@ export interface RootRouteChildren {
   AssessmentsComprehensivePsy5PersonalityInventoryRoute: typeof AssessmentsComprehensivePsy5PersonalityInventoryRoute
   AssessmentsEvolutionaryPersonalityInventoryRoute: typeof AssessmentsEvolutionaryPersonalityInventoryRoute
   AttachmentSlugRoute: typeof AttachmentSlugRoute
-  StripeDossierWebhookRoute: typeof StripeDossierWebhookRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthConfirmedRoute: typeof AuthConfirmedRoute
   GuidesAstrologyAndSynastryRoute: typeof GuidesAstrologyAndSynastryRoute
   GuidesPersonalityDevelopmentRoute: typeof GuidesPersonalityDevelopmentRoute
+  GuidesSocialMechanicsAndInfluenceRoute: typeof GuidesSocialMechanicsAndInfluenceRoute
   MbtiTypeRoute: typeof MbtiTypeRoute
   MoodDisordersSlugRoute: typeof MoodDisordersSlugRoute
   NeurodevelopmentalSlugRoute: typeof NeurodevelopmentalSlugRoute
   PersonalityDisordersSlugRoute: typeof PersonalityDisordersSlugRoute
   PsychoticDisordersSlugRoute: typeof PsychoticDisordersSlugRoute
+  StripeDossierWebhookRoute: typeof StripeDossierWebhookRoute
   SystemsSlugRoute: typeof SystemsSlugRoute
   TestsSlugRoute: typeof TestsSlugRoute
   TherapySlugRoute: typeof TherapySlugRoute
@@ -1198,13 +1212,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AttachmentSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/stripe/dossier-webhook': {
-      id: '/stripe/dossier-webhook'
-      path: '/stripe/dossier-webhook'
-      fullPath: '/stripe/dossier-webhook'
-      preLoaderRoute: typeof StripeDossierWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth/callback': {
       id: '/auth/callback'
       path: '/auth/callback'
@@ -1231,6 +1238,13 @@ declare module '@tanstack/react-router' {
       path: '/guides/personality-development'
       fullPath: '/guides/personality-development'
       preLoaderRoute: typeof GuidesPersonalityDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/social-mechanics-and-influence': {
+      id: '/guides/social-mechanics-and-influence'
+      path: '/guides/social-mechanics-and-influence'
+      fullPath: '/guides/social-mechanics-and-influence'
+      preLoaderRoute: typeof GuidesSocialMechanicsAndInfluenceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mbti/': {
@@ -1301,6 +1315,13 @@ declare module '@tanstack/react-router' {
       path: '/psychotic-disorders/$slug'
       fullPath: '/psychotic-disorders/$slug'
       preLoaderRoute: typeof PsychoticDisordersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stripe/dossier-webhook': {
+      id: '/stripe/dossier-webhook'
+      path: '/stripe/dossier-webhook'
+      fullPath: '/stripe/dossier-webhook'
+      preLoaderRoute: typeof StripeDossierWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/systems/$slug': {
@@ -1414,16 +1435,18 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentsEvolutionaryPersonalityInventoryRoute:
     AssessmentsEvolutionaryPersonalityInventoryRoute,
   AttachmentSlugRoute: AttachmentSlugRoute,
-  StripeDossierWebhookRoute: StripeDossierWebhookRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthConfirmedRoute: AuthConfirmedRoute,
   GuidesAstrologyAndSynastryRoute: GuidesAstrologyAndSynastryRoute,
   GuidesPersonalityDevelopmentRoute: GuidesPersonalityDevelopmentRoute,
+  GuidesSocialMechanicsAndInfluenceRoute:
+    GuidesSocialMechanicsAndInfluenceRoute,
   MbtiTypeRoute: MbtiTypeRoute,
   MoodDisordersSlugRoute: MoodDisordersSlugRoute,
   NeurodevelopmentalSlugRoute: NeurodevelopmentalSlugRoute,
   PersonalityDisordersSlugRoute: PersonalityDisordersSlugRoute,
   PsychoticDisordersSlugRoute: PsychoticDisordersSlugRoute,
+  StripeDossierWebhookRoute: StripeDossierWebhookRoute,
   SystemsSlugRoute: SystemsSlugRoute,
   TestsSlugRoute: TestsSlugRoute,
   TherapySlugRoute: TherapySlugRoute,
