@@ -1,4 +1,5 @@
 import { dossierArticles } from "@/lib/articles";
+import { SOCIAL_MECHANICS_CATEGORY } from "@/lib/socialMechanicsArticles";
 import { publishedAnxietySlugs } from "@/lib/anxiety-disorders";
 import { traumaTopics } from "@/lib/trauma";
 import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
@@ -77,11 +78,20 @@ export const topics = [
     description:
       "Explore ADHD, autism, learning, communication, motor and tic disorders, alongside overlapping neurodivergent experiences.",
   },
+  {
+    id: "social-mechanics-and-influence",
+    label: SOCIAL_MECHANICS_CATEGORY,
+    guide: SOCIAL_MECHANICS_CATEGORY,
+    href: "/guides/social-mechanics-and-influence",
+    description:
+      "Explore the psychology of power, language, perception, status, and social influence through evidence-based behavioral literacy.",
+  },
 ] as const;
 
 const allArticles = dossierArticles;
 
 function topicFor(article: (typeof allArticles)[number]) {
+  if (article.category === SOCIAL_MECHANICS_CATEGORY) return "social-mechanics-and-influence";
   if (article.category === "Anxiety & Anxiety Disorders") return topics[6].id;
   if (article.category === "Personality Development & Psychodynamic Theory") return topics[5].id;
   if (article.category === "Therapy & Treatment Approaches") return topics[4].id;
@@ -118,7 +128,9 @@ const spokeCounts: Partial<Record<Topic["id"], number>> = {
 };
 
 export function topicLibraryHref(topic: Topic): string {
-  return topic.id in spokeCounts || topic.id === "therapy-treatment-approaches"
+  return topic.id in spokeCounts ||
+    topic.id === "therapy-treatment-approaches" ||
+    topic.id === "social-mechanics-and-influence"
     ? topic.href
     : "/articles/" + topic.id;
 }

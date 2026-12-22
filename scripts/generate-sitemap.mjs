@@ -20,6 +20,7 @@ const ARTICLE_FILES = [
   "src/lib/seoBatchTwoArticles.ts",
   "src/lib/therapyArticles.ts",
   "src/lib/depthGuides.ts",
+  "src/lib/socialMechanicsArticles.ts",
 ];
 
 function getArticleSlugs(filePath) {
@@ -212,6 +213,7 @@ for (const slug of [
   allUrls.add(`${SITE_URL}/${slug}`);
 allUrls.add(`${SITE_URL}/guides/personality-development`);
 allUrls.add(`${SITE_URL}/guides/astrology-and-synastry`);
+allUrls.add(`${SITE_URL}/guides/social-mechanics-and-influence`);
 for (const slug of [
   "attachment-relationships",
   "personality-types-traits",

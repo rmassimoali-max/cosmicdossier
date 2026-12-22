@@ -239,3 +239,59 @@ assert.ok((await readPage(tfpPath)).includes("<table"), "TFP comparison table");
 console.log(
   "PASS: dossiers 77–79, hub placement, counts, schema, reciprocal links and comparison table.",
 );
+
+const socialHubPath = "/guides/social-mechanics-and-influence";
+const persuasionPath = "/articles/the-architecture-of-covert-persuasion";
+const socialHub = await readPage(socialHubPath);
+const persuasion = await readPage(persuasionPath);
+for (const [path, html] of [
+  [socialHubPath, socialHub],
+  [persuasionPath, persuasion],
+]) {
+  assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, path);
+  assert.ok(html.includes('rel="canonical" href="' + canonical + path + '"'), path);
+  assert.ok(sitemap.includes("<loc>" + canonical + path + "</loc>"), path);
+}
+assertLink(articles, socialHubPath);
+assertLink(socialHub, persuasionPath);
+assertLink(persuasion, socialHubPath);
+assert.ok(withoutComments(socialHub).includes("2 guides &amp; case files"));
+assert.ok(withoutComments(persuasion).includes("DOSSIER #80"));
+assert.ok(persuasion.includes("<table"), "Persuasion comparison table");
+for (const path of [
+  "/articles/psychological-reactance",
+  "/articles/understanding-the-dark-triad",
+  "/tests/dimensional-personality-style",
+]) {
+  assertLink(persuasion, path);
+}
+for (const path of [
+  "/articles/psychological-reactance",
+  "/articles/understanding-the-dark-triad",
+]) {
+  assertLink(await readPage(path), persuasionPath);
+}
+const schemaNodes = (html) =>
+  [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(
+    ([, content]) => JSON.parse(content),
+  );
+const socialSchemas = schemaNodes(socialHub);
+const persuasionSchemas = schemaNodes(persuasion);
+assert.ok(socialSchemas.some((node) => node["@type"] === "CollectionPage"));
+assert.ok(socialSchemas.some((node) => node["@type"] === "BreadcrumbList"));
+assert.ok(persuasionSchemas.some((node) => node["@type"] === "Article"));
+assert.ok(persuasionSchemas.some((node) => node["@type"] === "BreadcrumbList"));
+assert.equal(persuasionSchemas.find((node) => node["@type"] === "FAQPage")?.mainEntity.length, 4);
+for (const unpublished of [
+  "the-hidden-architecture-of-status",
+  "impression-management-and-social-performance",
+  "cognitive-empathy-and-reading-people",
+  "psychological-reactance-and-autonomy-threat",
+  "manufactured-consensus-and-social-pressure",
+]) {
+  assert.ok(!sitemap.includes("<loc>" + canonical + "/articles/" + unpublished + "</loc>"));
+  assert.ok(!socialHub.includes('href="/articles/' + unpublished + '"'));
+}
+console.log(
+  "PASS: Social Mechanics hub, dossier #80, reciprocal links, canonical URLs, schema, and published-only sitemap.",
+);
