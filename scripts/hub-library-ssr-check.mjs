@@ -247,6 +247,7 @@ const impressionPath = "/articles/impression-management-and-social-camouflage";
 const empathyPath = "/articles/cold-empathy-vs-hot-empathy";
 const resistancePath = "/articles/psychological-reactance-and-autonomy-threat";
 const consensusPath = "/articles/manufactured-consensus-and-social-pressure";
+const reciprocityPath = "/articles/strategic-reciprocity-and-engineered-obligation";
 const agencyPath = "/tests/locus-of-control-agency";
 const socialHub = await readPage(socialHubPath);
 const persuasion = await readPage(persuasionPath);
@@ -255,6 +256,7 @@ const impression = await readPage(impressionPath);
 const empathy = await readPage(empathyPath);
 const resistance = await readPage(resistancePath);
 const consensus = await readPage(consensusPath);
+const reciprocity = await readPage(reciprocityPath);
 for (const [path, html] of [
   [socialHubPath, socialHub],
   [persuasionPath, persuasion],
@@ -263,6 +265,7 @@ for (const [path, html] of [
   [empathyPath, empathy],
   [resistancePath, resistance],
   [consensusPath, consensus],
+  [reciprocityPath, reciprocity],
 ]) {
   assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, path);
   assert.ok(html.includes('rel="canonical" href="' + canonical + path + '"'), path);
@@ -275,17 +278,28 @@ assertLink(socialHub, statusPath);
 assertLink(statusPage, socialHubPath);
 assertLink(statusPage, persuasionPath);
 assertLink(persuasion, statusPath);
-assert.ok(withoutComments(socialHub).includes("7 guides &amp; case files"));
+assert.ok(withoutComments(socialHub).includes("8 guides &amp; case files"));
 const socialTile = [...articles.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].find(
   ([link]) => link.includes('href="' + socialHubPath + '"') && link.includes("Explore topic"),
 )?.[0];
-assert.ok(socialTile?.includes("7 guides &amp; case files"), "Social Mechanics directory count");
+assert.ok(socialTile?.includes("8 guides &amp; case files"), "Social Mechanics directory count");
 assert.ok(!socialHub.includes("The Hidden Architecture of Status"));
 assert.ok(!socialHub.includes("Impression Management: The Psychology of Social Performance"));
 assertLink(socialHub, impressionPath);
 assertLink(socialHub, empathyPath);
 assertLink(socialHub, resistancePath);
 assertLink(socialHub, consensusPath);
+assertLink(socialHub, reciprocityPath);
+assert.ok(withoutComments(reciprocity).includes("DOSSIER #86"));
+assert.equal([...reciprocity.matchAll(/<table\b/g)].length, 1, "Reciprocity mechanism comparison");
+assert.ok(
+  reciprocity.includes("Underlying Leverage Mechanism") &&
+    reciprocity.includes("Mutual reciprocity"),
+);
+assertLink(reciprocity, agencyPath);
+assertLink(reciprocity, "/tests/dimensional-personality-style");
+assert.ok(reciprocity.includes("https://doi.org/10.1037/h0076284"));
+assert.ok(reciprocity.includes("https://doi.org/10.1016/0022-1031(71)90025-4"));
 assert.ok(!withoutComments(socialHub).includes("In development"));
 assert.ok(withoutComments(consensus).includes("DOSSIER #85"));
 assert.equal(
@@ -309,6 +323,7 @@ const completedSpokes = [
   [empathyPath, empathy],
   [resistancePath, resistance],
   [consensusPath, consensus],
+  [reciprocityPath, reciprocity],
 ];
 for (const [path, html] of completedSpokes) {
   assertLink(socialHub, path);
@@ -438,6 +453,7 @@ assert.deepEqual(
     canonical + empathyPath,
     canonical + resistancePath,
     canonical + consensusPath,
+    canonical + reciprocityPath,
   ],
 );
 assert.ok(socialSchemas.some((node) => node["@type"] === "BreadcrumbList"));
@@ -464,6 +480,10 @@ const consensusSchemas = schemaNodes(consensus);
 assert.ok(consensusSchemas.some((node) => node["@type"] === "Article"));
 assert.ok(consensusSchemas.some((node) => node["@type"] === "BreadcrumbList"));
 assert.equal(consensusSchemas.find((node) => node["@type"] === "FAQPage")?.mainEntity.length, 4);
+const reciprocitySchemas = schemaNodes(reciprocity);
+assert.ok(reciprocitySchemas.some((node) => node["@type"] === "Article"));
+assert.ok(reciprocitySchemas.some((node) => node["@type"] === "BreadcrumbList"));
+assert.equal(reciprocitySchemas.find((node) => node["@type"] === "FAQPage")?.mainEntity.length, 4);
 for (const unpublished of [
   "the-hidden-architecture-of-status",
   "impression-management-and-social-performance",
@@ -473,5 +493,5 @@ for (const unpublished of [
   assert.ok(!socialHub.includes('href="/articles/' + unpublished + '"'));
 }
 console.log(
-  "PASS: Social Mechanics hub, dossiers #80–85, reciprocal links, canonical URLs, schema, and published-only sitemap.",
+  "PASS: Social Mechanics hub, dossiers #80–86, reciprocal links, canonical URLs, schema, and published-only sitemap.",
 );
