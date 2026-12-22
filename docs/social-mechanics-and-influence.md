@@ -6,15 +6,16 @@ The collection focuses on observable structures of influence, defensive behavior
 
 ## Publication sequence
 
-1. **The Architecture of Covert Persuasion: How Psycholinguistics Steers Choice Before You Notice** — `/articles/the-architecture-of-covert-persuasion` (Dossier #80, published in this change).
+1. **The Architecture of Covert Persuasion: How Psycholinguistics Steers Choice Before You Notice** — `/articles/the-architecture-of-covert-persuasion` (Dossier #80, published).
    - Search intent: Covert persuasion techniques; loaded questions; psychological framing; defensively interpreting language.
    - Anchor: Stalnaker's common-ground theory; framing and anchoring research; strategic ambiguity.
    - Links: Psychological Reactance, Dark Triad, Dimensional Personality Style.
 
-2. **The Hidden Architecture of Status: Dominance, Prestige, and Social Hierarchies** — `/articles/the-hidden-architecture-of-status` (planned; no live route).
-   - Search intent: Social hierarchy psychology; dominance versus prestige; workplace power dynamics.
-   - Anchor: Henrich and Gil-White's prestige theory; dominance–prestige models of rank.
-   - Summary: Differentiates authority acquired through intimidation or control from status conferred voluntarily through demonstrated competence. Examines how deference, institutional position, and informal hierarchies influence group behavior without necessarily reflecting genuine expertise.
+2. **Dominance vs. Prestige: The Two Evolutionary Paths to Status, Power, and Influence** — `/articles/dominance-vs-prestige-status-psychology` (Dossier #81, published).
+   - Search intent: Dominance vs prestige; psychology of social status; evolutionary psychology of status; workplace power dynamics.
+   - Anchor: Henrich and Gil-White's dual-strategies model; Cheng and Tracy's empirical status research; personality correlates and organizational leadership research.
+   - Summary: Distinguishes coercive leverage from voluntarily conferred deference, including their contextual costs, personality correlates, and observable group-level dynamics. Examines hybrid strategies, access to information, and the difference between compliance and genuine commitment.
+   - Links: Social Mechanics & Influence hub, Covert Persuasion, Psychological Reactance, Dark Triad, Dimensional Personality Style.
 
 3. **Impression Management: The Psychology of Social Performance and Reputation Control** — `/articles/impression-management-and-social-performance` (planned; no live route).
    - Search intent: Impression management psychology; public versus private behavior; strategic self-presentation.
@@ -38,7 +39,7 @@ The collection focuses on observable structures of influence, defensive behavior
 
 ## Linking plan
 
-- Status → impression management, consensus, Dark Triad.
+- Status → covert persuasion, psychological reactance, Dark Triad, Dimensional Personality Style; planned lateral links to impression management and consensus.
 - Impression management → status, cognitive empathy, Dimensional Personality Style.
 - Cognitive empathy → impression management, covert persuasion, mentalization-based treatment.
 - Resistance → covert persuasion, consensus, existing Psychological Reactance article and Locus of Control & Agency.

@@ -553,11 +553,23 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 
 const relatedSlugs: Record<string, string[]> = {
   "the-architecture-of-covert-persuasion": [
+    "dominance-vs-prestige-status-psychology",
     "psychological-reactance",
     "understanding-the-dark-triad",
   ],
-  "psychological-reactance": ["the-architecture-of-covert-persuasion"],
-  "understanding-the-dark-triad": ["the-architecture-of-covert-persuasion"],
+  "dominance-vs-prestige-status-psychology": [
+    "the-architecture-of-covert-persuasion",
+    "psychological-reactance",
+    "understanding-the-dark-triad",
+  ],
+  "psychological-reactance": [
+    "the-architecture-of-covert-persuasion",
+    "dominance-vs-prestige-status-psychology",
+  ],
+  "understanding-the-dark-triad": [
+    "the-architecture-of-covert-persuasion",
+    "dominance-vs-prestige-status-psychology",
+  ],
   "schema-therapy": ["internal-family-systems-ifs-therapy", "gestalt-therapy"],
   "internal-family-systems-ifs-therapy": ["schema-therapy"],
   "gestalt-therapy": ["schema-therapy"],
