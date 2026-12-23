@@ -232,7 +232,15 @@ function RootComponent() {
             className="h-auto w-56 max-w-full"
           />
         </Link>
-        <p className="mb-6 italic">The architecture of who you are.</p>
+        <p className="mb-2 italic">The architecture of who you are.</p>
+        <ul
+          aria-label="Editorial principles"
+          className="mx-auto mb-6 flex max-w-3xl flex-col flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-primary sm:flex-row"
+        >
+          <li>Explanation without condemnation.</li>
+          <li>Insight without prescription.</li>
+          <li>Individuality without reduction.</li>
+        </ul>
         <nav
           aria-label="Site information and support"
           className="mx-auto mb-8 grid max-w-5xl grid-cols-2 gap-8 border-y border-primary/15 py-8 text-left md:grid-cols-4"
