@@ -118,6 +118,20 @@ function MbtiTypePage() {
           </ol>
         </nav>
 
+        {profile.type === "INFJ" || profile.type === "INFP" ? (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Compare the two profiles in our{" "}
+            <Link
+              to="/articles/$slug"
+              params={{ slug: "infj-vs-infp" }}
+              className="text-primary hover:text-gold"
+            >
+              INFJ vs. INFP guide
+            </Link>
+            .
+          </p>
+        ) : null}
+
         <header className="mt-8">
           <div className="mb-5">
             <p className="tracking-cosmic text-[0.65rem] text-primary/80">MBTI · {profile.type}</p>
