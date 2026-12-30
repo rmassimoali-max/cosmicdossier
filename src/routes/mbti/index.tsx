@@ -72,6 +72,11 @@ const GUIDES: [string, string, string][] = [
     "Distinguish changing results from personality development.",
   ],
   [
+    "infj-vs-infp",
+    "INFJ vs. INFP",
+    "Compare the two idealistic types across functions, decisions and stress.",
+  ],
+  [
     "common-mbti-typing-mistakes",
     "Common MBTI typing mistakes",
     "Avoid stereotypes and misleading shortcuts.",
