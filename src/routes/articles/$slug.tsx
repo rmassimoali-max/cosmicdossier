@@ -552,6 +552,12 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "mbti-vs-big-five-whats-the-difference": [
+    "cognitive-function-stacks",
+    "is-mbti-scientifically-valid",
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+    "typology-for-beginners",
+  ],
   "the-architecture-of-covert-persuasion": [
     "strategic-reciprocity-and-engineered-obligation",
     "manufactured-consensus-and-social-pressure",
@@ -926,14 +932,22 @@ function ArticlePage() {
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const candidates = allArticles.filter((item) => item.slug !== article.slug);
   const related = (
-    ["Personality Development & Psychodynamic Theory", "Astrology & Synastry"].includes(
-      article.category,
-    )
+    article.slug === "mbti-vs-big-five-whats-the-difference"
       ? [
-          ...candidates.filter((item) => item.category === article.category),
-          ...candidates.filter((item) => item.category !== article.category),
+          "what-the-big-five-actually-measures",
+          "why-your-mbti-type-isnt-your-personality",
+          "can-personality-really-change",
         ]
-      : candidates
+          .map((slug) => allArticles.find((item) => item.slug === slug))
+          .filter((item) => item !== undefined)
+      : ["Personality Development & Psychodynamic Theory", "Astrology & Synastry"].includes(
+            article.category,
+          )
+        ? [
+            ...candidates.filter((item) => item.category === article.category),
+            ...candidates.filter((item) => item.category !== article.category),
+          ]
+        : candidates
   ).slice(0, 3);
   const contextualRelated = [
     ...new Set([...(relatedSlugs[article.slug] ?? []), ...depthGuideRelatedSlugs(article.slug)]),
@@ -1193,10 +1207,35 @@ function ArticlePage() {
             {illustration && <ArticleFigure illustration={illustration} />}
             {article.content.map((paragraph, index) => {
               if (
+                article.slug === "mbti-vs-big-five-whats-the-difference" &&
+                paragraph === "[[mbti-big-five-assessment-cta]]"
+              ) {
+                return (
+                  <aside key={index} className="panel p-5 text-sm leading-relaxed">
+                    <p className="font-medium text-gold">
+                      Explore your personality from both perspectives
+                    </p>
+                    <p className="mt-2 text-muted-foreground">
+                      Compare five individual trait scores with the 16 type descriptions. Both are
+                      educational starting points for self-reflection.
+                    </p>
+                    <div className="mt-3 flex flex-col gap-2">
+                      <a href="/tests/big-five" className="text-primary underline">
+                        Take the free Big Five (OCEAN) assessment
+                      </a>
+                      <Link to="/mbti" className="text-primary underline">
+                        Explore all 16 MBTI personality types
+                      </Link>
+                    </div>
+                  </aside>
+                );
+              }
+              if (
                 article.category === "Astrology & Synastry" ||
                 article.category === SOCIAL_MECHANICS_CATEGORY ||
                 depthGuideSlugs.has(article.slug) ||
-                article.slug === "why-some-people-have-extremely-strong-inner-worlds"
+                article.slug === "why-some-people-have-extremely-strong-inner-worlds" ||
+                article.slug === "mbti-vs-big-five-whats-the-difference"
               ) {
                 const inline = (value: string) =>
                   value
@@ -2205,7 +2244,6 @@ function ArticlePage() {
           "can-your-mbti-type-change",
           "common-mbti-typing-mistakes",
           "why-two-people-with-the-same-mbti-type-can-be-completely-different",
-          "mbti-vs-big-five-whats-the-difference",
         ].includes(article.slug) && (
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
             Explore the complete framework in our{" "}
