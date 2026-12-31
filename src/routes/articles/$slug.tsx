@@ -43,10 +43,7 @@ const compactArticleTitles: Record<string, string> = {
   "personality-traits-vs-personality-disorders": "Personality Traits vs. Personality Disorders",
   "emotional-intelligence-what-it-is-and-isnt": "Emotional Intelligence: What It Really Means",
   "can-your-mbti-type-change": "Can Your MBTI Type Change?",
-  "carl-jung-theories-explained": "Carl Jung's Theories Explained",
-  "defense-mechanisms-examples": "Defense Mechanisms: Types & Examples",
   "cognitive-functions-explained": "MBTI Cognitive Functions Explained",
-  "sigmund-freud-theories-explained": "Sigmund Freud's Theories Explained",
   "infj-vs-infp": "INFJ vs. INFP: Key Differences",
   "cognitive-function-stacks": "MBTI Cognitive Function Stacks",
   "avoidance-vs-healthy-independence": "Avoidance vs. Healthy Independence",
@@ -269,16 +266,6 @@ const readingReferences: Record<string, string[]> = {
     "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244.",
     "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.",
   ],
-  "sigmund-freud-theories-explained": [
-    "Freud, S. (1900). The Interpretation of Dreams.",
-    "Freud, S. (1923). The Ego and the Id.",
-    "Freud, A. (1936). The Ego and the Mechanisms of Defence.",
-  ],
-  "carl-jung-theories-explained": [
-    "Jung, C. G. (1921). Psychological Types.",
-    "Jung, C. G. (1959). The Archetypes and the Collective Unconscious.",
-    "Jung, C. G. (1952). Synchronicity: An Acausal Connecting Principle.",
-  ],
   "karpman-drama-triangle": [
     "Karpman, S. B. (1968). Fairy tales and script drama analysis. Transactional Analysis Bulletin, 7(26), 39–43.",
     "Choy, A. (1990). The Winner's Triangle. Transactional Analysis Journal, 20(1), 40–46.",
@@ -292,11 +279,6 @@ const readingReferences: Record<string, string[]> = {
     "Dutton, D. G., & Painter, S. L. (1993). Emotional attachments in abusive relationships: A test of traumatic bonding theory. Violence and Victims, 8(2), 105–120.",
     "World Health Organization (2013). Responding to intimate partner violence and sexual violence against women: WHO clinical and policy guidelines.",
     "National Domestic Violence Hotline: thehotline.org.",
-  ],
-  "defense-mechanisms-examples": [
-    "Freud, A. (1936). The Ego and the Mechanisms of Defence.",
-    "Vaillant, G. E. (1992). Ego Mechanisms of Defense: A Guide for Clinicians and Researchers. American Psychiatric Press.",
-    "Cramer, P. (2006). Protecting the Self: Defense Mechanisms in Action. Guilford Press.",
   ],
   "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": [
     "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders (5th ed., text rev.).",
@@ -595,6 +577,21 @@ const moreFileSlugs: Record<string, string[]> = {
     "carl-jung-theories-explained",
     "common-mbti-typing-mistakes",
   ],
+  "sigmund-freud-theories-explained": [
+    "carl-jung-theories-explained",
+    "defense-mechanisms-examples",
+    "psychodynamic-therapy",
+  ],
+  "carl-jung-theories-explained": [
+    "sigmund-freud-theories-explained",
+    "jungian-therapy",
+    "typology-for-beginners",
+  ],
+  "defense-mechanisms-examples": [
+    "sigmund-freud-theories-explained",
+    "schema-therapy",
+    "elinor-greenberg-personality-adaptations",
+  ],
 };
 
 const personalityAssessmentCallouts: Record<
@@ -793,6 +790,45 @@ const personalityAssessmentCallouts: Record<
     description:
       "Use the sixteen type profiles as educational descriptions of proposed preferences rather than verified labels for historical or contemporary individuals.",
     links: [{ href: "/mbti", label: "Explore all 16 MBTI personality types" }],
+  },
+  "sigmund-freud-theories-explained": {
+    marker: "[[freudian-foundations-assessment-cta]]",
+    title: "Explore the foundations of psychodynamic theory",
+    description:
+      "Trace how psychoanalytic ideas developed into contemporary theories of the self and relationships. These frameworks offer context, not a diagnosis.",
+    links: [
+      {
+        href: "/guides/personality-development",
+        label: "Explore Personality Development & Psychodynamic Theory",
+      },
+      { href: "/tests/defense-mechanisms", label: "Explore the Defense Mechanisms assessment" },
+    ],
+  },
+  "carl-jung-theories-explained": {
+    marker: "[[jungian-foundations-assessment-cta]]",
+    title: "Explore symbolic archetypes and cognitive preferences",
+    description:
+      "Reflect on symbolic personality descriptions and independently scored cognitive preferences without treating either framework as an empirical measure of Jung’s theory.",
+    links: [
+      { href: "/archetype", label: "Explore the Cosmic Dossier Personality Archetypes" },
+      {
+        href: "/tests/cognitive-functions",
+        label: "Explore the free Cognitive Functions reflection",
+      },
+    ],
+  },
+  "defense-mechanisms-examples": {
+    marker: "[[defense-mechanisms-assessment-cta]]",
+    title: "Explore your own protective patterns",
+    description:
+      "Reflect on possible defensive tendencies through the assessment and learn more about the developmental theories behind them. Neither resource establishes a diagnosis.",
+    links: [
+      { href: "/tests/defense-mechanisms", label: "Explore the Defense Mechanisms assessment" },
+      {
+        href: "/guides/personality-development",
+        label: "Explore Personality Development & Psychodynamic Theory",
+      },
+    ],
   },
 };
 
@@ -1004,10 +1040,15 @@ const relatedSlugs: Record<string, string[]> = {
     "carl-jung-theories-explained",
   ],
   "sigmund-freud-theories-explained": [
-    "carl-jung-theories-explained",
-    "defense-mechanisms-examples",
+    "kernberg-levels-of-personality-organization",
+    "masterson-developmental-self-object-relations",
+    "personality-development-psychodynamic-theory",
   ],
-  "carl-jung-theories-explained": ["sigmund-freud-theories-explained", "typology-for-beginners"],
+  "carl-jung-theories-explained": [
+    "why-some-people-have-extremely-strong-inner-worlds",
+    "cognitive-functions-explained",
+    "cognitive-function-stacks",
+  ],
   "karpman-drama-triangle": ["codependency-vs-anxious-attachment"],
   "codependency-vs-anxious-attachment": [
     "karpman-drama-triangle",
@@ -1017,7 +1058,11 @@ const relatedSlugs: Record<string, string[]> = {
     "codependency-vs-anxious-attachment",
     "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
   ],
-  "defense-mechanisms-examples": ["sigmund-freud-theories-explained"],
+  "defense-mechanisms-examples": [
+    "secure-attachment-vs-emotional-detachment",
+    "kernberg-levels-of-personality-organization",
+    "personality-development-psychodynamic-theory",
+  ],
   "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": [
     "understanding-the-dark-triad",
     "love-bombing-trauma-bonding-toxic-relationships",
