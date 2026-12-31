@@ -44,12 +44,8 @@ const compactArticleTitles: Record<string, string> = {
   "emotional-intelligence-what-it-is-and-isnt": "Emotional Intelligence: What It Really Means",
   "can-your-mbti-type-change": "Can Your MBTI Type Change?",
   "carl-jung-theories-explained": "Carl Jung's Theories Explained",
-  "enfp-vs-infp": "ENFP vs. INFP: Key Differences",
   "defense-mechanisms-examples": "Defense Mechanisms: Types & Examples",
   "cognitive-functions-explained": "MBTI Cognitive Functions Explained",
-  "famous-historical-figures-mbti-types": "Historical Figures and MBTI Types",
-  "common-mbti-typing-mistakes": "Common MBTI Typing Mistakes",
-  "intj-vs-infj": "INTJ vs. INFJ: Key Differences",
   "sigmund-freud-theories-explained": "Sigmund Freud's Theories Explained",
   "infj-vs-infp": "INFJ vs. INFP: Key Differences",
   "cognitive-function-stacks": "MBTI Cognitive Function Stacks",
@@ -257,22 +253,7 @@ const readingReferences: Record<string, string[]> = {
     "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
     "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
   ],
-  "intj-vs-infj": [
-    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
-    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
-    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
-  ],
-  "enfp-vs-infp": [
-    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
-    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
-    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
-  ],
   "cognitive-functions-explained": [
-    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
-    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
-    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
-  ],
-  "common-mbti-typing-mistakes": [
     "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
     "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
     "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
@@ -282,11 +263,6 @@ const readingReferences: Record<string, string[]> = {
     "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
     "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
     "Costa, P. T., Jr., & McCrae, R. R. (2006). Age changes in personality and their origins. Psychological Bulletin, 132, 26–28. DOI: 10.1037/0033-2909.132.1.26.",
-  ],
-  "famous-historical-figures-mbti-types": [
-    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
-    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
-    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
   ],
   "disorganized-fearful-avoidant-attachment": [
     "Main, M., & Solomon, J. (1990). Procedures for identifying infants as disorganized/disoriented during the Ainsworth Strange Situation. In Attachment in the Preschool Years.",
@@ -607,6 +583,18 @@ const moreFileSlugs: Record<string, string[]> = {
     "common-mbti-typing-mistakes",
     "can-your-mbti-type-change",
   ],
+  "intj-vs-infj": ["infj-vs-infp", "cognitive-function-stacks", "common-mbti-typing-mistakes"],
+  "enfp-vs-infp": ["infj-vs-infp", "introversion-vs-social-anxiety", "common-mbti-typing-mistakes"],
+  "common-mbti-typing-mistakes": [
+    "is-mbti-scientifically-valid",
+    "can-your-mbti-type-change",
+    "why-your-mbti-type-isnt-your-personality",
+  ],
+  "famous-historical-figures-mbti-types": [
+    "typology-for-beginners",
+    "carl-jung-theories-explained",
+    "common-mbti-typing-mistakes",
+  ],
 };
 
 const personalityAssessmentCallouts: Record<
@@ -759,6 +747,52 @@ const personalityAssessmentCallouts: Record<
       { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
       { href: "/mbti", label: "Explore all 16 MBTI personality types" },
     ],
+  },
+  "intj-vs-infj": {
+    marker: "[[intj-infj-assessment-cta]]",
+    title: "Compare the proposed preferences, not stereotypes",
+    description:
+      "Explore eight independently scored cognitive preferences and the sixteen type descriptions. Neither tells you which theoretical stack you must have.",
+    links: [
+      {
+        href: "/tests/cognitive-functions",
+        label: "Explore the free Cognitive Functions reflection",
+      },
+      { href: "/mbti", label: "Explore all 16 MBTI personality types" },
+    ],
+  },
+  "enfp-vs-infp": {
+    marker: "[[enfp-infp-assessment-cta]]",
+    title: "Explore cognitive preferences and type descriptions",
+    description:
+      "Reflect on the eight proposed cognitive preferences without treating a social-energy score or four-letter label as a fixed identity.",
+    links: [
+      {
+        href: "/tests/cognitive-functions",
+        label: "Explore the free Cognitive Functions reflection",
+      },
+      { href: "/mbti", label: "Explore all 16 MBTI personality types" },
+    ],
+  },
+  "common-mbti-typing-mistakes": {
+    marker: "[[typing-mistakes-assessment-cta]]",
+    title: "Compare your preferences with continuous traits",
+    description:
+      "Compare eight independently scored cognitive preferences with five continuous personality traits to explore what a four-letter result might leave out.",
+    links: [
+      {
+        href: "/tests/cognitive-functions",
+        label: "Explore the free Cognitive Functions reflection",
+      },
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+    ],
+  },
+  "famous-historical-figures-mbti-types": {
+    marker: "[[historical-typing-guide-cta]]",
+    title: "Explore the type descriptions in their own context",
+    description:
+      "Use the sixteen type profiles as educational descriptions of proposed preferences rather than verified labels for historical or contemporary individuals.",
+    links: [{ href: "/mbti", label: "Explore all 16 MBTI personality types" }],
   },
 };
 
@@ -919,8 +953,16 @@ const relatedSlugs: Record<string, string[]> = {
     "cognitive-functions-explained",
     "common-mbti-typing-mistakes",
   ],
-  "intj-vs-infj": ["infj-vs-infp", "cognitive-functions-explained", "is-mbti-scientifically-valid"],
-  "enfp-vs-infp": ["infj-vs-infp", "cognitive-functions-explained", "can-your-mbti-type-change"],
+  "intj-vs-infj": [
+    "cognitive-functions-explained",
+    "is-mbti-scientifically-valid",
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+  ],
+  "enfp-vs-infp": [
+    "cognitive-function-stacks",
+    "can-your-mbti-type-change",
+    "cognitive-functions-explained",
+  ],
   "cognitive-functions-explained": [
     "typology-for-beginners",
     "carl-jung-theories-explained",
@@ -928,11 +970,9 @@ const relatedSlugs: Record<string, string[]> = {
     "infj-vs-infp",
   ],
   "common-mbti-typing-mistakes": [
-    "is-mbti-scientifically-valid",
-    "can-your-mbti-type-change",
     "infj-vs-infp",
-    "intj-vs-infj",
-    "enfp-vs-infp",
+    "cognitive-function-stacks",
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
   ],
   "cognitive-function-stacks": [
     "impression-management-and-social-camouflage",
@@ -949,8 +989,8 @@ const relatedSlugs: Record<string, string[]> = {
     "why-two-people-with-the-same-mbti-type-can-be-completely-different",
   ],
   "famous-historical-figures-mbti-types": [
-    "typology-for-beginners",
     "is-mbti-scientifically-valid",
+    "why-your-mbti-type-isnt-your-personality",
     "cognitive-functions-explained",
   ],
   "cultural-dimensions-theory": ["what-the-big-five-actually-measures", "typology-for-beginners"],
@@ -1507,6 +1547,8 @@ function ArticlePage() {
                 article.category === SOCIAL_MECHANICS_CATEGORY ||
                 depthGuideSlugs.has(article.slug) ||
                 article.slug === "mbti-vs-big-five-whats-the-difference" ||
+                // Dossier #34 retains its existing prose rendering; share only the table path.
+                (article.slug === "infj-vs-infp" && paragraph.startsWith("|")) ||
                 personalityAssessmentCallout !== undefined
               ) {
                 const inline = (value: string) =>
