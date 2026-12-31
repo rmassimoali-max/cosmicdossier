@@ -1,6 +1,7 @@
 // Run after a production-preset build: node scripts/seo-ssr-check.mjs
 // Exercise the actual built request handler, without a deployment or external accounts.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 Object.assign(process.env, {
   VERCEL_ENV: "production",
@@ -29,6 +30,101 @@ const mbtiBigFiveSiblings = [
   "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
   "/articles/typology-for-beginners",
 ];
+const batchOne = {
+  "/articles/why-your-mbti-type-isnt-your-personality": {
+    number: "11",
+    title: "Why Your MBTI Type Isn't Your Personality",
+    searchTitle: "Why Your MBTI Type Isn't Your Whole Personality",
+    illustration: "personality-beyond-four-letters.svg",
+    caption:
+      "Personality encompasses traits, values, experiences, motivations and relational patterns that cannot be fully represented by a single type label.",
+    headings: [
+      "Preferences vs. Total Personality Architecture",
+      "Why Four-Letter Labels Feel So Accurate (The Barnum Effect & Identity Fusion)",
+      "Four Structural Blind Spots of Four-Letter Types",
+      "How to Use Your MBTI Type Without Getting Boxed In",
+    ],
+    links: [
+      mbtiBigFive,
+      "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
+      "/articles/is-mbti-scientifically-valid",
+      "/articles/cognitive-function-stacks",
+      "/articles/common-mbti-typing-mistakes",
+      "/tests/big-five",
+      "/tests/cognitive-functions",
+    ],
+    more: [
+      mbtiBigFive,
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/can-personality-really-change",
+    ],
+  },
+  "/articles/can-personality-really-change": {
+    number: "12",
+    title: "Can Personality Really Change?",
+    searchTitle: "Can Personality Change? Lifespan Traits & Research",
+    illustration: "personality-stability-and-change.svg",
+    caption:
+      "Personality traits demonstrate relative stability while remaining capable of gradual change. Individual trajectories vary.",
+    headings: [
+      "Stability vs. Plasticity: What Psychologists Mean by Personality Change",
+      "How Big Five Traits Shift Across the Lifespan",
+      "What Drives Personality Change? (Life Events, Roles & Volitional Effort)",
+      "Limits of Change: Temperament, Biology & Realistic Expectations",
+    ],
+    links: [
+      "/articles/what-the-big-five-actually-measures",
+      mbtiBigFive,
+      "/articles/can-your-mbti-type-change",
+      "/articles/personality-traits-vs-personality-disorders",
+      "/tests/big-five",
+    ],
+    more: [
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/why-your-mbti-type-isnt-your-personality",
+      "/articles/what-resilience-really-means",
+    ],
+  },
+  "/articles/what-the-big-five-actually-measures": {
+    number: "20",
+    title: "What the Big Five Actually Measures",
+    searchTitle: "Big Five Personality Traits (OCEAN): Scores & Facets",
+    illustration: "big-five-dimensions.svg",
+    caption:
+      "The Big Five describes continuous traits, not five personality types. The endpoint words are illustrative tendencies rather than exhaustive definitions or judgments of character.",
+    headings: [
+      "Origins of the Five-Factor Model (From the Lexical Hypothesis to OCEAN)",
+      "The Five Dimensions and Their Core Facets",
+      "How to Read Big Five Scores (Percentiles, Bell Curves & Facet Nuance)",
+      "What the Big Five Does—and Does Not—Measure",
+    ],
+    links: [
+      mbtiBigFive,
+      "/articles/can-personality-really-change",
+      "/articles/openness-neuroticism-and-the-overthinking-brain",
+      "/articles/personality-traits-vs-personality-disorders",
+      "/articles/what-hexaco-adds-to-the-big-five",
+      "/tests/big-five",
+    ],
+    more: [
+      "/articles/can-personality-really-change",
+      "/articles/what-hexaco-adds-to-the-big-five",
+      "/articles/personality-traits-vs-personality-disorders",
+    ],
+  },
+};
+const personalityFallbackCases = [
+  "/articles/introversion-vs-social-anxiety",
+  "/articles/why-some-people-overanalyze-everything",
+  "/articles/the-psychology-of-people-pleasing",
+  "/articles/why-some-people-have-extremely-strong-inner-worlds",
+  "/articles/openness-neuroticism-and-the-overthinking-brain",
+  "/articles/personality-traits-vs-personality-disorders",
+  "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
+  "/articles/is-mbti-scientifically-valid",
+  "/articles/what-hexaco-adds-to-the-big-five",
+  "/articles/what-high-sensitivity-actually-is",
+];
 const mbtiLinks = ["/mbti/esfp", "/mbti/esfj"];
 const attachmentLinks = ["/tests/attachment-style", "/attachment/anxious", codependency];
 
@@ -45,6 +141,10 @@ const cases = {
   [hspArticle]: [hsp],
   [resilienceArticle]: [resilience],
   "/mbti": mbtiLinks,
+  ...Object.fromEntries(
+    Object.entries(batchOne).map(([path, definition]) => [path, definition.links]),
+  ),
+  ...Object.fromEntries(personalityFallbackCases.map((path) => [path, []])),
   [mbtiBigFive]: [
     "/mbti",
     "/tests/big-five",
@@ -181,6 +281,99 @@ for (const [pathname, links] of Object.entries(cases)) {
       assert.ok(moreFiles.includes(`href="${link}"`), link);
     }
     assert.ok(!moreFiles.includes("/articles/why-avoidant-people-pull-away-when-they-care"));
+  }
+  const batchArticle = batchOne[pathname];
+  if (batchArticle) {
+    assert.ok(plainText(main).includes(`DOSSIER #${batchArticle.number}`));
+    assert.equal(plainText(main.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? ""), batchArticle.title);
+    assert.equal(
+      plainText(html.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? ""),
+      `${batchArticle.searchTitle} | Cosmic Dossier`,
+    );
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    assert.ok(plainText(description).length >= 130 && plainText(description).length <= 155);
+    assert.ok(plainText(main).includes("Updated December 31, 2026"));
+    assert.ok(plainText(main).includes("9 min read"));
+    assert.ok(main.includes(`/images/articles/${batchArticle.illustration}`));
+    assert.ok(plainText(main).includes(batchArticle.caption));
+    const body = main.split("RELATED FILES")[0].split("MORE FILES")[0];
+    assert.ok(body.includes("<table"));
+    assert.ok(body.includes('scope="col"'));
+    assert.ok(body.includes('scope="row"'));
+    const headings = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(([, text]) =>
+      plainText(text),
+    );
+    for (const heading of [
+      ...batchArticle.headings,
+      "Frequently Asked Questions",
+      "References and Further Reading",
+    ]) {
+      assert.ok(headings.includes(heading), heading);
+    }
+    for (const link of batchArticle.links) {
+      assert.ok(
+        body.match(/<a\b[^>]*>/g)?.some((tag) => tag.includes(`href="${link}"`)),
+        pathname + " inline link " + link,
+      );
+    }
+    assert.equal([...body.matchAll(/href="https:\/\/doi\.org\//g)].length, 5);
+    assert.ok(!body.includes("-assessment-cta]]"));
+    assert.ok(
+      plainText(body).includes(
+        "This article is for educational and self-reflection purposes only.",
+      ),
+    );
+    const schema = schemas(html);
+    const articleSchema = schema.find((item) => item["@type"] === "Article");
+    assert.equal(articleSchema?.headline, batchArticle.title);
+    assert.equal(articleSchema?.dateModified, "2026-12-31");
+    const faq = schema.find((item) => item["@type"] === "FAQPage");
+    assert.equal(faq?.mainEntity.length, 5);
+    for (const q of faq.mainEntity) {
+      assert.ok(plainText(body).includes(q.name), q.name);
+      assert.ok(plainText(body).includes(q.acceptedAnswer.text), q.name + " answer");
+    }
+    const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+    assert.ok(sitemap.includes(`<loc>${base + pathname}</loc><lastmod>2026-12-31</lastmod>`));
+    const more = main.split("MORE FILES")[1]?.split("</section>")[0] ?? "";
+    for (const link of batchArticle.more) {
+      assert.ok(more.includes(`href="${link}"`), "more files: " + link);
+    }
+  }
+  if (batchArticle || personalityFallbackCases.includes(pathname)) {
+    const more = main.split("MORE FILES")[1]?.split("</section>")[0] ?? "";
+    const cards = [...more.matchAll(/href="(\/articles\/[^"]+)"/g)].map(([, link]) => link);
+    assert.equal(cards.length, 3, pathname + " More Files count");
+    assert.equal(new Set(cards).size, 3, pathname + " unique More Files");
+    assert.ok(!cards.includes(pathname), pathname + " no self link");
+    for (const link of [
+      "/articles/why-avoidant-people-pull-away-when-they-care",
+      "/articles/the-pursuer-distancer-cycle-explained",
+      "/articles/why-anxious-and-avoidant-people-become-addicted-to-each-other",
+    ]) {
+      assert.ok(!cards.includes(link), pathname + " no generic attachment fallback");
+    }
+    const categories = [
+      ...more.matchAll(
+        /<p class="text-\[0\.65rem\] uppercase tracking-widest text-primary\/70">([^<]+)<\/p>/g,
+      ),
+    ].map(([, category]) => plainText(category));
+    assert.equal(categories.length, 3);
+    for (const category of categories) {
+      assert.ok(
+        [
+          "Personality & MBTI",
+          "Personality",
+          "Psychology & Personality",
+          "Sensitivity & Emotional Style",
+        ].includes(category),
+        pathname + " More Files category " + category,
+      );
+    }
+    const related = main.split("RELATED FILES")[1]?.split("</section>")[0] ?? "";
+    for (const link of cards) {
+      assert.ok(!related.includes(`href="${link}"`), pathname + " no repeated card");
+    }
   }
   if ([reass, pleasing].includes(pathname)) {
     assert.ok(main.includes('dateTime="2026-12-17"') || main.includes('datetime="2026-12-17"'));
