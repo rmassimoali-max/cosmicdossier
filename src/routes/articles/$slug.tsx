@@ -46,11 +46,8 @@ const compactArticleTitles: Record<string, string> = {
   "the-orchid-hypothesis-sensitivity-as-temperament": "The Orchid Hypothesis: Sensitivity",
   "carl-jung-theories-explained": "Carl Jung's Theories Explained",
   "enfp-vs-infp": "ENFP vs. INFP: Key Differences",
-  "why-some-people-have-extremely-strong-inner-worlds": "Why Some People Have Rich Inner Worlds",
   "defense-mechanisms-examples": "Defense Mechanisms: Types & Examples",
   "cultural-dimensions-theory": "Cultural Dimensions Theory Explained",
-  "why-two-people-with-the-same-mbti-type-can-be-completely-different":
-    "Same MBTI Type, Different Personalities",
   "cognitive-functions-explained": "MBTI Cognitive Functions Explained",
   "famous-historical-figures-mbti-types": "Historical Figures and MBTI Types",
   "common-mbti-typing-mistakes": "Common MBTI Typing Mistakes",
@@ -594,6 +591,21 @@ const moreFileSlugs: Record<string, string[]> = {
     "why-some-people-overanalyze-everything",
     "why-some-people-have-extremely-strong-inner-worlds",
   ],
+  "secure-attachment-vs-emotional-detachment": [
+    "avoidance-vs-healthy-independence",
+    "what-actually-happens-during-an-attachment-trigger",
+    "disorganized-fearful-avoidant-attachment",
+  ],
+  "why-some-people-have-extremely-strong-inner-worlds": [
+    "openness-neuroticism-and-the-overthinking-brain",
+    "why-some-people-overanalyze-everything",
+    "what-the-big-five-actually-measures",
+  ],
+  "why-two-people-with-the-same-mbti-type-can-be-completely-different": [
+    "why-your-mbti-type-isnt-your-personality",
+    "mbti-vs-big-five-whats-the-difference",
+    "cognitive-function-stacks",
+  ],
 };
 
 const personalityAssessmentCallouts: Record<
@@ -663,9 +675,51 @@ const personalityAssessmentCallouts: Record<
       "The free Big Five assessment describes five continuous personality tendencies. Use the two scores as separate points for reflection rather than as a measure of overthinking.",
     links: [{ href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" }],
   },
+  "secure-attachment-vs-emotional-detachment": {
+    marker: "[[security-detachment-assessment-cta]]",
+    title: "Explore your patterns of emotional connection",
+    description:
+      "Reflect on your usual responses to closeness, support, and uncertainty. An attachment result is not a measure of emotional numbness or a clinical diagnosis.",
+    links: [
+      { href: "/tests/attachment-style", label: "Take the free Attachment Style assessment" },
+    ],
+  },
+  "why-some-people-have-extremely-strong-inner-worlds": {
+    marker: "[[inner-world-assessment-cta]]",
+    title: "Explore the traits and meanings behind your inner world",
+    description:
+      "Reflect on broad personality traits and symbolic associations. These tools cannot measure the cause of a vivid imagination or diagnose dissociation.",
+    links: [
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+      {
+        href: "/tests/symbolic-metaphor",
+        label: "Explore Symbolic Metaphor & Archetypal Projection",
+      },
+      { href: "/tests/psychological-flexibility", label: "Explore Psychological Flexibility" },
+      { href: "/tests/perceptual-inkblot", label: "Explore the Perceptual Inkblot reflection" },
+    ],
+  },
+  "why-two-people-with-the-same-mbti-type-can-be-completely-different": {
+    marker: "[[within-type-assessment-cta]]",
+    title: "Compare preferences with continuous personality traits",
+    description:
+      "Five broad trait scores and eight independently scored cognitive preferences provide separate points for reflection. Neither determines the behavior of someone with your type.",
+    links: [
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+      {
+        href: "/tests/cognitive-functions",
+        label: "Explore the free Cognitive Functions reflection",
+      },
+    ],
+  },
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "why-some-people-have-extremely-strong-inner-worlds": [
+    "introversion-vs-social-anxiety",
+    "the-orchid-hypothesis-sensitivity-as-temperament",
+    "what-high-sensitivity-actually-is",
+  ],
   "introversion-vs-social-anxiety": [
     "mbti-vs-big-five-whats-the-difference",
     "why-some-people-overanalyze-everything",
@@ -787,7 +841,6 @@ const relatedSlugs: Record<string, string[]> = {
   "internal-family-systems-ifs-therapy": ["schema-therapy"],
   "gestalt-therapy": ["schema-therapy"],
   "why-two-people-with-the-same-mbti-type-can-be-completely-different": [
-    "mbti-vs-big-five-whats-the-difference",
     "is-mbti-scientifically-valid",
     "can-your-mbti-type-change",
     "common-mbti-typing-mistakes",
@@ -798,9 +851,9 @@ const relatedSlugs: Record<string, string[]> = {
     "disorganized-fearful-avoidant-attachment",
   ],
   "secure-attachment-vs-emotional-detachment": [
-    "avoidance-vs-healthy-independence",
+    "why-avoidant-people-pull-away-when-they-care",
     "the-two-dimensions-of-attachment",
-    "disorganized-fearful-avoidant-attachment",
+    "why-someone-can-love-you-and-still-push-you-away",
   ],
   "the-orchid-hypothesis-sensitivity-as-temperament": [
     "introversion-vs-social-anxiety",
@@ -1406,7 +1459,6 @@ function ArticlePage() {
                 article.category === "Astrology & Synastry" ||
                 article.category === SOCIAL_MECHANICS_CATEGORY ||
                 depthGuideSlugs.has(article.slug) ||
-                article.slug === "why-some-people-have-extremely-strong-inner-worlds" ||
                 article.slug === "mbti-vs-big-five-whats-the-difference" ||
                 personalityAssessmentCallout !== undefined
               ) {
@@ -2075,64 +2127,6 @@ function ArticlePage() {
                       <li key={itemIndex}>{item.replace(/^\d+\. /, "")}</li>
                     ))}
                   </ol>
-                );
-              }
-              if (
-                article.slug ===
-                "why-two-people-with-the-same-mbti-type-can-be-completely-different"
-              ) {
-                const parts = paragraph.split(
-                  /(\[Big Five\]\(\/articles\/mbti-vs-big-five-whats-the-difference\)|\[attachment style\]\(\/tests\/attachment-style\))/g,
-                );
-                return (
-                  <p key={index}>
-                    {parts.map((part, partIndex) => {
-                      if (part === "[Big Five](/articles/mbti-vs-big-five-whats-the-difference)") {
-                        return (
-                          <Link
-                            key={partIndex}
-                            to="/articles/$slug"
-                            params={{ slug: "mbti-vs-big-five-whats-the-difference" }}
-                            className="text-primary underline"
-                          >
-                            Big Five
-                          </Link>
-                        );
-                      }
-                      if (part === "[attachment style](/tests/attachment-style)") {
-                        return (
-                          <a
-                            key={partIndex}
-                            href="/tests/attachment-style"
-                            className="text-primary underline"
-                          >
-                            attachment style
-                          </a>
-                        );
-                      }
-                      return part;
-                    })}
-                  </p>
-                );
-              }
-              if (article.slug === "secure-attachment-vs-emotional-detachment") {
-                const parts = paragraph.split(
-                  /(\[healthy independence\]\(\/articles\/avoidance-vs-healthy-independence\)|\[attachment style\]\(\/tests\/attachment-style\)|\[dismissive-avoidant\]\(\/attachment\/dismissive-avoidant\))/g,
-                );
-                return (
-                  <p key={index}>
-                    {parts.map((part, partIndex) => {
-                      const match = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
-                      if (match) {
-                        return (
-                          <a key={partIndex} href={match[2]} className="text-primary underline">
-                            {match[1]}
-                          </a>
-                        );
-                      }
-                      return part;
-                    })}
-                  </p>
                 );
               }
               if (article.slug === "typology-for-beginners" && paragraph.includes("](/")) {
