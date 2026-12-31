@@ -265,15 +265,15 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     slug: "cognitive-functions-explained",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-31",
     title: "The Cognitive Functions Explained Simply",
     seoTitle: "Cognitive Functions Explained Simply: Ni, Ne, Si, Se, Ti, Te, Fi, Fe",
     excerpt:
-      "A beginner-friendly guide to the 8 Jungian cognitive functions, what each one means, how function stacks work, and what the research really says.",
+      "A beginner-friendly guide to the eight Jungian cognitive functions, what Ni, Ne, Si, Se, Ti, Te, Fi and Fe mean, and what the research really says.",
     category: "Psychology & Personality",
     readTime: "8 min read",
     content: [
-      "If you have spent any time in personality communities, you have seen the strange abbreviations: Ni, Fe, Ti, Se. These are the cognitive functions, a framework that goes deeper than the four MBTI letters. They are also one of the most confusing parts of typology. This guide breaks them down in plain language.",
+      "If you have spent any time in personality communities, you have seen the strange abbreviations: Ni, Fe, Ti, Se. These are the cognitive functions, a framework that goes deeper than the four MBTI letters. They are also one of the most confusing parts of typology. This guide breaks them down in plain language. It focuses on the eight individual preferences; for four-slot order and development within the model, see [Cognitive Function Stacks Explained](/articles/cognitive-function-stacks).",
       "## Where the Functions Come From",
       'Cognitive functions come from Carl Jung\'s 1921 book Psychological Types. Jung described four basic mental functions, each of which can be directed inward (introverted) or outward (extraverted), giving eight functions in total. Later, Isabel Briggs Myers built the MBTI around his ideas and arranged them into the "stacks" that fans use today.',
       "## The Basic Building Blocks",
@@ -411,6 +411,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
   },
   {
     slug: "can-your-mbti-type-change",
+    dateModified: "2026-12-31",
     title: "Can Your MBTI Type Change? What Psychology Says",
     seoTitle: "Can Your MBTI Type Change? What the Research Says",
     excerpt:
@@ -431,7 +432,7 @@ export const SEO_BATCH_TWO_ARTICLES: (Article & { seoTitle: string })[] = [
       "## What Personality Research Says About Real Change",
       "Personality science, especially work using the Big Five, finds that personality is fairly stable but not fixed:",
       "Rank-order stability increases with age. Someone who is more extraverted than their peers at 20 is likely to still be at 50, though the correlation is not perfect. Mean-level change happens over adulthood. On average, people become more conscientious, more agreeable and more emotionally stable from young adulthood into middle age. Researchers sometimes call this the maturity principle. Life events such as marriage, parenthood, career shifts, loss and therapy can contribute to change, although effects are usually modest. Intentional change is possible. Studies suggest people can shift traits somewhat through sustained effort, such as new habits and supportive environments.",
-      "So the evidence points to gradual change at the level of traits, not dramatic jumps between 16 categories.",
+      "So the evidence points to gradual change at the level of traits, not dramatic jumps between 16 categories. For the empirical evidence on Big Five trait development across adulthood, see [Can Personality Really Change?](/articles/can-personality-really-change).",
       "## Trait Change vs. Cognitive Function Shifts",
       "Four-letter questionnaires usually infer preferences from self-reported attitudes and behaviors. Someone who has learned to organize projects, speak in meetings or make difficult decisions may answer differently than they did before. These answers can reflect genuine development, a temporary role or differences in how the questionnaire measures the underlying dimensions.",
       "In Jungian cognitive function models, a type is interpreted through an ordered set of preferred mental processes. An INFP, for example, is conventionally described as using introverted feeling (Fi) and extraverted intuition (Ne) most prominently, with introverted sensing (Si) and extraverted thinking (Te) in supporting roles. Within this theory, developing a less preferred function need not change the original stack.",

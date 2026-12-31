@@ -218,6 +218,14 @@ const attachmentComparisons: Record<string, string[][]> = {
   ],
 };
 
+const normalizedReferenceSlugs = new Set([
+  "karpman-drama-triangle",
+  "codependency-vs-anxious-attachment",
+  "love-bombing-trauma-bonding-toxic-relationships",
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+  "cognitive-functions-explained",
+]);
+
 const readingReferences: Record<string, string[]> = {
   "what-actually-happens-during-an-attachment-trigger": [
     "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511–524. DOI: 10.1037/0022-3514.52.3.511.",
@@ -251,9 +259,11 @@ const readingReferences: Record<string, string[]> = {
     "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
   ],
   "cognitive-functions-explained": [
-    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
-    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
-    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+    "Jung, C. G. (1971). Psychological types (R. F. C. Hull, Trans.; Collected Works, Vol. 6). Princeton University Press. (Original work published 1921.) DOI: 10.1515/9781400850860.",
+    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
+    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210–221. DOI: 10.1037/1065-9293.57.3.210.",
+    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60(2), 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
+    "Stein, R., & Swan, A. B. (2019). Evaluating the validity of Myers-Briggs Type Indicator theory: A teaching tool and window into intuitive psychology. Social and Personality Psychology Compass, 13(2), e12434. DOI: 10.1111/spc3.12434.",
   ],
   "can-your-mbti-type-change": [
     "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
@@ -261,29 +271,32 @@ const readingReferences: Record<string, string[]> = {
     "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
     "Costa, P. T., Jr., & McCrae, R. R. (2006). Age changes in personality and their origins. Psychological Bulletin, 132, 26–28. DOI: 10.1037/0033-2909.132.1.26.",
   ],
-  "disorganized-fearful-avoidant-attachment": [
-    "Main, M., & Solomon, J. (1990). Procedures for identifying infants as disorganized/disoriented during the Ainsworth Strange Situation. In Attachment in the Preschool Years.",
-    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244.",
-    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.",
-  ],
   "karpman-drama-triangle": [
     "Karpman, S. B. (1968). Fairy tales and script drama analysis. Transactional Analysis Bulletin, 7(26), 39–43.",
-    "Choy, A. (1990). The Winner's Triangle. Transactional Analysis Journal, 20(1), 40–46.",
+    "Choy, A. (1990). The Winner's Triangle. Transactional Analysis Journal, 20(1), 40–46. DOI: 10.1177/036215379002000105.",
+    "Berne, E. (1961). Transactional analysis in psychotherapy: A systematic individual and social psychiatry. Grove Press.",
+    "Vos, J., & van Rijn, B. (2022). The effectiveness of transactional analysis treatments and their predictors: A systematic literature review and explorative meta-analysis. Journal of Humanistic Psychology. DOI: 10.1177/00221678221117111.",
   ],
   "codependency-vs-anxious-attachment": [
-    "Dear, G. E., & Roberts, C. M. (2005). Validation of the Holyoake Codependency Index. Journal of Psychology, 139(4), 293–314.",
-    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults. Journal of Personality and Social Psychology, 61(2), 226–244.",
-    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.",
+    "Dear, G. E., & Roberts, C. M. (2005). Validation of the Holyoake Codependency Index. The Journal of Psychology, 139(4), 293–314. DOI: 10.3200/JRLP.139.4.293-314.",
+    "Dear, G. E., & Roberts, C. M. (2000). The Holyoake Codependency Index: Investigation of the factor structure and psychometric properties. Psychological Reports, 87(3 Pt 1), 991–1002. DOI: 10.2466/pr0.2000.87.3.991.",
+    "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244. DOI: 10.1037/0022-3514.61.2.226.",
+    "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "Fraley, R. C., Waller, N. G., & Brennan, K. A. (2000). An item response theory analysis of self-report measures of adult attachment. Journal of Personality and Social Psychology, 78(2), 350–365. DOI: 10.1037/0022-3514.78.2.350.",
   ],
   "love-bombing-trauma-bonding-toxic-relationships": [
-    "Dutton, D. G., & Painter, S. L. (1993). Emotional attachments in abusive relationships: A test of traumatic bonding theory. Violence and Victims, 8(2), 105–120.",
-    "World Health Organization (2013). Responding to intimate partner violence and sexual violence against women: WHO clinical and policy guidelines.",
-    "National Domestic Violence Hotline: thehotline.org.",
+    "Dutton, D. G., & Painter, S. L. (1981). Traumatic bonding: The development of emotional attachments in battered women and other relationships of intermittent abuse. Victimology, 6, 139–155.",
+    "Dutton, D. G., & Painter, S. (1993). Emotional attachments in abusive relationships: A test of traumatic bonding theory. Violence and Victims, 8(2), 105–120. DOI: 10.1891/0886-6708.8.2.105.",
+    "Ferster, C. B., & Skinner, B. F. (1957). Schedules of reinforcement. Appleton-Century-Crofts.",
+    "Lohmann, S., Cowlishaw, S., Ney, L., O'Donnell, M., & Felmingham, K. (2024). The trauma and mental health impacts of coercive control: A systematic review and meta-analysis. Trauma, Violence, & Abuse, 25(1), 630–647. DOI: 10.1177/15248380231162972.",
+    "World Health Organization. (2013). Responding to intimate partner violence and sexual violence against women: WHO clinical and policy guidelines. World Health Organization.",
   ],
   "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": [
-    "American Psychiatric Association (2022). Diagnostic and Statistical Manual of Mental Disorders (5th ed., text rev.).",
+    "American Psychiatric Association. (2022). Diagnostic and statistical manual of mental disorders (5th ed., text rev.). American Psychiatric Association Publishing. DOI: 10.1176/appi.books.9780890425787.",
     "Hare, R. D. (2003). The Hare Psychopathy Checklist–Revised (2nd ed.). Multi-Health Systems.",
-    "Skeem, J. L., et al. (2011). Psychopathic personality: Bridging the gap between scientific evidence and public policy. Psychological Science in the Public Interest, 12(3), 95–162.",
+    "Skeem, J. L., Polaschek, D. L. L., Patrick, C. J., & Lilienfeld, S. O. (2011). Psychopathic personality: Bridging the gap between scientific evidence and public policy. Psychological Science in the Public Interest, 12(3), 95–162. DOI: 10.1177/1529100611426706.",
+    "Patrick, C. J., Fowles, D. C., & Krueger, R. F. (2009). Triarchic conceptualization of psychopathy: Developmental origins of disinhibition, boldness, and meanness. Development and Psychopathology, 21(3), 913–938. DOI: 10.1017/S0954579409000492.",
+    "Patrick, C. J. (2022). Psychopathy: Current knowledge and future directions. Annual Review of Clinical Psychology, 18, 387–415. DOI: 10.1146/annurev-clinpsy-072720-012851.",
   ],
 };
 
@@ -591,6 +604,86 @@ const moreFileSlugs: Record<string, string[]> = {
     "sigmund-freud-theories-explained",
     "schema-therapy",
     "elinor-greenberg-personality-adaptations",
+  ],
+  "why-avoidant-people-pull-away-when-they-care": [
+    "why-someone-can-love-you-and-still-push-you-away",
+    "avoidance-vs-healthy-independence",
+    "secure-attachment-vs-emotional-detachment",
+  ],
+  "the-pursuer-distancer-cycle-explained": [
+    "why-anxious-and-avoidant-people-become-addicted-to-each-other",
+    "what-actually-happens-during-an-attachment-trigger",
+    "karpman-drama-triangle",
+  ],
+  "why-anxious-and-avoidant-people-become-addicted-to-each-other": [
+    "the-pursuer-distancer-cycle-explained",
+    "why-intermittent-reinforcement-makes-relationships-feel-addictive",
+    "love-bombing-trauma-bonding-toxic-relationships",
+  ],
+  "what-actually-happens-during-an-attachment-trigger": [
+    "why-some-people-need-reassurance-constantly",
+    "the-pursuer-distancer-cycle-explained",
+    "disorganized-fearful-avoidant-attachment",
+  ],
+  "why-someone-can-love-you-and-still-push-you-away": [
+    "why-avoidant-people-pull-away-when-they-care",
+    "disorganized-fearful-avoidant-attachment",
+    "secure-attachment-vs-emotional-detachment",
+  ],
+  "why-some-people-need-reassurance-constantly": [
+    "what-actually-happens-during-an-attachment-trigger",
+    "the-psychology-of-people-pleasing",
+    "codependency-vs-anxious-attachment",
+  ],
+  "avoidance-vs-healthy-independence": [
+    "secure-attachment-vs-emotional-detachment",
+    "why-avoidant-people-pull-away-when-they-care",
+    "the-two-dimensions-of-attachment",
+  ],
+  "why-intermittent-reinforcement-makes-relationships-feel-addictive": [
+    "why-anxious-and-avoidant-people-become-addicted-to-each-other",
+    "love-bombing-trauma-bonding-toxic-relationships",
+    "what-actually-happens-during-an-attachment-trigger",
+  ],
+  "the-psychology-of-people-pleasing": [
+    "codependency-vs-anxious-attachment",
+    "why-some-people-need-reassurance-constantly",
+    "karpman-drama-triangle",
+  ],
+  "personality-traits-vs-personality-disorders": [
+    "what-the-big-five-actually-measures",
+    "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+    "defense-mechanisms-examples",
+  ],
+  "the-two-dimensions-of-attachment": [
+    "disorganized-fearful-avoidant-attachment",
+    "secure-attachment-vs-emotional-detachment",
+    "avoidance-vs-healthy-independence",
+  ],
+  "disorganized-fearful-avoidant-attachment": [
+    "the-two-dimensions-of-attachment",
+    "why-someone-can-love-you-and-still-push-you-away",
+    "what-actually-happens-during-an-attachment-trigger",
+  ],
+  "karpman-drama-triangle": [
+    "codependency-vs-anxious-attachment",
+    "the-psychology-of-people-pleasing",
+    "karpman-drama-triangle-vs-object-relations",
+  ],
+  "codependency-vs-anxious-attachment": [
+    "the-psychology-of-people-pleasing",
+    "karpman-drama-triangle",
+    "why-some-people-need-reassurance-constantly",
+  ],
+  "love-bombing-trauma-bonding-toxic-relationships": [
+    "why-intermittent-reinforcement-makes-relationships-feel-addictive",
+    "why-anxious-and-avoidant-people-become-addicted-to-each-other",
+    "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+  ],
+  "psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": [
+    "personality-traits-vs-personality-disorders",
+    "love-bombing-trauma-bonding-toxic-relationships",
+    "defense-mechanisms-examples",
   ],
 };
 
@@ -1592,8 +1685,11 @@ function ArticlePage() {
                 article.category === SOCIAL_MECHANICS_CATEGORY ||
                 depthGuideSlugs.has(article.slug) ||
                 article.slug === "mbti-vs-big-five-whats-the-difference" ||
-                // Dossier #34 retains its existing prose rendering; share only the table path.
-                (article.slug === "infj-vs-infp" && paragraph.startsWith("|")) ||
+                // Dossiers #24 and #34 retain their existing prose rendering; share only the table path.
+                (["disorganized-fearful-avoidant-attachment", "infj-vs-infp"].includes(
+                  article.slug,
+                ) &&
+                  paragraph.startsWith("|")) ||
                 personalityAssessmentCallout !== undefined
               ) {
                 const inline = (value: string) =>
@@ -2458,13 +2554,31 @@ function ArticlePage() {
         {readingReferences[article.slug] && (
           <section className="panel mt-8 p-6 sm:p-8">
             <h2 className="font-display text-xl text-gold">
-              {article.slug === "love-bombing-trauma-bonding-toxic-relationships"
-                ? "Academic References"
+              {normalizedReferenceSlugs.has(article.slug)
+                ? "References and Further Reading"
                 : "References and further reading"}
             </h2>
             <ul className="mt-4 list-disc space-y-3 pl-5 text-sm text-muted-foreground">
               {readingReferences[article.slug]?.map((reference) => (
-                <li key={reference}>{reference}</li>
+                <li key={reference}>
+                  {normalizedReferenceSlugs.has(article.slug)
+                    ? reference.split(/(DOI: 10\.\S+?)(?=\.$)/).map((part, i) =>
+                        part.startsWith("DOI: 10.") ? (
+                          <a
+                            key={i}
+                            href={`https://doi.org/${part.slice(5)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-primary underline"
+                          >
+                            {part}
+                          </a>
+                        ) : (
+                          part
+                        ),
+                      )
+                    : reference}
+                </li>
               ))}
             </ul>
             <p className="mt-4 text-xs text-muted-foreground">

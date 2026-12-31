@@ -74,6 +74,7 @@ export const TEST_ARTICLES: Article[] = [
   },
   {
     slug: "the-two-dimensions-of-attachment",
+    dateModified: "2026-12-31",
     title: "The Two Dimensions of Attachment",
     category: "Attachment & Relationships",
     excerpt:

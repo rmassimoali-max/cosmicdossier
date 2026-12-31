@@ -361,7 +361,7 @@ export const PERSONALITY_ARTICLES: Article[] = [
   },
   {
     slug: "the-psychology-of-people-pleasing",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-31",
     title: "The Psychology of People-Pleasing",
     category: "Personality & MBTI",
     excerpt:
@@ -576,6 +576,7 @@ export const PERSONALITY_ARTICLES: Article[] = [
   },
   {
     slug: "personality-traits-vs-personality-disorders",
+    dateModified: "2026-12-31",
     title: "Personality Traits vs. Personality Disorders",
     seoTitle: "Personality Traits vs. Personality Disorders: Key Differences",
     category: "Personality & MBTI",
