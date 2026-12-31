@@ -30,7 +30,7 @@ const mbtiBigFiveSiblings = [
   "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
   "/articles/typology-for-beginners",
 ];
-const batchOne = {
+const expandedPersonalityArticles = {
   "/articles/why-your-mbti-type-isnt-your-personality": {
     number: "11",
     title: "Why Your MBTI Type Isn't Your Personality",
@@ -112,13 +112,90 @@ const batchOne = {
       "/articles/personality-traits-vs-personality-disorders",
     ],
   },
+  "/articles/introversion-vs-social-anxiety": {
+    number: "13",
+    title: "Introversion vs. Social Anxiety",
+    searchTitle: "Introversion vs. Social Anxiety: Key Differences",
+    illustration: "introversion-social-anxiety.svg",
+    caption:
+      "Introversion is a personality tendency; social anxiety concerns fear of scrutiny or negative evaluation. Introverts and extraverts can experience social anxiety, and solitude is not itself evidence of a disorder.",
+    headings: [
+      "Core Difference: Energy Regulation vs. Fear of Evaluation",
+      "Introversion vs. Social Anxiety: Side-by-Side Comparison",
+      "Can You Be Both Introverted and Socially Anxious? (And What About Extraverts?)",
+      "How to Tell Whether You Need Rest or Exposure",
+    ],
+    links: [
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/personality-traits-vs-personality-disorders",
+      mbtiBigFive,
+      "/anxiety-disorders/social-anxiety-disorder",
+      "/tests/big-five",
+    ],
+    more: [
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/personality-traits-vs-personality-disorders",
+      "/articles/the-orchid-hypothesis-sensitivity-as-temperament",
+    ],
+  },
+  "/articles/why-some-people-overanalyze-everything": {
+    number: "14",
+    title: "Why Some People Overanalyze Everything",
+    searchTitle: "Why People Overthink: Rumination, Worry & Uncertainty",
+    illustration: "reflection-rumination.svg",
+    caption:
+      "Analytical thinking can help solve problems. Repetitive, difficult-to-disengage thinking may maintain distress, especially when it produces little new information. Not every form of prolonged thought is rumination, and this contrast is not diagnostic.",
+    headings: [
+      "What Overanalyzing Actually Is: Rumination vs. Worry",
+      "Productive Reflection vs. Overanalysis",
+      "Four Psychological Drivers of Chronic Overthinking",
+      "Why Thinking Harder Rarely Solves Emotional Uncertainty",
+    ],
+    links: [
+      "/articles/openness-neuroticism-and-the-overthinking-brain",
+      reass,
+      "/articles/what-actually-happens-during-an-attachment-trigger",
+      "/articles/why-some-people-have-extremely-strong-inner-worlds",
+      "/tests/intolerance-of-uncertainty",
+      "/anxiety-disorders/generalized-anxiety-disorder",
+    ],
+    more: [
+      "/articles/openness-neuroticism-and-the-overthinking-brain",
+      "/articles/why-some-people-have-extremely-strong-inner-worlds",
+      resilienceArticle,
+    ],
+  },
+  "/articles/openness-neuroticism-and-the-overthinking-brain": {
+    number: "17",
+    title: "Openness, Neuroticism, and the Overthinking Brain",
+    searchTitle: "Openness, Neuroticism & Overthinking: Big Five Traits",
+    illustration: "openness-neuroticism-overthinking.svg",
+    caption:
+      "Openness and neuroticism may contribute to different aspects of elaborate thinking and worry. Neither trait inevitably causes rumination.",
+    headings: [
+      "How Two Big Five Traits Combine to Fuel Mental Simulation",
+      "The Four Openness × Neuroticism Combinations",
+      "Why High Openness + High Neuroticism Creates Complex Overthinking",
+      "The Upside and Protective Factors of This Trait Pairing",
+    ],
+    links: [
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/why-some-people-overanalyze-everything",
+      "/articles/why-some-people-have-extremely-strong-inner-worlds",
+      "/articles/can-personality-really-change",
+      "/tests/big-five",
+    ],
+    more: [
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/why-some-people-overanalyze-everything",
+      "/articles/why-some-people-have-extremely-strong-inner-worlds",
+    ],
+    doiCount: 6,
+  },
 };
 const personalityFallbackCases = [
-  "/articles/introversion-vs-social-anxiety",
-  "/articles/why-some-people-overanalyze-everything",
   "/articles/the-psychology-of-people-pleasing",
   "/articles/why-some-people-have-extremely-strong-inner-worlds",
-  "/articles/openness-neuroticism-and-the-overthinking-brain",
   "/articles/personality-traits-vs-personality-disorders",
   "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
   "/articles/is-mbti-scientifically-valid",
@@ -131,6 +208,10 @@ const attachmentLinks = ["/tests/attachment-style", "/attachment/anxious", codep
 const cases = {
   "/account-data": [],
   "/billing": [],
+  "/tests/big-five": [],
+  "/tests/intolerance-of-uncertainty": [],
+  "/anxiety-disorders/social-anxiety-disorder": [],
+  "/anxiety-disorders/generalized-anxiety-disorder": [],
   [evo]: [dim, clinical],
   [dim]: [evo, clinical],
   [hsp]: [hspArticle],
@@ -142,7 +223,10 @@ const cases = {
   [resilienceArticle]: [resilience],
   "/mbti": mbtiLinks,
   ...Object.fromEntries(
-    Object.entries(batchOne).map(([path, definition]) => [path, definition.links]),
+    Object.entries(expandedPersonalityArticles).map(([path, definition]) => [
+      path,
+      definition.links,
+    ]),
   ),
   ...Object.fromEntries(personalityFallbackCases.map((path) => [path, []])),
   [mbtiBigFive]: [
@@ -282,7 +366,7 @@ for (const [pathname, links] of Object.entries(cases)) {
     }
     assert.ok(!moreFiles.includes("/articles/why-avoidant-people-pull-away-when-they-care"));
   }
-  const batchArticle = batchOne[pathname];
+  const batchArticle = expandedPersonalityArticles[pathname];
   if (batchArticle) {
     assert.ok(plainText(main).includes(`DOSSIER #${batchArticle.number}`));
     assert.equal(plainText(main.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? ""), batchArticle.title);
@@ -316,7 +400,10 @@ for (const [pathname, links] of Object.entries(cases)) {
         pathname + " inline link " + link,
       );
     }
-    assert.equal([...body.matchAll(/href="https:\/\/doi\.org\//g)].length, 5);
+    assert.equal(
+      [...body.matchAll(/href="https:\/\/doi\.org\//g)].length,
+      batchArticle.doiCount ?? 5,
+    );
     assert.ok(!body.includes("-assessment-cta]]"));
     assert.ok(
       plainText(body).includes(
