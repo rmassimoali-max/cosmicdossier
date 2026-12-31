@@ -12,6 +12,7 @@ export type Article = {
 export const ATTACHMENT_ARTICLES: Article[] = [
   {
     slug: "why-avoidant-people-pull-away-when-they-care",
+    dateModified: "2026-12-31",
     seoTitle: "Why Avoidant People Pull Away When They Care",
     title: "Why Avoidant People Pull Away When They Actually Care",
     category: "Attachment & Relationships",
@@ -84,6 +85,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "the-pursuer-distancer-cycle-explained",
+    dateModified: "2026-12-31",
     title: "The Pursuer-Distancer Cycle Explained",
     category: "Attachment & Relationships",
     excerpt:
@@ -151,6 +153,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "why-anxious-and-avoidant-people-become-addicted-to-each-other",
+    dateModified: "2026-12-31",
     title: "Why Anxious and Avoidant People Become Addicted to Each Other",
     category: "Attachment & Relationships",
     seoTitle: "The Anxious-Avoidant Trap: Why the Cycle Feels Addictive",
@@ -227,6 +230,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "what-actually-happens-during-an-attachment-trigger",
+    dateModified: "2026-12-31",
     title: "What Actually Happens During an Attachment Trigger",
     category: "Attachment & Relationships",
     excerpt:
@@ -282,6 +286,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "why-someone-can-love-you-and-still-push-you-away",
+    dateModified: "2026-12-31",
     seoTitle: "Why Someone Can Love You and Still Push You Away",
     title: "Why Someone Can Love You and Still Push You Away",
     category: "Attachment & Relationships",
@@ -417,7 +422,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "why-some-people-need-reassurance-constantly",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-31",
     title: "Why Some People Need Reassurance Constantly",
     category: "Attachment & Relationships",
     excerpt:
@@ -486,6 +491,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "avoidance-vs-healthy-independence",
+    dateModified: "2026-12-31",
     seoTitle: "Avoidant Attachment vs. Healthy Independence",
     title: "The Difference Between Avoidance and Healthy Independence",
     category: "Attachment & Relationships",
@@ -548,6 +554,7 @@ export const ATTACHMENT_ARTICLES: Article[] = [
   },
   {
     slug: "why-intermittent-reinforcement-makes-relationships-feel-addictive",
+    dateModified: "2026-12-31",
     title: "Why Intermittent Reinforcement Makes Relationships Feel Addictive",
     category: "Attachment & Relationships",
     excerpt:

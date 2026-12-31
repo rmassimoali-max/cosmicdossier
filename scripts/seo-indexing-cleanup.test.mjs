@@ -75,8 +75,28 @@ test("sitemap excludes utility and disabled premium routes and preserves URL-lev
   assert.ok(!entries.has(base + "/assessments/comprehensive-psy5-personality-inventory"));
   assert.ok(!entries.has(base + "/pricing"));
   for (const pathname of [
+    "/articles/why-avoidant-people-pull-away-when-they-care",
+    "/articles/the-pursuer-distancer-cycle-explained",
+    "/articles/why-anxious-and-avoidant-people-become-addicted-to-each-other",
+    "/articles/what-actually-happens-during-an-attachment-trigger",
+    "/articles/why-someone-can-love-you-and-still-push-you-away",
     "/articles/why-some-people-need-reassurance-constantly",
+    "/articles/avoidance-vs-healthy-independence",
+    "/articles/why-intermittent-reinforcement-makes-relationships-feel-addictive",
     "/articles/the-psychology-of-people-pleasing",
+    "/articles/personality-traits-vs-personality-disorders",
+    "/articles/the-two-dimensions-of-attachment",
+    "/articles/disorganized-fearful-avoidant-attachment",
+    "/articles/karpman-drama-triangle",
+    "/articles/codependency-vs-anxious-attachment",
+    "/articles/love-bombing-trauma-bonding-toxic-relationships",
+    "/articles/psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+    "/articles/cognitive-functions-explained",
+    "/articles/can-your-mbti-type-change",
+  ]) {
+    assert.equal(entries.get(base + pathname), "2026-12-31", pathname);
+  }
+  for (const pathname of [
     "/articles/the-five-love-languages",
     "/tests/dimensional-personality-style",
     "/tests/highly-sensitive-person",
@@ -84,7 +104,7 @@ test("sitemap excludes utility and disabled premium routes and preserves URL-lev
     "/tests/love-styles",
     "/attachment/anxious",
   ]) {
-    assert.equal(entries.get(base + pathname), "2026-12-17");
+    assert.equal(entries.get(base + pathname), "2026-12-17", pathname);
   }
 });
 

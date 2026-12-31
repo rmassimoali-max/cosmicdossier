@@ -630,9 +630,156 @@ const expandedDossiers = {
     ],
   },
 };
+const normalizedDossiers = {
+  "/articles/why-avoidant-people-pull-away-when-they-care": {
+    number: "01",
+    more: [
+      "/articles/why-someone-can-love-you-and-still-push-you-away",
+      "/articles/avoidance-vs-healthy-independence",
+      "/articles/secure-attachment-vs-emotional-detachment",
+    ],
+  },
+  "/articles/the-pursuer-distancer-cycle-explained": {
+    number: "02",
+    more: [
+      "/articles/why-anxious-and-avoidant-people-become-addicted-to-each-other",
+      "/articles/what-actually-happens-during-an-attachment-trigger",
+      "/articles/karpman-drama-triangle",
+    ],
+  },
+  "/articles/why-anxious-and-avoidant-people-become-addicted-to-each-other": {
+    number: "03",
+    more: [
+      "/articles/the-pursuer-distancer-cycle-explained",
+      "/articles/why-intermittent-reinforcement-makes-relationships-feel-addictive",
+      "/articles/love-bombing-trauma-bonding-toxic-relationships",
+    ],
+  },
+  "/articles/what-actually-happens-during-an-attachment-trigger": {
+    number: "04",
+    more: [
+      "/articles/why-some-people-need-reassurance-constantly",
+      "/articles/the-pursuer-distancer-cycle-explained",
+      "/articles/disorganized-fearful-avoidant-attachment",
+    ],
+  },
+  "/articles/why-someone-can-love-you-and-still-push-you-away": {
+    number: "05",
+    more: [
+      "/articles/why-avoidant-people-pull-away-when-they-care",
+      "/articles/disorganized-fearful-avoidant-attachment",
+      "/articles/secure-attachment-vs-emotional-detachment",
+    ],
+  },
+  "/articles/why-some-people-need-reassurance-constantly": {
+    number: "07",
+    more: [
+      "/articles/what-actually-happens-during-an-attachment-trigger",
+      "/articles/the-psychology-of-people-pleasing",
+      "/articles/codependency-vs-anxious-attachment",
+    ],
+  },
+  "/articles/avoidance-vs-healthy-independence": {
+    number: "08",
+    more: [
+      "/articles/secure-attachment-vs-emotional-detachment",
+      "/articles/why-avoidant-people-pull-away-when-they-care",
+      "/articles/the-two-dimensions-of-attachment",
+    ],
+  },
+  "/articles/why-intermittent-reinforcement-makes-relationships-feel-addictive": {
+    number: "09",
+    more: [
+      "/articles/why-anxious-and-avoidant-people-become-addicted-to-each-other",
+      "/articles/love-bombing-trauma-bonding-toxic-relationships",
+      "/articles/what-actually-happens-during-an-attachment-trigger",
+    ],
+  },
+  "/articles/the-psychology-of-people-pleasing": {
+    number: "15",
+    more: [
+      "/articles/codependency-vs-anxious-attachment",
+      "/articles/why-some-people-need-reassurance-constantly",
+      "/articles/karpman-drama-triangle",
+    ],
+  },
+  "/articles/personality-traits-vs-personality-disorders": {
+    number: "18",
+    more: [
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+      "/articles/defense-mechanisms-examples",
+    ],
+  },
+  "/articles/the-two-dimensions-of-attachment": {
+    number: "21",
+    more: [
+      "/articles/disorganized-fearful-avoidant-attachment",
+      "/articles/secure-attachment-vs-emotional-detachment",
+      "/articles/avoidance-vs-healthy-independence",
+    ],
+  },
+  "/articles/disorganized-fearful-avoidant-attachment": {
+    number: "24",
+    more: [
+      "/articles/the-two-dimensions-of-attachment",
+      "/articles/why-someone-can-love-you-and-still-push-you-away",
+      "/articles/what-actually-happens-during-an-attachment-trigger",
+    ],
+    tableRows: 5,
+  },
+  "/articles/karpman-drama-triangle": {
+    number: "28",
+    more: [
+      "/articles/codependency-vs-anxious-attachment",
+      "/articles/the-psychology-of-people-pleasing",
+      "/articles/karpman-drama-triangle-vs-object-relations",
+    ],
+    references: 4,
+    doiCount: 2,
+  },
+  "/articles/codependency-vs-anxious-attachment": {
+    number: "29",
+    more: [
+      "/articles/the-psychology-of-people-pleasing",
+      "/articles/karpman-drama-triangle",
+      "/articles/why-some-people-need-reassurance-constantly",
+    ],
+    references: 5,
+    doiCount: 4,
+  },
+  "/articles/love-bombing-trauma-bonding-toxic-relationships": {
+    number: "30",
+    more: [
+      "/articles/why-intermittent-reinforcement-makes-relationships-feel-addictive",
+      "/articles/why-anxious-and-avoidant-people-become-addicted-to-each-other",
+      "/articles/psychopathy-vs-sociopathy-vs-antisocial-personality-disorder",
+    ],
+    references: 5,
+    doiCount: 2,
+  },
+  "/articles/psychopathy-vs-sociopathy-vs-antisocial-personality-disorder": {
+    number: "32",
+    more: [
+      "/articles/personality-traits-vs-personality-disorders",
+      "/articles/love-bombing-trauma-bonding-toxic-relationships",
+      "/articles/defense-mechanisms-examples",
+    ],
+    references: 5,
+    doiCount: 4,
+  },
+  "/articles/cognitive-functions-explained": {
+    number: "37",
+    references: 5,
+    doiCount: 5,
+    contextualLink: "/articles/cognitive-function-stacks",
+  },
+  "/articles/can-your-mbti-type-change": {
+    number: "39",
+    contextualLink: "/articles/can-personality-really-change",
+  },
+};
 const personalityFallbackCases = [
-  "/articles/the-psychology-of-people-pleasing",
-  "/articles/personality-traits-vs-personality-disorders",
   "/articles/what-hexaco-adds-to-the-big-five",
   "/articles/what-high-sensitivity-actually-is",
 ];
@@ -679,6 +826,9 @@ const cases = {
     Object.entries(expandedDossiers).map(([path, definition]) => [path, definition.links]),
   ),
   ...Object.fromEntries(personalityFallbackCases.map((path) => [path, []])),
+  ...Object.fromEntries(Object.keys(normalizedDossiers).map((path) => [path, []])),
+  "/articles/karpman-drama-triangle-vs-object-relations": [],
+  "/articles/understanding-the-dark-triad": [],
   [mbtiBigFive]: [
     "/mbti",
     "/tests/big-five",
@@ -968,10 +1118,90 @@ for (const [pathname, links] of Object.entries(cases)) {
       assert.ok(!related.includes(`href="${link}"`), pathname + " no repeated card");
     }
   }
-  if ([reass, pleasing].includes(pathname)) {
-    assert.ok(main.includes('dateTime="2026-12-17"') || main.includes('datetime="2026-12-17"'));
+  const normalized = normalizedDossiers[pathname];
+  if (normalized) {
+    assert.ok(plainText(main).includes(`DOSSIER #${normalized.number}`), pathname);
+    assert.ok(plainText(main).includes("Updated December 31, 2026"), pathname);
     const schema = schemas(html);
-    assert.equal(schema.find((item) => item["@type"] === "Article")?.dateModified, "2026-12-17");
+    assert.equal(
+      schema.find((item) => item["@type"] === "Article")?.dateModified,
+      "2026-12-31",
+      pathname,
+    );
+    assert.ok(
+      schema.find((item) => item["@type"] === "FAQPage")?.mainEntity.length >= 4,
+      pathname + " FAQ",
+    );
+    const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+    assert.ok(
+      sitemap.includes(`<loc>${base + pathname}</loc><lastmod>2026-12-31</lastmod>`),
+      pathname,
+    );
+    const more = main.split("MORE FILES")[1]?.split("</section>")[0] ?? "";
+    const cards = [...more.matchAll(/href="(\/articles\/[^"]+)"/g)].map(([, link]) => link);
+    if (normalized.more) {
+      assert.deepEqual(cards, normalized.more, pathname + " exact More Files");
+      const related = main.split("RELATED FILES")[1]?.split("</section>")[0] ?? "";
+      for (const link of cards)
+        assert.ok(!related.includes(`href="${link}"`), pathname + " no repeated card");
+    }
+    if (normalized.references || normalized.tableRows) {
+      const headings = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(([, h]) =>
+        plainText(h),
+      );
+      assert.equal(
+        headings.filter((h) => /^(Academic References|References and Further Reading)$/i.test(h))
+          .length,
+        1,
+        pathname + " one bibliography",
+      );
+      assert.ok(headings.includes("References and Further Reading"));
+    }
+    if (normalized.references) {
+      const refSection = main.split("References and Further Reading")[1].split("</section>")[0];
+      assert.equal(
+        [...refSection.matchAll(/<li\b/g)].length,
+        normalized.references,
+        pathname + " academic citations",
+      );
+      assert.equal(
+        [...refSection.matchAll(/href="https:\/\/doi\.org\//g)].length,
+        normalized.doiCount,
+        pathname + " clickable DOI count",
+      );
+    }
+    if (normalized.tableRows) {
+      const tables = [...main.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)].map(([table]) => table);
+      const table = tables.find((t) => plainText(t).includes("Core relational fear"));
+      assert.ok(table, pathname + " semantic comparison table");
+      assert.equal([...table.matchAll(/scope="col"/g)].length, 4);
+      assert.equal([...table.matchAll(/scope="row"/g)].length, normalized.tableRows);
+      assert.ok(!main.includes("| --- | --- | --- | --- |"));
+      assert.ok(plainText(table).includes("Internal experience"));
+    }
+    if (normalized.contextualLink) {
+      const body = main
+        .split('class="panel mt-10 p-6 sm:p-9"')[1]
+        .split("RELATED FILES")[0]
+        .split("MORE FILES")[0];
+      assert.ok(
+        body.includes(`href="${normalized.contextualLink}"`),
+        pathname + " inline differentiation link",
+      );
+    }
+    if (pathname === "/articles/psychopathy-vs-sociopathy-vs-antisocial-personality-disorder") {
+      assert.ok(
+        main
+          .split("RELATED FILES")[1]
+          ?.split("</section>")[0]
+          .includes('href="/articles/understanding-the-dark-triad"'),
+      );
+    }
+  }
+  if ([reass, pleasing].includes(pathname)) {
+    assert.ok(main.includes('dateTime="2026-12-31"') || main.includes('datetime="2026-12-31"'));
+    const schema = schemas(html);
+    assert.equal(schema.find((item) => item["@type"] === "Article")?.dateModified, "2026-12-31");
     assert.ok(schema.find((item) => item["@type"] === "FAQPage")?.mainEntity.length >= 4);
     assert.ok(plainText(main).includes("References and further reading"));
   }
