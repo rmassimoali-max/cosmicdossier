@@ -394,6 +394,129 @@ const expandedDossiers = {
       "/articles/can-your-mbti-type-change",
     ],
   },
+  "/articles/intj-vs-infj": {
+    number: "35",
+    title: "INTJ vs. INFJ: Two Visionaries, Two Different Operating Systems",
+    searchTitle: "INTJ vs. INFJ: Ni–Se and Te–Fi vs. Fe–Ti",
+    illustration: "intj-infj-comparison.svg",
+    caption:
+      "INTJ and INFJ share proposed dominant and inferior functions but differ in their auxiliary and tertiary functions. This ordering belongs to typology theory.",
+    headings: [
+      "Why INTJ and INFJ Look Similar on the Surface (Shared Ni–Se Axis)",
+      "INTJ vs. INFJ: Side-by-Side Comparison",
+      "The Core Split: Te–Fi vs. Fe–Ti in Everyday Decisions",
+      "How to Tell Whether You Lean INTJ or INFJ",
+    ],
+    links: [
+      "/articles/cognitive-function-stacks",
+      "/articles/infj-vs-infp",
+      "/articles/common-mbti-typing-mistakes",
+      "/articles/cognitive-functions-explained",
+      "/tests/cognitive-functions",
+      "/mbti",
+    ],
+    more: [
+      "/articles/infj-vs-infp",
+      "/articles/cognitive-function-stacks",
+      "/articles/common-mbti-typing-mistakes",
+    ],
+    doiCount: 2,
+    tableRows: 6,
+    wordRange: [1600, 1800],
+  },
+  "/articles/enfp-vs-infp": {
+    number: "36",
+    title: "ENFP vs. INFP: Same Heart, Different Energy",
+    searchTitle: "ENFP vs. INFP: Ne–Fi vs. Fi–Ne Explained",
+    illustration: "enfp-infp-comparison.svg",
+    caption:
+      "ENFP and INFP share the same four proposed cognitive functions in different orders. These stacks are theoretical preference hierarchies, not measured cognitive abilities.",
+    headings: [
+      "Same Four Functions, Different Driver: Ne–Fi vs. Fi–Ne",
+      "ENFP vs. INFP: Side-by-Side Comparison",
+      "Why ENFPs Often Mistype as INFPs (and Vice Versa)",
+      "How Each Type Handles Conflict, Projects, and Overwhelm",
+    ],
+    links: [
+      "/articles/introversion-vs-social-anxiety",
+      "/articles/common-mbti-typing-mistakes",
+      "/articles/can-your-mbti-type-change",
+      "/articles/cognitive-function-stacks",
+      "/articles/infj-vs-infp",
+      "/mbti",
+      "/tests/cognitive-functions",
+    ],
+    more: [
+      "/articles/infj-vs-infp",
+      "/articles/introversion-vs-social-anxiety",
+      "/articles/common-mbti-typing-mistakes",
+    ],
+    doiCount: 2,
+    tableRows: 6,
+    wordRange: [1600, 1800],
+  },
+  "/articles/common-mbti-typing-mistakes": {
+    number: "38",
+    title: "Common MBTI Typing Mistakes (and Why So Many People Mistype Themselves)",
+    searchTitle: "7 Common MBTI Typing Mistakes & Self-Report Bias",
+    illustration: "mbti-typing-pitfalls.svg",
+    caption:
+      "Self-report biases, stereotypes and situational behavior can influence personality typing. Treat type classifications as tentative.",
+    headings: [
+      "Why Self-Typing Is Harder Than It Looks",
+      "Seven Common MBTI Typing Mistakes",
+      "How Big Five Traits and Attachment Patterns Muddy the Picture",
+      "A Step-by-Step Way to Verify Your Best-Fit Preferences",
+    ],
+    links: [
+      "/articles/is-mbti-scientifically-valid",
+      "/articles/introversion-vs-social-anxiety",
+      "/articles/can-your-mbti-type-change",
+      "/articles/why-your-mbti-type-isnt-your-personality",
+      "/articles/cognitive-function-stacks",
+      "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
+      "/tests/cognitive-functions",
+      "/tests/big-five",
+    ],
+    more: [
+      "/articles/is-mbti-scientifically-valid",
+      "/articles/can-your-mbti-type-change",
+      "/articles/why-your-mbti-type-isnt-your-personality",
+    ],
+    doiCount: 4,
+    tableRows: 7,
+    wordRange: [1500, 1800],
+  },
+  "/articles/famous-historical-figures-mbti-types": {
+    number: "40",
+    title: "Famous Historical Figures by MBTI Type: Informed Speculation",
+    searchTitle: "Historical Figures and MBTI Types: Speculation",
+    illustration: "historical-mbti-speculation.svg",
+    caption:
+      "Retrospective MBTI assignments are speculative interpretations rather than verified personality assessment results.",
+    headings: [
+      "How Retrospective Typing Works—and Why It Is Always Speculative",
+      "Illustrative Historical Examples Across the Four Temperaments",
+      "Why Two Typologists Often Assign Different Types to the Same Historical Figure",
+      "What Historical Case Studies Can (and Cannot) Teach About Personality",
+    ],
+    links: [
+      "/articles/common-mbti-typing-mistakes",
+      "/articles/carl-jung-theories-explained",
+      "/articles/typology-for-beginners",
+      "/articles/is-mbti-scientifically-valid",
+      "/articles/why-your-mbti-type-isnt-your-personality",
+      "/mbti",
+    ],
+    more: [
+      "/articles/typology-for-beginners",
+      "/articles/carl-jung-theories-explained",
+      "/articles/common-mbti-typing-mistakes",
+    ],
+    doiCount: 1,
+    tableRows: 8,
+    wordRange: [1500, 1700],
+  },
 };
 const personalityFallbackCases = [
   "/articles/the-psychology-of-people-pleasing",
@@ -445,6 +568,7 @@ const cases = {
   ],
   "/articles/cognitive-function-stacks": mbtiLinks,
   "/articles/cognitive-functions-explained": mbtiLinks,
+  "/articles/infj-vs-infp": [],
   [reass]: attachmentLinks,
   [pleasing]: attachmentLinks,
   [codependency]: [reass, pleasing],
@@ -572,6 +696,39 @@ for (const [pathname, links] of Object.entries(cases)) {
     }
     assert.ok(!moreFiles.includes("/articles/why-avoidant-people-pull-away-when-they-care"));
   }
+  if (pathname === "/articles/infj-vs-infp") {
+    assert.equal(
+      plainText(main.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? ""),
+      "INFJ vs. INFP: How to Tell These Idealistic Types Apart",
+    );
+    assert.ok(plainText(main).includes("DOSSIER #34"));
+    assert.ok(plainText(main).includes("Updated December 31, 2026"));
+    assert.ok(main.includes("/images/articles/infj-infp-comparison.svg"));
+    assert.ok(
+      plainText(main).includes(
+        "Despite sharing three MBTI letters, INFJ and INFP have different proposed function stacks within Jungian typology. These are theoretical constructs.",
+      ),
+    );
+    const table = main.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0] ?? "";
+    assert.ok(table, "Dossier #34 must render a semantic comparison table");
+    assert.equal([...table.matchAll(/scope="col"/g)].length, 3);
+    assert.equal([...table.matchAll(/scope="row"/g)].length, 5);
+    for (const label of [
+      "Dominant and auxiliary functions",
+      "Tertiary and inferior functions",
+      "Decision-making lens",
+      "Time and structure",
+      "Stress response and grip language",
+    ]) {
+      assert.ok(plainText(table).includes(label), label);
+    }
+    assert.ok(!plainText(main).includes("| Dimension | INFJ | INFP |"));
+    const schema = schemas(html);
+    assert.equal(schema.find((item) => item["@type"] === "Article")?.dateModified, "2026-12-31");
+    assert.equal(schema.find((item) => item["@type"] === "FAQPage")?.mainEntity.length, 5);
+    const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+    assert.ok(sitemap.includes(`<loc>${base + pathname}</loc><lastmod>2026-12-31</lastmod>`));
+  }
   const batchArticle = expandedDossiers[pathname];
   if (batchArticle) {
     assert.ok(plainText(main).includes(`DOSSIER #${batchArticle.number}`));
@@ -590,6 +747,26 @@ for (const [pathname, links] of Object.entries(cases)) {
     assert.ok(body.includes("<table"));
     assert.ok(body.includes('scope="col"'));
     assert.ok(body.includes('scope="row"'));
+    if (batchArticle.tableRows) {
+      const table = body.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0] ?? "";
+      assert.equal([...table.matchAll(/scope="row"/g)].length, batchArticle.tableRows);
+      assert.ok(!body.includes("| --- |"));
+    }
+    if (batchArticle.wordRange) {
+      const editorialBody = body
+        .split('class="panel mt-10 p-6 sm:p-9"')[1]
+        .split("References and Further Reading")[0]
+        .replace(/<figure\b[^>]*>[\s\S]*?<\/figure>|<aside\b[^>]*>[\s\S]*?<\/aside>/g, "");
+      const words =
+        plainText(editorialBody.replace(/<[^>]+>/g, " ")).match(
+          /[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu,
+        ) ?? [];
+      const [min, max] = batchArticle.wordRange;
+      assert.ok(
+        words.length >= min && words.length <= max,
+        pathname + " body words " + words.length,
+      );
+    }
     const headings = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(([, text]) =>
       plainText(text),
     );
