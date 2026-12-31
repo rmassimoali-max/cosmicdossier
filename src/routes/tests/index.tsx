@@ -187,7 +187,7 @@ function TestsHub() {
         </section>
         <section id="free-assessments" aria-labelledby="free-assessments-heading">
           <h2 id="free-assessments-heading" className="mb-5 mt-10 font-display text-2xl text-gold">
-            Free Assessments
+            Free Assessments ({TESTS.length})
           </h2>
           <p className="-mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             All assessments listed below are free and can be completed without an account. They draw
@@ -206,7 +206,7 @@ function TestsHub() {
               <section key={category} data-assessment-category={category} className="mt-12">
                 <div className="flex items-center gap-3">
                   <h3 className="assessment-label tracking-cosmic font-sans text-xs font-medium">
-                    {category}
+                    {category} ({tests.length})
                   </h3>
                   <span aria-hidden="true" className="assessment-divider h-px flex-1" />
                 </div>

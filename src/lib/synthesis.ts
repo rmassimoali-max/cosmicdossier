@@ -1,6 +1,7 @@
 import { agencyProfile, validAgencyScores } from "./tests/locus-of-control-agency";
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
+import { experientialInventory } from "./tests/experiential-inventories";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validateRelationalScores } from "./tests/relational-apperception";
 import { validateSymbolicScores } from "./tests/symbolic-metaphor";
@@ -672,6 +673,35 @@ function lensSections(p: Profile): ReportSection[] {
         continue;
       }
 
+      const experiential = experientialInventory(test.slug);
+      if (experiential) {
+        try {
+          const profile = experiential.profile(scores);
+          out.push({
+            group: GROUPS.lenses,
+            title: `${test.name} — Assessment Lens`,
+            body: [
+              `Source: ${p.assessmentSources?.[test.slug] ?? "self-reported assessment"}.`,
+              profile.label,
+              profile.summary,
+              test.disclaimer,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            bullets: [
+              ...test.dimensions.map((dimension) => {
+                const score = scores[dimension.key]!;
+                const band = bandFor(dimension, score);
+                return `${dimension.label} (${score}/100): ${band.label}. ${band.text}`;
+              }),
+              ...profile.prompts.map((prompt) => `${prompt.label}: ${prompt.text}`),
+            ],
+          });
+        } catch {
+          // Ignore incomplete or incompatible saved snapshots.
+        }
+        continue;
+      }
       if (test.slug === "emotional-identity-flux") {
         try {
           const profile = emotionalIdentityFluxFromScores(scores);

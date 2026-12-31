@@ -3,6 +3,7 @@ import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { psychopathyTraitsFromScores } from "./tests/psychopathy-traits";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validAgencyScores } from "./tests/locus-of-control-agency";
+import { experientialInventory } from "./tests/experiential-inventories";
 import { z } from "zod";
 import { testBySlug } from "./tests";
 import { RELATIONAL_ITEMS, validateRelationalScores } from "./tests/relational-apperception";
@@ -31,6 +32,18 @@ export const saveAssessmentSchema = z
         message: "Unknown or unsupported assessment.",
       });
       return;
+    }
+    const inventory = experientialInventory(data.assessmentSlug);
+    if (inventory) {
+      try {
+        inventory.validate(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid experiential inventory scores.",
+        });
+      }
     }
     const actualKeys = Object.keys(data.scores);
     // Some scoring engines (MBTI and Enneagram) produce dynamic result keys

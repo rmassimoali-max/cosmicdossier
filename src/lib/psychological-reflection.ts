@@ -1,3 +1,4 @@
+import { experientialReflection } from "./experiential-reflection";
 import { agencyReflection } from "./agency-reflection";
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
@@ -38,6 +39,17 @@ export function psychologicalReflection(p: Profile) {
     growth.push(agency.orientation.leverage);
     connections.push(...agency.connections);
   }
+
+  const experiential = experientialReflection(p);
+  if (experiential.dissociation) {
+    cognitive.push(experiential.dissociation.profile.summary);
+    growth.push(...experiential.dissociation.profile.prompts.map((prompt) => prompt.text));
+  }
+  if (experiential.codependency) {
+    emotional.push(experiential.codependency.profile.summary);
+    growth.push(...experiential.codependency.profile.prompts.map((prompt) => prompt.text));
+  }
+  connections.push(...experiential.connections);
 
   const psychopathy = psychopathyReflection(p);
 
