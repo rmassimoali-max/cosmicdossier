@@ -30,7 +30,7 @@ const mbtiBigFiveSiblings = [
   "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
   "/articles/typology-for-beginners",
 ];
-const expandedPersonalityArticles = {
+const expandedDossiers = {
   "/articles/why-your-mbti-type-isnt-your-personality": {
     number: "11",
     title: "Why Your MBTI Type Isn't Your Personality",
@@ -192,12 +192,98 @@ const expandedPersonalityArticles = {
     ],
     doiCount: 6,
   },
+  "/articles/secure-attachment-vs-emotional-detachment": {
+    number: "06",
+    title: "Secure Attachment vs. Emotional Detachment",
+    searchTitle: "Secure Attachment vs. Emotional Detachment",
+    illustration: "security-emotional-detachment.svg",
+    caption:
+      "Secure attachment involves flexible closeness and autonomy, not a lack of emotional need. Detachment can have many causes and is not synonymous with avoidant attachment, introversion or a clinical diagnosis.",
+    headings: [
+      "Why Calm Security and Emotional Detachment Look Alike From the Outside",
+      "Secure Attachment vs. Emotional Detachment: Side-by-Side Comparison",
+      "What Happens Internally: Co-Regulation vs. Deactivation",
+      "How to Tell Whether You Are Grounded or Shut Down",
+    ],
+    links: [
+      "/articles/avoidance-vs-healthy-independence",
+      "/articles/why-avoidant-people-pull-away-when-they-care",
+      "/articles/what-actually-happens-during-an-attachment-trigger",
+      "/articles/disorganized-fearful-avoidant-attachment",
+      "/tests/attachment-style",
+    ],
+    more: [
+      "/articles/avoidance-vs-healthy-independence",
+      "/articles/what-actually-happens-during-an-attachment-trigger",
+      "/articles/disorganized-fearful-avoidant-attachment",
+    ],
+    moreCategories: ["Attachment & Relationships"],
+  },
+  "/articles/why-some-people-have-extremely-strong-inner-worlds": {
+    number: "16",
+    title: "Why Some People Have Extremely Strong Inner Worlds",
+    searchTitle: "Rich Inner Worlds: Imagination & Absorption",
+    illustration: "strong-inner-worlds.svg",
+    caption:
+      "A rich inner world can support creativity and insight while sometimes competing with external engagement. Flexibility is important.",
+    headings: [
+      "Why Some People Live More Intensely in Their Minds",
+      "Absorption, Fantasy, and Symbolic Thinking",
+      "The Inner World as a Place of Identity and Meaning",
+      "Healthy Imaginative Absorption vs. Anxious Rumination vs. Dissociative Escapism",
+      "The Rewards and Costs of an Active Imagination",
+    ],
+    links: [
+      "/articles/openness-neuroticism-and-the-overthinking-brain",
+      "/articles/why-some-people-overanalyze-everything",
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/introversion-vs-social-anxiety",
+      "/trauma/depersonalization-derealization-disorder",
+      "/tests/big-five",
+      "/tests/symbolic-metaphor",
+      "/tests/psychological-flexibility",
+      "/tests/perceptual-inkblot",
+    ],
+    more: [
+      "/articles/openness-neuroticism-and-the-overthinking-brain",
+      "/articles/why-some-people-overanalyze-everything",
+      "/articles/what-the-big-five-actually-measures",
+    ],
+    doiCount: 6,
+  },
+  "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different": {
+    number: "19",
+    title: "Why Two People With the Same MBTI Type Can Be Completely Different",
+    searchTitle: "Same MBTI Type, Different Personalities: Why?",
+    illustration: "same-mbti-different-people.svg",
+    caption:
+      "People with identical MBTI classifications can differ substantially in traits, experiences, emotional responses and behavior.",
+    headings: [
+      "Same Four Letters, Different People: What a Type Code Leaves Unspecified",
+      "Five Sources of Within-Type Variation",
+      "Concrete Example: Two INFJs (or Two ENTPs) in Everyday Life",
+      "What This Means for Typing Yourself and Others",
+    ],
+    links: [
+      "/articles/why-your-mbti-type-isnt-your-personality",
+      mbtiBigFive,
+      "/articles/cognitive-function-stacks",
+      "/articles/is-mbti-scientifically-valid",
+      "/articles/common-mbti-typing-mistakes",
+      "/tests/big-five",
+      "/tests/cognitive-functions",
+      "/tests/attachment-style",
+    ],
+    more: [
+      "/articles/why-your-mbti-type-isnt-your-personality",
+      mbtiBigFive,
+      "/articles/cognitive-function-stacks",
+    ],
+  },
 };
 const personalityFallbackCases = [
   "/articles/the-psychology-of-people-pleasing",
-  "/articles/why-some-people-have-extremely-strong-inner-worlds",
   "/articles/personality-traits-vs-personality-disorders",
-  "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
   "/articles/is-mbti-scientifically-valid",
   "/articles/what-hexaco-adds-to-the-big-five",
   "/articles/what-high-sensitivity-actually-is",
@@ -209,6 +295,12 @@ const cases = {
   "/account-data": [],
   "/billing": [],
   "/tests/big-five": [],
+  "/tests/attachment-style": [],
+  "/tests/cognitive-functions": [],
+  "/trauma/depersonalization-derealization-disorder": [],
+  "/tests/symbolic-metaphor": [],
+  "/tests/psychological-flexibility": [],
+  "/tests/perceptual-inkblot": [],
   "/tests/intolerance-of-uncertainty": [],
   "/anxiety-disorders/social-anxiety-disorder": [],
   "/anxiety-disorders/generalized-anxiety-disorder": [],
@@ -223,10 +315,7 @@ const cases = {
   [resilienceArticle]: [resilience],
   "/mbti": mbtiLinks,
   ...Object.fromEntries(
-    Object.entries(expandedPersonalityArticles).map(([path, definition]) => [
-      path,
-      definition.links,
-    ]),
+    Object.entries(expandedDossiers).map(([path, definition]) => [path, definition.links]),
   ),
   ...Object.fromEntries(personalityFallbackCases.map((path) => [path, []])),
   [mbtiBigFive]: [
@@ -366,7 +455,7 @@ for (const [pathname, links] of Object.entries(cases)) {
     }
     assert.ok(!moreFiles.includes("/articles/why-avoidant-people-pull-away-when-they-care"));
   }
-  const batchArticle = expandedPersonalityArticles[pathname];
+  const batchArticle = expandedDossiers[pathname];
   if (batchArticle) {
     assert.ok(plainText(main).includes(`DOSSIER #${batchArticle.number}`));
     assert.equal(plainText(main.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? ""), batchArticle.title);
@@ -448,12 +537,14 @@ for (const [pathname, links] of Object.entries(cases)) {
     assert.equal(categories.length, 3);
     for (const category of categories) {
       assert.ok(
-        [
-          "Personality & MBTI",
-          "Personality",
-          "Psychology & Personality",
-          "Sensitivity & Emotional Style",
-        ].includes(category),
+        (
+          batchArticle?.moreCategories ?? [
+            "Personality & MBTI",
+            "Personality",
+            "Psychology & Personality",
+            "Sensitivity & Emotional Style",
+          ]
+        ).includes(category),
         pathname + " More Files category " + category,
       );
     }
