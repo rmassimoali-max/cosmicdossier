@@ -1,5 +1,7 @@
 import { CompleteDossierLink } from "@/components/cosmic/CompleteDossierLink";
 import { notifyDossierAccessChanged } from "@/lib/unlock";
+import { getCurrentAccount } from "@/lib/auth.functions";
+import { evolutionarySignInPath } from "@/lib/sign-in-destination";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { loadStripe } from "@stripe/stripe-js";
@@ -20,12 +22,17 @@ type Session = Awaited<ReturnType<typeof beginEvolutionary>>;
 type Report = Awaited<ReturnType<typeof evolutionaryReport>>;
 type Answers = Record<string, number>;
 export function EvolutionaryAssessment() {
+  const getAccount = useServerFn(getCurrentAccount);
   const begin = useServerFn(beginEvolutionary);
   const save = useServerFn(saveEvolutionary);
   const finish = useServerFn(finishEvolutionary);
   const read = useServerFn(evolutionaryReport);
   const checkout = useServerFn(startEvolutionaryCheckout);
   const confirm = useServerFn(confirmEvolutionaryCheckout);
+  const [accountStatus, setAccountStatus] = useState<
+    "checking" | "signed-in" | "signed-out" | "error"
+  >("checking");
+  const [accountCheck, setAccountCheck] = useState(0);
   const [session, setSession] = useState<Session | null>(null);
   const [report, setReport] = useState<Report>(null);
   const [answers, setAnswers] = useState<Answers>({});
@@ -98,7 +105,21 @@ export function EvolutionaryAssessment() {
     }, 1200);
     return () => clearTimeout(timer);
   }, [answers, session, busy, persist, run]);
+  useEffect(() => {
+    let active = true;
+    void getAccount()
+      .then(({ accountId }) => {
+        if (active) setAccountStatus(accountId ? "signed-in" : "signed-out");
+      })
+      .catch(() => {
+        if (active) setAccountStatus("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, [getAccount, accountCheck]);
   const start = () =>
+    accountStatus === "signed-in" &&
     run(async () => {
       const s = await begin();
       values.current = s.attempt.responses;
@@ -227,19 +248,55 @@ export function EvolutionaryAssessment() {
             free; the detailed report is an optional one-time purchase.
           </p>
           <p>
-            Sign in to save responses to your account. Responses may contain sensitive personal
-            information.
+            A free account is required to begin the inventory and save your progress. Responses may
+            contain sensitive personal information.
           </p>
-          <a href="/sign-in" className="block text-primary underline">
-            Sign in / Create account
-          </a>
-          <button
-            disabled={busy}
-            onClick={() => void start()}
-            className="rounded-full bg-primary px-6 py-3 text-primary-foreground"
-          >
-            Begin / Resume free assessment
-          </button>
+          {accountStatus === "signed-in" ? (
+            <button
+              disabled={busy}
+              onClick={() => void start()}
+              className="rounded-full bg-primary px-6 py-3 text-primary-foreground"
+            >
+              {busy ? "Opening assessment…" : "Begin / Resume free assessment"}
+            </button>
+          ) : (
+            <div className="space-y-3">
+              <a
+                href={evolutionarySignInPath}
+                className="inline-block rounded-full bg-primary px-6 py-3 text-primary-foreground"
+              >
+                Sign in or create a free account to begin
+              </a>
+              {accountStatus === "checking" && (
+                <p role="status" className="text-sm text-muted-foreground">
+                  Checking your account…
+                </p>
+              )}
+              {accountStatus === "error" && (
+                <div role="alert" className="space-y-2 text-sm text-destructive">
+                  <p>Unable to check your account. Please try again or sign in.</p>
+                  <button
+                    type="button"
+                    className="text-primary underline"
+                    onClick={() => {
+                      setAccountStatus("checking");
+                      setAccountCheck((check) => check + 1);
+                    }}
+                  >
+                    Retry account check
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+          {error && (
+            <div role="alert" className="space-y-2 text-sm text-destructive">
+              <p>{error}</p>
+              <a href={evolutionarySignInPath} className="block text-primary underline">
+                Sign in again
+              </a>
+            </div>
+          )}
           <EvolutionaryPreview />
         </section>
       ) : (
@@ -317,7 +374,7 @@ export function EvolutionaryAssessment() {
         </section>
       )}
       {!report && (!session || session.attempt.submitted) && <EvolutionaryEducation />}
-      {error && (
+      {error && (report || (session && !session.attempt.submitted)) && (
         <p role="alert" className="mt-4 text-destructive">
           {error}
         </p>
