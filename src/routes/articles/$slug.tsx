@@ -43,18 +43,14 @@ const compactArticleTitles: Record<string, string> = {
   "personality-traits-vs-personality-disorders": "Personality Traits vs. Personality Disorders",
   "emotional-intelligence-what-it-is-and-isnt": "Emotional Intelligence: What It Really Means",
   "can-your-mbti-type-change": "Can Your MBTI Type Change?",
-  "the-orchid-hypothesis-sensitivity-as-temperament": "The Orchid Hypothesis: Sensitivity",
   "carl-jung-theories-explained": "Carl Jung's Theories Explained",
   "enfp-vs-infp": "ENFP vs. INFP: Key Differences",
   "defense-mechanisms-examples": "Defense Mechanisms: Types & Examples",
-  "cultural-dimensions-theory": "Cultural Dimensions Theory Explained",
   "cognitive-functions-explained": "MBTI Cognitive Functions Explained",
   "famous-historical-figures-mbti-types": "Historical Figures and MBTI Types",
   "common-mbti-typing-mistakes": "Common MBTI Typing Mistakes",
   "intj-vs-infj": "INTJ vs. INFJ: Key Differences",
-  "typology-for-beginners": "Personality Typology for Beginners",
   "sigmund-freud-theories-explained": "Sigmund Freud's Theories Explained",
-  "is-mbti-scientifically-valid": "Is MBTI Scientifically Valid?",
   "infj-vs-infp": "INFJ vs. INFP: Key Differences",
   "cognitive-function-stacks": "MBTI Cognitive Function Stacks",
   "avoidance-vs-healthy-independence": "Avoidance vs. Healthy Independence",
@@ -256,11 +252,6 @@ const readingReferences: Record<string, string[]> = {
     "Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. Journal of Personality and Social Psychology, 59(1), 73–81. DOI: 10.1037/0022-3514.59.1.73.",
     "Schrodt, P., Witt, P. L., & Shimkowski, J. R. (2014). A meta-analytical review of the demand/withdraw pattern of interaction and its associations with individual, relational, and communicative outcomes. Communication Monographs, 81(1), 28–58. DOI: 10.1080/03637751.2013.813632.",
   ],
-  "is-mbti-scientifically-valid": [
-    "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
-    "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
-    "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
-  ],
   "infj-vs-infp": [
     "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57, 17–40. DOI: 10.1111/j.1467-6494.1989.tb00759.x.",
     "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
@@ -297,20 +288,10 @@ const readingReferences: Record<string, string[]> = {
     "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210. DOI: 10.1037/1065-9293.57.3.210.",
     "McCrae, R. R., & John, O. P. (1992). An introduction to the five-factor model and its applications. Journal of Personality, 60, 175–215. DOI: 10.1111/j.1467-6494.1992.tb00970.x.",
   ],
-  "cultural-dimensions-theory": [
-    "Hofstede, G. (2001). Culture's Consequences (2nd ed.). Sage.",
-    "McSweeney, B. (2002). Hofstede's model of national cultural differences and their consequences: A triumph of faith, a failure of analysis. Human Relations, 55(1), 89–118.",
-    "Hall, E. T. (1976). Beyond Culture. Anchor Books.",
-  ],
   "disorganized-fearful-avoidant-attachment": [
     "Main, M., & Solomon, J. (1990). Procedures for identifying infants as disorganized/disoriented during the Ainsworth Strange Situation. In Attachment in the Preschool Years.",
     "Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. Journal of Personality and Social Psychology, 61(2), 226–244.",
     "Mikulincer, M., & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.",
-  ],
-  "typology-for-beginners": [
-    "Jung, C. G. (1921). Psychological Types.",
-    "McCrae, R. R., & Costa, P. T. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.",
-    "John, O. P., & Srivastava, S. (1999). The Big Five trait taxonomy. In Handbook of Personality: Theory and Research.",
   ],
   "sigmund-freud-theories-explained": [
     "Freud, S. (1900). The Interpretation of Dreams.",
@@ -606,6 +587,26 @@ const moreFileSlugs: Record<string, string[]> = {
     "mbti-vs-big-five-whats-the-difference",
     "cognitive-function-stacks",
   ],
+  "the-orchid-hypothesis-sensitivity-as-temperament": [
+    "what-high-sensitivity-actually-is",
+    "introversion-vs-social-anxiety",
+    "openness-neuroticism-and-the-overthinking-brain",
+  ],
+  "cultural-dimensions-theory": [
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+    "manufactured-consensus-and-social-pressure",
+    "impression-management-and-social-camouflage",
+  ],
+  "typology-for-beginners": [
+    "mbti-vs-big-five-whats-the-difference",
+    "why-your-mbti-type-isnt-your-personality",
+    "cognitive-function-stacks",
+  ],
+  "is-mbti-scientifically-valid": [
+    "mbti-vs-big-five-whats-the-difference",
+    "common-mbti-typing-mistakes",
+    "can-your-mbti-type-change",
+  ],
 };
 
 const personalityAssessmentCallouts: Record<
@@ -710,6 +711,53 @@ const personalityAssessmentCallouts: Record<
         href: "/tests/cognitive-functions",
         label: "Explore the free Cognitive Functions reflection",
       },
+    ],
+  },
+  "the-orchid-hypothesis-sensitivity-as-temperament": {
+    marker: "[[environmental-sensitivity-assessment-cta]]",
+    title: "Explore sensitivity and personality traits separately",
+    description:
+      "Reflect on reported sensory sensitivity and five broad personality traits. Neither tool identifies a biological sensitivity type or predicts your response to an environment.",
+    links: [
+      {
+        href: "/tests/highly-sensitive-person",
+        label: "Take the free High Sensitivity assessment",
+      },
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+    ],
+  },
+  "cultural-dimensions-theory": {
+    marker: "[[cultural-dimensions-assessment-cta]]",
+    title: "Explore cultural context and individual differences",
+    description:
+      "Reflect on individual personality traits separately from shared social norms. The social mechanics guide explores how context shapes behavior; neither resource measures national culture.",
+    links: [
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+      {
+        href: "/guides/social-mechanics-and-influence",
+        label: "Explore the Social Mechanics & Influence guide",
+      },
+    ],
+  },
+  "typology-for-beginners": {
+    marker: "[[typology-beginner-assessment-cta]]",
+    title: "Explore personality preferences at your own pace",
+    description:
+      "Compare ordinary preference patterns with five continuous trait scores. Use these educational resources as starting points rather than fixed identities.",
+    links: [
+      { href: "/mbti", label: "Explore all 16 MBTI personality types" },
+      { href: "/tests/mbti", label: "Try the free personality type assessment" },
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+    ],
+  },
+  "is-mbti-scientifically-valid": {
+    marker: "[[mbti-validity-assessment-cta]]",
+    title: "Compare type vocabulary with continuous traits",
+    description:
+      "Explore five continuous personality dimensions rather than relying exclusively on a four-letter classification. Neither assessment is a clinical diagnosis.",
+    links: [
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+      { href: "/mbti", label: "Explore all 16 MBTI personality types" },
     ],
   },
 };
@@ -856,16 +904,14 @@ const relatedSlugs: Record<string, string[]> = {
     "why-someone-can-love-you-and-still-push-you-away",
   ],
   "the-orchid-hypothesis-sensitivity-as-temperament": [
-    "introversion-vs-social-anxiety",
     "what-the-big-five-actually-measures",
     "emotional-intelligence-what-it-is-and-isnt",
+    "what-resilience-really-means",
   ],
   "is-mbti-scientifically-valid": [
-    "typology-for-beginners",
-    "can-your-mbti-type-change",
-    "common-mbti-typing-mistakes",
+    "why-your-mbti-type-isnt-your-personality",
+    "what-the-big-five-actually-measures",
     "cognitive-functions-explained",
-    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
   ],
   "infj-vs-infp": [
     "intj-vs-infj",
@@ -907,15 +953,16 @@ const relatedSlugs: Record<string, string[]> = {
     "is-mbti-scientifically-valid",
     "cognitive-functions-explained",
   ],
-  "cultural-dimensions-theory": [
-    "manufactured-consensus-and-social-pressure",
-    "typology-for-beginners",
-  ],
+  "cultural-dimensions-theory": ["what-the-big-five-actually-measures", "typology-for-beginners"],
   "disorganized-fearful-avoidant-attachment": [
     "codependency-vs-anxious-attachment",
     "love-bombing-trauma-bonding-toxic-relationships",
   ],
-  "typology-for-beginners": ["carl-jung-theories-explained", "cultural-dimensions-theory"],
+  "typology-for-beginners": [
+    "is-mbti-scientifically-valid",
+    "cognitive-functions-explained",
+    "carl-jung-theories-explained",
+  ],
   "sigmund-freud-theories-explained": [
     "carl-jung-theories-explained",
     "defense-mechanisms-examples",
