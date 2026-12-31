@@ -23,6 +23,6 @@ export const evolutionaryFaq = [
   {
     question: "What is free, and what does the optional report include?",
     answer:
-      "Completing the inventory and viewing the primary style and response-quality preview are free. The optional $4 detailed report includes the full personality and distress profile, polarity comparisons and interpretive reflections. Sign in to save your progress and access your report.",
+      "Completing the inventory and viewing the primary style and response-quality preview are free. The optional $4 detailed report includes the full personality and distress profile, polarity comparisons and interpretive reflections. A free account is required to begin, save your progress, and access your report.",
   },
 ] as const;

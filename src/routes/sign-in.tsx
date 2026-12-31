@@ -3,6 +3,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { registerAccount, signInWithPassword } from "@/lib/auth.functions";
+import {
+  evolutionaryAssessmentPath,
+  rememberEvolutionaryConfirmation,
+  signInDestination,
+} from "@/lib/sign-in-destination";
 
 export const Route = createFileRoute("/sign-in")({
   loader: () => getCompleteDossierAvailability(),
@@ -25,10 +30,7 @@ function SignInPage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const destination =
-      new URLSearchParams(window.location.search).get("next") === "pricing"
-        ? "/pricing"
-        : "/dashboard";
+    const destination = signInDestination(new URLSearchParams(window.location.search).get("next"));
 
     if (pending) return;
     setPending(true);
@@ -38,15 +40,18 @@ function SignInPage() {
       if (mode === "register") {
         const result = await register({ data: { email, password } });
         if (result.signedIn) {
+          rememberEvolutionaryConfirmation(false);
           window.location.assign(destination);
           return;
         }
+        rememberEvolutionaryConfirmation(destination === evolutionaryAssessmentPath);
         setMessage(
           "Account requested. Check your email to confirm your address, then sign in here.",
         );
         setMode("sign-in");
       } else {
         await signIn({ data: { email, password } });
+        rememberEvolutionaryConfirmation(false);
         window.location.assign(destination);
       }
     } catch {

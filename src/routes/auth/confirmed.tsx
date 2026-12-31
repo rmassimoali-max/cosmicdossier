@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { evolutionarySignInPath, hasEvolutionaryConfirmation } from "@/lib/sign-in-destination";
 import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/auth/confirmed")({
@@ -12,9 +13,11 @@ export const Route = createFileRoute("/auth/confirmed")({
 });
 function Confirmed() {
   const [error, setError] = useState(false);
+  const [signInPath, setSignInPath] = useState("/sign-in");
   useEffect(() => {
     const params = new URLSearchParams(window.location.hash.slice(1));
     setError(params.has("error"));
+    if (hasEvolutionaryConfirmation()) setSignInPath(evolutionarySignInPath);
     window.history.replaceState(null, "", "/auth/confirmed");
   }, []);
   return (
@@ -26,9 +29,9 @@ function Confirmed() {
             ? "This confirmation link could not be completed. Try signing in or request another confirmation email."
             : "Your confirmation link has been processed. Sign in with your email and password to continue."}
         </p>
-        <Link to="/sign-in" className="mt-6 inline-block text-primary">
+        <a href={signInPath} className="mt-6 inline-block text-primary">
           Go to sign in
-        </Link>
+        </a>
       </div>
     </main>
   );
