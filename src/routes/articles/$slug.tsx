@@ -551,7 +551,87 @@ const therapyPortraits: Record<string, TherapyPortrait[]> = {
   ],
 };
 
+const personalityCategories = new Set([
+  "Personality & MBTI",
+  "Personality",
+  "Psychology & Personality",
+  "Sensitivity & Emotional Style",
+]);
+
+// Editorial overrides provide complementary reading without repeating the contextual cards.
+const moreFileSlugs: Record<string, string[]> = {
+  "mbti-vs-big-five-whats-the-difference": [
+    "what-the-big-five-actually-measures",
+    "why-your-mbti-type-isnt-your-personality",
+    "can-personality-really-change",
+  ],
+  "why-your-mbti-type-isnt-your-personality": [
+    "mbti-vs-big-five-whats-the-difference",
+    "what-the-big-five-actually-measures",
+    "can-personality-really-change",
+  ],
+  "can-personality-really-change": [
+    "what-the-big-five-actually-measures",
+    "why-your-mbti-type-isnt-your-personality",
+    "what-resilience-really-means",
+  ],
+  "what-the-big-five-actually-measures": [
+    "can-personality-really-change",
+    "what-hexaco-adds-to-the-big-five",
+    "personality-traits-vs-personality-disorders",
+  ],
+};
+
+const personalityAssessmentCallouts: Record<
+  string,
+  { marker: string; title: string; description: string; links: { href: string; label: string }[] }
+> = {
+  "why-your-mbti-type-isnt-your-personality": {
+    marker: "[[personality-identity-assessment-cta]]",
+    title: "Explore the layers beyond your type",
+    description:
+      "Compare five continuous personality traits with eight independently scored cognitive preferences. Neither assessment defines your identity.",
+    links: [
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+      {
+        href: "/tests/cognitive-functions",
+        label: "Explore the free Cognitive Functions reflection",
+      },
+    ],
+  },
+  "can-personality-really-change": {
+    marker: "[[personality-change-assessment-cta]]",
+    title: "Explore your current trait tendencies",
+    description:
+      "Use the Big Five to reflect on your current patterns. Revisit the same dimensions over time rather than treating a single result as a verdict.",
+    links: [{ href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" }],
+  },
+  "what-the-big-five-actually-measures": {
+    marker: "[[big-five-foundation-assessment-cta]]",
+    title: "Explore your five personality dimensions",
+    description:
+      "Our free 20-item Mini-IPIP provides five descriptive trait scores to help you reflect on your usual tendencies, without assigning a fixed personality type.",
+    links: [{ href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" }],
+  },
+};
+
 const relatedSlugs: Record<string, string[]> = {
+  "why-your-mbti-type-isnt-your-personality": [
+    "why-two-people-with-the-same-mbti-type-can-be-completely-different",
+    "is-mbti-scientifically-valid",
+    "cognitive-function-stacks",
+    "common-mbti-typing-mistakes",
+  ],
+  "can-personality-really-change": [
+    "can-your-mbti-type-change",
+    "personality-traits-vs-personality-disorders",
+    "mbti-vs-big-five-whats-the-difference",
+  ],
+  "what-the-big-five-actually-measures": [
+    "mbti-vs-big-five-whats-the-difference",
+    "openness-neuroticism-and-the-overthinking-brain",
+    "why-your-mbti-type-isnt-your-personality",
+  ],
   "mbti-vs-big-five-whats-the-difference": [
     "cognitive-function-stacks",
     "is-mbti-scientifically-valid",
@@ -931,29 +1011,36 @@ function ArticlePage() {
   );
   const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const candidates = allArticles.filter((item) => item.slug !== article.slug);
-  const related = (
-    article.slug === "mbti-vs-big-five-whats-the-difference"
-      ? [
-          "what-the-big-five-actually-measures",
-          "why-your-mbti-type-isnt-your-personality",
-          "can-personality-really-change",
-        ]
-          .map((slug) => allArticles.find((item) => item.slug === slug))
-          .filter((item) => item !== undefined)
-      : ["Personality Development & Psychodynamic Theory", "Astrology & Synastry"].includes(
-            article.category,
-          )
-        ? [
-            ...candidates.filter((item) => item.category === article.category),
-            ...candidates.filter((item) => item.category !== article.category),
-          ]
-        : candidates
-  ).slice(0, 3);
-  const contextualRelated = [
+  const isPersonalityArticle = personalityCategories.has(article.category);
+  const contextualCandidates = [
     ...new Set([...(relatedSlugs[article.slug] ?? []), ...depthGuideRelatedSlugs(article.slug)]),
   ]
-    .map((slug) => allArticles.find((item) => item.slug === slug))
+    .map((slug) => candidates.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
+  const preferredMoreFiles = moreFileSlugs[article.slug]
+    ?.map((slug) => candidates.find((item) => item.slug === slug))
+    .filter((item) => item !== undefined);
+
+  // Prefer article-specific matches, then the current topic category, then the broader
+  // personality cluster. The registry's first entries are not a relevance ranking.
+  const related = Array.from(
+    new Map(
+      [
+        ...(preferredMoreFiles ??
+          (isPersonalityArticle
+            ? contextualCandidates.filter((item) => personalityCategories.has(item.category))
+            : [])),
+        ...candidates.filter((item) => item.category === article.category),
+        ...(isPersonalityArticle
+          ? candidates.filter((item) => personalityCategories.has(item.category))
+          : []),
+        ...candidates,
+      ].map((item) => [item.slug, item]),
+    ).values(),
+  ).slice(0, 3);
+  const moreFileSet = new Set(related.map((item) => item.slug));
+  const contextualRelated = contextualCandidates.filter((item) => !moreFileSet.has(item.slug));
+  const personalityAssessmentCallout = personalityAssessmentCallouts[article.slug];
 
   return (
     <main className="relative min-h-screen">
@@ -1207,6 +1294,26 @@ function ArticlePage() {
             {illustration && <ArticleFigure illustration={illustration} />}
             {article.content.map((paragraph, index) => {
               if (
+                personalityAssessmentCallout &&
+                paragraph === personalityAssessmentCallout.marker
+              ) {
+                return (
+                  <aside key={index} className="panel p-5 text-sm leading-relaxed">
+                    <p className="font-medium text-gold">{personalityAssessmentCallout.title}</p>
+                    <p className="mt-2 text-muted-foreground">
+                      {personalityAssessmentCallout.description}
+                    </p>
+                    <div className="mt-3 flex flex-col gap-2">
+                      {personalityAssessmentCallout.links.map((link) => (
+                        <a key={link.href} href={link.href} className="text-primary underline">
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </aside>
+                );
+              }
+              if (
                 article.slug === "mbti-vs-big-five-whats-the-difference" &&
                 paragraph === "[[mbti-big-five-assessment-cta]]"
               ) {
@@ -1235,7 +1342,8 @@ function ArticlePage() {
                 article.category === SOCIAL_MECHANICS_CATEGORY ||
                 depthGuideSlugs.has(article.slug) ||
                 article.slug === "why-some-people-have-extremely-strong-inner-worlds" ||
-                article.slug === "mbti-vs-big-five-whats-the-difference"
+                article.slug === "mbti-vs-big-five-whats-the-difference" ||
+                personalityAssessmentCallout !== undefined
               ) {
                 const inline = (value: string) =>
                   value
