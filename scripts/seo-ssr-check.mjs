@@ -22,6 +22,13 @@ const loveArticle = "/articles/the-five-love-languages";
 const hspArticle = "/articles/what-high-sensitivity-actually-is";
 const resilienceArticle = "/articles/what-resilience-really-means";
 const clinical = "/personality-disorders";
+const mbtiBigFive = "/articles/mbti-vs-big-five-whats-the-difference";
+const mbtiBigFiveSiblings = [
+  "/articles/cognitive-function-stacks",
+  "/articles/is-mbti-scientifically-valid",
+  "/articles/why-two-people-with-the-same-mbti-type-can-be-completely-different",
+  "/articles/typology-for-beginners",
+];
 const mbtiLinks = ["/mbti/esfp", "/mbti/esfj"];
 const attachmentLinks = ["/tests/attachment-style", "/attachment/anxious", codependency];
 
@@ -38,6 +45,14 @@ const cases = {
   [hspArticle]: [hsp],
   [resilienceArticle]: [resilience],
   "/mbti": mbtiLinks,
+  [mbtiBigFive]: [
+    "/mbti",
+    "/tests/big-five",
+    ...mbtiBigFiveSiblings,
+    "/articles/what-the-big-five-actually-measures",
+    "/articles/why-your-mbti-type-isnt-your-personality",
+    "/articles/can-personality-really-change",
+  ],
   "/articles/cognitive-function-stacks": mbtiLinks,
   "/articles/cognitive-functions-explained": mbtiLinks,
   [reass]: attachmentLinks,
@@ -104,6 +119,68 @@ for (const [pathname, links] of Object.entries(cases)) {
       assert.ok(plainText(main).includes(q.name), q.name);
       assert.ok(plainText(main).includes(q.acceptedAnswer.text), q.name + " answer");
     }
+  }
+  if (pathname === mbtiBigFive) {
+    assert.equal(
+      plainText(main.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? ""),
+      "MBTI vs. Big Five: What's the Difference?",
+    );
+    assert.equal(
+      plainText(html.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? ""),
+      "MBTI vs. Big Five (OCEAN): Key Differences & Research | Cosmic Dossier",
+    );
+    assert.ok(plainText(main).includes("Updated December 31, 2026"));
+    assert.ok(main.includes("/images/articles/mbti-vs-big-five.svg"));
+    assert.ok(
+      plainText(main).includes(
+        "MBTI categorizes preferences into type combinations, while the Big Five describes continuous traits. The models are not interchangeable; the Big Five has substantially stronger empirical support as a trait framework.",
+      ),
+    );
+    assert.ok(main.includes("<table"));
+    assert.ok(main.includes('scope="col"'));
+    assert.ok(main.includes('scope="row"'));
+    // Check that the text links and callout render as HTML, not just the related cards.
+    const body = main.split("RELATED FILES")[0];
+    for (const heading of [
+      "MBTI vs. Big Five: Side-by-Side Comparison",
+      "How MBTI Letters Map Onto the Big Five",
+      "The Missing Fifth Factor: Neuroticism",
+      "What Psychometric Research Says",
+      "When to Use Each Personality Framework",
+      "Frequently Asked Questions",
+      "References and Further Reading",
+    ]) {
+      assert.ok(
+        [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].some(
+          ([, text]) => plainText(text) === heading,
+        ),
+        heading,
+      );
+    }
+    for (const link of ["/mbti", "/tests/big-five", ...mbtiBigFiveSiblings]) {
+      assert.ok(
+        body.match(/<a\b[^>]*>/g)?.some((tag) => tag.includes(`href="${link}"`)),
+        link,
+      );
+    }
+    assert.ok(!body.includes("[[mbti-big-five-assessment-cta]]"));
+    const schema = schemas(html);
+    assert.equal(schema.find((item) => item["@type"] === "Article")?.dateModified, "2026-12-31");
+    const faq = schema.find((item) => item["@type"] === "FAQPage");
+    assert.equal(faq?.mainEntity.length, 5);
+    for (const q of faq.mainEntity) {
+      assert.ok(plainText(main).includes(q.name), q.name);
+      assert.ok(plainText(main).includes(q.acceptedAnswer.text), q.name + " answer");
+    }
+    const moreFiles = main.split("MORE FILES")[1] ?? "";
+    for (const link of [
+      "/articles/what-the-big-five-actually-measures",
+      "/articles/why-your-mbti-type-isnt-your-personality",
+      "/articles/can-personality-really-change",
+    ]) {
+      assert.ok(moreFiles.includes(`href="${link}"`), link);
+    }
+    assert.ok(!moreFiles.includes("/articles/why-avoidant-people-pull-away-when-they-care"));
   }
   if ([reass, pleasing].includes(pathname)) {
     assert.ok(main.includes('dateTime="2026-12-17"') || main.includes('datetime="2026-12-17"'));
