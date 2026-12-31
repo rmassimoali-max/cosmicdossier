@@ -246,6 +246,18 @@ function TraumaPage() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Explore personality and attachment for reflection, not clinical diagnosis.
           </p>
+          {topic.slug === "depersonalization-derealization-disorder" && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Distinguish immersive attention, everyday drift, and subjective detachment in the{" "}
+              <a
+                href="/tests/dissociative-absorption-experiences"
+                className="text-primary underline"
+              >
+                Dissociative &amp; Absorption Experiences Inventory
+              </a>
+              . The educational reflection does not assess diagnostic criteria.
+            </p>
+          )}
           {topic.slug === "attachment-trauma" && (
             <p className="mt-4 text-sm text-muted-foreground">
               Explore concern about rejection and expectations of rejection with the{" "}

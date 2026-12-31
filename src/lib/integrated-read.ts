@@ -1,3 +1,4 @@
+import { experientialReflection } from "./experiential-reflection";
 import { agencyReflection } from "./agency-reflection";
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
@@ -25,6 +26,12 @@ export function integratedRead(p: Profile): string {
   const symbolic = symbolicReflection(p);
   const psychopathyRead = psychopathyReflection(p)?.integrated;
   const agency = agencyReflection(p);
+  const experiential = experientialReflection(p);
+  const experientialReads = [
+    experiential.dissociation?.profile.summary,
+    experiential.codependency?.profile.summary,
+    ...experiential.connections,
+  ].filter((value): value is string => Boolean(value));
 
   const narcissistic = (() => {
     const scores = results["narcissistic-dynamics"];
@@ -856,6 +863,7 @@ export function integratedRead(p: Profile): string {
 
     if (narcissisticRead) emotion.push(narcissisticRead);
     if (fluxRead) emotion.push(fluxRead);
+    emotion.push(...experientialReads);
     if (psychopathyRead) emotion.push(psychopathyRead);
     if (relational) emotion.push(relational);
     if (symbolic) perception.push(symbolic);
@@ -882,6 +890,7 @@ export function integratedRead(p: Profile): string {
   }
   if (narcissisticRead) dynamics.push(narcissisticRead);
   if (fluxRead) dynamics.push(fluxRead);
+  dynamics.push(...experientialReads);
   if (psychopathyRead) dynamics.push(psychopathyRead);
   if (relational) dynamics.push(relational);
   if (symbolic) dynamics.push(symbolic);

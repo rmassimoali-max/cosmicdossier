@@ -1,4 +1,5 @@
 // Registry of the Cosmic Dossier test library.
+import { CODEPENDENCY_INVENTORY, DISSOCIATION_INVENTORY } from "./experiential-inventories";
 import type { TestDef } from "./types";
 import { PERCEPTUAL_INKBLOT_TEST } from "./perceptual-inkblot";
 import { RELATIONAL_APPERCEPTION_TEST } from "./relational-apperception";
@@ -53,6 +54,7 @@ export const TESTS: TestDef[] = [
   ATTACHMENT_TEST,
   LOVE_STYLES_TEST,
   REJECTION_SENSITIVITY_TEST,
+  CODEPENDENCY_INVENTORY.test,
   DARK_TRIAD_TEST,
   NARCISSISTIC_DYNAMICS_TEST,
   PSYCHOPATHY_TRAITS_TEST,
@@ -74,6 +76,7 @@ export const TESTS: TestDef[] = [
   PERCEPTUAL_INKBLOT_TEST,
   RELATIONAL_APPERCEPTION_TEST,
   SYMBOLIC_METAPHOR_TEST,
+  DISSOCIATION_INVENTORY.test,
 ];
 
 export function testBySlug(slug: string): TestDef | undefined {

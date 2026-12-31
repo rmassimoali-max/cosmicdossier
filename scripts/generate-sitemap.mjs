@@ -198,6 +198,8 @@ allUrls.add(`${SITE_URL}/tests/psychopathy-traits`);
 allUrls.add(`${SITE_URL}/tests/locus-of-control-agency`);
 allUrls.add(`${SITE_URL}/tests/narcissistic-dynamics`);
 allUrls.add(`${SITE_URL}/tests/emotional-identity-flux`);
+allUrls.add(`${SITE_URL}/tests/dissociative-absorption-experiences`);
+allUrls.add(`${SITE_URL}/tests/codependency-fawn-response`);
 allUrls.add(`${SITE_URL}/articles`);
 for (const slug of [
   "about",

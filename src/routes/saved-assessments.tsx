@@ -1,6 +1,8 @@
 import { Bar } from "@/components/cosmic/ui";
 import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
 import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
+import { experientialInventory } from "@/lib/tests/experiential-inventories";
+import { ExperientialInventoryEducation } from "@/components/assessments/ExperientialInventoryEducation";
 import { emotionalIdentityFluxFromScores } from "@/lib/tests/emotional-identity-flux";
 import { RelationalApperceptionResults } from "@/components/assessments/RelationalApperceptionResults";
 import { dimensionalPersonalityProfile } from "@/lib/tests/dimensional-personality-style";
@@ -443,7 +445,7 @@ function SavedResult({ item }: { item: SavedAssessment }) {
             </div>
           ))}
         </div>
-      ) : test.slug === "locus-of-control-agency" ? (
+      ) : test.slug === "locus-of-control-agency" || experientialInventory(test.slug) ? (
         <div className="space-y-5">
           {test.dimensions.map((dimension) => {
             const score = scores[dimension.key]!;
@@ -462,7 +464,9 @@ function SavedResult({ item }: { item: SavedAssessment }) {
             );
           })}
           <div className="space-y-3 border-t border-border pt-4">
-            <h4 className="font-display text-lg text-gold">Blind Spot &amp; Leverage</h4>
+            <h4 className="font-display text-lg text-gold">
+              {experientialInventory(test.slug) ? "Practical reflections" : "Blind Spot & Leverage"}
+            </h4>
             {test.resultDetails?.(scores).map((detail) => (
               <div key={detail.label}>
                 <h5 className="text-sm font-medium text-primary">{detail.label}</h5>
@@ -573,6 +577,9 @@ function SavedResult({ item }: { item: SavedAssessment }) {
         </p>
       )}
       {test.disclaimer ? <p className="text-xs text-muted-foreground">{test.disclaimer}</p> : null}
+      {experientialInventory(test.slug) && (
+        <ExperientialInventoryEducation slug={test.slug} showFaq={false} />
+      )}
     </section>
   );
 }

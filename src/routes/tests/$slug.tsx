@@ -1,3 +1,9 @@
+import { ExperientialInventoryEducation } from "@/components/assessments/ExperientialInventoryEducation";
+import {
+  CODEPENDENCY_SLUG,
+  DISSOCIATION_SLUG,
+  experientialInventory,
+} from "@/lib/tests/experiential-inventories";
 import { ArchetypeEmblem } from "@/components/cosmic/ArchetypeEmblem";
 import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
 import { SymbolicMetaphorAssessment } from "@/components/assessments/SymbolicMetaphorAssessment";
@@ -399,6 +405,63 @@ export const Route = createFileRoute("/tests/$slug")({
     if (!test) {
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
+    const inventory = experientialInventory(test.slug);
+    if (inventory) {
+      const url = `https://www.cosmicdossier.com/tests/${test.slug}`;
+      const title = `Free ${test.name} (${test.items.length} Items) | Cosmic Dossier`;
+      const description = test.metaDescription ?? test.tagline;
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:title", content: title },
+          { name: "twitter:description", content: description },
+        ],
+        scripts: [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebPage",
+                  "@id": url + "#webpage",
+                  url,
+                  name: title,
+                  description,
+                  inLanguage: "en",
+                  mainEntity: { "@id": url + "#quiz" },
+                },
+                {
+                  "@type": "Quiz",
+                  "@id": url + "#quiz",
+                  url,
+                  name: test.name,
+                  description,
+                  educationalUse: "Self-reflection",
+                  isAccessibleForFree: true,
+                  inLanguage: "en",
+                  about: test.dimensions.map((d) => d.label),
+                },
+                {
+                  "@type": "FAQPage",
+                  "@id": url + "#faq",
+                  mainEntity: inventory.faq.map(({ question, answer }) => ({
+                    "@type": "Question",
+                    name: question,
+                    acceptedAnswer: { "@type": "Answer", text: answer },
+                  })),
+                },
+              ],
+            }),
+          },
+        ],
+      };
+    }
     if (test.slug === "emotional-identity-flux") {
       return {
         scripts: [
@@ -601,6 +664,8 @@ const waveReading: Record<string, [string, string][]> = {
   ],
 };
 const waveRelated: Record<string, string[]> = {
+  [DISSOCIATION_SLUG]: ["alexithymia", "psychological-flexibility", "emotional-identity-flux"],
+  [CODEPENDENCY_SLUG]: ["attachment-style", "rejection-sensitivity", "maladaptive-schemas"],
   "locus-of-control-agency": [
     "big-five",
     "psychological-flexibility",
@@ -694,6 +759,8 @@ function TestFlow({
   const autosave = waveTwoPrivate.includes(test.slug);
   const privateResult = [
     ...waveTwoPrivate,
+    DISSOCIATION_SLUG,
+    CODEPENDENCY_SLUG,
     "emotional-identity-flux",
     "narcissistic-dynamics",
     "psychopathy-traits",
@@ -1083,6 +1150,9 @@ function TestFlow({
             }}
           />
         ) : null}
+        {phase !== "quiz" && experientialInventory(test.slug) && (
+          <ExperientialInventoryEducation slug={test.slug} showFaq={phase === "intro"} />
+        )}
         <SampleItemsEducation test={test} />
         {test.slug === "love-styles" && (
           <section className="panel mt-8 space-y-3 p-6">
@@ -2183,7 +2253,7 @@ function Results({
                   caption={
                     test.slug === "dark-triad"
                       ? `${sd3Mean(test, answers, dim.key).toFixed(2)}/5 · ${score}% · ${band.label}`
-                      : `${score}${["big-five", "cognitive-functions", "perfectionism", "locus-of-control-agency"].includes(test.slug) ? "/100" : "%"} · ${band.label}`
+                      : `${score}${["big-five", "cognitive-functions", "perfectionism", "locus-of-control-agency", DISSOCIATION_SLUG, CODEPENDENCY_SLUG].includes(test.slug) ? "/100" : "%"} · ${band.label}`
                   }
                   tone="primary"
                 />
@@ -2483,7 +2553,7 @@ function Results({
 
       <div className="panel p-6 sm:p-8">
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">THE DOSSIER CONNECTION</p>
-        {test.slug === "locus-of-control-agency" ? (
+        {test.slug === "locus-of-control-agency" || experientialInventory(test.slug) ? (
           <p className="mt-3 text-sm leading-relaxed text-foreground/85">{note.text}</p>
         ) : null}
         {archetypes.length > 0 ? (
@@ -2532,6 +2602,8 @@ function Results({
       <div className="flex flex-wrap items-center gap-3">
         {![
           ...waveTwoPrivate,
+          DISSOCIATION_SLUG,
+          CODEPENDENCY_SLUG,
           "psychopathy-traits",
           "emotional-identity-flux",
           "dimensional-personality-style",
