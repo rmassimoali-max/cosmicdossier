@@ -16,6 +16,35 @@ function Page() {
       <p className="mb-3 text-xs uppercase tracking-widest text-primary">Cosmic Dossier</p>
       <h1 className="mb-8 font-display text-4xl text-foreground">About Cosmic Dossier</h1>
       <div className="space-y-8">
+        <section className="panel space-y-4 p-6 sm:p-8" aria-labelledby="our-philosophy">
+          <h2 id="our-philosophy" className="text-xl text-primary">
+            Our philosophy
+          </h2>
+          <p className="font-display text-2xl leading-snug text-gold">
+            Cosmic Dossier approaches personality as an architecture to be examined, not a defect to
+            be corrected.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            Human behavior emerges from overlapping dispositions, developmental experiences,
+            environmental pressures, adaptive responses, and internal conflicts. Some patterns are
+            advantageous in particular contexts and costly in others.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            Our purpose is neither to romanticize maladaptive behavior nor to reduce individuals to
+            their most difficult characteristics.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            We provide frameworks for understanding what exists, why it may exist, and how it
+            interacts with other dimensions of personality.
+          </p>
+          <p className="leading-relaxed font-medium text-foreground">
+            Understanding is not endorsement. Explanation is not absolution. Self-knowledge does not
+            require self-condemnation.
+          </p>
+          <p className="leading-relaxed text-muted-foreground">
+            What you choose to do with that knowledge remains your own.
+          </p>
+        </section>
         <section>
           <h2 className="mb-3 text-xl text-primary">Our purpose</h2>
           <p className="leading-relaxed text-muted-foreground">
