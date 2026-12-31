@@ -45,7 +45,6 @@ const compactArticleTitles: Record<string, string> = {
   "can-your-mbti-type-change": "Can Your MBTI Type Change?",
   "the-orchid-hypothesis-sensitivity-as-temperament": "The Orchid Hypothesis: Sensitivity",
   "carl-jung-theories-explained": "Carl Jung's Theories Explained",
-  "openness-neuroticism-and-the-overthinking-brain": "Openness, Neuroticism & Overthinking",
   "enfp-vs-infp": "ENFP vs. INFP: Key Differences",
   "why-some-people-have-extremely-strong-inner-worlds": "Why Some People Have Rich Inner Worlds",
   "defense-mechanisms-examples": "Defense Mechanisms: Types & Examples",
@@ -580,6 +579,21 @@ const moreFileSlugs: Record<string, string[]> = {
     "what-hexaco-adds-to-the-big-five",
     "personality-traits-vs-personality-disorders",
   ],
+  "introversion-vs-social-anxiety": [
+    "what-the-big-five-actually-measures",
+    "personality-traits-vs-personality-disorders",
+    "the-orchid-hypothesis-sensitivity-as-temperament",
+  ],
+  "why-some-people-overanalyze-everything": [
+    "openness-neuroticism-and-the-overthinking-brain",
+    "why-some-people-have-extremely-strong-inner-worlds",
+    "what-resilience-really-means",
+  ],
+  "openness-neuroticism-and-the-overthinking-brain": [
+    "what-the-big-five-actually-measures",
+    "why-some-people-overanalyze-everything",
+    "why-some-people-have-extremely-strong-inner-worlds",
+  ],
 };
 
 const personalityAssessmentCallouts: Record<
@@ -613,9 +627,60 @@ const personalityAssessmentCallouts: Record<
       "Our free 20-item Mini-IPIP provides five descriptive trait scores to help you reflect on your usual tendencies, without assigning a fixed personality type.",
     links: [{ href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" }],
   },
+  "introversion-vs-social-anxiety": {
+    marker: "[[introversion-assessment-cta]]",
+    title: "Explore temperament and evaluation fear separately",
+    description:
+      "Reflect on your usual Extraversion tendencies with the Big Five. For clinical context about persistent evaluation fear, explore the separate social anxiety guide.",
+    links: [
+      { href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" },
+      {
+        href: "/anxiety-disorders/social-anxiety-disorder",
+        label: "Read the Social Anxiety Disorder guide",
+      },
+    ],
+  },
+  "why-some-people-overanalyze-everything": {
+    marker: "[[overanalysis-assessment-cta]]",
+    title: "Explore your relationship with uncertainty",
+    description:
+      "Reflect on your responses to ambiguity with the Intolerance of Uncertainty assessment. The anxiety guide provides additional clinical context; neither resource replaces individualized care.",
+    links: [
+      {
+        href: "/tests/intolerance-of-uncertainty",
+        label: "Take the Intolerance of Uncertainty assessment",
+      },
+      {
+        href: "/anxiety-disorders/generalized-anxiety-disorder",
+        label: "Read the Generalized Anxiety Disorder guide",
+      },
+    ],
+  },
+  "openness-neuroticism-and-the-overthinking-brain": {
+    marker: "[[openness-neuroticism-assessment-cta]]",
+    title: "Explore your Openness and Neuroticism scores",
+    description:
+      "The free Big Five assessment describes five continuous personality tendencies. Use the two scores as separate points for reflection rather than as a measure of overthinking.",
+    links: [{ href: "/tests/big-five", label: "Take the free Big Five (OCEAN) assessment" }],
+  },
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "introversion-vs-social-anxiety": [
+    "mbti-vs-big-five-whats-the-difference",
+    "why-some-people-overanalyze-everything",
+    "what-high-sensitivity-actually-is",
+  ],
+  "why-some-people-overanalyze-everything": [
+    "why-some-people-need-reassurance-constantly",
+    "what-actually-happens-during-an-attachment-trigger",
+    "introversion-vs-social-anxiety",
+  ],
+  "openness-neuroticism-and-the-overthinking-brain": [
+    "can-personality-really-change",
+    "introversion-vs-social-anxiety",
+    "what-hexaco-adds-to-the-big-five",
+  ],
   "why-your-mbti-type-isnt-your-personality": [
     "why-two-people-with-the-same-mbti-type-can-be-completely-different",
     "is-mbti-scientifically-valid",
