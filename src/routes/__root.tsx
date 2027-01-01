@@ -14,6 +14,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/cosmic/SiteNav";
+import { DossierSyncProvider } from "@/components/cosmic/DossierSyncProvider";
 import { PremiumAccessProvider } from "@/components/cosmic/PremiumAccessProvider";
 import { canonicalUrl } from "@/lib/site";
 import { AnalyticsConsentControls } from "@/components/cosmic/AnalyticsConsent";
@@ -216,8 +217,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <PremiumAccessProvider>
-        <SiteNav />
-        <Outlet />
+        <DossierSyncProvider>
+          <SiteNav />
+          <Outlet />
+        </DossierSyncProvider>
       </PremiumAccessProvider>
       <footer className="border-t border-primary/15 px-5 py-8 text-center text-sm text-muted-foreground">
         <Link

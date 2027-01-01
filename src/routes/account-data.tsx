@@ -41,8 +41,10 @@ function Page() {
             <h2 className="mb-3 text-xl text-primary">Premium access and dossier storage</h2>
             <p className="leading-relaxed text-muted-foreground">
               Account-linked premium access can be verified when you sign in on another device. This
-              does not transfer locally stored dossier data. Keep your exported reports and use the
-              same account to access eligible saved assessments and premium purchases.
+              also restores your account-saved dossier profile and assessment selections. Older
+              browser-only profiles can be imported from the original browser. Keep your exported
+              reports and use the same account to access eligible saved assessments and premium
+              purchases.
             </p>
             <a href="/pricing" className="mt-3 inline-block text-primary underline">
               Manage premium access

@@ -47,7 +47,8 @@ function Page() {
           <h2 className="mb-3 text-xl text-primary">Storage and service providers</h2>
           <p className="leading-relaxed text-muted-foreground">
             Cosmic Dossier uses Vercel for hosting, Supabase for account authentication and saved
-            assessment storage, Stripe for payment processing, Google Analytics for usage
+            assessment and account dossier profile storage (including birth details and selected
+            assessment scores), Stripe for payment processing, Google Analytics for usage
             measurement, Cloudflare Turnstile for abuse prevention, and Resend for email. Website
             support submissions also generate a limited notification to our Gmail inbox without the
             visitor's message or email address. Some session and preference information is stored in

@@ -1,3 +1,4 @@
+import { DossierHydrationGate } from "@/components/cosmic/DossierSyncProvider";
 import { usePremiumAccess } from "@/lib/dossier-access/presentation-context";
 import { productAccessPresentation } from "@/lib/dossier-access/presentation";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -6,7 +7,13 @@ import { StarField } from "@/components/cosmic/StarField";
 import { CButton, Field, SectionTitle, SelectInput, TextInput } from "@/components/cosmic/ui";
 import { ENNEAGRAM_NAMES, INSTINCTS, MBTI_TYPES } from "@/lib/assessments";
 import { isValidEnneagramWing, validEnneagramWings } from "@/lib/enneagram-wing";
-import { emptyPerson, setSession, useSession, type PersonInput } from "@/lib/session";
+import {
+  canGenerateDossier,
+  emptyPerson,
+  setSession,
+  useSession,
+  type PersonInput,
+} from "@/lib/session";
 import { getAssessmentEntries, getAssessmentCategories } from "@/lib/assessment-discovery";
 
 export const Route = createFileRoute("/input")({
@@ -35,7 +42,11 @@ export const Route = createFileRoute("/input")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: InputPage,
+  component: () => (
+    <DossierHydrationGate>
+      <InputPage />
+    </DossierHydrationGate>
+  ),
 });
 
 const GENDERS = ["Woman", "Man", "Non-binary", "Prefer not to say"].map((v) => ({
@@ -317,7 +328,7 @@ function InputPage() {
 
   const submit = () => {
     const p = session.p1;
-    if (!p.name.trim()) {
+    if (!p.name.trim() && !canGenerateDossier(session)) {
       setError("A name is required for Person 1.");
       return;
     }
