@@ -117,7 +117,7 @@ test("both inventories enter the dossier and cross-read without clinical inferen
   expect(experientialReflection(profile).connections.join(" ")).toContain(
     "emotional muting and interpersonal self-silencing",
   );
-  expect(integratedRead(profile)).toContain("highest relative dimension");
+  expect(integratedRead(profile)).toContain("Read emotional muting alongside");
   const report = generateDossier(profile);
   for (const inventory of [DISSOCIATION_INVENTORY, CODEPENDENCY_INVENTORY]) {
     const lens = report.sections.find(
@@ -134,4 +134,103 @@ test("both inventories enter the dossier and cross-read without clinical inferen
       }),
     ).dissociation,
   ).toBeUndefined();
+});
+
+test("each experiential profile has punctuated lens copy and distinct section takeaways", () => {
+  for (const inventory of [DISSOCIATION_INVENTORY, CODEPENDENCY_INVENTORY]) {
+    const def = inventory.test;
+    const scoreCases = [
+      scoreTest(def, Object.fromEntries(def.items.map((item) => [item.id, 1]))),
+      scoreTest(def, Object.fromEntries(def.items.map((item) => [item.id, 3]))),
+      ...def.dimensions.flatMap((dimension) =>
+        [3, 5].map((answer) =>
+          scoreTest(
+            def,
+            Object.fromEntries(
+              def.items.map((item) => [item.id, item.dimension === dimension.key ? answer : 1]),
+            ),
+          ),
+        ),
+      ),
+    ];
+    for (const scores of scoreCases) {
+      const p = buildProfile({
+        name: "Example",
+        dob: "",
+        birthTime: "",
+        birthPlace: "",
+        assessmentResults: { [def.slug]: scores },
+      });
+      const reflection = experientialReflection(p);
+      const result = reflection.dissociation ?? reflection.codependency;
+      expect(result).toBeDefined();
+      const { profile, takeaways } = result!;
+      const report = generateDossier(p);
+      const lens = report.sections.find(
+        (section) => section.title === def.name + " — Assessment Lens",
+      );
+      const emotional = report.sections.find(
+        (section) => section.title === "Emotional Processing",
+      )!.body;
+      const integrated = report.sections.find(
+        (section) => section.title === "The Integrated Read",
+      )!.body;
+
+      expect(lens?.body).toContain(`Primary Profile: ${profile.label} — ${profile.summary}`);
+      expect(lens?.body).toContain(def.disclaimer!);
+      expect(lens?.bullets).toHaveLength(6);
+      expect(report.executiveSummary).toContain(takeaways.synthesis);
+      expect(emotional).toContain(takeaways.emotional);
+      expect(integrated).toContain(takeaways.integrated);
+      for (const [section, intended] of [
+        [report.executiveSummary, takeaways.synthesis],
+        [emotional, takeaways.emotional],
+        [integrated, takeaways.integrated],
+      ]) {
+        expect(section).not.toContain(profile.summary);
+        expect(section).not.toContain(def.disclaimer!);
+        for (const other of Object.values(takeaways)) {
+          if (other !== intended) expect(section).not.toContain(other);
+        }
+      }
+    }
+  }
+});
+
+test("combined dossier attributes the low psychopathy traits finding to its inventory", () => {
+  const report = generateDossier(
+    buildProfile({
+      name: "Example",
+      dob: "",
+      birthTime: "",
+      birthPlace: "",
+      assessmentResults: {
+        [DISSOCIATION_INVENTORY.test.slug]: {
+          absorption: 50,
+          drift: 50,
+          blunting: 25,
+          observer: 0,
+        },
+        [CODEPENDENCY_INVENTORY.test.slug]: {
+          caretaking: 25,
+          appeasement: 25,
+          approval: 25,
+          boundaries: 50,
+        },
+        "psychopathy-traits": {
+          coolness: 25,
+          instrumentality: 25,
+          impulsivity: 25,
+          reactivity: 25,
+        },
+      },
+    }),
+  );
+  expect(report.executiveSummary).toContain(DISSOCIATION_INVENTORY.test.name);
+  expect(report.executiveSummary).toContain(CODEPENDENCY_INVENTORY.test.name);
+  expect(
+    report.sections.find((section) => section.title === "The Integrated Read")?.body,
+  ).toContain(
+    "In the Primary vs. Secondary Psychopathy inventory, neither core trait dimension reaches the moderate expression threshold.",
+  );
 });

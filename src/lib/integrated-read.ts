@@ -28,9 +28,8 @@ export function integratedRead(p: Profile): string {
   const agency = agencyReflection(p);
   const experiential = experientialReflection(p);
   const experientialReads = [
-    experiential.dissociation?.profile.summary,
-    experiential.codependency?.profile.summary,
-    ...experiential.connections,
+    experiential.dissociation?.takeaways.integrated,
+    experiential.codependency?.takeaways.integrated,
   ].filter((value): value is string => Boolean(value));
 
   const narcissistic = (() => {
