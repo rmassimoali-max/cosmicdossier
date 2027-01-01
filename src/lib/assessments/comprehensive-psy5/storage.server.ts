@@ -166,6 +166,27 @@ export async function loadLatestAttempt(userId: string) {
 
   return attempt ?? null;
 }
+/** Read only submitted scores for the verified account, without transferring item responses. */
+export async function loadDossierResult(userId: string): Promise<Result | null> {
+  const session = await findPaidSession(userId);
+  if (!session) return null;
+  const rows = await database<Pick<Attempt, "user_id" | "result" | "submitted_at">[]>(
+    "psy5_attempts",
+    {
+      user_id: "eq." + userId,
+      ...(completeDossierAccessEnabled() ? {} : { session_id: "eq." + session }),
+      submitted_at: "not.is.null",
+      result: "not.is.null",
+      select: "user_id,result,submitted_at",
+      order: "submitted_at.desc,id.desc",
+      limit: "1",
+    },
+  );
+  const row = rows[0];
+  if (row && row.user_id !== userId) throw new Error("Assessment ownership mismatch.");
+  return row?.submitted_at ? row.result : null;
+}
+
 export async function beginAttempt(userId: string) {
   const existing = await loadLatestAttempt(userId);
   if (existing) return existing;

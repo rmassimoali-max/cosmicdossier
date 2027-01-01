@@ -1,3 +1,4 @@
+import { psy5Reflection } from "./psy5-reflection";
 import { experientialReflection } from "./experiential-reflection";
 import { agencyReflection } from "./agency-reflection";
 import { psychopathyReflection } from "./psychopathy-reflection";
@@ -18,6 +19,7 @@ const boundary =
   "Read this synthesis as an interpretive map across self-report and symbolic frameworks rather than a fixed verdict or clinical diagnosis.";
 
 export function integratedRead(p: Profile): string {
+  const psy5Read = psy5Reflection(p)?.integrated;
   const core: string[] = [];
   const dynamics: string[] = [];
   const closing: string[] = [];
@@ -863,6 +865,7 @@ export function integratedRead(p: Profile): string {
     if (narcissisticRead) emotion.push(narcissisticRead);
     if (fluxRead) emotion.push(fluxRead);
     emotion.push(...experientialReads);
+    if (psy5Read) emotion.push(psy5Read);
     if (psychopathyRead) emotion.push(psychopathyRead);
     if (relational) emotion.push(relational);
     if (symbolic) perception.push(symbolic);
@@ -890,6 +893,7 @@ export function integratedRead(p: Profile): string {
   if (narcissisticRead) dynamics.push(narcissisticRead);
   if (fluxRead) dynamics.push(fluxRead);
   dynamics.push(...experientialReads);
+  if (psy5Read) dynamics.push(psy5Read);
   if (psychopathyRead) dynamics.push(psychopathyRead);
   if (relational) dynamics.push(relational);
   if (symbolic) dynamics.push(symbolic);

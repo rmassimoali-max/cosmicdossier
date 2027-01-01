@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { getCookie, setResponseHeader } from "@tanstack/react-start/server";
 
 const attempt = z.object({ id: z.string().uuid() });
 const revision = attempt.extend({ revision: z.number().int().positive().max(2147483646) });
@@ -45,6 +46,19 @@ export const assessmentStatus = createServerFn({ method: "POST" }).handler(async
     userId,
     attempt: paid ? await storage.loadLatestAttempt(userId) : null,
   };
+});
+
+/** A report-only read of the current account's most recent completed, paid PSY-5 result. */
+export const getPsy5DossierSummary = createServerFn({ method: "POST" }).handler(async () => {
+  setResponseHeader("Cache-Control", "private, no-store");
+  const { isAssessmentEnabled, isAssessmentPreviewEnabled } = await import("./releaseConfig.mjs");
+  if (!isAssessmentEnabled(process.env) && !isAssessmentPreviewEnabled(process.env)) return null;
+  if (!getCookie("cd_auth_access") || getCookie("cd_auth_recovery")) return null;
+  const { userId, storage } = await context();
+  const result = await storage.loadDossierResult(userId);
+  if (!result) return null;
+  const { summarizePsy5Result } = await import("./dossier-summary");
+  return summarizePsy5Result(result);
 });
 
 export const startAssessmentCheckout = createServerFn({ method: "POST" }).handler(async () => {

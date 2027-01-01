@@ -1,7 +1,9 @@
 import { SCALE_DEFINITIONS, type ScaleId } from "@/data/evolutionaryInventory120";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LockedBlock, UnlockCard } from "@/components/cosmic/Paywall";
+import { Psy5DossierProfile } from "@/components/cosmic/psy5/DossierProfile";
+import { usePsy5DossierSummary } from "@/lib/use-psy5-dossier-summary";
 import { ResultCard } from "@/components/cosmic/ResultCard";
 import { StarField } from "@/components/cosmic/StarField";
 import { Bar, CButton, GoldLink, SectionTitle } from "@/components/cosmic/ui";
@@ -307,6 +309,8 @@ function DossierView({
         </section>
       )}
 
+      {!locked && person?.psy5 && <Psy5DossierProfile summary={person.psy5} />}
+
       {locked ? (
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -354,6 +358,7 @@ function ReportPage() {
   const session = useSession();
   const unlocked = useUnlocked();
   const locked = !unlocked;
+  const psy5 = usePsy5DossierSummary(unlocked);
   const [status, setStatus] = useState<"idle" | "running" | "done" | "error">("idle");
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -424,7 +429,20 @@ function ReportPage() {
 
   const chart1 = session.charts?.p1;
   const chart2 = session.charts?.p2;
-  const d1 = session.dossier?.p1;
+  // Overlay only the signed-in user's current report. Keep the base cached
+  // dossier, guest data, and Person 2 free of account-bound PSY-5 content.
+  const reportPerson = useMemo(
+    () => (psy5.summary ? { ...session.p1, psy5: psy5.summary } : session.p1),
+    [session.p1, psy5.summary],
+  );
+  const d1 = useMemo(
+    () =>
+      session.dossier?.p1 && psy5.summary
+        ? buildDossier(reportPerson, chart1)
+        : session.dossier?.p1,
+    [session.dossier?.p1, psy5.summary, reportPerson, chart1],
+  );
+  const exportPending = unlocked && psy5.status === "loading";
   const d2 = session.dossier?.p2;
   const syn = session.dossier?.synastry;
   const hasP2 = Boolean(session.p2);
@@ -451,11 +469,11 @@ function ReportPage() {
           {status === "done" && d1 && unlocked ? (
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <CButton
-                disabled={locked}
+                disabled={locked || exportPending}
                 title={locked ? "Unlock the full dossier to export a PDF" : undefined}
                 onClick={() =>
                   void downloadDossierPdf({
-                    person: session.p1,
+                    person: reportPerson,
                     chart: chart1,
                     dossier: d1,
                     synastry: syn,
@@ -476,7 +494,8 @@ function ReportPage() {
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
               Real ephemeris math, then the cross-sectional synthesis engine reads every system
-              against the others. No AI, no API keys, nothing leaves your browser.
+              against the others. Account-owned PSY-5 scores are loaded securely; synthesis runs in
+              your browser.
             </p>
           </div>
         ) : null}
@@ -493,6 +512,13 @@ function ReportPage() {
             </div>
           </div>
         ) : null}
+
+        {status === "done" && unlocked && psy5.status === "error" && (
+          <p className="mt-4 text-sm text-muted-foreground" role="status">
+            PSY-5 results could not be checked. Refresh to retry before exporting if you completed
+            this inventory.
+          </p>
+        )}
 
         {status === "done" && d1 ? (
           <>
@@ -532,7 +558,7 @@ function ReportPage() {
                     offer={offer1}
                   />
                 ) : null}
-                <DossierView dossier={d1} person={session.p1} locked={locked} offer={offer1} />
+                <DossierView dossier={d1} person={reportPerson} locked={locked} offer={offer1} />
                 <div className="mt-6">
                   <SectionTitle kicker="Share">Your shareable result</SectionTitle>
                   <p className="mt-2 text-sm text-muted-foreground">
@@ -540,7 +566,7 @@ function ReportPage() {
                     dossier.
                   </p>
                   <div className="mt-6">
-                    <ResultCard dossier={d1} />
+                    <ResultCard dossier={session.dossier?.p1 ?? d1} />
                   </div>
                 </div>
               </div>
@@ -586,11 +612,11 @@ function ReportPage() {
 
             <div className="mt-12 flex flex-wrap items-center gap-4">
               <CButton
-                disabled={locked}
+                disabled={locked || exportPending}
                 title={locked ? "Unlock the full dossier to export a PDF" : undefined}
                 onClick={() =>
                   void downloadDossierPdf({
-                    person: session.p1,
+                    person: reportPerson,
                     chart: chart1,
                     dossier: d1,
                     synastry: syn,
