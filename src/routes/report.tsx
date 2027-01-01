@@ -12,6 +12,12 @@ import { PLANET_GLYPH, SIGN_GLYPH, type NatalChart } from "@/lib/astro";
 import { computeNatalChart } from "@/lib/astro.functions";
 import { buildDossier, buildSynastry } from "@/lib/generate";
 import { downloadDossierPdf } from "@/lib/pdf";
+import {
+  dossierOpeningLength,
+  dossierParagraphs,
+  formatBirthLocation,
+  formatDossierLabel,
+} from "@/lib/dossier-typography";
 import { useUnlocked } from "@/lib/unlock";
 import { isValidEnneagramWing } from "@/lib/enneagram-wing";
 import { buildUnlockOffer } from "@/lib/unlock-offer";
@@ -88,7 +94,7 @@ function ChartPanel({
       </div>
 
       <p className="mt-7 text-xs text-muted-foreground">
-        {chart.place.label} · {chart.local} · Placidus houses
+        {formatBirthLocation(chart.place.label)} · {chart.local} · Placidus houses
       </p>
 
       {locked ? (
@@ -211,7 +217,7 @@ function DossierView({
 }) {
   const preview = dossier.synthesis.slice(0, 420);
   return (
-    <div className="mt-8 space-y-6">
+    <div className="dossier-report mt-8 space-y-6">
       <div className="panel p-6 sm:p-8">
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">Synthesis</p>
         <h3 className="mt-2 text-3xl text-gold">
@@ -266,11 +272,11 @@ function DossierView({
               />
             </div>
           ))}
-          <h5 className="font-display text-xl text-gold">Motivational polarities</h5>
+          <h5 className="font-display text-xl text-gold">Motivational Polarities</h5>
           {Object.entries(person.evolutionary.polarities).map(([id, value]) => (
             <div key={id} className="space-y-2">
               <div className="flex justify-between text-sm">
-                <span className="capitalize">{id.replaceAll("_", " / ")}</span>
+                <span>{formatDossierLabel(id, " / ")}</span>
                 <span>{value.toFixed(1)}</span>
               </div>
               <div className="relative h-3 rounded-full bg-muted">
@@ -287,16 +293,16 @@ function DossierView({
             contrasts favor pain, passive and other orientations.
           </p>
           <h5 className="font-display text-xl text-gold">
-            Recent distress at assessment completion
+            Recent Distress at Assessment Completion
           </h5>
           {Object.entries(person.evolutionary.distress).map(([id, value]) => (
             <div key={id} className="space-y-1">
               <div className="flex justify-between text-sm">
-                <span>{SCALE_DEFINITIONS[id as ScaleId]?.label ?? id}</span>
+                <span>{formatDossierLabel(id)}</span>
                 <span>{value.toFixed(1)}</span>
               </div>
               <progress
-                aria-label={SCALE_DEFINITIONS[id as ScaleId]?.label ?? id}
+                aria-label={formatDossierLabel(id)}
                 className="w-full accent-slate-500"
                 max={65}
                 value={Math.max(0, Math.min(65, value - 20))}
@@ -331,15 +337,31 @@ function DossierView({
           />
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {dossier.sections.map((s) => (
-            <article key={s.title} className="panel p-6">
-              <h4 className="font-display text-2xl text-foreground">{s.title}</h4>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                {s.body}
+        <div className="grid gap-4 sm:grid-cols-2 print:block">
+          {dossier.sections.map((s) => {
+            const paragraphs = dossierParagraphs(s.body);
+            const openingLength = dossierOpeningLength(paragraphs);
+            const renderParagraph = (paragraph: string, index: number) => (
+              <p key={index} className="dossier-section-paragraph">
+                {paragraph}
               </p>
-            </article>
-          ))}
+            );
+            return (
+              <article key={s.title} className="panel p-6 print:mb-4">
+                <div className="dossier-section-opening">
+                  <h4 className="font-display text-2xl text-foreground">{s.title}</h4>
+                  <div className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                    {paragraphs.slice(0, openingLength).map(renderParagraph)}
+                  </div>
+                </div>
+                {paragraphs.length > openingLength && (
+                  <div className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                    {paragraphs.slice(openingLength).map(renderParagraph)}
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       )}
       {locked && person?.assessmentResults ? (

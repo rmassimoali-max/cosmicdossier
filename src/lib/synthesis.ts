@@ -93,7 +93,7 @@ export const RULES: Rule[] = [
   R(
     "convergence",
     (p) => isL(p, "N") && isBand(p, "Openness", "high"),
-    "Intuition and high Openness converge on the same appetite: you would rather understand a pattern than memorise a procedure, and unfamiliar territory reliably interests you more than mastery of the known.",
+    "Intuition and high Openness converge on the same appetite: you would rather understand a pattern than memorize a procedure, and unfamiliar territory reliably interests you more than mastery of the known.",
   ),
   R(
     "unresolved",
@@ -309,7 +309,7 @@ export const RULES: Rule[] = [
     (p) =>
       (p.assessmentResults?.["adhd-traits"]?.["inattention"] ?? 0) >= 66 &&
       isBand(p, "Conscientiousness", "high"),
-    "Reported ADHD-related inattention alongside high Conscientiousness may indicate that organized behaviour and executive difficulties can coexist. These findings come from different frameworks.",
+    "Reported ADHD-related inattention alongside high Conscientiousness may indicate that organized behavior and executive difficulties can coexist. These findings come from different frameworks.",
   ),
   R(
     "construct_overlap",

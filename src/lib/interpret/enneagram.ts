@@ -116,7 +116,7 @@ export const ENNEAGRAM_LIBRARY: Record<number, EnneaProfile> = Object.fromEntrie
         "Substituting knowing for doing",
         "Detaching when closeness demands presence",
       ],
-      "Under stress you retreat further, minimise needs and observe rather than participate.",
+      "Under stress you retreat further, minimize needs and observe rather than participate.",
       "You give access sparingly; those who get it find you unusually loyal.",
       "Feeling is processed later, alone, in translated form.",
     ),
@@ -142,7 +142,7 @@ export const ENNEAGRAM_LIBRARY: Record<number, EnneaProfile> = Object.fromEntrie
       "To stay free, stimulated and out of pain.",
       "Being trapped in deprivation or emotional pain.",
       "Satisfaction and genuine contentment.",
-      ["Optimism", "Quick synthesis", "Ability to energise a room"],
+      ["Optimism", "Quick synthesis", "Ability to energize a room"],
       [
         "Escaping discomfort by reframing",
         "Overcommitment",
@@ -193,5 +193,5 @@ export function wingText(core: number, wing: number): string {
   const w = ENNEAGRAM_LIBRARY[wing];
   const c = ENNEAGRAM_LIBRARY[core];
   if (!w || !c || !isValidEnneagramWing(core, wing)) return "";
-  return `Your ${core}w${wing} flavour means the ${c.name.replace("The ", "").toLowerCase()} engine runs with ${w.name.replace("The ", "").toLowerCase()} colouring: ${w.coreMotivation.toLowerCase().replace(/\.$/, "")} shows up as a secondary current inside your main motivation.`;
+  return `Your ${core}w${wing} flavor means the ${c.name.replace("The ", "").toLowerCase()} engine runs with ${w.name.replace("The ", "").toLowerCase()} coloring: ${w.coreMotivation.toLowerCase().replace(/\.$/, "")} shows up as a secondary current inside your main motivation.`;
 }

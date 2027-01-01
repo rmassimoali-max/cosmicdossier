@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { buildProfile } from "./profile";
 import { integratedRead } from "./integrated-read";
+import { testBySlug } from "./tests";
+import { scoreTest } from "./tests/types";
 
 const person = (overrides = {}) => ({
   name: "Example",
@@ -75,4 +77,53 @@ describe("synthesis narrative regression", () => {
     expect(body).not.toContain("Your self-esteem regulation profile identifies");
     expect(body.split("\n\n")).toHaveLength(3);
   });
+});
+
+test("rich Integrated Reads separate supplemental lenses without omitting dynamic insights", () => {
+  const slugs = [
+    "self-compassion",
+    "alexithymia",
+    "maladaptive-schemas",
+    "narcissistic-dynamics",
+    "emotional-identity-flux",
+    "codependency-fawn-response",
+  ];
+  const assessmentResults = Object.fromEntries(
+    slugs.map((slug) => {
+      const def = testBySlug(slug);
+      return [
+        slug,
+        scoreTest(def, Object.fromEntries(def.items.map((item) => [item.id, def.scale.max]))),
+      ];
+    }),
+  );
+
+  const richPerson = person({ mbti: "INFJ", attachment: "Fearful-Avoidant", assessmentResults });
+  const reflective = integratedRead(buildProfile(richPerson)).split("\n\n");
+  expect(reflective).toHaveLength(4);
+  expect(reflective[0]).toContain("reported cognitive preferences");
+  expect(reflective[1]).toContain("Emotional understanding");
+  expect(reflective[2]).toContain("multiple co-elevated pathways");
+  expect(reflective[2]).toContain("Codependency & Fawn Response");
+  expect(reflective[3]).toContain("personally meaningful direction");
+
+  const evolutionary = integratedRead(
+    buildProfile({
+      ...richPerson,
+      evolutionary: {
+        personality: { aloof: 77, reticent: 72 },
+        distress: { anxiety: 67 },
+        polarities: { pleasure_pain: -21 },
+        flagged: false,
+      },
+    }),
+  ).split("\n\n");
+  expect(evolutionary).toHaveLength(4);
+  expect(evolutionary[0]).toContain("Detachment and apprehension");
+  expect(evolutionary[1]).toContain("favors pain avoidance");
+  expect(evolutionary[2]).toBe(reflective[2]);
+  expect(evolutionary[3]).toContain("past two weeks at assessment completion");
+  expect(evolutionary[3]).toEndWith(
+    "Read this synthesis as an interpretive map across self-report and symbolic frameworks rather than a fixed verdict or clinical diagnosis.",
+  );
 });
