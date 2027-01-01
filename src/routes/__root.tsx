@@ -459,6 +459,27 @@ function RootComponent() {
               </svg>
               <span>TikTok</span>
             </a>
+            <a
+              href="https://www.youtube.com/channel/UCnD9XxQ0wJtNWQw1dF7lcbg"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Cosmic Dossier on YouTube (opens in a new tab)"
+              className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <rect x="2" y="5" width="20" height="14" rx="4" />
+                <path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none" />
+              </svg>
+              <span>YouTube</span>
+            </a>
           </nav>
           <p className="mt-5">
             <a href="mailto:support@cosmicdossier.com" className="hover:text-primary">
