@@ -55,7 +55,7 @@ export const ATTACHMENT_LIBRARY: Record<AttachmentStyle, AttachmentProfile> = {
     relationships:
       "You give steadiness and practical reliability, and you resist being needed continuously.",
     communication:
-      "You minimise emotional content and prefer to solve rather than discuss, which can read as dismissal.",
+      "You minimize emotional content and prefer to solve rather than discuss, which can read as dismissal.",
     conflict: "You deactivate: go quiet, get busy, or leave the room to lower the temperature.",
     intimacy:
       "You want connection with reliable exits, and you notice pressure long before you notice longing.",

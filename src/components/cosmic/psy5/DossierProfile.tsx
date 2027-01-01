@@ -42,7 +42,7 @@ export function Psy5DossierProfile({ summary }: { summary: Psy5Summary }) {
         ))}
       </div>
       <div className="print:break-inside-avoid">
-        <h5 className="mb-2 font-display text-xl text-gold">Top facet highlights</h5>
+        <h5 className="mb-2 font-display text-xl text-gold">Top Facet Highlights</h5>
         {summary.facets.length ? (
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
             {summary.facets.map((facet) => (

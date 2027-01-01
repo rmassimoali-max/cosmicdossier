@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { buildChart } from "./ephemeris";
 import { buildDossier } from "./generate";
 import { buildDossierPdf } from "./pdf";
+import { formatBirthLocation, formatDossierLabel } from "./dossier-typography";
 import { testBySlug } from "./tests";
 import { scoreTest } from "./tests/types";
 
@@ -9,7 +10,7 @@ const person = {
   name: "Example",
   dob: "1990-01-01",
   birthTime: "12:00",
-  birthPlace: "Example City",
+  birthPlace: "aurora, colorado",
 };
 
 test("PDF placements retain degree, house and retrograde text within the page margins", async () => {
@@ -57,6 +58,8 @@ test("PDF placements retain degree, house and retrograde text within the page ma
       text: match[3]!.replace(/\\([()\\])/g, "$1"),
     }),
   );
+
+  expect(textOperations.some((entry) => entry.text.includes("Aurora, Colorado"))).toBe(true);
 
   doc.setFont("times", "normal");
   doc.setFontSize(10);
@@ -113,5 +116,37 @@ test("selected assessment lenses use concise report notices without altering sta
       expect(lens?.body).not.toContain(def.disclaimer!);
       expect(lens?.body).toContain("• ");
     }
+  }
+});
+
+test("birthplace and inventory labels are formatted for display only", () => {
+  expect(formatBirthLocation("aurora, colorado")).toBe("Aurora, Colorado");
+  expect(formatBirthLocation("são paulo, BR")).toBe("São Paulo, BR");
+  expect(formatBirthLocation("McAllen, TX")).toBe("McAllen, TX");
+  expect(formatDossierLabel("pleasure_pain", " / ")).toBe("Pleasure / Pain");
+  expect(formatDossierLabel("active_passive", " / ")).toBe("Active / Passive");
+  expect(formatDossierLabel("self_other", " / ")).toBe("Self / Other");
+  expect(formatDossierLabel("trauma_stress")).toBe("Trauma Stress");
+  expect(formatDossierLabel("impulsive_coping")).toBe("Impulsive Coping");
+});
+
+test("PDF keeps assessment lens heading and introduction with the first bullet near a page break", async () => {
+  const title = "Self-Compassion — Assessment Lens";
+  const opening = "Introductory assessment reflection. ".repeat(7).trim();
+  const firstItem = "First bullet marker: reflective observations, not a clinical finding.";
+  // Vary preceding content so the lens opening approaches multiple page boundaries.
+  for (const count of [15, 16, 17, 18, 19, 20]) {
+    const dossier = {
+      headline: "",
+      synthesis: Array.from({ length: count }, (_, index) => `Preceding line ${index}.`).join("\n"),
+      dominantTraits: [],
+      sections: [{ title, body: `${opening}\n• ${firstItem}\n• Additional reflection.` }],
+    };
+    const doc = await buildDossierPdf({ person, dossier });
+    const streams = doc.output().split("endstream");
+    const page = streams.find((stream) => stream.includes("Self-Compassion"));
+    expect(page).toBeDefined();
+    expect(page).toContain("Introductory assessment reflection.");
+    expect(page).toContain(firstItem);
   }
 });

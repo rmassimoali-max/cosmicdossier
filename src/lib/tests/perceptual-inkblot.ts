@@ -384,7 +384,7 @@ function perceptualNarrative(scores: Record<string, number>) {
           ] as const;
           const evidence = contributions[index]
             ?.filter(([count]) => count > 0)
-            .map(([count, label]) => `${count} ${label}`)
+            .map(([count, label]) => `${count} ${count === 1 ? label.slice(0, -1) : label}`)
             .join(" and ");
           return evidence ? `${r.name} draws its score from ${evidence}.` : "";
         })

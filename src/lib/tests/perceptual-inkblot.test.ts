@@ -97,6 +97,18 @@ describe("Bilateral Perceptual Inventory", () => {
     expect(summary).not.toContain("\\n");
   });
 
+  test("secondary-style evidence uses singular and plural selection counts", () => {
+    const selections = INKBLOT_PLATES.map((plate, index) => ({
+      plate: plate.id,
+      location: index === 0 ? ("D" as const) : index < 8 ? ("W" as const) : ("S" as const),
+      determinant: index < 5 ? ("F" as const) : index < 8 ? ("C" as const) : ("T" as const),
+    }));
+    const result = PERCEPTUAL_INKBLOT_TEST.scoreAnswers!(inkblotResponsesToAnswers(selections));
+    const narrative = PERCEPTUAL_INKBLOT_TEST.resultSummary!(result);
+    expect(narrative).toContain("1 prominent-detail selection and 5 form selections");
+    expect(narrative).not.toContain("1 prominent-detail selections");
+  });
+
   test("tied archetypes remain visible", () => {
     const result = scores("W", "C");
     const label = PERCEPTUAL_INKBLOT_TEST.resultLabel!(result);

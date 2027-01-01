@@ -111,7 +111,7 @@ export const BIG_FIVE_LIBRARY: Record<BigFiveTrait, Record<Band, TraitBand>> = {
   },
   Extraversion: {
     high: {
-      read: "Contact energises you and you think partly by talking.",
+      read: "Contact energizes you and you think partly by talking.",
       strengths: ["Momentum", "Social ease", "Visible leadership"],
       difficulties: [
         "Understimulated when alone",
@@ -131,7 +131,7 @@ export const BIG_FIVE_LIBRARY: Record<BigFiveTrait, Record<Band, TraitBand>> = {
       work: "You handle teamwork and solo depth about equally.",
     },
     low: {
-      read: "Solitude restores you and stimulation depletes faster than others realise.",
+      read: "Solitude restores you and stimulation depletes faster than others realize.",
       strengths: ["Depth of focus", "Listening", "Considered speech"],
       difficulties: [
         "Visibility costs energy",

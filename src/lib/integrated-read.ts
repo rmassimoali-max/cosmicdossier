@@ -862,16 +862,23 @@ export function integratedRead(p: Profile): string {
       }
     }
 
-    if (narcissisticRead) emotion.push(narcissisticRead);
-    if (fluxRead) emotion.push(fluxRead);
-    emotion.push(...experientialReads);
-    if (psy5Read) emotion.push(psy5Read);
-    if (psychopathyRead) emotion.push(psychopathyRead);
-    if (relational) emotion.push(relational);
+    // Separate supplemental emotional and relational lenses from the
+    // core emotion paragraph without changing their wording or order.
+    const lenses: string[] = [];
+    if (narcissisticRead) lenses.push(narcissisticRead);
+    if (fluxRead) lenses.push(fluxRead);
+    lenses.push(...experientialReads);
+    if (psy5Read) lenses.push(psy5Read);
+    if (psychopathyRead) lenses.push(psychopathyRead);
+    if (relational) lenses.push(relational);
     if (symbolic) perception.push(symbolic);
     if (agency) direction.push(agency.motivation, ...agency.connections.slice(0, 2));
 
-    return [perception, emotion, direction].map((paragraph) => paragraph.join(" ")).join("\n\n");
+    const groups =
+      lenses.length > 1
+        ? [perception, emotion, lenses, direction]
+        : [perception, [...emotion, ...lenses], direction];
+    return groups.map((paragraph) => paragraph.join(" ")).join("\n\n");
   }
 
   // Retain the existing selective narrative for smaller profiles.
@@ -890,14 +897,21 @@ export function integratedRead(p: Profile): string {
     if (protectedFirst && index === 0) longest.splice(1, 1);
     else longest.splice(index, 1);
   }
-  if (narcissisticRead) dynamics.push(narcissisticRead);
-  if (fluxRead) dynamics.push(fluxRead);
-  dynamics.push(...experientialReads);
-  if (psy5Read) dynamics.push(psy5Read);
-  if (psychopathyRead) dynamics.push(psychopathyRead);
-  if (relational) dynamics.push(relational);
-  if (symbolic) dynamics.push(symbolic);
-  if (agency) dynamics.push(agency.motivation, ...agency.connections.slice(0, 2));
+  const lenses: string[] = [];
+  if (narcissisticRead) lenses.push(narcissisticRead);
+  if (fluxRead) lenses.push(fluxRead);
+  lenses.push(...experientialReads);
+  if (psy5Read) lenses.push(psy5Read);
+  if (psychopathyRead) lenses.push(psychopathyRead);
+  if (relational) lenses.push(relational);
+  if (symbolic) lenses.push(symbolic);
+  if (agency) lenses.push(agency.motivation, ...agency.connections.slice(0, 2));
 
-  return [core.join(" "), dynamics.join(" "), [...closing, boundary].join(" ")].join("\n\n");
+  // Keep sparse profiles at three paragraphs. Richer profiles get a
+  // fourth for supplemental lenses; the original sentences stay in order.
+  const groups =
+    lenses.length > 1
+      ? [core, dynamics, lenses, [...closing, boundary]]
+      : [core, [...dynamics, ...lenses], [...closing, boundary]];
+  return groups.map((paragraph) => paragraph.join(" ")).join("\n\n");
 }

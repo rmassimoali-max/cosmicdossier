@@ -169,19 +169,32 @@ test("PDF keeps the entire PSY-5 block together after Evolutionary distress and 
     psy5: summarizePsy5Result(fixture()),
     evolutionary: {
       personality: { aloof: 70 },
-      polarities: { pleasure_pain: 0 },
-      distress: { anxiety: 66 },
+      polarities: { pleasure_pain: 0, active_passive: 0, self_other: 0 },
+      distress: { anxiety: 66, depression: 62, trauma_stress: 60, impulsive_coping: 40 },
       flagged: false,
     },
   };
   const doc = await buildDossierPdf({ person: fullPerson, dossier: buildDossier(fullPerson) });
-  const streams = doc.output().split("endstream");
+  const output = doc.output();
+  for (const label of [
+    "Motivational Polarities",
+    "Pleasure / Pain",
+    "Active / Passive",
+    "Self / Other",
+    "Anxiety:",
+    "Depression:",
+    "Trauma Stress:",
+    "Impulsive Coping:",
+  ]) {
+    expect(output).toContain(label);
+  }
+  const streams = output.split("endstream");
   const blockIndex = streams.findIndex((stream) => stream.includes("PSY-5 Dimensional Profile"));
   expect(blockIndex).toBeGreaterThanOrEqual(
-    streams.findIndex((stream) => stream.includes("Recent distress at assessment completion")),
+    streams.findIndex((stream) => stream.includes("Recent Distress at Assessment Completion")),
   );
   const block = streams[blockIndex]!;
-  expect(block).toContain("Top facet highlights");
+  expect(block).toContain("Top Facet Highlights");
   expect(block).toContain("VRIN");
   for (const label of Object.values(PSY5_DOMAIN_LABELS)) expect(block).toContain(label);
   for (const facet of fullPerson.psy5.facets) expect(block).toContain(facet.name);

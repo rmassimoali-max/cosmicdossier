@@ -12,6 +12,12 @@ import { ageFrom } from "./session";
 import type { NatalChart } from "./astro";
 import { isValidEnneagramWing } from "./enneagram-wing";
 import { archetypeEmblemForHeadline } from "./archetypes";
+import {
+  dossierOpeningLength,
+  dossierParagraphs,
+  formatBirthLocation,
+  formatDossierLabel,
+} from "./dossier-typography";
 
 type Block = { heading?: string; text?: string; gap?: number };
 
@@ -44,10 +50,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     doc.setFont("times", style);
     doc.setFontSize(size);
     const lineHeight = size * 1.4;
-    const paragraphs = text
-      .replace(/\\n/g, "\n")
-      .split(/\n+/)
-      .filter((paragraph) => paragraph.trim());
+    const paragraphs = dossierParagraphs(text);
     for (const [index, paragraph] of paragraphs.entries()) {
       const perceptualHeadings = new Set([
         "Archetype Read",
@@ -83,7 +86,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
       const indent = bullet ? 14 : 0;
       const lines = doc.splitTextToSize(body, width - indent) as string[];
       // Keep short paragraphs together and avoid isolated final lines.
-      if (lines.length <= 3) ensure(lines.length * lineHeight);
+      ensure(Math.min(lines.length, lines.length <= 3 ? 3 : 2) * lineHeight);
       for (const [lineIndex, line] of lines.entries()) {
         if (lines.length - lineIndex === 2) ensure(2 * lineHeight);
         if (!line.trim()) continue;
@@ -106,6 +109,35 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     doc.setTextColor(112, 83, 37);
     write(heading, 14, "bold", 7);
     doc.setTextColor(0, 0, 0);
+  };
+
+  // jsPDF ignores CSS break rules. Measure the heading, introductory text
+  // and first bullet with the same font, indent and spacing used by write().
+  const ensureSectionOpening = (heading: string, body: string) => {
+    doc.setFont("times", "bold");
+    doc.setFontSize(14);
+    const headingHeight = 9 + doc.splitTextToSize(heading, width).length * 14 * 1.4 + 7;
+    doc.setFont("times", "normal");
+    doc.setFontSize(11);
+    const paragraphs = dossierParagraphs(body);
+    const opening = paragraphs.slice(0, dossierOpeningLength(paragraphs));
+    const lineHeight = 11 * 1.4;
+    const heights = opening.map((paragraph) => {
+      const bullet = /^\s*•\s+/.exec(paragraph);
+      const text = bullet ? paragraph.slice(bullet[0].length) : paragraph;
+      return doc.splitTextToSize(text, width - (bullet ? 14 : 0)).length * lineHeight;
+    });
+    const needed =
+      headingHeight +
+      heights.reduce((sum, height) => sum + height, 0) +
+      Math.max(0, opening.length - 1) * 11 * 0.55;
+    // For exceptionally long opening blocks, allow normal pagination rather
+    // than adding a blank page or trying to keep more than one page together.
+    ensure(
+      needed <= pageH - margin * 2
+        ? Math.max(68, needed)
+        : Math.max(68, headingHeight + Math.min(heights[0] ?? 0, 3 * lineHeight)),
+    );
   };
 
   const rule = () => {
@@ -210,7 +242,10 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
 
   const facts: Block[] = [
     args.chart
-      ? { heading: "Born", text: `${p.dob} ${p.birthTime || "(time unknown)"} — ${p.birthPlace}` }
+      ? {
+          heading: "Born",
+          text: `${p.dob} ${p.birthTime || "(time unknown)"} — ${formatBirthLocation(p.birthPlace)}`,
+        }
       : {},
     { heading: "Age", text: age !== null ? String(age) : "—" },
     args.chart
@@ -330,11 +365,11 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         write("Response-quality indicators warrant caution.", 10, "italic", 5);
       for (const [id, value] of Object.entries(p.evolutionary.personality)) scoreBar(id, value);
       ensure(145);
-      sectionHeading("Motivational polarities");
+      sectionHeading("Motivational Polarities");
       for (const [id, value] of Object.entries(p.evolutionary.polarities)) {
         ensure(26);
         write(
-          id.replaceAll("_", " / ") + ": " + (value > 0 ? "+" : "") + value.toFixed(1),
+          formatDossierLabel(id, " / ") + ": " + (value > 0 ? "+" : "") + value.toFixed(1),
           10,
           "normal",
           0,
@@ -356,9 +391,9 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         5,
       );
       ensure(165);
-      sectionHeading("Recent distress at assessment completion");
+      sectionHeading("Recent Distress at Assessment Completion");
       for (const [id, value] of Object.entries(p.evolutionary.distress))
-        write(id.replaceAll("_", " ") + ": " + value.toFixed(1), 11, "normal", 3);
+        write(formatDossierLabel(id) + ": " + value.toFixed(1), 11, "normal", 3);
       write(
         "These scores describe the two weeks preceding assessment completion, not enduring personality.",
         10,
@@ -396,7 +431,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         6 +
         summary.domains.length * 23 +
         9 +
-        measure("Top facet highlights", 14, "bold") +
+        measure("Top Facet Highlights", 14, "bold") +
         7 +
         facetHeight +
         measure(validity, 10, "normal") +
@@ -421,7 +456,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         y += 23;
       }
       doc.setTextColor(0, 0, 0);
-      sectionHeading("Top facet highlights");
+      sectionHeading("Top Facet Highlights");
       if (facets.length) {
         for (const facet of facets) write("• " + facet, 10, "normal", 4);
       } else {
@@ -434,10 +469,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         doc.setFont("times", "normal");
         doc.setFontSize(11);
 
-        const paragraphs = s.body
-          .replace(/\\n/g, "\n")
-          .split(/\n+/)
-          .filter((paragraph) => paragraph.trim());
+        const paragraphs = dossierParagraphs(s.body);
 
         const lines = paragraphs.reduce(
           (total, paragraph) => total + doc.splitTextToSize(paragraph, width).length,
@@ -451,6 +483,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         }
       }
 
+      ensureSectionOpening(s.title, s.body);
       sectionHeading(s.title);
       write(s.body, 11, "normal", 8);
     }
@@ -475,13 +508,14 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     );
     write(args.synastry.synthesis, 11, "normal", 10);
     for (const s of args.synastry.sections) {
-      sectionHeading(s.title);
       const body = s.body
         .replace(
           "Read this synthesis as an interpretive map of relationship dynamics across self-report and symbolic frameworks rather than a prediction of compatibility or relationship outcomes.",
           "",
         )
         .trim();
+      ensureSectionOpening(s.title, body);
+      sectionHeading(s.title);
       write(body, 11, "normal", 8);
     }
   }
