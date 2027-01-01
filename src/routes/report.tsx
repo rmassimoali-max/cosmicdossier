@@ -1,3 +1,5 @@
+import { useDossierSync } from "@/lib/dossier-sync-context";
+import { DossierHydrationGate } from "@/components/cosmic/DossierSyncProvider";
 import { SCALE_DEFINITIONS, type ScaleId } from "@/data/evolutionaryInventory120";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -51,7 +53,11 @@ export const Route = createFileRoute("/report")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: ReportPage,
+  component: () => (
+    <DossierHydrationGate>
+      <ReportPage />
+    </DossierHydrationGate>
+  ),
 });
 
 const STEPS = [
@@ -387,11 +393,12 @@ function ReportPage() {
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<"p1" | "p2" | "synastry">("p1");
-  const started = useRef(false);
+  const started = useRef<{ p1: PersonInput; p2: PersonInput | null | undefined } | null>(null);
+  const { accountId } = useDossierSync();
 
   const run = useCallback(async () => {
     const s = getSession();
-    if (!canGenerateDossier(s)) {
+    if (!canGenerateDossier(s) && !accountId) {
       setError("Complete the required profile details before generating your dossier.");
       setStatus("error");
       return;
@@ -401,14 +408,14 @@ function ReportPage() {
     try {
       setStep(0);
       const chart1 =
-        s.p1.dob && s.p1.birthPlace
+        s.p1.dob && s.p1.birthPlace.trim()
           ? await computeNatalChart({
               data: { date: s.p1.dob, time: s.p1.birthTime, place: s.p1.birthPlace },
             })
           : undefined;
       setStep(1);
       const chart2 =
-        s.p2?.dob && s.p2.birthPlace
+        s.p2?.dob && s.p2.birthPlace.trim()
           ? await computeNatalChart({
               data: { date: s.p2.dob, time: s.p2.birthTime, place: s.p2.birthPlace },
             })
@@ -425,8 +432,6 @@ function ReportPage() {
       }
       setStep(4);
       if (getSession().p1 !== s.p1 || getSession().p2 !== s.p2) {
-        setError("Profile details changed. Please regenerate the dossier.");
-        setStatus("error");
         return;
       }
       setSession({
@@ -435,21 +440,22 @@ function ReportPage() {
       });
       setStatus("done");
     } catch (e) {
+      if (getSession().p1 !== s.p1 || getSession().p2 !== s.p2) return;
       setError(e instanceof Error ? e.message : "Something went wrong generating your dossier.");
       setStatus("error");
     }
-  }, []);
+  }, [accountId]);
 
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
     const s = getSession();
+    if (started.current?.p1 === s.p1 && started.current?.p2 === s.p2) return;
+    started.current = { p1: s.p1, p2: s.p2 };
     if (s.dossier?.p1) {
       setStatus("done");
       return;
     }
     void run();
-  }, [run]);
+  }, [run, session.p1, session.p2]);
 
   const chart1 = session.charts?.p1;
   const chart2 = session.charts?.p2;
@@ -498,9 +504,15 @@ function ReportPage() {
           <IdentityStrip person={session.p1} chart={chart1} />
           <div className="mt-5 flex flex-wrap gap-4 text-sm text-primary">
             <Link to="/tests">Add More Assessments →</Link>
-            <Link to="/systems/$slug" params={{ slug: "astrology" }}>
-              {chart1 ? "Explore Astrology & Synastry" : "Add an Optional Natal Chart"} →
-            </Link>
+            {chart1 ? (
+              <Link to="/systems/$slug" params={{ slug: "astrology" }}>
+                Explore Astrology &amp; Synastry →
+              </Link>
+            ) : (
+              <Link to="/input" search={{ mode: "natal" }}>
+                Add an Optional Natal Chart →
+              </Link>
+            )}
           </div>
           {status === "done" && d1 && unlocked ? (
             <div className="mt-6 flex flex-wrap items-center gap-3">

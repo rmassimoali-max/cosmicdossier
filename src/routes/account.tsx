@@ -58,8 +58,8 @@ function AccountPage() {
             <p className="mt-4 text-muted-foreground">Signed in as {email}</p>
             <p className="mt-4 text-sm text-muted-foreground">
               {passAvailable
-                ? "Your account can restore eligible purchases and retain premium access across devices. Integrated dossier data remains local to this device."
-                : "Saved dossiers and purchase recovery are coming next. Signing in does not unlock a paid report."}
+                ? "Your account can restore eligible purchases and retain premium access across devices. Your saved dossier profile and assessment selections are available across devices."
+                : "Your dossier profile and assessment selections are saved to your account. Signing in does not unlock a paid report."}
             </p>
             <Link to="/dashboard" className="mt-5 inline-block text-sm text-primary">
               Open my dashboard

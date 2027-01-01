@@ -1,3 +1,4 @@
+import { DossierHydrationGate } from "@/components/cosmic/DossierSyncProvider";
 import { Bar } from "@/components/cosmic/ui";
 import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
 import { SymbolicMetaphorResults } from "@/components/assessments/SymbolicMetaphorResults";
@@ -27,7 +28,11 @@ export const Route = createFileRoute("/saved-assessments")({
       { name: "robots", content: "noindex, nofollow, noarchive" },
     ],
   }),
-  component: SavedAssessmentsPage,
+  component: () => (
+    <DossierHydrationGate>
+      <SavedAssessmentsPage />
+    </DossierHydrationGate>
+  ),
 });
 
 type SavedAssessment = Awaited<ReturnType<typeof listSavedAssessments>>[number];
@@ -148,8 +153,8 @@ function SavedAssessmentsPage() {
       <h1 className="mt-5 font-display text-4xl text-gold">Saved Assessments</h1>
       <p className="mt-3 text-sm text-muted-foreground">
         Your account's saved results, available across devices. Adding a result applies the
-        assessment to Person 1 in your current local dossier; it doesn't overwrite your other
-        assessments.
+        assessment to Person 1 in your dossier; it doesn't overwrite your other assessments. Missing
+        assessment domains are restored automatically when you sign in.
       </p>
       {error ? (
         <p role="alert" className="mt-5 text-sm text-destructive">

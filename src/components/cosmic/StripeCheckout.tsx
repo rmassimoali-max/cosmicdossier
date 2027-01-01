@@ -110,7 +110,7 @@ export function StripeUnlockButton() {
           <h3 className="text-lg font-semibold text-foreground">Keep your Cosmic Dossier?</h3>
           <p className="mt-2 text-sm text-muted-foreground">
             {passAvailable
-              ? "Sign in for account-linked premium access and eligible purchase recovery, or continue with a $4 guest purchase. Your dossier data remains on this device."
+              ? "Sign in for account-linked premium access and eligible purchase recovery, or continue with a $4 guest purchase. Signed-in dossier details sync to your account; guest details stay in this browser."
               : "Create a free account or sign in before checkout, or continue as a guest. Saved dossiers and purchase recovery are not available yet."}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">

@@ -1,3 +1,4 @@
+import { DossierHydrationGate } from "@/components/cosmic/DossierSyncProvider";
 import { getCompleteDossierAvailability } from "@/lib/dossier-access/access.functions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -40,13 +41,17 @@ export const Route = createFileRoute("/dashboard")({
       { name: "description", content: "Your private Cosmic Dossier account dashboard." },
     ],
   }),
-  component: DashboardPage,
+  component: () => (
+    <DossierHydrationGate>
+      <DashboardPage />
+    </DossierHydrationGate>
+  ),
 });
 
 const destinations = [
   {
     title: "My Dossiers",
-    description: "Create or update your integrated personality profile on this device.",
+    description: "Create or update your integrated personality profile across devices.",
     to: "/build",
     action: "Build a dossier",
     icon: BookOpen,
@@ -101,6 +106,8 @@ function DashboardPage() {
   const [evolutionary, setEvolutionary] = useState<
     "hidden" | "loading" | "ready" | "progress" | "unpaid" | "paid" | "unverified" | "error"
   >("hidden");
+  const [inventoryChecked, setInventoryChecked] = useState(false);
+  const [evolutionaryChecked, setEvolutionaryChecked] = useState(false);
   const [evolutionaryAnswered, setEvolutionaryAnswered] = useState(0);
   const [answered, setAnswered] = useState(0);
   const [email, setEmail] = useState<string | null>(null);
@@ -144,6 +151,8 @@ function DashboardPage() {
         );
       } catch {
         if (active) setInventory("error");
+      } finally {
+        if (active) setInventoryChecked(true);
       }
     })();
     return () => {
@@ -169,12 +178,17 @@ function DashboardPage() {
         }
       } catch {
         // Keep unavailable assessments hidden.
+      } finally {
+        if (active) setEvolutionaryChecked(true);
       }
     })();
     return () => {
       active = false;
     };
   }, [status, evolutionaryRelease, loadEvolutionaryStatus]);
+
+  const dossierReady =
+    canGenerateDossier(session) || inventory === "complete" || evolutionary === "paid";
 
   if (status !== "signed-in") {
     return (
@@ -242,8 +256,8 @@ function DashboardPage() {
           Your workspace
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Saved assessments can sync across devices. Dossiers and reports remain on this device for
-          now.
+          Your account saves profile details and assessment selections across devices. Reports are
+          generated from your saved data.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {destinations.map((item) => (
@@ -260,32 +274,36 @@ function DashboardPage() {
                     : "Review your premium access, restore eligible purchases and see your personalized upgrade price."
                   : item.description}
               </p>
-              <Link
-                to={
-                  item.title === "My Dossiers" &&
-                  (session.dossier?.p1 ||
-                    (session.hasGeneratedDossier && canGenerateDossier(session)))
-                    ? "/report"
-                    : item.title === "Purchases & Unlocks" && passAvailable
-                      ? "/pricing"
-                      : item.to
-                }
-                search={item.title === "Relationship Insights" ? { mode: "synastry" } : {}}
-                className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full border border-primary/40 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring"
-              >
-                {item.title === "My Dossiers"
-                  ? session.dossier?.p1
-                    ? "View My Dossier"
-                    : session.hasGeneratedDossier && canGenerateDossier(session)
-                      ? "View Updated Dossier"
+              {item.title === "My Dossiers" &&
+              !dossierReady &&
+              (!inventoryChecked || !evolutionaryChecked) ? (
+                <p role="status" className="mt-5 text-sm text-muted-foreground">
+                  Checking your saved assessments…
+                </p>
+              ) : (
+                <Link
+                  to={
+                    item.title === "My Dossiers" && dossierReady
+                      ? "/report"
+                      : item.title === "Purchases & Unlocks" && passAvailable
+                        ? "/pricing"
+                        : item.to
+                  }
+                  search={item.title === "Relationship Insights" ? { mode: "synastry" } : {}}
+                  className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full border border-primary/40 px-4 py-2 text-sm text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  {item.title === "My Dossiers"
+                    ? dossierReady
+                      ? "View My Dossier"
                       : session.p1.name.trim()
                         ? "Continue Building"
                         : "Build My Dossier"
-                  : item.title === "Purchases & Unlocks" && passAvailable
-                    ? "Manage premium access"
-                    : item.action}{" "}
-                →
-              </Link>
+                    : item.title === "Purchases & Unlocks" && passAvailable
+                      ? "Manage premium access"
+                      : item.action}{" "}
+                  →
+                </Link>
+              )}
               {item.title === "My Dossiers" && unlocked && session.dossier?.p1 ? (
                 <button
                   type="button"
@@ -305,7 +323,7 @@ function DashboardPage() {
                   Download PDF
                 </button>
               ) : null}
-              {item.title === "My Dossiers" && session.p1.name.trim() ? (
+              {item.title === "My Dossiers" && canGenerateDossier(session) ? (
                 <Link to="/input" className="mt-3 text-sm text-muted-foreground">
                   Edit details
                 </Link>
@@ -317,7 +335,7 @@ function DashboardPage() {
             <h3 className="font-display text-2xl text-foreground">Natal Chart</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
               {session.p1.dob && session.p1.birthPlace.trim()
-                ? "Birth details added to your local dossier."
+                ? "Birth details saved to your dossier."
                 : "Add an optional astrological profile to your dossier."}
             </p>
             <Link to="/input" search={{ mode: "natal" }} className="mt-5 text-sm text-primary">

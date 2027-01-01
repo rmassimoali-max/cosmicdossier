@@ -74,6 +74,7 @@ const initial: SessionState = { p1: emptyPerson(), p2: null };
 
 let state: SessionState = initial;
 let hydrated = false;
+let accountScope: string | null = null;
 const listeners = new Set<() => void>();
 
 function hydrate() {
@@ -109,6 +110,7 @@ export function setSession(patch: Partial<SessionState> | ((s: SessionState) => 
   const hadDossier = Boolean(state.dossier?.p1 || state.hasGeneratedDossier);
   const previous = state;
   state = typeof patch === "function" ? patch(state) : { ...state, ...patch };
+  if (state === previous) return;
   if (
     state.dossier === previous.dossier &&
     (state.p1 !== previous.p1 || state.p2 !== previous.p2)
@@ -117,7 +119,7 @@ export function setSession(patch: Partial<SessionState> | ((s: SessionState) => 
   }
   if (state.dossier?.p1) state = { ...state, dossierRevision: DOSSIER_REVISION };
   if (hadDossier || state.dossier?.p1) state = { ...state, hasGeneratedDossier: true };
-  if (typeof window !== "undefined") {
+  if (typeof window !== "undefined" && !accountScope) {
     try {
       window.localStorage.setItem(KEY, serializePersistentSession(state));
     } catch {
@@ -172,8 +174,65 @@ export function removeLocalEvolutionarySummary() {
 
 export function resetSession() {
   state = { p1: emptyPerson(), p2: null };
-  if (typeof window !== "undefined") window.localStorage.removeItem(KEY);
+  if (typeof window !== "undefined" && !accountScope) window.localStorage.removeItem(KEY);
   listeners.forEach((l) => l());
+}
+
+/** Account data never enters the unowned guest storage key. */
+export function activateAccountSession(accountId: string, snapshot: SessionState) {
+  hydrate();
+  accountScope = accountId;
+  state = clearPsy5Summary(clearEvolutionarySummary({ ...initial, ...snapshot }));
+  listeners.forEach((listener) => listener());
+}
+
+export function activateGuestSession() {
+  if (!accountScope) return;
+  accountScope = null;
+  hydrated = false;
+  state = initial;
+  hydrate();
+  listeners.forEach((listener) => listener());
+}
+
+export function subscribeSession(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function getGuestSession(): SessionState {
+  if (typeof window === "undefined") return initial;
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    if (!raw) return initial;
+    const parsed = JSON.parse(raw) as Partial<SessionState>;
+    return clearPsy5Summary(
+      clearEvolutionarySummary({
+        ...initial,
+        ...parsed,
+        p1: { ...emptyPerson(), ...parsed.p1 },
+        p2: parsed.p2 ? { ...emptyPerson(), ...parsed.p2 } : null,
+      }),
+    );
+  } catch {
+    return initial;
+  }
+}
+
+export function hasAssessmentData(p: PersonInput) {
+  return Boolean(
+    p.mbti ||
+    p.enneagramType ||
+    p.attachment ||
+    p.bigFive ||
+    p.hexaco ||
+    typeof p.hsp === "number" ||
+    Object.keys(p.assessmentResults ?? {}).length ||
+    p.evolutionary ||
+    p.psy5,
+  );
 }
 
 export function useSession(): SessionState {
@@ -185,7 +244,7 @@ export function useSession(): SessionState {
     const l = () => force((n) => n + 1);
     listeners.add(l);
     const sync = (event: StorageEvent) => {
-      if (event.key !== KEY && event.key !== null) return;
+      if (accountScope || (event.key !== KEY && event.key !== null)) return;
       hydrated = false;
       state = initial;
       hydrate();
@@ -217,5 +276,9 @@ export function ageFrom(dob: string) {
 
 export function canGenerateDossier(s: SessionState): boolean {
   const valid = (p: PersonInput) => Boolean(p.dob) === Boolean(p.birthPlace.trim());
-  return Boolean(s.p1.name.trim()) && valid(s.p1) && (!s.p2 || valid(s.p2));
+  return (
+    hasAssessmentData(s.p1) ||
+    Boolean(s.p1.dob && s.p1.birthPlace.trim()) ||
+    (Boolean(s.p1.name.trim()) && valid(s.p1) && (!s.p2 || valid(s.p2)))
+  );
 }

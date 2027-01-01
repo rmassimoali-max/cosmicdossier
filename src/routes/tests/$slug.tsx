@@ -1,3 +1,5 @@
+import { useDossierSync } from "@/lib/dossier-sync-context";
+import { dossierSnapshot, hydrateSavedResults } from "@/lib/dossier-state";
 import { ExperientialInventoryEducation } from "@/components/assessments/ExperientialInventoryEducation";
 import {
   CODEPENDENCY_SLUG,
@@ -730,6 +732,7 @@ function TestFlow({
   const navigate = useNavigate();
   const getAccount = useServerFn(getCurrentAccount);
   const save = useServerFn(saveAssessment);
+  const sync = useDossierSync();
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error" | "sign-in">(
     "idle",
   );
@@ -743,13 +746,19 @@ function TestFlow({
         setSaveStatus("sign-in");
         return;
       }
-      await save({
+      const saved = await save({
         data: {
           assessmentSlug: test.slug,
           displayLabel: test.slug === "dark-triad" ? "Dark Triad (SD3 · 27 items)" : test.name,
           scores,
         },
       });
+      if (sync.status === "ready" && sync.accountId === account.accountId && person === 1) {
+        setSession((current) => ({
+          ...current,
+          ...hydrateSavedResults(dossierSnapshot(current), [saved]),
+        }));
+      }
       setSaveStatus("saved");
     } catch {
       setSaveStatus("error");
@@ -900,6 +909,7 @@ function TestFlow({
   };
 
   const addToDossier = () => {
+    if (sync.status !== "ready") return;
     if (person === 2 && !getSession().p2) return;
     if (test.dossierPatch && scores) {
       const patch = test.dossierPatch(scores);
@@ -1941,6 +1951,7 @@ function Results({
   onSave: () => void;
 }) {
   const session = useSession();
+  const sync = useDossierSync();
   const flux =
     test.slug === "emotional-identity-flux" ? emotionalIdentityFluxFromScores(scores) : undefined;
 
@@ -2579,7 +2590,17 @@ function Results({
           </>
         ) : null}
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <CButton onClick={onAdd} disabled={added || (person === 2 && !session.p2)}>
+          {sync.status !== "ready" && (
+            <p role="status" className="text-sm text-muted-foreground">
+              {sync.status === "loading"
+                ? "Loading your dossier…"
+                : "Dossier unavailable. Reload to retry."}
+            </p>
+          )}
+          <CButton
+            onClick={onAdd}
+            disabled={sync.status !== "ready" || added || (person === 2 && !session.p2)}
+          >
             {added ? "Added to Dossier ✓" : "Add this result to my Cosmic Dossier"}
           </CButton>
           {added ? (

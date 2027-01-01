@@ -1,3 +1,5 @@
+import { useDossierSync } from "@/lib/dossier-sync-context";
+import { canGenerateDossier, useSession } from "@/lib/session";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Brain, Orbit } from "lucide-react";
 import { StarField } from "@/components/cosmic/StarField";
@@ -16,6 +18,8 @@ export const Route = createFileRoute("/build")({
 });
 
 function BuildPage() {
+  const sync = useDossierSync();
+  const session = useSession();
   return (
     <main className="relative min-h-screen overflow-hidden">
       <StarField />
@@ -34,6 +38,14 @@ function BuildPage() {
           Choose where you would like to begin. Combine both systems or explore either
           independently.
         </p>
+        {sync.status === "ready" && sync.accountId && canGenerateDossier(session) && (
+          <Link
+            to="/report"
+            className="mt-6 inline-block rounded-full border border-primary/40 px-6 py-3 text-primary"
+          >
+            View My Dossier →
+          </Link>
+        )}
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           <Link
             to="/tests"

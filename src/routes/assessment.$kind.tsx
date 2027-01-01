@@ -1,3 +1,4 @@
+import { useDossierSync } from "@/lib/dossier-sync-context";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { StarField } from "@/components/cosmic/StarField";
@@ -81,6 +82,7 @@ function AssessmentPage() {
   const meta = META[k];
 
   const session = useSession();
+  const sync = useDossierSync();
   const [added, setAdded] = useState(false);
   const [choice, setChoice] = useState<Record<string, string>>({});
   const [scale, setScale] = useState<Record<string, number>>({});
@@ -136,7 +138,7 @@ function AssessmentPage() {
   };
 
   const save = () => {
-    if (!result || (person === 2 && !getSession().p2)) return;
+    if (sync.status !== "ready" || !result || (person === 2 && !getSession().p2)) return;
     const sourceName = {
       mbti: "MBTI-style estimate · 36 choices",
       enneagram: "Legacy Enneagram · 18 statements",
@@ -229,7 +231,10 @@ function AssessmentPage() {
               An estimate, not a verdict. MBTI percentages are relative type-match scores.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <CButton onClick={save} disabled={added || (person === 2 && !session.p2)}>
+              <CButton
+                onClick={save}
+                disabled={sync.status !== "ready" || added || (person === 2 && !session.p2)}
+              >
                 {added ? "Added to Dossier ✓" : "Add to Dossier"}
               </CButton>
               {added ? (
