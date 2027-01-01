@@ -86,7 +86,7 @@ export function buildProfile(person: PersonInput, chart?: NatalChart | undefined
     (test) => !coreLibrarySlugs.has(test.slug) && Boolean(person.assessmentResults?.[test.slug]),
   ).length;
   const standaloneTests = TESTS.filter((test) => !coreLibrarySlugs.has(test.slug));
-  const totalDomains = 8 + standaloneTests.length;
+  const totalDomains = 9 + standaloneTests.length;
   const psychometricDomainCount =
     (mbti ? 1 : 0) +
     (ennea ? 1 : 0) +
@@ -95,13 +95,17 @@ export function buildProfile(person: PersonInput, chart?: NatalChart | undefined
     (person.hexaco ? 1 : 0) +
     (typeof person.hsp === "number" ? 1 : 0) +
     completedStandaloneTests +
-    (person.evolutionary ? 1 : 0);
+    (person.evolutionary ? 1 : 0) +
+    (person.psy5 ? 1 : 0);
   const symbolicDomainCount = chart ? 1 : 0;
   const assessmentDomainCount = psychometricDomainCount + symbolicDomainCount;
   const completeness =
     totalDomains > 0
       ? Math.round(
-          ((baseCompleted + completedStandaloneTests + (person.evolutionary ? 1 : 0)) /
+          ((baseCompleted +
+            completedStandaloneTests +
+            (person.evolutionary ? 1 : 0) +
+            (person.psy5 ? 1 : 0)) /
             totalDomains) *
             100,
         )

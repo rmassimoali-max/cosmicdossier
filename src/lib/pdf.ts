@@ -1,3 +1,11 @@
+import {
+  PSY5_CAPTION,
+  PSY5_DOMAIN_LABELS,
+  PSY5_TITLE,
+  psy5FacetDescription,
+  psy5ScoreLabel,
+  psy5ValidityNote,
+} from "./assessments/comprehensive-psy5/dossier-summary";
 import { SCALE_DEFINITIONS, type ScaleId } from "@/data/evolutionaryInventory120";
 import type { Dossier, PersonInput } from "./session";
 import { ageFrom } from "./session";
@@ -357,6 +365,69 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         "normal",
         8,
       );
+    }
+    if (p.psy5) {
+      const summary = p.psy5;
+      const scaleNote =
+        "Normalized response scores, not percentiles. Higher Disinhibition / Constraint scores indicate greater disinhibition.";
+      const facets = summary.facets.map(
+        (facet) =>
+          `${facet.name} (${psy5ScoreLabel(facet)})` +
+          (summary.flaggedChecks.length ? "" : ` — ${psy5FacetDescription(facet)}`),
+      );
+      const validity = psy5ValidityNote(summary);
+      const measure = (text: string, size: number, style: "normal" | "bold", indent = 0) => {
+        doc.setFont("times", style);
+        doc.setFontSize(size);
+        return doc.splitTextToSize(text, width - indent).length * size * 1.4;
+      };
+      // jsPDF does not use CSS pagination. Reserve the complete measured block
+      // before drawing so every label, bar and facet stays on the same page.
+      const facetHeight = facets.length
+        ? facets.reduce((total, facet) => total + measure(facet, 10, "normal", 14) + 4, 0)
+        : measure("No individual facets reached the Elevated or High bands.", 10, "normal") + 4;
+      const requiredHeight =
+        9 +
+        measure(PSY5_TITLE, 14, "bold") +
+        7 +
+        measure(PSY5_CAPTION, 10, "normal") +
+        5 +
+        measure(scaleNote, 10, "normal") +
+        6 +
+        summary.domains.length * 23 +
+        9 +
+        measure("Top facet highlights", 14, "bold") +
+        7 +
+        facetHeight +
+        measure(validity, 10, "normal") +
+        8 +
+        20;
+      ensure(requiredHeight);
+      sectionHeading(PSY5_TITLE);
+      write(PSY5_CAPTION, 10, "normal", 5);
+      write(scaleNote, 10, "normal", 6);
+      for (const score of summary.domains) {
+        ensure(23);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(30, 41, 59);
+        doc.text(PSY5_DOMAIN_LABELS[score.domain], margin, y);
+        doc.text(psy5ScoreLabel(score), pageW - margin, y, { align: "right" });
+        doc.setFillColor(232, 234, 239);
+        doc.rect(margin, y + 4, width, 5, "F");
+        doc.setFillColor(200, 164, 93);
+        doc.rect(margin, y + 4, (width * score.percentage) / 100, 5, "F");
+        lastContentPage = doc.getNumberOfPages();
+        y += 23;
+      }
+      doc.setTextColor(0, 0, 0);
+      sectionHeading("Top facet highlights");
+      if (facets.length) {
+        for (const facet of facets) write("• " + facet, 10, "normal", 4);
+      } else {
+        write("No individual facets reached the Elevated or High bands.", 10, "normal", 4);
+      }
+      write(validity, 10, "normal", 8);
     }
     for (const s of args.dossier.sections) {
       if (s.title === "The Integrated Read") {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { NatalChart } from "./astro";
 import type { Estimate } from "./assessments";
+import type { Psy5Summary } from "./assessments/comprehensive-psy5/dossier-summary";
 
 export type EvolutionarySummary = {
   accountId?: string | undefined;
@@ -12,6 +13,8 @@ export type EvolutionarySummary = {
 
 export type PersonInput = {
   evolutionary?: EvolutionarySummary | undefined;
+  /** Report-only account summary; never attached to the persisted session. */
+  psy5?: Psy5Summary | undefined;
   name: string;
   dob: string;
   birthTime: string;
@@ -78,7 +81,9 @@ function hydrate() {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (raw) {
-      state = clearEvolutionarySummary({ ...initial, ...(JSON.parse(raw) as SessionState) });
+      state = clearPsy5Summary(
+        clearEvolutionarySummary({ ...initial, ...(JSON.parse(raw) as SessionState) }),
+      );
       window.localStorage.setItem(KEY, JSON.stringify(state));
       if (state.dossier && state.dossierRevision !== DOSSIER_REVISION) {
         state = {
@@ -132,8 +137,21 @@ export function clearEvolutionarySummary(s: SessionState): SessionState {
   };
 }
 
+// Defense in depth: even if a later caller attaches a report-only PSY-5
+// summary to session state, neither the summary nor derived text is persisted.
+export function clearPsy5Summary(s: SessionState): SessionState {
+  if (!s.p1.psy5 && !s.p2?.psy5) return s;
+  return {
+    ...s,
+    p1: { ...s.p1, psy5: undefined },
+    p2: s.p2 ? { ...s.p2, psy5: undefined } : s.p2,
+    dossier: undefined,
+    hasGeneratedDossier: Boolean(s.dossier?.p1 || s.hasGeneratedDossier),
+  };
+}
+
 export function serializePersistentSession(s: SessionState): string {
-  return JSON.stringify(clearEvolutionarySummary(s));
+  return JSON.stringify(clearPsy5Summary(clearEvolutionarySummary(s)));
 }
 
 export function evolutionaryAccountState(s: SessionState, accountId: string | null): SessionState {

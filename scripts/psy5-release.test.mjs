@@ -69,3 +69,14 @@ test("promotion-code preview retains sandbox restrictions", () => {
     false,
   );
 });
+
+test("dossier-synthesis preview retains isolated test-account restrictions", () => {
+  const env = { ...previewEnv, VERCEL_GIT_COMMIT_REF: "feat/wire-psy5-into-dossier-synthesis" };
+  assert.equal(isAssessmentPreviewEnabled(env), true);
+  assert.equal(isAssessmentEnabled(env), false);
+  assert.equal(isAssessmentPreviewEnabled({ ...env, STRIPE_SECRET_KEY: "sk_live_fixture" }), false);
+  assert.equal(
+    isAssessmentPreviewEnabled({ ...env, SUPABASE_URL: "https://invalid.example" }),
+    false,
+  );
+});

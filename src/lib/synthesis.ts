@@ -1,3 +1,4 @@
+import { psy5Reflection } from "./psy5-reflection";
 import { agencyProfile, validAgencyScores } from "./tests/locus-of-control-agency";
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
@@ -995,6 +996,17 @@ function crossSections(p: Profile): ReportSection[] {
     });
   }
 
+  const psy5Bridge = psy5Reflection(p)?.bridge;
+  if (psy5Bridge?.length) {
+    out.push({
+      group: GROUPS.cross,
+      title: "PSY-5 — Construct Overlap & Facet Precision",
+      body: "These inventories describe overlapping constructs at different levels of detail; their scores are not interchangeable.",
+      bullets: psy5Bridge,
+      premium: true,
+    });
+  }
+
   if (!out.length) {
     out.push({
       group: GROUPS.cross,
@@ -1303,6 +1315,7 @@ function executiveSummary(p: Profile): string {
       .slice(0, 2),
     ...reflection.motivation.slice(0, 1),
     evolutionaryReflection(p)?.summary,
+    psy5Reflection(p)?.synthesis,
     p.mbti && p.ennea
       ? `Possible type and motivational patterns include ${p.mbti.type} and Enneagram Type ${p.ennea.type}${p.wing ? `w${p.wing}` : ""}.`
       : p.mbti
