@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LockedBlock, UnlockCard } from "@/components/cosmic/Paywall";
 import { Psy5DossierProfile } from "@/components/cosmic/psy5/DossierProfile";
 import { usePsy5DossierSummary } from "@/lib/use-psy5-dossier-summary";
+import { useEvolutionaryDossierSummary } from "@/lib/use-evolutionary-dossier-summary";
 import { ResultCard } from "@/components/cosmic/ResultCard";
 import { StarField } from "@/components/cosmic/StarField";
 import { Bar, CButton, GoldLink, SectionTitle } from "@/components/cosmic/ui";
@@ -359,6 +360,7 @@ function ReportPage() {
   const unlocked = useUnlocked();
   const locked = !unlocked;
   const psy5 = usePsy5DossierSummary(unlocked);
+  const evolutionary = useEvolutionaryDossierSummary(unlocked);
   const [status, setStatus] = useState<"idle" | "running" | "done" | "error">("idle");
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -429,20 +431,32 @@ function ReportPage() {
 
   const chart1 = session.charts?.p1;
   const chart2 = session.charts?.p2;
-  // Overlay only the signed-in user's current report. Keep the base cached
-  // dossier, guest data, and Person 2 free of account-bound PSY-5 content.
+  // Both purchased summaries are account-bound, read-only overlays. Never
+  // place them or their derived narrative in the persisted session or Person 2.
   const reportPerson = useMemo(
-    () => (psy5.summary ? { ...session.p1, psy5: psy5.summary } : session.p1),
-    [session.p1, psy5.summary],
+    () => ({
+      ...session.p1,
+      evolutionary: evolutionary.summary ?? undefined,
+      psy5: psy5.summary ?? undefined,
+    }),
+    [session.p1, evolutionary.summary, psy5.summary],
   );
   const d1 = useMemo(
     () =>
-      session.dossier?.p1 && psy5.summary
+      session.dossier?.p1 && (evolutionary.summary || psy5.summary || session.p1.evolutionary)
         ? buildDossier(reportPerson, chart1)
         : session.dossier?.p1,
-    [session.dossier?.p1, psy5.summary, reportPerson, chart1],
+    [
+      session.dossier?.p1,
+      session.p1.evolutionary,
+      evolutionary.summary,
+      psy5.summary,
+      reportPerson,
+      chart1,
+    ],
   );
-  const exportPending = unlocked && psy5.status === "loading";
+  const exportPending =
+    unlocked && (psy5.status === "loading" || evolutionary.status === "loading");
   const d2 = session.dossier?.p2;
   const syn = session.dossier?.synastry;
   const hasP2 = Boolean(session.p2);
@@ -494,8 +508,8 @@ function ReportPage() {
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
               Real ephemeris math, then the cross-sectional synthesis engine reads every system
-              against the others. Account-owned PSY-5 scores are loaded securely; synthesis runs in
-              your browser.
+              against the others. Account-owned Evolutionary and PSY-5 scores are loaded securely;
+              synthesis runs in your browser.
             </p>
           </div>
         ) : null}
@@ -513,6 +527,12 @@ function ReportPage() {
           </div>
         ) : null}
 
+        {status === "done" && unlocked && evolutionary.status === "error" && (
+          <p className="mt-4 text-sm text-muted-foreground" role="status">
+            Evolutionary Inventory results could not be checked. Refresh to retry before exporting
+            if you completed this inventory.
+          </p>
+        )}
         {status === "done" && unlocked && psy5.status === "error" && (
           <p className="mt-4 text-sm text-muted-foreground" role="status">
             PSY-5 results could not be checked. Refresh to retry before exporting if you completed

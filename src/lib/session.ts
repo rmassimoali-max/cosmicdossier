@@ -12,6 +12,7 @@ export type EvolutionarySummary = {
 };
 
 export type PersonInput = {
+  /** Report-only account summary; never attached to the persisted session. */
   evolutionary?: EvolutionarySummary | undefined;
   /** Report-only account summary; never attached to the persisted session. */
   psy5?: Psy5Summary | undefined;

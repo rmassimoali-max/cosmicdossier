@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { getCookie, setResponseHeader } from "@tanstack/react-start/server";
 
 const revision = z.object({ revision: z.number().int().positive().max(2147483646) });
 const progress = revision.extend({
@@ -97,3 +98,15 @@ export const evolutionaryStatus = createServerFn({ method: "POST" }).handler(asy
   const { storage, userId } = await context();
   return storage.readAssessmentStatus(userId);
 });
+
+/** Only the signed-in account's completed, payment-verified score summary. */
+export const getEvolutionaryDossierSummary = createServerFn({ method: "POST" }).handler(
+  async () => {
+    setResponseHeader("Cache-Control", "private, no-store");
+    const { isAssessmentEnabled, isAssessmentPreviewEnabled } = await import("./releaseConfig.mjs");
+    if (!isAssessmentEnabled(process.env) && !isAssessmentPreviewEnabled(process.env)) return null;
+    if (!getCookie("cd_auth_access") || getCookie("cd_auth_recovery")) return null;
+    const { storage, userId } = await context();
+    return storage.loadDossierSummary(userId);
+  },
+);

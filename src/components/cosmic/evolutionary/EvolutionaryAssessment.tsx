@@ -163,6 +163,7 @@ export function EvolutionaryAssessment() {
       }
       if (!result) throw new Error("Report unavailable.");
       setReport(result);
+      if (result.paid) notifyDossierAccessChanged(true);
       window.scrollTo(0, 0);
     });
   const unlock = () =>
@@ -249,7 +250,9 @@ export function EvolutionaryAssessment() {
           </p>
           <p>
             A free account is required to begin the inventory and save your progress. Responses may
-            contain sensitive personal information.
+            contain sensitive personal information. Once unlocked, your scored summary is
+            automatically included in your primary unlocked dossier. Raw answers are not copied into
+            the dossier.
           </p>
           {accountStatus === "signed-in" ? (
             <button

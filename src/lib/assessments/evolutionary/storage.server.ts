@@ -7,6 +7,7 @@ import {
 } from "../../../utils/scoreEvolutionaryInventory";
 import { resumeAssessmentCheckout, verifyAssessmentPayment } from "./payment.server";
 import { findVerifiedPassSession } from "../../dossier-access/access.server";
+import { summarizeEvolutionaryResult } from "./dossier-summary";
 
 interface Purchase {
   user_id: string;
@@ -228,4 +229,25 @@ export async function readAssessmentStatus(userId: string) {
   } catch {
     return { state: "unverified" as const, answered };
   }
+}
+
+/**
+ * The submitted attempt is already the durable, one-per-account result (user_id
+ * primary key). Read it rather than writing a duplicate dossier record.
+ */
+export async function loadDossierSummary(userId: string) {
+  const rows = await database<Pick<Attempt, "user_id" | "submitted_at" | "result">[]>(
+    "evolutionary_attempts",
+    {
+      user_id: "eq." + userId,
+      submitted_at: "not.is.null",
+      result: "not.is.null",
+      select: "user_id,submitted_at,result",
+      limit: "1",
+    },
+  );
+  const attempt = rows[0];
+  if (attempt?.user_id !== userId || !attempt.submitted_at || !attempt.result) return null;
+  if (!(await findPaidSession(userId))) return null;
+  return summarizeEvolutionaryResult(userId, attempt.result);
 }
