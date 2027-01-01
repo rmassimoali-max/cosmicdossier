@@ -1,6 +1,3 @@
-import { getCurrentAccount } from "@/lib/auth.functions";
-import { useServerFn } from "@tanstack/react-start";
-import { setSession, useSession } from "@/lib/session";
 import type { evolutionaryReport } from "@/lib/assessments/evolutionary/assessment.functions";
 import {
   scaleInterpretations,
@@ -38,8 +35,6 @@ const axes = {
 const bandLabel = (band: string) => (band === "Normative" ? "Reference range" : band);
 export function EvolutionaryResults({ report }: { report: Report }) {
   const { preview, full } = report;
-  const session = useSession();
-  const getAccount = useServerFn(getCurrentAccount);
   const styles = preview.primaryStyles;
   const ranked = full ? [...full.personality].sort((a, b) => b.t - a.t) : [];
   const prominent = ranked.filter((s) => s.t >= 70);
@@ -162,69 +157,16 @@ export function EvolutionaryResults({ report }: { report: Report }) {
           >
             Print / Save as PDF
           </button>
-          <section className="panel space-y-3 p-6 print:hidden">
+          <section className="panel space-y-2 p-6 print:hidden">
             <h2 className="font-display text-xl text-gold">My Dossier</h2>
-            <p className="text-sm text-muted-foreground">
-              Optional: temporarily add your scored summary to the primary dossier in this browser
-              tab. Raw answers are not copied. The summary and derived dossier narrative are not
-              saved to persistent browser storage. After refreshing or closing the tab, add your
-              results again from your purchased report at no additional cost. Anyone with access to
-              the open tab or exported PDFs may read them. Signing out removes the temporary
-              summary.
+            <p role="status" className="text-sm text-gold">
+              Saved to your Dossier
             </p>
-            <button
-              type="button"
-              className="rounded-full border border-border px-5 py-2"
-              onClick={async () => {
-                if (
-                  !window.confirm(
-                    "Temporarily add these sensitive scores to the primary dossier in this tab?",
-                  )
-                )
-                  return;
-                const account = await getAccount().catch(() => null);
-                if (!account?.accountId || account.accountId !== report.accountId) {
-                  window.alert(
-                    "Account verification failed. Reopen your assessment before adding it to your dossier.",
-                  );
-                  return;
-                }
-                const accountId = account.accountId;
-                setSession((s) => ({
-                  ...s,
-                  p1: {
-                    ...s.p1,
-                    evolutionary: {
-                      accountId,
-                      personality: Object.fromEntries(full.personality.map((v) => [v.id, v.t])),
-                      distress: Object.fromEntries(full.distress.map((v) => [v.id, v.t])),
-                      polarities: Object.fromEntries(
-                        full.polarities.map((v) => [v.id, v.difference]),
-                      ),
-                      flagged,
-                    },
-                  },
-                }));
-              }}
-            >
-              Add to My Dossier
-            </button>
-            {session.p1.evolutionary && (
-              <>
-                <p role="status" className="text-sm">
-                  An evolutionary summary is temporarily included in this tab's primary dossier.
-                </p>
-                <button
-                  type="button"
-                  className="rounded-full border border-border px-5 py-2"
-                  onClick={() =>
-                    setSession((s) => ({ ...s, p1: { ...s.p1, evolutionary: undefined } }))
-                  }
-                >
-                  Remove from My Dossier
-                </button>
-              </>
-            )}
+            <p className="text-sm text-muted-foreground">
+              Your scored summary is automatically included in your primary unlocked dossier
+              whenever you sign in. No need to add it again. Raw answers and scores remain
+              account-protected and are not stored in browser storage.
+            </p>
           </section>
           <section className="panel space-y-4 p-6">
             <h2 className="font-display text-2xl text-gold">Personality profile</h2>
