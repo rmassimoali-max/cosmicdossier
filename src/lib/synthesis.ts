@@ -2,6 +2,7 @@ import { agencyProfile, validAgencyScores } from "./tests/locus-of-control-agenc
 import { psychopathyReflection } from "./psychopathy-reflection";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { experientialInventory } from "./tests/experiential-inventories";
+import { experientialReflection } from "./experiential-reflection";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validateRelationalScores } from "./tests/relational-apperception";
 import { validateSymbolicScores } from "./tests/symbolic-metaphor";
@@ -399,6 +400,21 @@ function join(parts: (string | undefined | false)[], sep = " ") {
 
 /* -------------------------------- sections -------------------------------- */
 
+// The report already carries its educational scope notice, so keep these
+// individual lenses concise without changing the full standalone test notices.
+const descriptiveLensNotice =
+  "Unvalidated educational self-report; descriptive bands only, not clinical cutoffs, diagnoses or norms";
+const dossierLensNotices: Record<string, string> = {
+  resilience: `${descriptiveLensNotice}.`,
+  "intolerance-of-uncertainty": `${descriptiveLensNotice}.`,
+  perfectionism: `${descriptiveLensNotice}; recalled caregiver experiences cannot establish events or causation.`,
+  "social-anxiety-traits": `${descriptiveLensNotice}; consider cultural context, accessibility and actual threats.`,
+  "self-compassion": `${descriptiveLensNotice}.`,
+  alexithymia: `${descriptiveLensNotice}; language, culture, stress and neurodevelopmental differences may affect responses.`,
+  "psychological-flexibility": `${descriptiveLensNotice}; acceptance does not mean tolerating abuse or unsafe conditions.`,
+  "maladaptive-schemas": `${descriptiveLensNotice}; responses cannot establish childhood events or trauma.`,
+};
+
 function lensSections(p: Profile): ReportSection[] {
   const out: ReportSection[] = [];
 
@@ -682,8 +698,7 @@ function lensSections(p: Profile): ReportSection[] {
             title: `${test.name} — Assessment Lens`,
             body: [
               `Source: ${p.assessmentSources?.[test.slug] ?? "self-reported assessment"}.`,
-              profile.label,
-              profile.summary,
+              `Primary Profile: ${profile.label} — ${profile.summary}`,
               test.disclaimer,
             ]
               .filter(Boolean)
@@ -817,7 +832,7 @@ function lensSections(p: Profile): ReportSection[] {
               ? `Source: ${p.assessmentSources[test.slug]}.`
               : "Source: self-reported assessment.",
             test.resultSummary?.(scores),
-            test.disclaimer,
+            dossierLensNotices[test.slug] ?? test.disclaimer,
           ]
             .filter(Boolean)
             .join(" "),
@@ -931,9 +946,11 @@ function lensSections(p: Profile): ReportSection[] {
       out.push({
         group: GROUPS.lenses,
         title: `${test.name} — Assessment Lens`,
-        body: test.disclaimer
-          ? `This is a self-reported assessment result. ${test.disclaimer}`
-          : "This is a self-reported assessment result and should be interpreted within its original framework.",
+        body:
+          dossierLensNotices[test.slug] ??
+          (test.disclaimer
+            ? `This is a self-reported assessment result. ${test.disclaimer}`
+            : "This is a self-reported assessment result and should be interpreted within its original framework."),
         bullets,
         premium: test.slug === "adhd-traits" || test.slug === "autism-quotient",
       });
@@ -1276,9 +1293,14 @@ function finalDossier(p: Profile): ReportSection {
 function executiveSummary(p: Profile): string {
   const m = matched(p);
   const reflection = psychologicalReflection(p);
+  const experiential = experientialReflection(p);
   return join([
+    experiential.dissociation?.takeaways.synthesis,
+    experiential.codependency?.takeaways.synthesis,
     ...reflection.cognitive.slice(0, 1),
-    ...reflection.connections.slice(0, 2),
+    ...reflection.connections
+      .filter((connection) => !experiential.connections.includes(connection))
+      .slice(0, 2),
     ...reflection.motivation.slice(0, 1),
     evolutionaryReflection(p)?.summary,
     p.mbti && p.ennea

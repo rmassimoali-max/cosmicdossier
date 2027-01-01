@@ -98,17 +98,17 @@ function ChartPanel({
         </div>
       ) : null}
 
-      <div className={locked ? "hidden" : "mt-4 grid gap-x-8 gap-y-1.5 sm:grid-cols-2"}>
+      <div className={locked ? "hidden" : "mt-4 grid min-w-0 gap-x-8 gap-y-1.5 sm:grid-cols-2"}>
         {chart.placements.map((p) => (
           <div
             key={p.label}
-            className="flex items-baseline justify-between border-b border-border/50 py-1.5 text-sm"
+            className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-b border-border/50 py-1.5 text-sm"
           >
-            <span className="text-muted-foreground">
+            <span className="min-w-0 break-words text-muted-foreground">
               <span className="mr-2 text-primary/80">{PLANET_GLYPH[p.label] ?? "•"}</span>
               {p.label}
             </span>
-            <span className="text-right text-foreground/90">
+            <span className="ml-auto min-w-0 max-w-full break-words text-right text-foreground/90">
               {p.sign} {p.degree}
               {p.house ? <span className="ml-1 text-muted-foreground">H{p.house}</span> : null}
               {p.retrograde ? <span className="ml-1 text-accent">℞</span> : null}

@@ -7,13 +7,15 @@ import { archetypeEmblemForHeadline } from "./archetypes";
 
 type Block = { heading?: string; text?: string; gap?: number };
 
-export async function downloadDossierPdf(args: {
+type DossierPdfArgs = {
   person: PersonInput;
   chart?: NatalChart | undefined;
   dossier?: Dossier | undefined;
   synastry?: Dossier | undefined;
   partner?: PersonInput | null | undefined;
-}) {
+};
+
+export async function buildDossierPdf(args: DossierPdfArgs) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
@@ -234,21 +236,38 @@ export async function downloadDossierPdf(args: {
   }
 
   if (args.chart) {
+    ensure(65);
     y += 8;
     write("Placements", 15, "bold", 4);
-    write(
-      args.chart.placements
-        .map(
-          (pl) =>
-            `${pl.label} in ${pl.sign} ${pl.degree}${pl.house ? ` (H${pl.house})` : ""}${
-              pl.retrograde ? " ℞" : ""
-            }`,
-        )
-        .join("  ·  "),
-      10,
-      "normal",
-      6,
+    // Keep each placement intact in its own cell. Measure with the actual PDF
+    // font, wrap within the cell if needed, and paginate whole rows.
+    doc.setFont("times", "normal");
+    doc.setFontSize(10);
+    const columnGap = 16;
+    const columnWidth = (width - columnGap) / 2;
+    const lineHeight = 14;
+    const placements = args.chart.placements.map(
+      (pl) =>
+        doc.splitTextToSize(
+          `${pl.label} in ${pl.sign} ${pl.degree}${pl.house ? ` (H${pl.house})` : ""}${
+            pl.retrograde ? " (retrograde)" : ""
+          }`,
+          columnWidth,
+        ) as string[],
     );
+    for (let i = 0; i < placements.length; i += 2) {
+      const row = placements.slice(i, i + 2);
+      const rowHeight = Math.max(...row.map((lines) => lines.length)) * lineHeight;
+      ensure(rowHeight);
+      row.forEach((lines, column) => {
+        lines.forEach((line, index) => {
+          doc.text(line, margin + column * (columnWidth + columnGap), y + index * lineHeight);
+        });
+      });
+      lastContentPage = doc.getNumberOfPages();
+      y += rowHeight;
+    }
+    y += 6;
     write(
       `Elements — ${Object.entries(args.chart.elements)
         .map(([k, v]) => `${k} ${v}`)
@@ -440,5 +459,12 @@ export async function downloadDossierPdf(args: {
     }
   }
 
-  doc.save(`cosmic-dossier-${(p.name || "report").toLowerCase().replace(/\s+/g, "-")}.pdf`);
+  return doc;
+}
+
+export async function downloadDossierPdf(args: DossierPdfArgs) {
+  const doc = await buildDossierPdf(args);
+  doc.save(
+    `cosmic-dossier-${(args.person.name || "report").toLowerCase().replace(/\s+/g, "-")}.pdf`,
+  );
 }

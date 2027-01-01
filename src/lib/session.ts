@@ -63,7 +63,7 @@ export const emptyPerson = (): PersonInput => ({
   birthPlace: "",
 });
 
-export const DOSSIER_REVISION = 2;
+export const DOSSIER_REVISION = 3;
 
 const KEY = "cosmic-dossier-v1";
 const initial: SessionState = { p1: emptyPerson(), p2: null };

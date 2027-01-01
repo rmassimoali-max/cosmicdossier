@@ -65,7 +65,7 @@ export function psychopathyReflection(p: Profile) {
         ? "Your primary-trait responses emphasize emotional coolness and instrumental thinking. Distinguish useful composure from reduced attention to emotional consequences."
         : secondary
           ? "Your secondary-trait responses emphasize emotional reactivity and impulsive responding rather than predominantly affective detachment."
-          : "Neither core trait dimension reaches this inventory's moderate expression threshold.";
+          : "Your Primary vs. Secondary Psychopathy responses show limited endorsement of both affective-interpersonal and impulsive-reactive traits.";
 
   const stress = secondary
     ? "Under pressure, reflect on the interval between emotional activation and action, particularly when frustration or immediate rewards compete with longer-term priorities."
@@ -73,7 +73,13 @@ export function psychopathyReflection(p: Profile) {
       ? "Under pressure, consider whether emotional compartmentalization supports clear decisions or limits attention to interpersonal consequences."
       : undefined;
 
-  const integrated = convergence ?? tension ?? regulation ?? emotional;
+  const integrated =
+    convergence ??
+    tension ??
+    regulation ??
+    (!primary && !secondary
+      ? "In the Primary vs. Secondary Psychopathy inventory, neither core trait dimension reaches the moderate expression threshold."
+      : emotional);
 
   return {
     profile,
