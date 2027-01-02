@@ -46,6 +46,28 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     }
   };
 
+  const contentHeight = pageH - margin * 2;
+  // Match write()'s font metrics, bullet indent and inter-paragraph gaps.
+  const measureText = (
+    text: string,
+    size: number,
+    style: "normal" | "bold" | "italic",
+    gap = 0,
+  ) => {
+    doc.setFont("times", style);
+    doc.setFontSize(size);
+    const paragraphs = dossierParagraphs(text);
+    return (
+      paragraphs.reduce((height, paragraph) => {
+        const bullet = /^\s*•\s+/.exec(paragraph);
+        const body = bullet ? paragraph.slice(bullet[0].length) : paragraph;
+        return height + doc.splitTextToSize(body, width - (bullet ? 14 : 0)).length * size * 1.4;
+      }, 0) +
+      Math.max(0, paragraphs.length - 1) * size * 0.55 +
+      gap
+    );
+  };
+
   const write = (text: string, size: number, style: "normal" | "bold" | "italic", gap = 10) => {
     doc.setFont("times", style);
     doc.setFontSize(size);
@@ -85,8 +107,29 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
       const body = bullet ? paragraph.slice(bullet[0].length) : paragraph;
       const indent = bullet ? 14 : 0;
       const lines = doc.splitTextToSize(body, width - indent) as string[];
-      // Keep short paragraphs together and avoid isolated final lines.
-      ensure(Math.min(lines.length, lines.length <= 3 ? 3 : 2) * lineHeight);
+      // Keep individual bullets intact whenever they fit on a page. Also
+      // keep the final two consecutive bullets together when possible.
+      if (
+        bullet &&
+        (index === paragraphs.length - 2 || body.trim().endsWith(":")) &&
+        /^\s*•\s+/.test(paragraphs[index + 1] ?? "")
+      ) {
+        const pairHeight = measureText(
+          paragraphs.slice(index, index + 2).join("\n\n"),
+          size,
+          style,
+        );
+        if (pairHeight <= contentHeight) ensure(pairHeight);
+      }
+      const fullHeight = lines.length * lineHeight;
+      ensure(
+        bullet && fullHeight <= contentHeight
+          ? fullHeight
+          : Math.min(lines.length, lines.length <= 3 ? 3 : 2) * lineHeight,
+      );
+      // measureText may have changed the text state; explicitly restore it.
+      doc.setFont("times", style);
+      doc.setFontSize(size);
       for (const [lineIndex, line] of lines.entries()) {
         if (lines.length - lineIndex === 2) ensure(2 * lineHeight);
         if (!line.trim()) continue;
@@ -103,11 +146,13 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     y += gap;
   };
 
-  const sectionHeading = (heading: string) => {
-    ensure(68);
-    y += 9;
+  const sectionHeading = (heading: string, compact = false) => {
+    const before = compact ? 2 : 9;
+    const after = compact ? 3 : 7;
+    ensure(before + measureText(heading, 14, "bold", after));
+    y += before;
     doc.setTextColor(112, 83, 37);
-    write(heading, 14, "bold", 7);
+    write(heading, 14, "bold", after);
     doc.setTextColor(0, 0, 0);
   };
 
@@ -140,31 +185,46 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     );
   };
 
-  // Keep a lens notice with its final bullet whenever both fit on one page.
+  const ensureCompactLens = (title: string, body: string, footer?: string) => {
+    if (!title.endsWith("— Assessment Lens")) return;
+    const needed =
+      9 +
+      measureText(title, 14, "bold", 7) +
+      measureText(body, 11, "normal", 8) +
+      (footer ? measureText(footer, 9, "italic", 12) : 0);
+    // Avoid splitting compact cards, but don't force long lenses onto a
+    // nearly empty page. Long sections can still split between whole bullets.
+    if (needed <= contentHeight * 0.75) ensure(needed);
+  };
+
+  // Keep a lens notice with its last two bullets whenever they fit on one page.
   const writeSectionBody = (body: string, footer?: string) => {
     if (!footer) {
       write(body, 11, "normal", 8);
       return;
     }
     const paragraphs = dossierParagraphs(body);
-    const last = paragraphs.pop();
+    const tailCount =
+      paragraphs.length >= 2 && paragraphs.slice(-2).every((p) => /^\s*•\s+/.test(p)) ? 2 : 1;
+    const tail = paragraphs.splice(-tailCount);
     if (paragraphs.length) write(paragraphs.join("\n\n"), 11, "normal", 6);
-    doc.setFont("times", "normal");
-    doc.setFontSize(11);
-    const isBullet = /^\s*•\s+/.test(last ?? "");
-    const lastHeight = last
-      ? doc.splitTextToSize(last.replace(/^\s*•\s+/, ""), width - (isBullet ? 14 : 0)).length *
-          11 *
-          1.4 +
-        6
-      : 0;
-    doc.setFont("times", "italic");
-    doc.setFontSize(9);
-    const footerHeight = doc.splitTextToSize(footer, width).length * 9 * 1.4 + 8;
-    if (lastHeight + footerHeight <= pageH - margin * 2) ensure(lastHeight + footerHeight);
-    if (last) write(last, 11, "normal", 6);
+    const tailText = tail.join("\n\n");
+    const tailHeight = measureText(tailText, 11, "normal", 6);
+    const footerHeight = measureText(footer, 9, "italic", 4);
+    if (tailHeight + footerHeight <= contentHeight || tail.length <= 1) {
+      if (tailHeight + footerHeight <= contentHeight) ensure(tailHeight + footerHeight);
+      if (tailText) write(tailText, 11, "normal", 6);
+    } else {
+      // If two exceptionally long bullets cannot fit, at least keep the
+      // final bullet and notice together when possible.
+      write(tail[0]!, 11, "normal", 6);
+      const last = tail[1]!;
+      const lastHeight = measureText(last, 11, "normal", 6);
+      if (lastHeight + footerHeight <= contentHeight) ensure(lastHeight + footerHeight);
+      write(last, 11, "normal", 6);
+    }
     doc.setTextColor(90, 90, 90);
-    write(footer, 9, "italic", 8);
+    write(footer, 9, "italic", 4);
     doc.setTextColor(0, 0, 0);
   };
 
@@ -353,6 +413,11 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
   }
 
   if (args.dossier) {
+    const firstParagraph = dossierParagraphs(args.dossier.synthesis)[0] ?? "";
+    const synthesisOpening =
+      18 + measureText("Synthesis", 16, "bold", 6) + measureText(firstParagraph, 11, "normal");
+    if (synthesisOpening <= contentHeight) ensure(synthesisOpening);
+    else ensure(18 + measureText("Synthesis", 16, "bold", 6) + 3 * 11 * 1.4);
     rule();
     write("Synthesis", 16, "bold", 6);
     write(args.dossier.synthesis, 11, "normal", 10);
@@ -511,6 +576,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         }
       }
 
+      ensureCompactLens(s.title, s.body, s.footer);
       ensureSectionOpening(s.title, s.body);
       sectionHeading(s.title);
       writeSectionBody(s.body, s.footer);
@@ -548,27 +614,28 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     }
   }
 
-  ensure(125);
-  rule();
-  sectionHeading("About This Dossier");
-  write(
+  const about = [
     "Cosmic Dossier integrates completed self-report assessments and descriptive interpretations for educational and reflective purposes. Results describe reported experiences and preferences rather than independently verified psychological characteristics.",
-    10,
-    "normal",
-    6,
-  );
-  write(
     "Assessment scores are not diagnoses. Original perceptual inventories are exploratory instruments, and their scores are not population percentiles or measures of psychological ability. Astrological interpretations, when included, are symbolic rather than scientific psychological evidence.",
-    10,
-    "normal",
-    6,
-  );
-  write(
-    "This report does not replace individualized assessment, diagnosis or treatment by a qualified mental health professional.",
-    10,
-    "italic",
-    8,
-  );
+  ];
+  const aboutNotice =
+    "This report does not replace individualized assessment, diagnosis or treatment by a qualified mental health professional.";
+  // Measure all footer copy before printing. Use a tighter rule/heading and
+  // paragraph spacing so the disclaimer cannot become an isolated final page.
+  const aboutRuleGap = 14;
+  const aboutHeight =
+    aboutRuleGap +
+    2 +
+    measureText("About This Dossier", 14, "bold", 3) +
+    about.reduce((sum, text) => sum + measureText(text, 10, "normal", 2), 0) +
+    measureText(aboutNotice, 10, "italic", 0);
+  ensure(aboutHeight);
+  doc.setDrawColor(200, 164, 93);
+  doc.line(margin, y, pageW - margin, y);
+  y += aboutRuleGap;
+  sectionHeading("About This Dossier", true);
+  for (const text of about) write(text, 10, "normal", 2);
+  write(aboutNotice, 10, "italic", 0);
 
   // A spacing-only overflow must not leave a blank trailing page.
   while (doc.getNumberOfPages() > lastContentPage) {

@@ -348,12 +348,22 @@ function DossierView({
             const paragraphs = dossierParagraphs(s.body);
             const openingLength = dossierOpeningLength(paragraphs);
             const renderParagraph = (paragraph: string, index: number) => (
-              <p key={index} className="dossier-section-paragraph">
+              <p
+                key={index}
+                className={`dossier-section-paragraph${/^\s*•\s+/.test(paragraph) ? " dossier-section-bullet" : ""}${/^\s*•\s+.+:\s*$/.test(paragraph) ? " dossier-bullet-heading" : ""}`}
+              >
                 {paragraph}
               </p>
             );
+            const compact =
+              s.title.endsWith("— Assessment Lens") &&
+              paragraphs.length <= 10 &&
+              s.body.length + (s.footer?.length ?? 0) <= 2800;
             return (
-              <article key={s.title} className="panel p-6 print:mb-4">
+              <article
+                key={s.title}
+                className={`panel p-6 print:mb-4${compact ? " dossier-compact-card" : ""}`}
+              >
                 <div className="dossier-section-opening">
                   <h4 className="font-display text-2xl text-foreground">{s.title}</h4>
                   <div className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
@@ -366,7 +376,7 @@ function DossierView({
                   </div>
                 )}
                 {s.footer && (
-                  <p className="mt-4 border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
+                  <p className="dossier-section-footer mt-4 border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
                     {s.footer}
                   </p>
                 )}
