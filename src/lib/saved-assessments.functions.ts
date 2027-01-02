@@ -19,10 +19,12 @@ async function authorizedRequest(
   path: string,
   method: "GET" | "POST" | "DELETE",
   body?: Record<string, unknown>,
+  expectedAccountId?: string,
 ) {
   const account = await accountStorageContext();
   if (!account) throw new Error("Sign in to access saved assessments.");
   const { config, token, userId } = account;
+  if (expectedAccountId && userId !== expectedAccountId) throw new Error("Account changed.");
 
   const response = await fetch(`${config.url}/rest/v1/saved_assessments${path}`, {
     method,
@@ -61,17 +63,39 @@ export const saveAssessment = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     // Do not trust ownership or dossier patches supplied by a browser.
     const patch = deriveAssessmentPatch(data);
-    const { payload } = await authorizedRequest("", "POST", {
+    const body = {
+      ...(data.completionId ? { id: data.completionId } : {}),
       assessment_slug: data.assessmentSlug,
       display_label: data.displayLabel ?? null,
       result_version: 1,
       scores: data.scores,
       dossier_patch: patch,
-    });
+    };
+    let payload: unknown;
+    try {
+      ({ payload } = await authorizedRequest("", "POST", body, data.expectedAccountId));
+    } catch (error) {
+      if (!data.completionId) throw error;
+      // A completion ID is the row's existing primary key. A retry after a lost
+      // response may find the original insert; RLS still restricts the lookup.
+      ({ payload } = await authorizedRequest(
+        `?id=eq.${encodeURIComponent(data.completionId)}&select=id,assessment_slug,display_label,result_version,scores,dossier_patch,source_label,created_at`,
+        "GET",
+        undefined,
+        data.expectedAccountId,
+      ));
+    }
     const saved = z.array(rowSchema).parse(payload);
     if (saved.length !== 1) throw new Error("Assessment was not saved.");
     const record = saved[0];
-    if (!record) throw new Error("Assessment was not saved.");
+    if (
+      !record ||
+      record.assessment_slug !== data.assessmentSlug ||
+      Object.keys(record.scores).length !== Object.keys(data.scores).length ||
+      !Object.entries(data.scores).every(([key, value]) => record.scores[key] === value)
+    ) {
+      throw new Error("Assessment was not saved.");
+    }
     const { dossier_patch, ...row } = record;
     return { ...row, dossier_patch_json: JSON.stringify(dossier_patch) };
   });

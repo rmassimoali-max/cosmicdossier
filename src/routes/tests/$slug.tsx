@@ -1,3 +1,13 @@
+import { SchemaModesResults } from "@/components/assessments/SchemaModesResults";
+import { SCHEMA_MODES_SLUG, schemaModesFaq } from "@/lib/tests/schema-modes";
+import {
+  createSchemaModesCompletion,
+  readSchemaModesCompletion,
+  sameSchemaModeScores,
+  schemaModesStorageKey,
+  writeSchemaModesCompletion,
+  type SchemaModesCompletion,
+} from "@/lib/schema-modes-completion";
 import { useDossierSync } from "@/lib/dossier-sync-context";
 import { dossierSnapshot, hydrateSavedResults } from "@/lib/dossier-state";
 import { ExperientialInventoryEducation } from "@/components/assessments/ExperientialInventoryEducation";
@@ -24,7 +34,7 @@ import {
   perceptualUnavailableLabel,
 } from "@/lib/tests/perceptual-inkblot";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
@@ -407,6 +417,63 @@ export const Route = createFileRoute("/tests/$slug")({
     if (!test) {
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
+    if (test.slug === SCHEMA_MODES_SLUG) {
+      const url = "https://www.cosmicdossier.com/tests/schema-modes";
+      const title = "Free Schema Modes Inventory (36 Items) | Cosmic Dossier";
+      const description = test.metaDescription ?? test.tagline;
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:title", content: title },
+          { name: "twitter:description", content: description },
+        ],
+        scripts: [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Quiz",
+                  "@id": url + "#quiz",
+                  name: test.name,
+                  url,
+                  description,
+                  educationalUse: "Self-reflection",
+                  isAccessibleForFree: true,
+                  inLanguage: "en",
+                },
+                {
+                  "@type": "WebApplication",
+                  "@id": url + "#app",
+                  name: test.name,
+                  url,
+                  description,
+                  applicationCategory: "EducationalApplication",
+                  operatingSystem: "Any",
+                  isAccessibleForFree: true,
+                  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+                },
+                {
+                  "@type": "FAQPage",
+                  "@id": url + "#faq",
+                  mainEntity: schemaModesFaq.map(({ question, answer }) => ({
+                    "@type": "Question",
+                    name: question,
+                    acceptedAnswer: { "@type": "Answer", text: answer },
+                  })),
+                },
+              ],
+            }),
+          },
+        ],
+      };
+    }
     const inventory = experientialInventory(test.slug);
     if (inventory) {
       const url = `https://www.cosmicdossier.com/tests/${test.slug}`;
@@ -619,6 +686,7 @@ const waveTwoPrivate = [
   "psychological-flexibility",
   "defense-mechanisms",
   "maladaptive-schemas",
+  SCHEMA_MODES_SLUG,
 ];
 
 const waveReading: Record<string, [string, string][]> = {
@@ -654,18 +722,37 @@ const waveReading: Record<string, [string, string][]> = {
     ["/tests/intolerance-of-uncertainty", "Intolerance of uncertainty"],
     ["/tests/resilience", "Resilience"],
   ],
+  [SCHEMA_MODES_SLUG]: [
+    ["/articles/schema-therapy", "Schema therapy"],
+    ["/articles/defense-mechanisms-examples", "Defense mechanisms and examples"],
+    ["/articles/what-actually-happens-during-an-attachment-trigger", "Attachment triggers"],
+    ["/attachment", "Attachment theory"],
+    ["/tests/maladaptive-schemas", "Maladaptive schemas"],
+    ["/tests/defense-mechanisms", "Defense mechanisms"],
+    ["/tests/emotional-identity-flux", "Emotional & Identity Flux"],
+  ],
+  "emotional-identity-flux": [["/tests/schema-modes", "Schema Modes Inventory"]],
   "defense-mechanisms": [
+    ["/tests/schema-modes", "Schema Modes Inventory"],
     ["/articles/psychodynamic-therapy", "Psychodynamic therapy"],
     ["/guides/personality-development", "Personality development"],
     ["/tests/maladaptive-schemas", "Maladaptive schemas"],
   ],
   "maladaptive-schemas": [
+    ["/tests/schema-modes", "Schema Modes Inventory"],
     ["/articles/schema-therapy", "Schema therapy"],
     ["/trauma/attachment-trauma", "Attachment and developmental trauma"],
     ["/tests/defense-mechanisms", "Defense mechanisms"],
   ],
 };
 const waveRelated: Record<string, string[]> = {
+  [SCHEMA_MODES_SLUG]: [
+    "maladaptive-schemas",
+    "defense-mechanisms",
+    "emotional-identity-flux",
+    "attachment-style",
+  ],
+  "emotional-identity-flux": [SCHEMA_MODES_SLUG, "attachment-style", "maladaptive-schemas"],
   [DISSOCIATION_SLUG]: ["alexithymia", "psychological-flexibility", "emotional-identity-flux"],
   [CODEPENDENCY_SLUG]: ["attachment-style", "rejection-sensitivity", "maladaptive-schemas"],
   "locus-of-control-agency": [
@@ -690,8 +777,18 @@ const waveRelated: Record<string, string[]> = {
   "self-compassion": ["perfectionism", "resilience", "maladaptive-schemas"],
   alexithymia: ["emotional-intelligence", "defense-mechanisms", "psychological-flexibility"],
   "psychological-flexibility": ["intolerance-of-uncertainty", "self-compassion", "resilience"],
-  "defense-mechanisms": ["maladaptive-schemas", "attachment-style", "alexithymia"],
-  "maladaptive-schemas": ["defense-mechanisms", "attachment-style", "self-compassion"],
+  "defense-mechanisms": [
+    "maladaptive-schemas",
+    SCHEMA_MODES_SLUG,
+    "attachment-style",
+    "alexithymia",
+  ],
+  "maladaptive-schemas": [
+    "defense-mechanisms",
+    SCHEMA_MODES_SLUG,
+    "attachment-style",
+    "self-compassion",
+  ],
 };
 
 function TestPage() {
@@ -765,7 +862,12 @@ function TestFlow({
     }
   };
 
+  const schemaModes = test.slug === SCHEMA_MODES_SLUG;
+  const schemaReady = !schemaModes || sync.status === "ready";
   const autosave = waveTwoPrivate.includes(test.slug);
+  const [completion, setCompletion] = useState<SchemaModesCompletion | null>(null);
+  const [retryCompletion, setRetryCompletion] = useState(0);
+  const attempted = useRef<string | null>(null);
   const privateResult = [
     ...waveTwoPrivate,
     DISSOCIATION_SLUG,
@@ -783,8 +885,9 @@ function TestFlow({
     "cognitive-functions",
     "perfectionism",
   ].includes(test.slug);
-  const storageKey =
-    test.slug === "intolerance-of-uncertainty"
+  const storageKey = schemaModes
+    ? schemaModesStorageKey(sync.accountId, person)
+    : test.slug === "intolerance-of-uncertainty"
       ? `cosmic-uncertainty-v1:${person}`
       : `cosmic-${test.slug}-v1:${person}`;
   const sharedAnswers = useMemo(
@@ -799,6 +902,7 @@ function TestFlow({
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
+    if (!schemaReady) return;
     if (autosave) {
       try {
         if (retake) {
@@ -815,6 +919,16 @@ function TestFlow({
           const stored = window.localStorage.getItem(storageKey);
           const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
           if (restored) {
+            if (schemaModes) {
+              const saved = readSchemaModesCompletion(storageKey);
+              const restoredScores = scoreTest(test, restored);
+              const receipt =
+                saved && sameSchemaModeScores(saved.scores, restoredScores)
+                  ? saved
+                  : createSchemaModesCompletion(restoredScores);
+              writeSchemaModesCompletion(storageKey, receipt);
+              setCompletion(receipt);
+            }
             setAnswers(restored);
             setPhase("results");
           } else {
@@ -858,7 +972,17 @@ function TestFlow({
     } catch {
       /* Results remain usable without storage. */
     }
-  }, [privateResult, storageKey, test, retake, autosave, navigate, person]);
+  }, [
+    privateResult,
+    storageKey,
+    test,
+    retake,
+    autosave,
+    navigate,
+    person,
+    schemaModes,
+    schemaReady,
+  ]);
 
   useEffect(() => {
     if (!autosave || !storageReady || phase !== "quiz") return;
@@ -876,8 +1000,81 @@ function TestFlow({
     [test, answers, complete],
   );
 
+  useEffect(() => {
+    if (!schemaModes || sync.status !== "ready" || phase !== "results" || !completion || !scores)
+      return;
+    if (!sameSchemaModeScores(completion.scores, scores)) return;
+    if (completion.saved) {
+      setSaveStatus("saved");
+      setAdded(true);
+      return;
+    }
+    const attempt = `${completion.id}:${retryCompletion}`;
+    if (attempted.current === attempt) return;
+    attempted.current = attempt;
+    setSaveStatus("saving");
+    const persist = async () => {
+      try {
+        // Account Saved Assessments are Person 1 only. Person 2 belongs to the
+        // existing Dossier profile and must never overwrite Person 1.
+        if (person === 2 && !getSession().p2) throw new Error("Person 2 profile unavailable.");
+        if (sync.accountId && person === 1) {
+          await save({
+            data: {
+              assessmentSlug: SCHEMA_MODES_SLUG,
+              displayLabel: test.name,
+              scores,
+              completionId: completion.id,
+              expectedAccountId: sync.accountId,
+            },
+          });
+        }
+        setSession((current) => {
+          const subject = person === 2 ? current.p2 : current.p1;
+          if (!subject) return current;
+          const next = {
+            ...subject,
+            assessmentResults: { ...subject.assessmentResults, [SCHEMA_MODES_SLUG]: scores },
+            assessmentSources: { ...subject.assessmentSources, [SCHEMA_MODES_SLUG]: test.name },
+          };
+          return {
+            ...current,
+            ...(person === 2 ? { p2: next } : { p1: next }),
+            dossier: undefined,
+          };
+        });
+        const saved = { ...completion, saved: true };
+        writeSchemaModesCompletion(storageKey, saved);
+        setCompletion(saved);
+        setAdded(true);
+        setSaveStatus("saved");
+      } catch {
+        setSaveStatus("error");
+      }
+    };
+    void persist();
+  }, [
+    schemaModes,
+    sync.status,
+    sync.accountId,
+    phase,
+    completion,
+    scores,
+    retryCompletion,
+    person,
+    save,
+    storageKey,
+    test.name,
+  ]);
+
   const finish = () => {
-    if (!complete) return;
+    if (!complete || (schemaModes && (!scores || sync.status !== "ready"))) return;
+    if (schemaModes && scores) {
+      const next = createSchemaModesCompletion(scores);
+      writeSchemaModesCompletion(storageKey, next);
+      setCompletion(next);
+      setSaveStatus("idle");
+    }
     const encoded = encodeAnswers(test.items, answers);
     if (privateResult) {
       try {
@@ -974,7 +1171,27 @@ function TestFlow({
           ← Test Library
         </Link>
 
-        {phase === "intro" ? <Intro test={test} onStart={() => setPhase("quiz")} /> : null}
+        {phase === "intro" ? (
+          <Intro
+            test={test}
+            onStart={() => setPhase("quiz")}
+            startDisabled={schemaModes && (!storageReady || sync.status !== "ready")}
+          />
+        ) : null}
+        {schemaModes && sync.status !== "ready" && (
+          <p className="mt-4 text-sm text-muted-foreground" role="status">
+            {sync.status === "loading" ? (
+              "Loading your profile…"
+            ) : (
+              <>
+                Could not load your profile.{" "}
+                <button className="text-primary underline" onClick={sync.retry}>
+                  Retry
+                </button>
+              </>
+            )}
+          </p>
+        )}
 
         {phase === "quiz" && test.slug === "perceptual-inkblot" ? (
           <div className="mt-8 space-y-6">
@@ -1136,7 +1353,9 @@ function TestFlow({
             onShare={() => void share()}
             onAdd={addToDossier}
             saveStatus={saveStatus}
-            onSave={() => void saveToAccount()}
+            onSave={() =>
+              schemaModes ? setRetryCompletion((value) => value + 1) : void saveToAccount()
+            }
             onRetake={() => {
               if (privateResult) {
                 try {
@@ -1147,6 +1366,7 @@ function TestFlow({
                 }
               }
               setSaveStatus("idle");
+              setCompletion(null);
               setCopied(false);
               setAdded(false);
               setAnswers({});
@@ -1498,6 +1718,21 @@ function TestFlow({
         ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
 
+        {test.slug === SCHEMA_MODES_SLUG && phase !== "quiz" ? (
+          <section className="panel mt-8 p-6 sm:p-8">
+            <SectionTitle kicker="COMMON QUESTIONS">Frequently Asked Questions</SectionTitle>
+            <div className="mt-5 divide-y divide-primary/15">
+              {schemaModesFaq.map(({ question, answer }) => (
+                <details key={question} className="py-4">
+                  <summary className="cursor-pointer text-sm font-medium text-gold">
+                    {question}
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
         {test.slug === "emotional-identity-flux" ? (
           <section className="panel mt-8 p-6 sm:p-8">
             <SectionTitle kicker="COMMON QUESTIONS">Frequently Asked Questions</SectionTitle>
@@ -1672,7 +1907,15 @@ function SampleItemsEducation({ test }: { test: TestDef }) {
   );
 }
 
-function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
+function Intro({
+  test,
+  onStart,
+  startDisabled = false,
+}: {
+  test: TestDef;
+  onStart: () => void;
+  startDisabled?: boolean;
+}) {
   const depthGuides = Object.entries(depthGuideAssessments)
     .filter(([, slugs]) => slugs.includes(test.slug))
     .map(([slug]) => articleBySlug(slug))
@@ -1720,8 +1963,10 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
             <span className="text-primary/80">Time:</span> {test.minutes}
           </span>
           <span>
-            <span className="text-primary/80">Privacy:</span> scored in your browser; results are
-            sent only if you choose to save them
+            <span className="text-primary/80">Privacy:</span>{" "}
+            {test.slug === SCHEMA_MODES_SLUG
+              ? "scored in your browser; completed scores are automatically saved to your Dossier and signed-in account (Person 1), or kept on this browser for guests."
+              : "scored in your browser; results are sent only if you choose to save them"}
           </span>
         </div>
         {test.disclaimer ? (
@@ -1732,7 +1977,9 @@ function Intro({ test, onStart }: { test: TestDef; onStart: () => void }) {
       </div>
 
       <div className="mt-8">
-        <CButton onClick={onStart}>Begin the test</CButton>
+        <CButton onClick={onStart} disabled={startDisabled}>
+          Begin the test
+        </CButton>
       </div>
       {depthGuides.length > 0 && (
         <section className="panel mt-8 p-5">
@@ -1968,6 +2215,7 @@ function Results({
   const relational = test.slug === "relational-apperception";
   const symbolic = test.slug === "symbolic-metaphor";
   const psychopathy = test.slug === "psychopathy-traits";
+  const schemaModes = test.slug === SCHEMA_MODES_SLUG;
 
   const unavailableLabel = (key: string) =>
     inkblot ? perceptualUnavailableLabel(scores, key) : undefined;
@@ -1991,7 +2239,9 @@ function Results({
 
   return (
     <div className="mt-10 space-y-8">
-      {psychopathy ? (
+      {schemaModes ? (
+        <SchemaModesResults scores={scores} />
+      ) : psychopathy ? (
         <PsychopathyTraitsResults scores={scores} />
       ) : symbolic ? (
         <SymbolicMetaphorResults scores={scores} />
@@ -2469,7 +2719,10 @@ function Results({
       {inkblot ? <PerceptualFingerprint scores={scores} /> : null}
 
       {grouped ? <GroupedProfile test={test} scores={scores} /> : null}
-      {!psychopathy && !grouped && (test.dimensions.length > 0 || details?.length) ? (
+      {!schemaModes &&
+      !psychopathy &&
+      !grouped &&
+      (test.dimensions.length > 0 || details?.length) ? (
         <div className="panel p-6 sm:p-8">
           <p className="tracking-cosmic text-[0.65rem] text-primary/80">
             {test.slug === "locus-of-control-agency"
@@ -2529,42 +2782,87 @@ function Results({
         </p>
       ) : null}
 
-      <div className="panel p-6">
-        <h3 className="font-display text-xl text-foreground">Keep this result</h3>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Save to your account to access this assessment on other devices. The free results and Add
-          to Dossier option remain available without saving.
-        </p>
-        <button
-          type="button"
-          disabled={saveStatus === "saving" || saveStatus === "saved"}
-          onClick={onSave}
-          className="mt-4 rounded-full border border-primary px-5 py-2 text-sm text-primary disabled:opacity-50"
-        >
-          {saveStatus === "saving"
-            ? "Saving…"
-            : saveStatus === "saved"
-              ? "Saved to account"
-              : "Save to my assessments"}
-        </button>
-        {saveStatus === "sign-in" ? (
-          <p className="mt-3 text-sm text-muted-foreground">
-            <Link to="/sign-in" className="text-primary">
-              Sign in
-            </Link>{" "}
-            to save this result.
+      {schemaModes ? (
+        <div className="panel p-6" role="status">
+          <h3 className="font-display text-xl text-gold">
+            {saveStatus === "saved" ? "Automatically saved" : "Automatic saving"}
+          </h3>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {saveStatus === "saved"
+              ? person === 2
+                ? "Added to Person 2 in your Dossier."
+                : sync.accountId
+                  ? "Saved to your account and added to your Dossier."
+                  : "Saved in this browser and added to your local Dossier."
+              : saveStatus === "error"
+                ? "Could not finish saving. Your completed result is still available here."
+                : "Saving your completed result…"}
           </p>
-        ) : null}
-        {saveStatus === "error" ? (
-          <p role="alert" className="mt-3 text-sm text-destructive">
-            Could not save this result. Please try again.
+          {saveStatus === "error" && (
+            <button className="mt-3 text-sm text-primary underline" onClick={onSave}>
+              Retry saving
+            </button>
+          )}
+          {sync.accountId && sync.saveError && (
+            <p className="mt-3 text-sm text-destructive">
+              Dossier sync failed.{" "}
+              <button className="text-primary underline" onClick={sync.retry}>
+                Retry Dossier sync
+              </button>
+            </p>
+          )}
+          {sync.saving && !sync.saveError && (
+            <p className="mt-2 text-xs text-muted-foreground">Syncing Dossier changes…</p>
+          )}
+          {person === 1 && saveStatus === "saved" && (
+            <Link
+              to="/saved-assessments"
+              className="mt-3 inline-block text-sm text-primary underline"
+            >
+              View Saved Assessments →
+            </Link>
+          )}
+        </div>
+      ) : (
+        <div className="panel p-6">
+          <h3 className="font-display text-xl text-foreground">Keep this result</h3>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Save to your account to access this assessment on other devices. The free results and
+            Add to Dossier option remain available without saving.
           </p>
-        ) : null}
-      </div>
+          <button
+            type="button"
+            disabled={saveStatus === "saving" || saveStatus === "saved"}
+            onClick={onSave}
+            className="mt-4 rounded-full border border-primary px-5 py-2 text-sm text-primary disabled:opacity-50"
+          >
+            {saveStatus === "saving"
+              ? "Saving…"
+              : saveStatus === "saved"
+                ? "Saved to account"
+                : "Save to my assessments"}
+          </button>
+          {saveStatus === "sign-in" ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              <Link to="/sign-in" className="text-primary">
+                Sign in
+              </Link>{" "}
+              to save this result.
+            </p>
+          ) : null}
+          {saveStatus === "error" ? (
+            <p role="alert" className="mt-3 text-sm text-destructive">
+              Could not save this result. Please try again.
+            </p>
+          ) : null}
+        </div>
+      )}
 
       <div className="panel p-6 sm:p-8">
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">THE DOSSIER CONNECTION</p>
-        {test.slug === "locus-of-control-agency" || experientialInventory(test.slug) ? (
+        {schemaModes ||
+        test.slug === "locus-of-control-agency" ||
+        experientialInventory(test.slug) ? (
           <p className="mt-3 text-sm leading-relaxed text-foreground/85">{note.text}</p>
         ) : null}
         {archetypes.length > 0 ? (
@@ -2597,12 +2895,14 @@ function Results({
                 : "Dossier unavailable. Reload to retry."}
             </p>
           )}
-          <CButton
-            onClick={onAdd}
-            disabled={sync.status !== "ready" || added || (person === 2 && !session.p2)}
-          >
-            {added ? "Added to Dossier ✓" : "Add this result to my Cosmic Dossier"}
-          </CButton>
+          {!schemaModes && (
+            <CButton
+              onClick={onAdd}
+              disabled={sync.status !== "ready" || added || (person === 2 && !session.p2)}
+            >
+              {added ? "Added to Dossier ✓" : "Add this result to my Cosmic Dossier"}
+            </CButton>
+          )}
           {added ? (
             <>
               <Link
@@ -2641,7 +2941,11 @@ function Results({
             {copied ? "Link copied" : "Share my result"}
           </CButton>
         ) : null}
-        <CButton variant="ghost" onClick={onRetake}>
+        <CButton
+          variant="ghost"
+          onClick={onRetake}
+          disabled={schemaModes && saveStatus !== "saved"}
+        >
           Take it again
         </CButton>
       </div>

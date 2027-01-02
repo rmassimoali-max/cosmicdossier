@@ -1,3 +1,11 @@
+import { SchemaModesResults } from "@/components/assessments/SchemaModesResults";
+import { useDossierSync } from "@/lib/dossier-sync-context";
+import { SCHEMA_MODES_SLUG, SCHEMA_MODES_TEST } from "@/lib/tests/schema-modes";
+import {
+  readSchemaModesCompletion,
+  schemaModesStorageKey,
+  type SchemaModesCompletion,
+} from "@/lib/schema-modes-completion";
 import { DossierHydrationGate } from "@/components/cosmic/DossierSyncProvider";
 import { Bar } from "@/components/cosmic/ui";
 import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
@@ -30,10 +38,88 @@ export const Route = createFileRoute("/saved-assessments")({
   }),
   component: () => (
     <DossierHydrationGate>
-      <SavedAssessmentsPage />
+      <SavedAssessmentsScope />
     </DossierHydrationGate>
   ),
 });
+
+function SavedAssessmentsScope() {
+  const sync = useDossierSync();
+  return sync.accountId ? <SavedAssessmentsPage /> : <GuestSavedAssessments />;
+}
+
+function GuestSavedAssessments() {
+  const [completion, setCompletion] = useState<SchemaModesCompletion | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    setCompletion(readSchemaModesCompletion(schemaModesStorageKey(null, 1)));
+    setLoaded(true);
+  }, []);
+  return (
+    <main className="mx-auto min-h-screen max-w-4xl px-6 py-24">
+      <Link to="/tests" className="text-sm text-primary hover:text-gold">
+        ← Test Library
+      </Link>
+      <h1 className="mt-5 font-display text-4xl text-gold">Saved Assessments</h1>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Your latest local Schema Modes result is kept in this browser. Guest results are not
+        automatically synced to an account.{" "}
+        <Link to="/sign-in" className="text-primary underline">
+          Sign in
+        </Link>{" "}
+        to access your account's saved assessments.
+      </p>
+      {!loaded ? (
+        <p className="mt-8 text-sm" role="status">
+          Loading local results…
+        </p>
+      ) : completion ? (
+        <article className="panel mt-8 p-6" data-assessment-category={SCHEMA_MODES_TEST.category}>
+          <p className="assessment-label tracking-cosmic mb-2 text-xs">
+            {SCHEMA_MODES_TEST.category}
+          </p>
+          <h2 className="font-display text-2xl text-gold">{SCHEMA_MODES_TEST.name}</h2>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Completed {new Date(completion.createdAt).toLocaleDateString()} · This browser only
+          </p>
+          {!completion.saved && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Return to the result to finish adding it to your Dossier.
+            </p>
+          )}
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/tests/$slug"
+              params={{ slug: SCHEMA_MODES_SLUG }}
+              search={{ r: undefined, person: 1 }}
+              className="text-sm text-primary underline"
+            >
+              Open result
+            </Link>
+            <Link
+              to="/tests/$slug"
+              params={{ slug: SCHEMA_MODES_SLUG }}
+              search={{ r: undefined, person: 1, retake: true }}
+              className="text-sm text-primary underline"
+            >
+              Retake
+            </Link>
+          </div>
+          <div className="mt-5">
+            <SchemaModesResults scores={completion.scores} />
+          </div>
+        </article>
+      ) : (
+        <div className="panel mt-8 p-6">
+          <p>No locally saved Schema Modes result yet.</p>
+          <Link to="/tests" className="mt-4 inline-block text-primary">
+            Browse free assessments →
+          </Link>
+        </div>
+      )}
+    </main>
+  );
+}
 
 type SavedAssessment = Awaited<ReturnType<typeof listSavedAssessments>>[number];
 
@@ -322,6 +408,13 @@ function SavedResult({ item }: { item: SavedAssessment }) {
   }
   const scores = validated.data.scores;
 
+  if (test.slug === SCHEMA_MODES_SLUG) {
+    return (
+      <div className="mt-5">
+        <SchemaModesResults scores={scores} />
+      </div>
+    );
+  }
   if (test.slug === "symbolic-metaphor") {
     return (
       <div className="mt-5">

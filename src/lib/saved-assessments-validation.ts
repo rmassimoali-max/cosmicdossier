@@ -1,6 +1,7 @@
 import { SYMBOLIC_ITEMS, validateSymbolicScores } from "./tests/symbolic-metaphor";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { psychopathyTraitsFromScores } from "./tests/psychopathy-traits";
+import { SCHEMA_MODES_SLUG, schemaModesFromScores } from "./tests/schema-modes";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validAgencyScores } from "./tests/locus-of-control-agency";
 import { experientialInventory } from "./tests/experiential-inventories";
@@ -21,6 +22,8 @@ export const saveAssessmentSchema = z
     assessmentSlug: z.string().min(1).max(80),
     displayLabel: z.string().trim().max(100).optional(),
     scores: numericScores,
+    completionId: z.string().uuid().optional(),
+    expectedAccountId: z.string().uuid().optional(),
   })
   .strict()
   .superRefine((data, ctx) => {
@@ -43,6 +46,23 @@ export const saveAssessmentSchema = z
           path: ["scores"],
           message: "Invalid experiential inventory scores.",
         });
+      }
+    }
+    if (
+      (data.completionId || data.expectedAccountId) &&
+      (data.assessmentSlug !== SCHEMA_MODES_SLUG || !data.completionId || !data.expectedAccountId)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["completionId"],
+        message: "Unsupported completion ID.",
+      });
+    }
+    if (data.assessmentSlug === SCHEMA_MODES_SLUG) {
+      try {
+        schemaModesFromScores(data.scores);
+      } catch {
+        ctx.addIssue({ code: "custom", path: ["scores"], message: "Invalid schema mode scores." });
       }
     }
     const actualKeys = Object.keys(data.scores);

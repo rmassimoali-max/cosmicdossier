@@ -179,9 +179,9 @@ try {
     cards.evaluateAll((links) =>
       links.map((link) => new URL(link.href).pathname.split("/").pop()).sort(),
     );
-  assert.equal(await cards.count(), 32);
+  assert.equal(await cards.count(), 33);
   const badges = free.getByText("Recommended for Dossier", { exact: true });
-  assert.equal(await badges.count(), 5);
+  assert.equal(await badges.count(), 6);
   assert.deepEqual(
     await badges.evaluateAll((items) =>
       items.map((badge) => new URL(badge.closest("a").href).pathname.split("/").pop()).sort(),
@@ -192,6 +192,7 @@ try {
       "defense-mechanisms",
       "dimensional-personality-style",
       "maladaptive-schemas",
+      "schema-modes",
     ],
   );
   for (const [label, expected] of [
@@ -202,7 +203,12 @@ try {
     ],
     [
       "Mapping Defenses & Shadow Dynamics",
-      ["defense-mechanisms", "dimensional-personality-style", "maladaptive-schemas"],
+      [
+        "defense-mechanisms",
+        "dimensional-personality-style",
+        "maladaptive-schemas",
+        "schema-modes",
+      ],
     ],
   ]) {
     const button = desktop.getByRole("button", { name: label });
@@ -221,12 +227,12 @@ try {
         "/archetype",
       );
     }
-    await desktop.getByRole("button", { name: "Show all 32 tests" }).click();
+    await desktop.getByRole("button", { name: "Show all 33 tests" }).click();
     await desktop.waitForFunction(
-      () => document.querySelectorAll("#free-assessments a.assessment-card").length === 32,
+      () => document.querySelectorAll("#free-assessments a.assessment-card").length === 33,
     );
   }
-  console.log("PASS: all three assessment paths, 32-test reset, five badges, and archetype link.");
+  console.log("PASS: all three assessment paths, 33-test reset, six badges, and archetype link.");
   await desktop.close();
 
   console.log(

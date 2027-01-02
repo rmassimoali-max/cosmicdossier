@@ -25,7 +25,12 @@ const quickStartPaths = [
   {
     id: "defenses",
     label: "Mapping Defenses & Shadow Dynamics",
-    slugs: ["defense-mechanisms", "maladaptive-schemas", "dimensional-personality-style"],
+    slugs: [
+      "defense-mechanisms",
+      "maladaptive-schemas",
+      "schema-modes",
+      "dimensional-personality-style",
+    ],
   },
 ] as const;
 
@@ -34,6 +39,7 @@ const recommendedForDossier = new Set([
   "attachment-style",
   "defense-mechanisms",
   "maladaptive-schemas",
+  "schema-modes",
   "dimensional-personality-style",
 ]);
 
@@ -193,7 +199,8 @@ function TestsHub() {
             All assessments listed below are free and can be completed without an account. They draw
             on published research and psychological frameworks, and are scored in your browser. If
             you choose to save results to your account, those results are stored securely with your
-            account. Each result can contribute to your Cosmic Dossier alongside your other
+            account. Schema Modes saves completed results automatically, as explained before
+            starting. Each result can contribute to your Cosmic Dossier alongside your other
             completed assessments.
           </p>
 

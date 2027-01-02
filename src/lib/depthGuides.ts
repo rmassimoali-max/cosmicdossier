@@ -156,6 +156,7 @@ export function depthGuideRelatedSlugs(slug: string): string[] {
 }
 
 export const depthGuideAssessments: Record<string, string[]> = {
+  "what-actually-happens-during-an-attachment-trigger": ["schema-modes", "attachment-style"],
   "mentalization-based-treatment-mbt": ["attachment-style", "emotional-identity-flux"],
   "karpman-drama-triangle-vs-object-relations": [
     "relational-apperception",

@@ -17,7 +17,7 @@ for (const [inventory, n, category] of [
   const keys = def.dimensions.map((dimension) => dimension.key);
   describe(def.name, () => {
     test("registered with four interleaved equal subscales and stable items", () => {
-      expect(TESTS).toHaveLength(32);
+      expect(TESTS).toHaveLength(33);
       expect(testBySlug(def.slug)).toBe(def);
       expect(def.category).toBe(category);
       expect(def.items).toHaveLength(n * 4);
