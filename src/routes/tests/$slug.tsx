@@ -16,7 +16,13 @@ import {
   usesAssessmentCompletion,
 } from "@/lib/assessment-completion";
 import { useDossierSync } from "@/lib/dossier-sync-context";
-import { dossierSnapshot, hydrateSavedResults } from "@/lib/dossier-state";
+import {
+  assessmentAttemptsEvent,
+  attemptIsSaved,
+  listAssessmentAttempts,
+  registerAssessmentAttempt,
+  retryAssessmentAttempts,
+} from "@/lib/assessment-autosave";
 import { ExperientialInventoryEducation } from "@/components/assessments/ExperientialInventoryEducation";
 import {
   CODEPENDENCY_SLUG,
@@ -42,10 +48,7 @@ import {
 } from "@/lib/tests/perceptual-inkblot";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { evolutionaryAvailability } from "@/lib/assessments/evolutionary/assessment.functions";
-import { getCurrentAccount } from "@/lib/auth.functions";
-import { saveAssessment } from "@/lib/saved-assessments.functions";
 import { StarField } from "@/components/cosmic/StarField";
 import { PerceptualInkblotAssessment } from "@/components/assessments/PerceptualInkblotAssessment";
 import { RelationalApperceptionAssessment } from "@/components/assessments/RelationalApperceptionAssessment";
@@ -59,7 +62,7 @@ import {
 import { ARCHETYPES } from "@/lib/archetypes";
 import { articleBySlug } from "@/lib/articles";
 import { depthGuideAssessments } from "@/lib/depthGuides";
-import { canGenerateDossier, getSession, setSession, useSession } from "@/lib/session";
+import { canGenerateDossier, useSession } from "@/lib/session";
 import { TESTS, testBySlug } from "@/lib/tests";
 import { LEGACY_MBTI_TEST } from "@/lib/tests/mbti";
 import { LEGACY_ENNEAGRAM_TEST } from "@/lib/tests/enneagram";
@@ -835,7 +838,7 @@ function TestPage() {
     legacyTest && r && decodeAnswers(legacyTest.items, r, legacyTest.scale) ? legacyTest : test;
   return (
     <TestFlow
-      key={`${slug}:${r ?? ""}:${person ?? 1}:${retake ?? false}:${usesAssessmentCompletion(slug) ? (sync.accountId ?? "guest") : ""}`}
+      key={`${slug}:${r ?? ""}:${person ?? 1}:${retake ?? false}:${sync.accountId ?? "guest"}`}
       test={activeTest}
       evolutionaryAvailable={evolutionaryAvailable}
       r={r}
@@ -859,47 +862,14 @@ function TestFlow({
   retake?: boolean;
 }) {
   const navigate = useNavigate();
-  const getAccount = useServerFn(getCurrentAccount);
-  const save = useServerFn(saveAssessment);
   const sync = useDossierSync();
-  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error" | "sign-in">(
-    "idle",
-  );
-
-  const saveToAccount = async () => {
-    if (!scores || !test.dossierPatch || saveStatus === "saving") return;
-    setSaveStatus("saving");
-    try {
-      const account = await getAccount();
-      if (!account.email) {
-        setSaveStatus("sign-in");
-        return;
-      }
-      const saved = await save({
-        data: {
-          assessmentSlug: test.slug,
-          displayLabel: test.slug === "dark-triad" ? "Dark Triad (SD3 · 27 items)" : test.name,
-          scores,
-        },
-      });
-      if (sync.status === "ready" && sync.accountId === account.accountId && person === 1) {
-        setSession((current) => ({
-          ...current,
-          ...hydrateSavedResults(dossierSnapshot(current), [saved]),
-        }));
-      }
-      setSaveStatus("saved");
-    } catch {
-      setSaveStatus("error");
-    }
-  };
-
-  const automaticCompletion = usesAssessmentCompletion(test.slug);
-  const completionReady = !automaticCompletion || sync.status === "ready";
-  const autosave = waveTwoPrivate.includes(test.slug);
+  const automaticCompletion = usesAssessmentCompletion(test.slug); // special education/rendering
+  const canComplete = sync.status === "ready" || (sync.status === "error" && !!sync.accountId);
   const [completion, setCompletion] = useState<AssessmentCompletion | null>(null);
-  const [retryCompletion, setRetryCompletion] = useState(0);
-  const attempted = useRef<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<"pending" | "saved" | "view-only" | "error">(
+    "view-only",
+  );
+  const submitting = useRef(false);
   const privateResult = [
     ...waveTwoPrivate,
     DISSOCIATION_SLUG,
@@ -917,9 +887,9 @@ function TestFlow({
     "cognitive-functions",
     "perfectionism",
   ].includes(test.slug);
-  const storageKey = automaticCompletion
-    ? assessmentStorageKey(test.slug, sync.accountId, person)
-    : test.slug === "intolerance-of-uncertainty"
+  const storageKey = assessmentStorageKey(test.slug, sync.accountId, person);
+  const legacyStorageKey =
+    test.slug === "intolerance-of-uncertainty"
       ? `cosmic-uncertainty-v1:${person}`
       : `cosmic-${test.slug}-v1:${person}`;
   const sharedAnswers = useMemo(
@@ -931,99 +901,119 @@ function TestFlow({
   const [answers, setAnswers] = useState<Record<string, number>>(sharedAnswers ?? {});
   const [storageReady, setStorageReady] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [added, setAdded] = useState(false);
+  const sourceName =
+    test.slug === "big-five"
+      ? "Mini-IPIP · 20 items"
+      : test.slug === "resilience" && test.items.length === 12
+        ? "Exploratory Resilience Reflection · v2 (12 original items)"
+        : test.slug === "attachment-style"
+          ? "Library Attachment · two dimensions"
+          : test.slug === "dark-triad"
+            ? "Short Dark Triad (SD3) · 27 items"
+            : waveTwoPrivate.includes(test.slug) && !automaticCompletion
+              ? `${test.name} · ${test.items.length} original items`
+              : test.name;
 
   useEffect(() => {
-    if (!completionReady) return;
-    if (autosave) {
-      try {
-        if (retake) {
-          window.localStorage.removeItem(storageKey);
-          window.localStorage.setItem(storageKey + ":draft", "{}");
-          setPhase("quiz");
-          void navigate({
-            to: "/tests/$slug",
-            params: { slug: test.slug },
-            search: { r: undefined, person },
-            replace: true,
-          });
-        } else {
-          const stored = window.localStorage.getItem(storageKey);
-          const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
-          if (restored) {
-            if (automaticCompletion) {
-              const saved = readAssessmentCompletion(test.slug, storageKey);
-              const restoredScores = scoreTest(test, restored);
-              const receipt =
-                saved && sameAssessmentScores(saved.scores, restoredScores)
-                  ? saved
-                  : createAssessmentCompletion(test.slug, restoredScores);
-              writeAssessmentCompletion(storageKey, receipt);
-              setCompletion(receipt);
+    if (!canComplete || sharedAnswers) return;
+    try {
+      if (retake) {
+        window.localStorage.removeItem(storageKey);
+        window.localStorage.removeItem(storageKey + ":completion");
+        window.localStorage.setItem(storageKey + ":draft", "{}");
+        setPhase("quiz");
+        void navigate({
+          to: "/tests/$slug",
+          params: { slug: test.slug },
+          search: { r: undefined, person },
+          replace: true,
+        });
+      } else {
+        const stored = window.localStorage.getItem(storageKey);
+        const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
+        if (restored) {
+          const receipt = readAssessmentCompletion(test.slug, storageKey);
+          const restoredScores = scoreTest(test, restored);
+          if (receipt && sameAssessmentScores(receipt.scores, restoredScores)) {
+            setCompletion(receipt);
+            // Older Schema Modes/Machiavellian unfinished receipts already have
+            // a stable ID; resume them, but never reinsert an already saved row.
+            if (
+              !receipt.saved &&
+              !listAssessmentAttempts().some((entry) => entry.id === receipt.id)
+            ) {
+              registerAssessmentAttempt(
+                test.slug,
+                restoredScores,
+                sync.accountId,
+                person,
+                sourceName,
+                receipt,
+              );
             }
-            setAnswers(restored);
-            setPhase("results");
-          } else {
-            const raw: unknown = JSON.parse(
-              window.localStorage.getItem(storageKey + ":draft") ?? "null",
-            );
-            if (raw && typeof raw === "object") {
-              const draft = raw as Record<string, unknown>;
-              const valid: Record<string, number> = {};
-              for (const item of test.items) {
-                const value = draft[item.id];
-                if (
-                  typeof value === "number" &&
-                  Number.isInteger(value) &&
-                  value >= test.scale.min &&
-                  value <= test.scale.max
-                )
-                  valid[item.id] = value;
-              }
-              if (Object.keys(valid).length || Object.keys(draft).length === 0) {
-                setAnswers(valid);
-                setPhase("quiz");
-              }
+          }
+          setAnswers(restored);
+          setPhase("results");
+        } else {
+          const draftRaw = window.localStorage.getItem(storageKey + ":draft");
+          const legacyDraft =
+            sync.accountId === null && waveTwoPrivate.includes(test.slug)
+              ? window.localStorage.getItem(legacyStorageKey + ":draft")
+              : null;
+          const raw: unknown = JSON.parse(draftRaw ?? legacyDraft ?? "null");
+          if (raw && typeof raw === "object") {
+            const draft = raw as Record<string, unknown>;
+            const valid: Record<string, number> = {};
+            for (const item of test.items) {
+              const value = draft[item.id];
+              if (
+                typeof value === "number" &&
+                Number.isInteger(value) &&
+                value >= test.scale.min &&
+                value <= test.scale.max
+              )
+                valid[item.id] = value;
+            }
+            setAnswers(valid);
+            setPhase("quiz");
+          } else if (privateResult && sync.accountId === null) {
+            // Unscoped legacy results have no attempt identity. They remain
+            // viewable, but are not silently inserted as a new account row.
+            const legacy = window.localStorage.getItem(legacyStorageKey);
+            const previous = legacy ? decodeAnswers(test.items, legacy, test.scale) : null;
+            if (previous) {
+              setAnswers(previous);
+              setPhase("results");
             }
           }
         }
-      } catch {
-        /* optional local storage */
-      }
-      setStorageReady(true);
-      return;
-    }
-    if (!privateResult || retake) return;
-    try {
-      const stored = window.localStorage.getItem(storageKey);
-      const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
-      if (restored) {
-        setAnswers(restored);
-        setPhase("results");
       }
     } catch {
-      /* Results remain usable without storage. */
+      /* Optional local storage; an explicit new submission remains usable. */
     }
+    setStorageReady(true);
   }, [
-    privateResult,
-    storageKey,
-    test,
+    canComplete,
+    sync.accountId,
+    sharedAnswers,
     retake,
-    autosave,
-    navigate,
+    storageKey,
+    legacyStorageKey,
+    test,
     person,
-    automaticCompletion,
-    completionReady,
+    privateResult,
+    sourceName,
+    navigate,
   ]);
 
   useEffect(() => {
-    if (!autosave || !storageReady || phase !== "quiz") return;
+    if (!storageReady || phase !== "quiz") return;
     try {
       window.localStorage.setItem(storageKey + ":draft", JSON.stringify(answers));
     } catch {
       /* optional local storage */
     }
-  }, [autosave, storageReady, phase, storageKey, answers]);
+  }, [storageReady, phase, storageKey, answers]);
 
   const answered = test.items.filter((q) => answers[q.id] != null).length;
   const complete = answered === test.items.length;
@@ -1033,172 +1023,75 @@ function TestFlow({
   );
 
   useEffect(() => {
-    if (
-      !automaticCompletion ||
-      sync.status !== "ready" ||
-      phase !== "results" ||
-      !completion ||
-      !scores
-    )
-      return;
-    if (!sameAssessmentScores(completion.scores, scores)) return;
-    if (completion.saved) {
-      setSaveStatus("saved");
-      setAdded(true);
-      return;
-    }
-    const attempt = `${completion.id}:${retryCompletion}`;
-    if (attempted.current === attempt) return;
-    attempted.current = attempt;
-    setSaveStatus("saving");
-    const persist = async () => {
-      try {
-        // Account Saved Assessments are Person 1 only. Person 2 belongs to the
-        // existing Dossier profile and must never overwrite Person 1.
-        if (person === 2 && !getSession().p2) throw new Error("Person 2 profile unavailable.");
-        if (sync.accountId && person === 1) {
-          await save({
-            data: {
-              assessmentSlug: test.slug,
-              displayLabel: test.name,
-              scores,
-              completionId: completion.id,
-              expectedAccountId: sync.accountId,
-            },
-          });
-        }
-        setSession((current) => {
-          const subject = person === 2 ? current.p2 : current.p1;
-          if (!subject) return current;
-          const next = {
-            ...subject,
-            assessmentResults: { ...subject.assessmentResults, [test.slug]: scores },
-            assessmentSources: { ...subject.assessmentSources, [test.slug]: test.name },
-          };
-          return {
-            ...current,
-            ...(person === 2 ? { p2: next } : { p1: next }),
-            dossier: undefined,
-          };
-        });
-        const saved = { ...completion, saved: true };
-        writeAssessmentCompletion(storageKey, saved);
-        setCompletion(saved);
-        setAdded(true);
-        setSaveStatus("saved");
-      } catch {
-        setSaveStatus("error");
-      }
+    const refreshStatus = () => {
+      const entry =
+        completion &&
+        listAssessmentAttempts().find(
+          (attempt) => attempt.id === completion.id && attempt.accountId === sync.accountId,
+        );
+      setSaveStatus(
+        entry
+          ? attemptIsSaved(entry)
+            ? "saved"
+            : "pending"
+          : completion?.saved
+            ? "saved"
+            : "view-only",
+      );
     };
-    void persist();
-  }, [
-    automaticCompletion,
-    sync.status,
-    sync.accountId,
-    phase,
-    completion,
-    scores,
-    retryCompletion,
-    person,
-    save,
-    storageKey,
-    test.name,
-    test.slug,
-  ]);
+    refreshStatus();
+    window.addEventListener(assessmentAttemptsEvent, refreshStatus);
+    window.addEventListener("storage", refreshStatus);
+    return () => {
+      window.removeEventListener(assessmentAttemptsEvent, refreshStatus);
+      window.removeEventListener("storage", refreshStatus);
+    };
+  }, [completion, sync.accountId]);
 
-  const finish = () => {
-    if (!complete || (automaticCompletion && (!scores || sync.status !== "ready"))) return;
-    if (automaticCompletion && scores) {
-      const next = createAssessmentCompletion(test.slug, scores);
-      writeAssessmentCompletion(storageKey, next);
-      setCompletion(next);
-      setSaveStatus("idle");
-    }
-    const encoded = encodeAnswers(test.items, answers);
-    if (privateResult) {
+  const finishAnswers = (nextAnswers: Record<string, number>) => {
+    if (submitting.current || !canComplete) return;
+    const encoded = encodeAnswers(test.items, nextAnswers);
+    if (!decodeAnswers(test.items, encoded, test.scale)) return;
+    submitting.current = true;
+    try {
+      const nextScores = scoreTest(test, nextAnswers);
+      const receipt = registerAssessmentAttempt(
+        test.slug,
+        nextScores,
+        sync.accountId,
+        person,
+        sourceName,
+      );
+      writeAssessmentCompletion(storageKey, receipt);
+      setCompletion(receipt);
       try {
         window.localStorage.setItem(storageKey, encoded);
-        if (autosave) window.localStorage.removeItem(storageKey + ":draft");
+        window.localStorage.removeItem(storageKey + ":draft");
       } catch {
         /* optional storage */
       }
+      setAnswers(nextAnswers);
       setPhase("results");
-      return;
+    } catch {
+      submitting.current = false;
+      setSaveStatus("error");
+      setAnswers(nextAnswers);
+      setPhase("results");
     }
-    void navigate({
-      to: "/tests/$slug",
-      params: { slug: test.slug },
-      search: { r: encoded, person },
-      replace: true,
-    });
-    setPhase("results");
+  };
+  const finish = () => {
+    if (complete) finishAnswers(answers);
   };
 
   const share = async () => {
-    const url = window.location.href;
     try {
-      await navigator.clipboard.writeText(url);
+      const url = new URL(window.location.href);
+      url.searchParams.set("r", encodeAnswers(test.items, answers));
+      url.searchParams.delete("retake");
+      await navigator.clipboard.writeText(url.toString());
       setCopied(true);
     } catch {
       setCopied(false);
-    }
-  };
-
-  const addToDossier = () => {
-    if (sync.status !== "ready") return;
-    if (person === 2 && !getSession().p2) return;
-    if (test.dossierPatch && scores) {
-      const patch = test.dossierPatch(scores);
-      const sourceName =
-        test.slug === "big-five"
-          ? "Mini-IPIP · 20 items"
-          : test.slug === "resilience" && test.items.length === 12
-            ? "Exploratory Resilience Reflection · v2 (12 original items)"
-            : test.slug === "attachment-style"
-              ? "Library Attachment · two dimensions"
-              : test.slug === "dark-triad"
-                ? "Short Dark Triad (SD3) · 27 items"
-                : autosave
-                  ? `${test.name} · ${test.items.length} original items`
-                  : test.name;
-      setSession((s) =>
-        person === 2
-          ? {
-              ...s,
-              p2: s.p2
-                ? {
-                    ...s.p2,
-                    ...patch,
-                    assessmentResults: {
-                      ...s.p2.assessmentResults,
-                      ...patch.assessmentResults,
-                    },
-                    assessmentSources: {
-                      ...s.p2.assessmentSources,
-                      [test.slug]: sourceName,
-                    },
-                  }
-                : s.p2,
-              dossier: undefined,
-            }
-          : {
-              ...s,
-              p1: {
-                ...s.p1,
-                ...patch,
-                assessmentResults: {
-                  ...s.p1.assessmentResults,
-                  ...patch.assessmentResults,
-                },
-                assessmentSources: {
-                  ...s.p1.assessmentSources,
-                  [test.slug]: sourceName,
-                },
-              },
-              dossier: undefined,
-            },
-      );
-      setAdded(true);
     }
   };
 
@@ -1214,16 +1107,18 @@ function TestFlow({
           <Intro
             test={test}
             onStart={() => setPhase("quiz")}
-            startDisabled={automaticCompletion && (!storageReady || sync.status !== "ready")}
+            startDisabled={!storageReady || !canComplete}
           />
         ) : null}
-        {automaticCompletion && sync.status !== "ready" && (
+        {sync.status !== "ready" && (
           <p className="mt-4 text-sm text-muted-foreground" role="status">
             {sync.status === "loading" ? (
               "Loading your profile…"
             ) : (
               <>
-                Could not load your profile.{" "}
+                {canComplete
+                  ? "Account profile temporarily unavailable. Completed results will be kept locally until sync is restored."
+                  : "Could not verify your profile."}{" "}
                 <button className="text-primary underline" onClick={sync.retry}>
                   Retry
                 </button>
@@ -1238,16 +1133,7 @@ function TestFlow({
               {test.name}
             </SectionTitle>
             <PerceptualInkblotAssessment
-              onComplete={(result) => {
-                const nextAnswers = inkblotResponsesToAnswers(result.responses);
-                setAnswers(nextAnswers);
-                try {
-                  window.localStorage.setItem(storageKey, encodeAnswers(test.items, nextAnswers));
-                } catch {
-                  /* Results remain usable without local storage. */
-                }
-                setPhase("results");
-              }}
+              onComplete={(result) => finishAnswers(inkblotResponsesToAnswers(result.responses))}
             />
           </div>
         ) : null}
@@ -1258,19 +1144,7 @@ function TestFlow({
               {test.name}
             </SectionTitle>
 
-            <RelationalApperceptionAssessment
-              onComplete={(nextAnswers) => {
-                setAnswers(nextAnswers);
-
-                try {
-                  window.localStorage.setItem(storageKey, encodeAnswers(test.items, nextAnswers));
-                } catch {
-                  /* Results remain usable without local storage. */
-                }
-
-                setPhase("results");
-              }}
-            />
+            <RelationalApperceptionAssessment onComplete={finishAnswers} />
           </div>
         ) : null}
 
@@ -1280,19 +1154,7 @@ function TestFlow({
               {test.name}
             </SectionTitle>
 
-            <SymbolicMetaphorAssessment
-              onComplete={(nextAnswers) => {
-                setAnswers(nextAnswers);
-
-                try {
-                  window.localStorage.setItem(storageKey, encodeAnswers(test.items, nextAnswers));
-                } catch {
-                  /* Results remain usable without local storage. */
-                }
-
-                setPhase("results");
-              }}
-            />
+            <SymbolicMetaphorAssessment onComplete={finishAnswers} />
           </div>
         ) : null}
 
@@ -1369,7 +1231,7 @@ function TestFlow({
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <CButton disabled={!complete} onClick={finish}>
+              <CButton disabled={!complete || !canComplete} onClick={finish}>
                 See my results
               </CButton>
               {!complete ? (
@@ -1388,34 +1250,37 @@ function TestFlow({
             answers={answers}
             person={person}
             copied={copied}
-            added={added}
+            added={saveStatus === "saved" || saveStatus === "pending"}
             onShare={() => void share()}
-            onAdd={addToDossier}
             saveStatus={saveStatus}
-            onSave={() =>
-              automaticCompletion ? setRetryCompletion((value) => value + 1) : void saveToAccount()
-            }
-            onRetake={() => {
-              if (privateResult) {
-                try {
-                  window.localStorage.removeItem(storageKey);
-                  if (autosave) window.localStorage.removeItem(storageKey + ":draft");
-                } catch {
-                  /* optional storage */
-                }
+            onSave={() => {
+              if (saveStatus === "error") finishAnswers(answers);
+              else {
+                retryAssessmentAttempts();
+                if (sync.status === "error") sync.retry();
               }
-              setSaveStatus("idle");
+            }}
+            onRetake={() => {
+              try {
+                window.localStorage.removeItem(storageKey);
+                window.localStorage.removeItem(storageKey + ":completion");
+                window.localStorage.setItem(storageKey + ":draft", "{}");
+              } catch {
+                /* optional storage */
+              }
+              submitting.current = false;
+              setSaveStatus("view-only");
               setCompletion(null);
               setCopied(false);
-              setAdded(false);
               setAnswers({});
               setPhase("quiz");
-              void navigate({
-                to: "/tests/$slug",
-                params: { slug: test.slug },
-                search: { r: undefined, person },
-                replace: true,
-              });
+              if (r || retake)
+                void navigate({
+                  to: "/tests/$slug",
+                  params: { slug: test.slug },
+                  search: { r: undefined, person, retake: true },
+                  replace: true,
+                });
             }}
           />
         ) : null}
@@ -2004,10 +1869,10 @@ function Intro({
             <span className="text-primary/80">Time:</span> {test.minutes}
           </span>
           <span>
-            <span className="text-primary/80">Privacy:</span>{" "}
-            {usesAssessmentCompletion(test.slug)
-              ? "scored in your browser; completed scores are automatically saved to your Dossier and signed-in account (Person 1), or kept on this browser for guests."
-              : "scored in your browser; results are sent only if you choose to save them"}
+            <span className="text-primary/80">Privacy:</span> Scored in your browser. Completed
+            results automatically save to your Dossier. Person 1 guest attempts stay on this browser
+            until you sign in, when they sync to that account. Only complete assessments that belong
+            to you on shared devices.
           </span>
         </div>
         {test.disclaimer ? (
@@ -2221,7 +2086,6 @@ function Results({
   copied,
   added,
   onShare,
-  onAdd,
   onRetake,
   saveStatus,
   onSave,
@@ -2233,9 +2097,8 @@ function Results({
   copied: boolean;
   added: boolean;
   onShare: () => void;
-  onAdd: () => void;
   onRetake: () => void;
-  saveStatus: "idle" | "saving" | "saved" | "error" | "sign-in";
+  saveStatus: "pending" | "saved" | "view-only" | "error";
   onSave: () => void;
 }) {
   const session = useSession();
@@ -2825,81 +2688,40 @@ function Results({
         </p>
       ) : null}
 
-      {automaticCompletion ? (
-        <div className="panel p-6" role="status">
-          <h3 className="font-display text-xl text-gold">
-            {saveStatus === "saved" ? "Automatically saved" : "Automatic saving"}
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {saveStatus === "saved"
-              ? person === 2
-                ? "Added to Person 2 in your Dossier."
-                : sync.accountId
-                  ? "Saved to your account and added to your Dossier."
-                  : "Saved in this browser and added to your local Dossier."
-              : saveStatus === "error"
-                ? "Could not finish saving. Your completed result is still available here."
-                : "Saving your completed result…"}
-          </p>
-          {saveStatus === "error" && (
-            <button className="mt-3 text-sm text-primary underline" onClick={onSave}>
+      <div className="text-sm text-muted-foreground" role="status">
+        {saveStatus === "saved" ? (
+          <span className="text-primary">Saved to Dossier ✓</span>
+        ) : saveStatus === "pending" ? (
+          <>
+            Completed result available on this device. Account/Dossier sync pending.{" "}
+            <button className="text-primary underline" onClick={onSave}>
+              Retry sync
+            </button>
+          </>
+        ) : saveStatus === "error" ? (
+          <>
+            Could not save this result.{" "}
+            <button className="text-primary underline" onClick={onSave}>
               Retry saving
             </button>
-          )}
-          {sync.accountId && sync.saveError && (
-            <p className="mt-3 text-sm text-destructive">
-              Dossier sync failed.{" "}
-              <button className="text-primary underline" onClick={sync.retry}>
-                Retry Dossier sync
-              </button>
-            </p>
-          )}
-          {sync.saving && !sync.saveError && (
-            <p className="mt-2 text-xs text-muted-foreground">Syncing Dossier changes…</p>
-          )}
-          {person === 1 && saveStatus === "saved" && (
-            <Link
-              to="/saved-assessments"
-              className="mt-3 inline-block text-sm text-primary underline"
-            >
-              View Saved Assessments →
-            </Link>
-          )}
-        </div>
-      ) : (
-        <div className="panel p-6">
-          <h3 className="font-display text-xl text-foreground">Keep this result</h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Save to your account to access this assessment on other devices. The free results and
-            Add to Dossier option remain available without saving.
+          </>
+        ) : (
+          "Viewing an existing or shared result. No new attempt was created."
+        )}
+        {sync.accountId && sync.saveError && (
+          <p className="mt-2 text-destructive">
+            Dossier sync failed.{" "}
+            <button className="text-primary underline" onClick={sync.retry}>
+              Retry Dossier sync
+            </button>
           </p>
-          <button
-            type="button"
-            disabled={saveStatus === "saving" || saveStatus === "saved"}
-            onClick={onSave}
-            className="mt-4 rounded-full border border-primary px-5 py-2 text-sm text-primary disabled:opacity-50"
-          >
-            {saveStatus === "saving"
-              ? "Saving…"
-              : saveStatus === "saved"
-                ? "Saved to account"
-                : "Save to my assessments"}
-          </button>
-          {saveStatus === "sign-in" ? (
-            <p className="mt-3 text-sm text-muted-foreground">
-              <Link to="/sign-in" className="text-primary">
-                Sign in
-              </Link>{" "}
-              to save this result.
-            </p>
-          ) : null}
-          {saveStatus === "error" ? (
-            <p role="alert" className="mt-3 text-sm text-destructive">
-              Could not save this result. Please try again.
-            </p>
-          ) : null}
-        </div>
-      )}
+        )}
+        {person === 1 && (saveStatus === "saved" || saveStatus === "pending") && (
+          <Link to="/saved-assessments" className="ml-3 text-primary underline">
+            View Saved Assessments →
+          </Link>
+        )}
+      </div>
 
       <div className="panel p-6 sm:p-8">
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">THE DOSSIER CONNECTION</p>
@@ -2938,14 +2760,6 @@ function Results({
                 : "Dossier unavailable. Reload to retry."}
             </p>
           )}
-          {!automaticCompletion && (
-            <CButton
-              onClick={onAdd}
-              disabled={sync.status !== "ready" || added || (person === 2 && !session.p2)}
-            >
-              {added ? "Added to Dossier ✓" : "Add this result to my Cosmic Dossier"}
-            </CButton>
-          )}
           {added ? (
             <>
               <Link
@@ -2969,6 +2783,7 @@ function Results({
           DISSOCIATION_SLUG,
           CODEPENDENCY_SLUG,
           "psychopathy-traits",
+          "narcissistic-dynamics",
           "emotional-identity-flux",
           "dimensional-personality-style",
           "perceptual-inkblot",
@@ -2984,11 +2799,7 @@ function Results({
             {copied ? "Link copied" : "Share my result"}
           </CButton>
         ) : null}
-        <CButton
-          variant="ghost"
-          onClick={onRetake}
-          disabled={automaticCompletion && saveStatus !== "saved"}
-        >
+        <CButton variant="ghost" onClick={onRetake}>
           Take it again
         </CButton>
       </div>
@@ -3125,7 +2936,7 @@ const attachmentFaqs = [
   {
     question: "Is this adult attachment style test free?",
     answer:
-      "Yes. The 28-question Adult Attachment Style Test is free to take, and you can read your anxiety and avoidance scores, attachment quadrant, and personalized interpretation without paying. You can also add the result to your Cosmic Dossier. Creating an account is optional for taking the test; account saving is a separate feature.",
+      "Yes. The 28-question Adult Attachment Style Test is free to take, and you can read your anxiety and avoidance scores, attachment quadrant, and personalized interpretation without paying. Completed results automatically save to your Cosmic Dossier. Creating an account is optional; sign in to sync your Person 1 attempts.",
   },
   {
     question: "How accurate is an 28-question attachment test?",
@@ -3484,7 +3295,7 @@ const bigFiveFaqs = [
   {
     question: "Is this Big Five personality test free?",
     answer:
-      "Yes. You can complete all 20 Mini-IPIP questions and view your five trait scores, behavioral interpretations, and cross-trait insights without paying. No account is required to take the test. You can also add your results to a Cosmic Dossier; optional account saving and other site features are separate from the free assessment.",
+      "Yes. You can complete all 20 Mini-IPIP questions and view your five trait scores, behavioral interpretations, and cross-trait insights without paying. No account is required to take the test. Completed results automatically save to your Cosmic Dossier; sign in to sync your Person 1 attempts.",
   },
   {
     question: "How accurate is a 20-question Mini-IPIP Big Five test?",

@@ -19,7 +19,7 @@ export function usesAssessmentCompletion(slug: string) {
 function validateScores(slug: string, scores: Record<string, number>) {
   if (slug === SCHEMA_MODES_SLUG) schemaModesFromScores(scores);
   else if (slug === MACHIAVELLIAN_STRATEGY_SLUG) machiavellianStrategyFromScores(scores);
-  else throw new RangeError("Unsupported automatic assessment completion.");
+  else z.record(z.number().finite().min(0).max(100)).parse(scores);
 }
 
 // Keep legacy Schema Modes keys unchanged and prevent cross-account restoration.

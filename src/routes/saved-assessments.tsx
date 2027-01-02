@@ -1,16 +1,21 @@
 import { MachiavellianStrategyResults } from "@/components/assessments/MachiavellianStrategyResults";
-import {
-  MACHIAVELLIAN_STRATEGY_SLUG,
-  MACHIAVELLIAN_STRATEGY_TEST,
-} from "@/lib/tests/machiavellian-strategy";
+import { MACHIAVELLIAN_STRATEGY_SLUG } from "@/lib/tests/machiavellian-strategy";
 import { SchemaModesResults } from "@/components/assessments/SchemaModesResults";
 import { useDossierSync } from "@/lib/dossier-sync-context";
-import { SCHEMA_MODES_SLUG, SCHEMA_MODES_TEST } from "@/lib/tests/schema-modes";
+import { SCHEMA_MODES_SLUG } from "@/lib/tests/schema-modes";
 import {
   readAssessmentCompletion,
   assessmentStorageKey,
   type AssessmentCompletion,
 } from "@/lib/assessment-completion";
+import {
+  assessmentAttemptsEvent,
+  attemptIsSaved,
+  discardAssessmentAttempt,
+  listAssessmentAttempts,
+  retryAssessmentAttempts,
+  type AssessmentAttempt,
+} from "@/lib/assessment-autosave";
 import { DossierHydrationGate } from "@/components/cosmic/DossierSyncProvider";
 import { Bar } from "@/components/cosmic/ui";
 import { PsychopathyTraitsResults } from "@/components/assessments/PsychopathyTraitsResults";
@@ -24,14 +29,14 @@ import {
   perceptualCoverageReflection,
   perceptualUnavailableLabel,
 } from "@/lib/tests/perceptual-inkblot";
-import { bandFor as perceptualBandFor } from "@/lib/tests/types";
+import { bandFor as perceptualBandFor, decodeAnswers, scoreTest } from "@/lib/tests/types";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { deleteSavedAssessment, listSavedAssessments } from "@/lib/saved-assessments.functions";
 import { getCurrentAccount } from "@/lib/auth.functions";
 import { canGenerateDossier, setSession, useSession } from "@/lib/session";
-import { TEST_CATEGORIES, testBySlug } from "@/lib/tests";
+import { TEST_CATEGORIES, TESTS, testBySlug } from "@/lib/tests";
 import { saveAssessmentSchema } from "@/lib/saved-assessments-validation";
 
 export const Route = createFileRoute("/saved-assessments")({
@@ -41,31 +46,138 @@ export const Route = createFileRoute("/saved-assessments")({
       { name: "robots", content: "noindex, nofollow, noarchive" },
     ],
   }),
-  component: () => (
-    <DossierHydrationGate>
-      <SavedAssessmentsScope />
-    </DossierHydrationGate>
-  ),
+  component: SavedAssessmentsScope,
 });
 
 function SavedAssessmentsScope() {
   const sync = useDossierSync();
-  return sync.accountId ? <SavedAssessmentsPage /> : <GuestSavedAssessments />;
+  if (sync.status === "error" && sync.accountId)
+    return <OfflineSavedAssessments accountId={sync.accountId} />;
+  return (
+    <DossierHydrationGate>
+      {sync.accountId ? <SavedAssessmentsPage /> : <GuestSavedAssessments />}
+    </DossierHydrationGate>
+  );
+}
+
+type SavedAssessment = Awaited<ReturnType<typeof listSavedAssessments>>[number];
+
+function localRow(attempt: AssessmentAttempt): SavedAssessment {
+  return {
+    id: attempt.id,
+    assessment_slug: attempt.slug,
+    display_label: attempt.displayLabel,
+    source_label: attempt.sourceLabel,
+    result_version: 1,
+    scores: attempt.scores,
+    dossier_patch_json: "{}",
+    created_at: attempt.createdAt,
+  };
+}
+
+function useLocalAttempts(accountId: string | null) {
+  const [attempts, setAttempts] = useState<AssessmentAttempt[]>([]);
+  useEffect(() => {
+    const refresh = () =>
+      setAttempts(
+        listAssessmentAttempts()
+          .filter((entry) => entry.person === 1 && entry.accountId === accountId)
+          .reverse(),
+      );
+    refresh();
+    window.addEventListener(assessmentAttemptsEvent, refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener(assessmentAttemptsEvent, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, [accountId]);
+  return attempts;
+}
+
+function OfflineSavedAssessments({ accountId }: { accountId: string }) {
+  const sync = useDossierSync();
+  const attempts = useLocalAttempts(accountId);
+  return (
+    <main className="mx-auto min-h-screen max-w-4xl px-6 py-24">
+      <h1 className="font-display text-4xl text-gold">Saved Assessments</h1>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Account storage is temporarily unavailable. Results retained on this browser are shown
+        below.
+        <button className="ml-2 text-primary underline" onClick={sync.retry}>
+          Retry account sync
+        </button>
+      </p>
+      {attempts.map((attempt) => (
+        <LocalResult key={attempt.id} item={localRow(attempt)} pending={!attemptIsSaved(attempt)} />
+      ))}
+    </main>
+  );
 }
 
 function GuestSavedAssessments() {
+  const attempts = useLocalAttempts(null);
   const [completions, setCompletions] = useState<
     { slug: string; completion: AssessmentCompletion }[]
   >([]);
   const [loaded, setLoaded] = useState(false);
+  const [legacy, setLegacy] = useState<SavedAssessment[]>([]);
   useEffect(() => {
+    // Preserve the legacy scoped receipts, without inventing a new attempt ID.
     const local = [SCHEMA_MODES_SLUG, MACHIAVELLIAN_STRATEGY_SLUG].flatMap((slug) => {
       const completion = readAssessmentCompletion(slug, assessmentStorageKey(slug, null, 1));
       return completion ? [{ slug, completion }] : [];
     });
     setCompletions(local);
+    // Pre-upgrade unscoped private results had encoded answers, but no attempt
+    // identity or completion date. Display them locally without creating rows.
+    const existing = TESTS.flatMap((definition): SavedAssessment[] => {
+      try {
+        const key =
+          definition.slug === "intolerance-of-uncertainty"
+            ? "cosmic-uncertainty-v1:1"
+            : `cosmic-${definition.slug}-v1:1`;
+        const stored = localStorage.getItem(key);
+        const answers = stored && decodeAnswers(definition.items, stored, definition.scale);
+        if (!answers) return [];
+        const scores = scoreTest(definition, answers);
+        if (!saveAssessmentSchema.safeParse({ assessmentSlug: definition.slug, scores }).success)
+          return [];
+        return [
+          {
+            id: `legacy-${definition.slug}`,
+            assessment_slug: definition.slug,
+            display_label: definition.name,
+            result_version: 1,
+            scores,
+            source_label: null,
+            dossier_patch_json: "{}",
+            created_at: "",
+          },
+        ];
+      } catch {
+        return [];
+      }
+    });
+    setLegacy(existing);
     setLoaded(true);
   }, []);
+  const rows = [
+    ...attempts.map(localRow),
+    ...legacy,
+    ...completions
+      .filter(({ completion }) => !attempts.some((a) => a.id === completion.id))
+      .map(({ slug, completion }): SavedAssessment => ({
+        id: completion.id,
+        assessment_slug: slug,
+        display_label: testBySlug(slug)?.name ?? slug,
+        source_label: null,
+        result_version: 1,
+        scores: completion.scores,
+        dossier_patch_json: "{}",
+        created_at: completion.createdAt,
+      })),
+  ].sort((a, b) => b.created_at.localeCompare(a.created_at));
   return (
     <main className="mx-auto min-h-screen max-w-4xl px-6 py-24">
       <Link to="/tests" className="text-sm text-primary hover:text-gold">
@@ -73,60 +185,40 @@ function GuestSavedAssessments() {
       </Link>
       <h1 className="mt-5 font-display text-4xl text-gold">Saved Assessments</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Your latest automatically saved local results are kept in this browser. Guest results are
-        not automatically synced to an account.{" "}
+        Completed attempts are kept in this browser. New Person 1 attempts will sync automatically
+        when you{" "}
         <Link to="/sign-in" className="text-primary underline">
-          Sign in
-        </Link>{" "}
-        to access your account's saved assessments.
+          sign in
+        </Link>
+        . Sign in only to your own account.
       </p>
       {!loaded ? (
         <p className="mt-8 text-sm" role="status">
           Loading local results…
         </p>
-      ) : completions.length ? (
-        completions.map(({ slug, completion }) => {
-          const test = slug === SCHEMA_MODES_SLUG ? SCHEMA_MODES_TEST : MACHIAVELLIAN_STRATEGY_TEST;
-          return (
-            <article key={slug} className="panel mt-8 p-6" data-assessment-category={test.category}>
-              <p className="assessment-label tracking-cosmic mb-2 text-xs">{test.category}</p>
-              <h2 className="font-display text-2xl text-gold">{test.name}</h2>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Completed {new Date(completion.createdAt).toLocaleDateString()} · This browser only
-              </p>
-              {!completion.saved && (
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Return to the result to finish adding it to your Dossier.
-                </p>
-              )}
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  to="/tests/$slug"
-                  params={{ slug }}
-                  search={{ r: undefined, person: 1 }}
-                  className="text-sm text-primary underline"
-                >
-                  Open result
-                </Link>
-                <Link
-                  to="/tests/$slug"
-                  params={{ slug }}
-                  search={{ r: undefined, person: 1, retake: true }}
-                  className="text-sm text-primary underline"
-                >
-                  Retake
-                </Link>
-              </div>
-              <div className="mt-5">
-                {slug === SCHEMA_MODES_SLUG ? (
-                  <SchemaModesResults scores={completion.scores} />
-                ) : (
-                  <MachiavellianStrategyResults scores={completion.scores} />
-                )}
-              </div>
-            </article>
-          );
-        })
+      ) : rows.length ? (
+        rows.map((item) => (
+          <LocalResult
+            key={item.id}
+            item={item}
+            {...(attempts.some((attempt) => attempt.id === item.id)
+              ? {
+                  onDiscard: () => {
+                    if (
+                      window.confirm(
+                        "Delete this saved attempt from this browser? It will not sync to your account.",
+                      )
+                    ) {
+                      discardAssessmentAttempt(item.id, null);
+                      setCompletions((entries) =>
+                        entries.filter(({ completion }) => completion.id !== item.id),
+                      );
+                    }
+                  },
+                }
+              : {})}
+          />
+        ))
       ) : (
         <div className="panel mt-8 p-6">
           <p>No locally saved automatic assessment results yet.</p>
@@ -139,7 +231,66 @@ function GuestSavedAssessments() {
   );
 }
 
-type SavedAssessment = Awaited<ReturnType<typeof listSavedAssessments>>[number];
+function LocalResult({
+  item,
+  pending = false,
+  onDiscard,
+}: {
+  item: SavedAssessment;
+  pending?: boolean;
+  onDiscard?: () => void;
+}) {
+  const [view, setView] = useState(false);
+  const sync = useDossierSync();
+  return (
+    <article
+      className="panel mt-6 p-6"
+      id={`saved-${item.id}`}
+      data-assessment-category={testBySlug(item.assessment_slug)?.category}
+    >
+      <p className="assessment-label tracking-cosmic mb-2 text-xs">
+        {testBySlug(item.assessment_slug)?.category}
+      </p>
+      <h2 className="font-display text-2xl text-gold">{item.display_label}</h2>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {item.created_at
+          ? `Completed ${new Date(item.created_at).toLocaleDateString()}`
+          : "Existing local result"}{" "}
+        · {pending ? "Sync pending" : "This browser only"}
+      </p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button className="text-sm text-primary underline" onClick={() => setView(!view)}>
+          {view ? "Hide Results" : "View Results"}
+        </button>
+        <Link
+          to="/tests/$slug"
+          params={{ slug: item.assessment_slug }}
+          search={{ r: undefined, person: 1, retake: true }}
+          className="text-sm text-primary underline"
+        >
+          Retake
+        </Link>
+        {onDiscard && (
+          <button className="text-sm text-muted-foreground underline" onClick={onDiscard}>
+            Delete local result
+          </button>
+        )}
+        {pending && (
+          <button
+            className="text-sm text-primary underline"
+            onClick={() => {
+              retryAssessmentAttempts();
+              if (sync.status === "error") sync.retry();
+            }}
+          >
+            Retry sync
+          </button>
+        )}
+      </div>
+      {view && <SavedResult item={item} />}
+    </article>
+  );
+}
 
 function darkTriadSource(item: SavedAssessment) {
   if (item.assessment_slug !== "dark-triad") return undefined;
@@ -150,6 +301,8 @@ function darkTriadSource(item: SavedAssessment) {
 
 function SavedAssessmentsPage() {
   const session = useSession();
+  const sync = useDossierSync();
+  const localAttempts = useLocalAttempts(sync.accountId);
   const [viewId, setViewId] = useState<string | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
   const load = useServerFn(listSavedAssessments);
@@ -162,6 +315,10 @@ function SavedAssessmentsPage() {
   const [needsSignIn, setNeedsSignIn] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
 
+  const cloudSignature = localAttempts
+    .filter((entry) => entry.cloudSaved)
+    .map((entry) => entry.id)
+    .join(",");
   useEffect(() => {
     let active = true;
     void load()
@@ -185,8 +342,12 @@ function SavedAssessmentsPage() {
     return () => {
       active = false;
     };
-  }, [load, getAccount]);
+  }, [load, getAccount, cloudSignature]);
 
+  const pending = localAttempts.filter(
+    (entry) =>
+      (status === "error" || !attemptIsSaved(entry)) && !items.some((row) => row.id === entry.id),
+  );
   const categoryFor = (item: SavedAssessment) =>
     testBySlug(item.assessment_slug)?.category ?? "Other";
   const filteredItems =
@@ -241,6 +402,7 @@ function SavedAssessmentsPage() {
     try {
       const result = await remove({ data: { id: item.id } });
       if (!result.deleted) throw new Error("Result was not deleted.");
+      discardAssessmentAttempt(item.id, sync.accountId);
       setItems((current) => current.filter((row) => row.id !== item.id));
     } catch {
       setError("Couldn't delete this result. Please try again.");
@@ -256,10 +418,14 @@ function SavedAssessmentsPage() {
       </Link>
       <h1 className="mt-5 font-display text-4xl text-gold">Saved Assessments</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Your account's saved results, available across devices. Adding a result applies the
-        assessment to Person 1 in your dossier; it doesn't overwrite your other assessments. Missing
-        assessment domains are restored automatically when you sign in.
+        Your account's saved results, available across devices. New attempts automatically update
+        your Dossier. Adding an older result applies the assessment to Person 1 in your dossier; it
+        doesn't overwrite your other assessments. Missing assessment domains are restored
+        automatically when you sign in.
       </p>
+      {pending.map((attempt) => (
+        <LocalResult key={attempt.id} item={localRow(attempt)} pending={!attemptIsSaved(attempt)} />
+      ))}
       {error ? (
         <p role="alert" className="mt-5 text-sm text-destructive">
           {error}

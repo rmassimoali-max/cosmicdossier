@@ -5,6 +5,7 @@ let dossier = null;
 const saved = [];
 const assessmentSlug = process.env.FIXTURE_ASSESSMENT_SLUG || "schema-modes";
 let simulateLostResponse = true;
+let simulateUnavailable = process.env.FIXTURE_FAIL_FIRST_SAVE === "1";
 const originalFetch = globalThis.fetch;
 
 globalThis.fetch = async (input, init) => {
@@ -31,7 +32,15 @@ globalThis.fetch = async (input, init) => {
       if (saved.some((row) => row.id === body.id)) {
         return Response.json({ message: "Duplicate primary key" }, { status: 409 });
       }
-      const row = { ...body, created_at: new Date().toISOString(), source_label: null };
+      if (simulateUnavailable) {
+        simulateUnavailable = false;
+        return Response.json({ message: "Temporarily unavailable" }, { status: 503 });
+      }
+      const row = {
+        ...body,
+        created_at: body.created_at ?? new Date().toISOString(),
+        source_label: body.source_label ?? null,
+      };
       saved.push(row);
       if (simulateLostResponse) {
         simulateLostResponse = false;

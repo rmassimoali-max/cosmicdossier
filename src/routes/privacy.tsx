@@ -52,7 +52,11 @@ function Page() {
             measurement, Cloudflare Turnstile for abuse prevention, and Resend for email. Website
             support submissions also generate a limited notification to our Gmail inbox without the
             visitor's message or email address. Some session and preference information is stored in
-            your browser.
+            your browser. New free assessment attempts automatically save in your browser and, for
+            Person 1, sync to your account when signed in. Unsynced guest attempts transfer to the
+            first account you sign into on this browser. Person 2 results are kept in the Dossier
+            profile, not your personal saved-assessment history. Use only your own account on shared
+            devices and clear browser storage when appropriate.
           </p>
         </section>
         <section>

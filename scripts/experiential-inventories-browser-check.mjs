@@ -94,16 +94,15 @@ if (browser)
       await page.getByRole("button", { name: /see.*result/i }).click();
       await page.getByRole("heading", { name: item.low, exact: true }).waitFor();
       assert.equal(await page.getByRole("button", { name: "Share my result" }).count(), 0);
-      assert.equal(await page.getByRole("button", { name: "Save to my assessments" }).count(), 1);
+      assert.equal(await page.getByRole("button", { name: "Save to my assessments" }).count(), 0);
       assert.equal(
         await page.getByRole("button", { name: "Add this result to my Cosmic Dossier" }).count(),
-        1,
+        0,
       );
       assert.equal(new URL(page.url()).searchParams.has("r"), false);
       await page.reload();
       await page.getByRole("heading", { name: item.low, exact: true }).waitFor();
-      await page.getByRole("button", { name: "Add this result to my Cosmic Dossier" }).click();
-      await page.getByRole("button", { name: "Added to Dossier ✓" }).waitFor();
+      await page.getByText("Saved to Dossier ✓", { exact: true }).waitFor();
       await page.getByRole("button", { name: "Take it again" }).click();
       await page.getByRole("button", { name: "Strongly Disagree", exact: true }).first().waitFor();
       console.log(

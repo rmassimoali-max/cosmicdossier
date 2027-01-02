@@ -45,17 +45,20 @@ async function authorizedRequest(
 }
 
 export const listSavedAssessments = createServerFn({ method: "GET" }).handler(async () => {
-  const { payload } = await authorizedRequest(
-    "?select=id,assessment_slug,display_label,result_version,scores,dossier_patch,source_label,created_at&order=created_at.desc&limit=100",
-    "GET",
-  );
-  return z
-    .array(rowSchema)
-    .parse(payload)
-    .map(({ dossier_patch, ...row }) => ({
-      ...row,
-      dossier_patch_json: JSON.stringify(dossier_patch),
-    }));
+  const rows: z.infer<typeof rowSchema>[] = [];
+  let page: z.infer<typeof rowSchema>[];
+  do {
+    const { payload } = await authorizedRequest(
+      `?select=id,assessment_slug,display_label,result_version,scores,dossier_patch,source_label,created_at&order=created_at.desc,id.desc&limit=100&offset=${rows.length}`,
+      "GET",
+    );
+    page = z.array(rowSchema).parse(payload);
+    rows.push(...page);
+  } while (page.length === 100);
+  return rows.map(({ dossier_patch, ...row }) => ({
+    ...row,
+    dossier_patch_json: JSON.stringify(dossier_patch),
+  }));
 });
 
 export const saveAssessment = createServerFn({ method: "POST" })
@@ -67,6 +70,10 @@ export const saveAssessment = createServerFn({ method: "POST" })
       ...(data.completionId ? { id: data.completionId } : {}),
       assessment_slug: data.assessmentSlug,
       display_label: data.displayLabel ?? null,
+      ...(data.sourceLabel ? { source_label: data.sourceLabel } : {}),
+      ...(data.completedAt && Date.parse(data.completedAt) <= Date.now() + 60_000
+        ? { created_at: data.completedAt }
+        : {}),
       result_version: 1,
       scores: data.scores,
       dossier_patch: patch,
