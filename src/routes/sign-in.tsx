@@ -76,6 +76,10 @@ function SignInPage() {
             ? "Use an email and password to create a free account. Your assessments remain free."
             : "Sign in to your Cosmic Dossier account with your email and password."}
         </p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Unsynced free Person 1 assessments completed on this browser automatically transfer to the
+          account you sign into. Only sign in if those attempts belong to you.
+        </p>
         {message && (
           <p role="status" className="mt-4 text-sm text-foreground">
             {message}

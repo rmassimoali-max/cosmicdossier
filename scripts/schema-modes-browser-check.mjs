@@ -96,7 +96,7 @@ try {
         await page.getByRole("button", { name: option, exact: true }).nth(i).click();
       }
       await page.getByRole("button", { name: "See my results" }).click();
-      await page.getByRole("heading", { name: "Automatically saved" }).waitFor();
+      await page.getByText("Saved to Dossier ✓", { exact: true }).waitFor();
       assert.equal(await page.getByRole("button", { name: "Save to my assessments" }).count(), 0);
       assert.equal(
         await page.getByRole("button", { name: "Add this result to my Cosmic Dossier" }).count(),
@@ -128,13 +128,14 @@ try {
     const receiptKey = "cosmic-schema-modes-v1:guest:1:completion";
     const id = await guest.evaluate((key) => JSON.parse(localStorage.getItem(key)).id, receiptKey);
     await guest.reload();
-    await guest.getByRole("heading", { name: "Automatically saved" }).waitFor();
+    await guest.getByText("Saved to Dossier ✓", { exact: true }).waitFor();
     assert.equal(
       await guest.evaluate((key) => JSON.parse(localStorage.getItem(key)).id, receiptKey),
       id,
     );
     await guest.goto(base + "/saved-assessments");
     await guest.getByRole("heading", { name: "Schema Modes Inventory" }).waitFor();
+    await guest.getByRole("button", { name: "View Results" }).click();
     await guest.getByRole("heading", { name: "Detached Protector Mode" }).waitFor();
     console.log(
       "PASS: guest completion, local Dossier, no confirmation, reload and saved-result breakdown",
@@ -151,7 +152,7 @@ try {
     await complete(account);
     await account.getByText("Syncing Dossier changes…").waitFor({ state: "hidden" });
     await account.reload();
-    await account.getByRole("heading", { name: "Automatically saved" }).waitFor();
+    await account.getByText("Saved to Dossier ✓", { exact: true }).waitFor();
     await account.goto(base + "/saved-assessments");
     await account.getByRole("button", { name: "View Results" }).click();
     assert.equal(

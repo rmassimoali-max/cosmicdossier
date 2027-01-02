@@ -5,7 +5,6 @@ import {
   MACHIAVELLIAN_STRATEGY_SLUG,
   machiavellianStrategyFromScores,
 } from "./tests/machiavellian-strategy";
-import { usesAssessmentCompletion } from "./assessment-completion";
 import { SCHEMA_MODES_SLUG, schemaModesFromScores } from "./tests/schema-modes";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validAgencyScores } from "./tests/locus-of-control-agency";
@@ -28,6 +27,8 @@ export const saveAssessmentSchema = z
     displayLabel: z.string().trim().max(100).optional(),
     scores: numericScores,
     completionId: z.string().uuid().optional(),
+    completedAt: z.string().datetime().optional(),
+    sourceLabel: z.string().trim().max(160).optional(),
     expectedAccountId: z.string().uuid().optional(),
   })
   .strict()
@@ -54,10 +55,8 @@ export const saveAssessmentSchema = z
       }
     }
     if (
-      (data.completionId || data.expectedAccountId) &&
-      (!usesAssessmentCompletion(data.assessmentSlug) ||
-        !data.completionId ||
-        !data.expectedAccountId)
+      (data.completionId || data.expectedAccountId || data.completedAt || data.sourceLabel) &&
+      (!data.completionId || !data.expectedAccountId)
     ) {
       ctx.addIssue({
         code: "custom",

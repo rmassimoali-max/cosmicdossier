@@ -40,43 +40,57 @@ async function request(
 export const loadAccountDossier = createServerFn({ method: "GET" }).handler(async () => {
   setResponseHeader("Cache-Control", "private, no-store");
   const account = await accountStorageContext();
-  if (!account) return { accountId: null, state: null, revision: 0, needsSave: false };
-  const filter = "user_id=eq." + account.userId;
-  const [rawState, ...initialPages] = await Promise.all([
-    request(account, "dossier_state?" + filter + "&select=state,revision"),
-    request(
-      account,
-      "saved_assessments?" +
-        filter +
-        "&select=assessment_slug,result_version,scores,display_label,source_label&order=created_at.desc,id.desc&limit=100",
-    ),
-  ]);
-  const row = z.array(rowSchema).parse(rawState)[0];
-  const rows = z.array(savedSchema).parse(initialPages[0]);
-  // Avoid truncating accounts with many retakes. Newest valid result wins.
-  let page = rows;
-  while (page.length === 100) {
-    page = z
-      .array(savedSchema)
-      .parse(
-        await request(
-          account,
-          "saved_assessments?" +
-            filter +
-            "&select=assessment_slug,result_version,scores,display_label,source_label&order=created_at.desc,id.desc&limit=100&offset=" +
-            rows.length,
-        ),
-      );
-    rows.push(...page);
+  if (!account)
+    return { accountId: null, state: null, revision: 0, needsSave: false, unavailable: false };
+  try {
+    const filter = "user_id=eq." + account.userId;
+    const [rawState, ...initialPages] = await Promise.all([
+      request(account, "dossier_state?" + filter + "&select=state,revision"),
+      request(
+        account,
+        "saved_assessments?" +
+          filter +
+          "&select=assessment_slug,result_version,scores,display_label,source_label&order=created_at.desc,id.desc&limit=100",
+      ),
+    ]);
+    const row = z.array(rowSchema).parse(rawState)[0];
+    const rows = z.array(savedSchema).parse(initialPages[0]);
+    // Avoid truncating accounts with many retakes. Newest valid result wins.
+    let page = rows;
+    while (page.length === 100) {
+      page = z
+        .array(savedSchema)
+        .parse(
+          await request(
+            account,
+            "saved_assessments?" +
+              filter +
+              "&select=assessment_slug,result_version,scores,display_label,source_label&order=created_at.desc,id.desc&limit=100&offset=" +
+              rows.length,
+          ),
+        );
+      rows.push(...page);
+    }
+    const state = hydrateSavedResults(row?.state ?? null, rows);
+    return {
+      accountId: account.userId,
+      state,
+      revision: row?.revision ?? 0,
+      needsSave:
+        JSON.stringify(state) !== JSON.stringify(row?.state ?? hydrateSavedResults(null, [])),
+      unavailable: false,
+    };
+  } catch {
+    // Auth was verified; let free assessments journal under the correct account
+    // without replacing an unavailable remote profile with an empty profile.
+    return {
+      accountId: account.userId,
+      state: null,
+      revision: 0,
+      needsSave: false,
+      unavailable: true,
+    };
   }
-  const state = hydrateSavedResults(row?.state ?? null, rows);
-  return {
-    accountId: account.userId,
-    state,
-    revision: row?.revision ?? 0,
-    needsSave:
-      JSON.stringify(state) !== JSON.stringify(row?.state ?? hydrateSavedResults(null, [])),
-  };
 });
 
 export const saveAccountDossier = createServerFn({ method: "POST" })

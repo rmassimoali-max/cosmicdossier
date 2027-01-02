@@ -2,6 +2,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { DossierSyncContext, useDossierSync } from "@/lib/dossier-sync-context";
 import { loadAccountDossier, saveAccountDossier } from "@/lib/dossier-state.functions";
+import { saveAssessment } from "@/lib/saved-assessments.functions";
+import {
+  assessmentAttemptsQueuedEvent,
+  applyAssessmentAttempt,
+  attemptNeedsCloud,
+  claimGuestAttempts,
+  listAssessmentAttempts,
+  updateAssessmentAttempt,
+} from "@/lib/assessment-autosave";
 import { dossierSnapshot } from "@/lib/dossier-state";
 import {
   activateAccountSession,
@@ -18,6 +27,7 @@ import {
 export function DossierSyncProvider({ children }: { children: ReactNode }) {
   const load = useServerFn(loadAccountDossier);
   const save = useServerFn(saveAccountDossier);
+  const saveResult = useServerFn(saveAssessment);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [accountId, setAccountId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -35,6 +45,16 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
     let revision = 0;
     let last = "";
     let owner: string | null = null;
+    let ready = false;
+    let flushing = false;
+    let queued = false;
+    const applied = new Set<string>();
+    const acknowledge = (ids: string[]) => {
+      for (const id of ids) {
+        updateAssessmentAttempt(id, { dossierSaved: true });
+        applied.delete(id);
+      }
+    };
 
     const persist = async () => {
       if (!active || !owner || inFlight || blocked) return;
@@ -46,7 +66,9 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
         return;
       }
       const serialized = JSON.stringify(snapshot);
+      const includedAttempts = [...applied];
       if (serialized === last) {
+        acknowledge(includedAttempts);
         if (pendingImport.current) {
           try {
             localStorage.setItem("cosmic-dossier:local-imported:" + owner, "yes");
@@ -68,6 +90,7 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
         }
         revision = result.revision;
         last = serialized;
+        acknowledge(includedAttempts);
         setSaveError(false);
         if (pendingImport.current) {
           try {
@@ -88,6 +111,87 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
       if (active) void persist();
     };
 
+    const flushAttempts = async () => {
+      if (!active || !ready) return;
+      if (flushing) {
+        queued = true;
+        return;
+      }
+      flushing = true;
+      try {
+        const attempts = listAssessmentAttempts().filter((entry) => entry.accountId === owner);
+        // Apply only the latest attempt per subject/slug, not an older retry.
+        for (const entry of attempts) {
+          if (entry.dossierSaved || applied.has(entry.id)) continue;
+          const newer = attempts.some(
+            (other) =>
+              other.slug === entry.slug &&
+              other.person === entry.person &&
+              attempts.indexOf(other) > attempts.indexOf(entry),
+          );
+          if (newer) {
+            updateAssessmentAttempt(entry.id, { dossierSaved: true });
+            continue;
+          }
+          if (entry.person === 2 && !getSession().p2) continue;
+          applied.add(entry.id);
+          setSession((session) => applyAssessmentAttempt(session, entry));
+          if (!owner) acknowledge([entry.id]);
+        }
+        if (owner) void persist();
+        // Cloud writes are independent of dossier writes. Retain failures locally
+        // and retry the exact UUID on reconnect, next document load, or retry.
+        for (const entry of attempts) {
+          if (!active || !owner) break;
+          if (!attemptNeedsCloud(entry)) continue;
+          try {
+            await saveResult({
+              data: {
+                assessmentSlug: entry.slug,
+                scores: entry.scores,
+                displayLabel: entry.displayLabel,
+                completionId: entry.id,
+                completedAt: entry.createdAt,
+                sourceLabel: entry.sourceLabel,
+                expectedAccountId: owner,
+              },
+            });
+            if (active) updateAssessmentAttempt(entry.id, { cloudSaved: true });
+          } catch {
+            // The journal retains this attempt for retry.
+          }
+        }
+      } finally {
+        flushing = false;
+        if (queued && active) {
+          queued = false;
+          void flushAttempts();
+        }
+      }
+    };
+    const onAttempts = () => void flushAttempts();
+    window.addEventListener(assessmentAttemptsQueuedEvent, onAttempts);
+    const onOnline = () => {
+      if (ready) onAttempts();
+      else if (active) setAttempt((value) => value + 1);
+    };
+    window.addEventListener("online", onOnline);
+    // A server-side outage may not trigger the browser's online event. Retry
+    // retained account attempts while the document is active, without a popup.
+    const retryPending = () => {
+      if (!ready || !owner || !navigator.onLine || document.hidden) return;
+      if (
+        listAssessmentAttempts().some(
+          (entry) =>
+            entry.accountId === owner &&
+            (attemptNeedsCloud(entry) || (!entry.dossierSaved && !blocked)),
+        )
+      )
+        void flushAttempts();
+    };
+    const retryTimer = window.setInterval(retryPending, 30_000);
+    window.addEventListener("focus", retryPending);
+
     retryWrite.current = () => {
       if (blocked) {
         if (
@@ -98,7 +202,10 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
           owner = null;
           window.location.reload();
         }
-      } else void persist();
+      } else {
+        void persist();
+        void flushAttempts();
+      }
     };
     setStatus("loading");
     void load()
@@ -106,6 +213,10 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         owner = result.accountId;
         setAccountId(owner);
+        if (result.unavailable) {
+          setStatus("error");
+          return;
+        }
         if (owner && result.state) {
           const guest = getGuestSession();
           const marker = "cosmic-dossier:local-imported:" + owner;
@@ -125,7 +236,10 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
           activateGuestSession();
           setCanImport(false);
         }
+        ready = true;
+        if (owner) claimGuestAttempts(owner);
         setStatus("ready");
+        void flushAttempts();
       })
       .catch(() => {
         if (active) setStatus("error");
@@ -151,9 +265,13 @@ export function DossierSyncProvider({ children }: { children: ReactNode }) {
       unsubscribe?.();
       retryWrite.current = null;
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener(assessmentAttemptsQueuedEvent, onAttempts);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("focus", retryPending);
+      window.clearInterval(retryTimer);
       window.removeEventListener("beforeunload", onBeforeUnload);
     };
-  }, [load, save, attempt]);
+  }, [load, save, saveResult, attempt]);
 
   const importLocal = () => {
     if (!accountId || !canImport) return;

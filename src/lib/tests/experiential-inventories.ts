@@ -333,7 +333,7 @@ export const DISSOCIATION_INVENTORY = inventory({
     {
       question: "Is the inventory free?",
       answer:
-        "Yes. It takes approximately three to four minutes. Results are scored in your browser and can optionally be saved to your account or included in your Dossier.",
+        "Yes. It takes approximately three to four minutes. Results are scored in your browser and automatically saved to your Dossier. Person 1 results sync to your account when signed in.",
     },
   ],
   reading: [
@@ -568,7 +568,7 @@ export const CODEPENDENCY_INVENTORY = inventory({
     {
       question: "Is the inventory free?",
       answer:
-        "Yes. It takes approximately four to five minutes. Results are scored in your browser and can optionally be saved to your account or included in your Dossier.",
+        "Yes. It takes approximately four to five minutes. Results are scored in your browser and automatically saved to your Dossier. Person 1 results sync to your account when signed in.",
     },
   ],
   reading: [

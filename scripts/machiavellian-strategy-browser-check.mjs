@@ -117,7 +117,7 @@ try {
           .click();
       }
       await page.getByRole("button", { name: "See my results" }).click();
-      await page.getByRole("heading", { name: "Automatically saved" }).waitFor();
+      await page.getByText("Saved to Dossier ✓", { exact: true }).waitFor();
       assert.equal(await page.getByRole("button", { name: "Save to my assessments" }).count(), 0);
       assert.equal(
         await page.getByRole("button", { name: "Add this result to my Cosmic Dossier" }).count(),
@@ -147,7 +147,7 @@ try {
     const receiptKey = "cosmic-machiavellian-strategy-v1:guest:1:completion";
     const id = await guest.evaluate((key) => JSON.parse(localStorage.getItem(key)).id, receiptKey);
     await guest.reload();
-    await guest.getByRole("heading", { name: "Automatically saved" }).waitFor();
+    await guest.getByText("Saved to Dossier ✓", { exact: true }).waitFor();
     assert.equal(
       await guest.evaluate((key) => JSON.parse(localStorage.getItem(key)).id, receiptKey),
       id,
@@ -156,6 +156,7 @@ try {
     await guest
       .getByRole("heading", { name: "Machiavellian Strategy & Social Chess Inventory" })
       .waitFor();
+    await guest.getByRole("button", { name: "View Results" }).click();
     await guest.getByRole("heading", { name: "Strategic Calculation" }).waitFor();
     console.log(
       "PASS: guest completion, local Dossier, no confirmation, reload and saved-result breakdown",
@@ -172,7 +173,7 @@ try {
     await complete(account);
     await account.getByText("Syncing Dossier changes…").waitFor({ state: "hidden" });
     await account.reload();
-    await account.getByRole("heading", { name: "Automatically saved" }).waitFor();
+    await account.getByText("Saved to Dossier ✓", { exact: true }).waitFor();
     await account.goto(base + "/saved-assessments");
     await account.getByRole("button", { name: "View Results" }).click();
     assert.equal(
