@@ -1541,6 +1541,14 @@ function ArticlePage() {
             <GoldLink to="/tests/maladaptive-schemas" className="mt-5 inline-flex">
               Take the 90-item assessment →
             </GoldLink>
+            <p className="mt-3 text-sm text-muted-foreground">
+              For a separate reflection on shifting emotional states and coping responses, explore
+              the{" "}
+              <a href="/tests/schema-modes" className="text-primary underline">
+                36-item Schema Modes Inventory
+              </a>
+              .
+            </p>
             <p className="mt-3 text-sm">
               <Link to="/tests" className="text-primary underline">
                 Browse all assessments

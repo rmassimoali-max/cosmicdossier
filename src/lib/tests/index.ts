@@ -32,6 +32,7 @@ import { SELF_COMPASSION_TEST } from "./self-compassion";
 import { ALEXITHYMIA_TEST } from "./alexithymia";
 import { PSYCHOLOGICAL_FLEXIBILITY_TEST } from "./psychological-flexibility";
 import { DEFENSE_MECHANISMS_TEST } from "./defense-mechanisms";
+import { SCHEMA_MODES_TEST } from "./schema-modes";
 import { MALADAPTIVE_SCHEMAS_TEST } from "./maladaptive-schemas";
 
 export const TEST_CATEGORIES = [
@@ -71,6 +72,7 @@ export const TESTS: TestDef[] = [
   DEFENSE_MECHANISMS_TEST,
   EMOTIONAL_IDENTITY_FLUX_TEST,
   MALADAPTIVE_SCHEMAS_TEST,
+  SCHEMA_MODES_TEST,
   ADHD_TEST,
   AQ_TEST,
   PERCEPTUAL_INKBLOT_TEST,

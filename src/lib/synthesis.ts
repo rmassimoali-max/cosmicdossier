@@ -4,6 +4,7 @@ import { psychopathyReflection } from "./psychopathy-reflection";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { experientialInventory } from "./tests/experiential-inventories";
 import { experientialReflection } from "./experiential-reflection";
+import { SCHEMA_MODES_SLUG, schemaModesFromScores } from "./tests/schema-modes";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validateRelationalScores } from "./tests/relational-apperception";
 import { validateSymbolicScores } from "./tests/symbolic-metaphor";
@@ -715,6 +716,29 @@ function lensSections(p: Profile): ReportSection[] {
           });
         } catch {
           // Ignore incomplete or incompatible saved snapshots.
+        }
+        continue;
+      }
+      if (test.slug === SCHEMA_MODES_SLUG) {
+        try {
+          const profile = schemaModesFromScores(scores);
+          out.push({
+            group: GROUPS.lenses,
+            title: "Schema Modes — Assessment Lens",
+            body: [
+              `Source: ${p.assessmentSources?.[test.slug] ?? "self-reported assessment"}.`,
+              profile.summary,
+              test.disclaimer,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            bullets: profile.ranked.map(
+              (mode) =>
+                `${mode.label}: ${mode.mean.toFixed(2)}/6.00 (${mode.percentage.toFixed(0)}%). ${mode.band.label}.`,
+            ),
+          });
+        } catch {
+          // Ignore invalid or incomplete historical snapshots.
         }
         continue;
       }

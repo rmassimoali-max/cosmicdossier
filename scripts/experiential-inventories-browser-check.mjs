@@ -46,7 +46,7 @@ const html = async (path) => {
 };
 const sitemap = await html("/sitemap.xml");
 const library = await html("/tests");
-assert.equal((library.match(/assessment-card flex/g) || []).length, 32);
+assert.equal((library.match(/assessment-card flex/g) || []).length, 33);
 for (const item of cases) {
   const path = "/tests/" + item.slug;
   const source = await html(path);
@@ -79,7 +79,7 @@ if (browser)
   try {
     const page = await browser.newPage();
     await page.goto(base + "/tests");
-    assert.equal(await page.locator("#free-assessments a.assessment-card").count(), 32);
+    assert.equal(await page.locator("#free-assessments a.assessment-card").count(), 33);
     for (const item of cases) {
       await page.goto(base + "/tests");
       const card = page
