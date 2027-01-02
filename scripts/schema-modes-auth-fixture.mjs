@@ -3,6 +3,7 @@ const origin = "https://schema-modes-fixture.invalid";
 const account = { id: "00000000-0000-4000-8000-000000000001", email: "fixture@example.test" };
 let dossier = null;
 const saved = [];
+const assessmentSlug = process.env.FIXTURE_ASSESSMENT_SLUG || "schema-modes";
 let simulateLostResponse = true;
 const originalFetch = globalThis.fetch;
 
@@ -24,7 +25,7 @@ globalThis.fetch = async (input, init) => {
     }
     if (method === "POST") {
       const body = JSON.parse(init.body);
-      if (body.user_id !== account.id || !body.id || body.assessment_slug !== "schema-modes") {
+      if (body.user_id !== account.id || !body.id || body.assessment_slug !== assessmentSlug) {
         return Response.json({ message: "Invalid record" }, { status: 400 });
       }
       if (saved.some((row) => row.id === body.id)) {

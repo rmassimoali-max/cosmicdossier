@@ -52,6 +52,7 @@ jobs:
           NAVIGATION_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/navigation-browser-check.mjs"
           NAVIGATION_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/experiential-inventories-browser-check.mjs"
           node "$RUNNER_TEMP/analytics-browser/scripts/schema-modes-browser-check.mjs"
+          node "$RUNNER_TEMP/analytics-browser/scripts/machiavellian-strategy-browser-check.mjs"
           node "$RUNNER_TEMP/analytics-browser/scripts/signout-browser-check.mjs"
           node "$RUNNER_TEMP/analytics-browser/scripts/evolutionary-start-browser-check.mjs"
           ANALYTICS_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/analytics-browser-check.mjs"

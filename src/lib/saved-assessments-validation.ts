@@ -1,6 +1,11 @@
 import { SYMBOLIC_ITEMS, validateSymbolicScores } from "./tests/symbolic-metaphor";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { psychopathyTraitsFromScores } from "./tests/psychopathy-traits";
+import {
+  MACHIAVELLIAN_STRATEGY_SLUG,
+  machiavellianStrategyFromScores,
+} from "./tests/machiavellian-strategy";
+import { usesAssessmentCompletion } from "./assessment-completion";
 import { SCHEMA_MODES_SLUG, schemaModesFromScores } from "./tests/schema-modes";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validAgencyScores } from "./tests/locus-of-control-agency";
@@ -50,7 +55,9 @@ export const saveAssessmentSchema = z
     }
     if (
       (data.completionId || data.expectedAccountId) &&
-      (data.assessmentSlug !== SCHEMA_MODES_SLUG || !data.completionId || !data.expectedAccountId)
+      (!usesAssessmentCompletion(data.assessmentSlug) ||
+        !data.completionId ||
+        !data.expectedAccountId)
     ) {
       ctx.addIssue({
         code: "custom",
@@ -63,6 +70,17 @@ export const saveAssessmentSchema = z
         schemaModesFromScores(data.scores);
       } catch {
         ctx.addIssue({ code: "custom", path: ["scores"], message: "Invalid schema mode scores." });
+      }
+    }
+    if (data.assessmentSlug === MACHIAVELLIAN_STRATEGY_SLUG) {
+      try {
+        machiavellianStrategyFromScores(data.scores);
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scores"],
+          message: "Invalid Machiavellian strategy scores.",
+        });
       }
     }
     const actualKeys = Object.keys(data.scores);

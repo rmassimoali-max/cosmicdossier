@@ -1,13 +1,20 @@
+import { MachiavellianStrategyResults } from "@/components/assessments/MachiavellianStrategyResults";
+import {
+  MACHIAVELLIAN_STRATEGY_SLUG,
+  MACHIAVELLIAN_STRATEGY_NAME,
+  machiavellianStrategyFaq,
+} from "@/lib/tests/machiavellian-strategy";
 import { SchemaModesResults } from "@/components/assessments/SchemaModesResults";
 import { SCHEMA_MODES_SLUG, schemaModesFaq } from "@/lib/tests/schema-modes";
 import {
-  createSchemaModesCompletion,
-  readSchemaModesCompletion,
-  sameSchemaModeScores,
-  schemaModesStorageKey,
-  writeSchemaModesCompletion,
-  type SchemaModesCompletion,
-} from "@/lib/schema-modes-completion";
+  createAssessmentCompletion,
+  readAssessmentCompletion,
+  sameAssessmentScores,
+  assessmentStorageKey,
+  writeAssessmentCompletion,
+  type AssessmentCompletion,
+  usesAssessmentCompletion,
+} from "@/lib/assessment-completion";
 import { useDossierSync } from "@/lib/dossier-sync-context";
 import { dossierSnapshot, hydrateSavedResults } from "@/lib/dossier-state";
 import { ExperientialInventoryEducation } from "@/components/assessments/ExperientialInventoryEducation";
@@ -417,9 +424,13 @@ export const Route = createFileRoute("/tests/$slug")({
     if (!test) {
       return { meta: [{ title: "Test not found — Cosmic Dossier" }] };
     }
-    if (test.slug === SCHEMA_MODES_SLUG) {
-      const url = "https://www.cosmicdossier.com/tests/schema-modes";
-      const title = "Free Schema Modes Inventory (36 Items) | Cosmic Dossier";
+    if (usesAssessmentCompletion(test.slug)) {
+      const url = `https://www.cosmicdossier.com/tests/${test.slug}`;
+      const title =
+        test.slug === SCHEMA_MODES_SLUG
+          ? "Free Schema Modes Inventory (36 Items) | Cosmic Dossier"
+          : "Free Machiavellian Strategy Test (24 Items) | Cosmic Dossier";
+      const faq = test.slug === SCHEMA_MODES_SLUG ? schemaModesFaq : machiavellianStrategyFaq;
       const description = test.metaDescription ?? test.tagline;
       return {
         meta: [
@@ -462,7 +473,7 @@ export const Route = createFileRoute("/tests/$slug")({
                 {
                   "@type": "FAQPage",
                   "@id": url + "#faq",
-                  mainEntity: schemaModesFaq.map(({ question, answer }) => ({
+                  mainEntity: faq.map(({ question, answer }) => ({
                     "@type": "Question",
                     name: question,
                     acceptedAnswer: { "@type": "Answer", text: answer },
@@ -687,9 +698,20 @@ const waveTwoPrivate = [
   "defense-mechanisms",
   "maladaptive-schemas",
   SCHEMA_MODES_SLUG,
+  MACHIAVELLIAN_STRATEGY_SLUG,
 ];
 
 const waveReading: Record<string, [string, string][]> = {
+  [MACHIAVELLIAN_STRATEGY_SLUG]: [
+    ["/tests/dark-triad", "Dark Triad"],
+    ["/tests/narcissistic-dynamics", "Narcissistic Dynamics & Subtypes"],
+    ["/tests/psychopathy-traits", "Primary vs. Secondary Psychopathy Traits"],
+    ["/articles/understanding-the-dark-triad", "Understanding the Dark Triad"],
+    ["/tests/locus-of-control-agency", "Locus of Control & Agency"],
+  ],
+  "dark-triad": [[`/tests/${MACHIAVELLIAN_STRATEGY_SLUG}`, MACHIAVELLIAN_STRATEGY_NAME]],
+  "narcissistic-dynamics": [[`/tests/${MACHIAVELLIAN_STRATEGY_SLUG}`, MACHIAVELLIAN_STRATEGY_NAME]],
+  "psychopathy-traits": [[`/tests/${MACHIAVELLIAN_STRATEGY_SLUG}`, MACHIAVELLIAN_STRATEGY_NAME]],
   "locus-of-control-agency": [
     [
       "/articles/psychological-reactance-and-autonomy-threat",
@@ -746,6 +768,14 @@ const waveReading: Record<string, [string, string][]> = {
   ],
 };
 const waveRelated: Record<string, string[]> = {
+  [MACHIAVELLIAN_STRATEGY_SLUG]: [
+    "dark-triad",
+    "narcissistic-dynamics",
+    "psychopathy-traits",
+    "locus-of-control-agency",
+  ],
+  "dark-triad": [MACHIAVELLIAN_STRATEGY_SLUG, "narcissistic-dynamics", "psychopathy-traits"],
+  "narcissistic-dynamics": [MACHIAVELLIAN_STRATEGY_SLUG, "dark-triad", "psychopathy-traits"],
   [SCHEMA_MODES_SLUG]: [
     "maladaptive-schemas",
     "defense-mechanisms",
@@ -762,6 +792,7 @@ const waveRelated: Record<string, string[]> = {
     "defense-mechanisms",
   ],
   "psychopathy-traits": [
+    MACHIAVELLIAN_STRATEGY_SLUG,
     "dark-triad",
     "narcissistic-dynamics",
     "emotional-identity-flux",
@@ -792,6 +823,7 @@ const waveRelated: Record<string, string[]> = {
 };
 
 function TestPage() {
+  const sync = useDossierSync();
   const { slug, evolutionaryAvailable } = Route.useLoaderData();
   const test = testBySlug(slug);
   if (!test) throw notFound();
@@ -803,7 +835,7 @@ function TestPage() {
     legacyTest && r && decodeAnswers(legacyTest.items, r, legacyTest.scale) ? legacyTest : test;
   return (
     <TestFlow
-      key={`${slug}:${r ?? ""}:${person ?? 1}:${retake ?? false}`}
+      key={`${slug}:${r ?? ""}:${person ?? 1}:${retake ?? false}:${usesAssessmentCompletion(slug) ? (sync.accountId ?? "guest") : ""}`}
       test={activeTest}
       evolutionaryAvailable={evolutionaryAvailable}
       r={r}
@@ -862,10 +894,10 @@ function TestFlow({
     }
   };
 
-  const schemaModes = test.slug === SCHEMA_MODES_SLUG;
-  const schemaReady = !schemaModes || sync.status === "ready";
+  const automaticCompletion = usesAssessmentCompletion(test.slug);
+  const completionReady = !automaticCompletion || sync.status === "ready";
   const autosave = waveTwoPrivate.includes(test.slug);
-  const [completion, setCompletion] = useState<SchemaModesCompletion | null>(null);
+  const [completion, setCompletion] = useState<AssessmentCompletion | null>(null);
   const [retryCompletion, setRetryCompletion] = useState(0);
   const attempted = useRef<string | null>(null);
   const privateResult = [
@@ -885,8 +917,8 @@ function TestFlow({
     "cognitive-functions",
     "perfectionism",
   ].includes(test.slug);
-  const storageKey = schemaModes
-    ? schemaModesStorageKey(sync.accountId, person)
+  const storageKey = automaticCompletion
+    ? assessmentStorageKey(test.slug, sync.accountId, person)
     : test.slug === "intolerance-of-uncertainty"
       ? `cosmic-uncertainty-v1:${person}`
       : `cosmic-${test.slug}-v1:${person}`;
@@ -902,7 +934,7 @@ function TestFlow({
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
-    if (!schemaReady) return;
+    if (!completionReady) return;
     if (autosave) {
       try {
         if (retake) {
@@ -919,14 +951,14 @@ function TestFlow({
           const stored = window.localStorage.getItem(storageKey);
           const restored = stored ? decodeAnswers(test.items, stored, test.scale) : null;
           if (restored) {
-            if (schemaModes) {
-              const saved = readSchemaModesCompletion(storageKey);
+            if (automaticCompletion) {
+              const saved = readAssessmentCompletion(test.slug, storageKey);
               const restoredScores = scoreTest(test, restored);
               const receipt =
-                saved && sameSchemaModeScores(saved.scores, restoredScores)
+                saved && sameAssessmentScores(saved.scores, restoredScores)
                   ? saved
-                  : createSchemaModesCompletion(restoredScores);
-              writeSchemaModesCompletion(storageKey, receipt);
+                  : createAssessmentCompletion(test.slug, restoredScores);
+              writeAssessmentCompletion(storageKey, receipt);
               setCompletion(receipt);
             }
             setAnswers(restored);
@@ -980,8 +1012,8 @@ function TestFlow({
     autosave,
     navigate,
     person,
-    schemaModes,
-    schemaReady,
+    automaticCompletion,
+    completionReady,
   ]);
 
   useEffect(() => {
@@ -1001,9 +1033,15 @@ function TestFlow({
   );
 
   useEffect(() => {
-    if (!schemaModes || sync.status !== "ready" || phase !== "results" || !completion || !scores)
+    if (
+      !automaticCompletion ||
+      sync.status !== "ready" ||
+      phase !== "results" ||
+      !completion ||
+      !scores
+    )
       return;
-    if (!sameSchemaModeScores(completion.scores, scores)) return;
+    if (!sameAssessmentScores(completion.scores, scores)) return;
     if (completion.saved) {
       setSaveStatus("saved");
       setAdded(true);
@@ -1021,7 +1059,7 @@ function TestFlow({
         if (sync.accountId && person === 1) {
           await save({
             data: {
-              assessmentSlug: SCHEMA_MODES_SLUG,
+              assessmentSlug: test.slug,
               displayLabel: test.name,
               scores,
               completionId: completion.id,
@@ -1034,8 +1072,8 @@ function TestFlow({
           if (!subject) return current;
           const next = {
             ...subject,
-            assessmentResults: { ...subject.assessmentResults, [SCHEMA_MODES_SLUG]: scores },
-            assessmentSources: { ...subject.assessmentSources, [SCHEMA_MODES_SLUG]: test.name },
+            assessmentResults: { ...subject.assessmentResults, [test.slug]: scores },
+            assessmentSources: { ...subject.assessmentSources, [test.slug]: test.name },
           };
           return {
             ...current,
@@ -1044,7 +1082,7 @@ function TestFlow({
           };
         });
         const saved = { ...completion, saved: true };
-        writeSchemaModesCompletion(storageKey, saved);
+        writeAssessmentCompletion(storageKey, saved);
         setCompletion(saved);
         setAdded(true);
         setSaveStatus("saved");
@@ -1054,7 +1092,7 @@ function TestFlow({
     };
     void persist();
   }, [
-    schemaModes,
+    automaticCompletion,
     sync.status,
     sync.accountId,
     phase,
@@ -1065,13 +1103,14 @@ function TestFlow({
     save,
     storageKey,
     test.name,
+    test.slug,
   ]);
 
   const finish = () => {
-    if (!complete || (schemaModes && (!scores || sync.status !== "ready"))) return;
-    if (schemaModes && scores) {
-      const next = createSchemaModesCompletion(scores);
-      writeSchemaModesCompletion(storageKey, next);
+    if (!complete || (automaticCompletion && (!scores || sync.status !== "ready"))) return;
+    if (automaticCompletion && scores) {
+      const next = createAssessmentCompletion(test.slug, scores);
+      writeAssessmentCompletion(storageKey, next);
       setCompletion(next);
       setSaveStatus("idle");
     }
@@ -1175,10 +1214,10 @@ function TestFlow({
           <Intro
             test={test}
             onStart={() => setPhase("quiz")}
-            startDisabled={schemaModes && (!storageReady || sync.status !== "ready")}
+            startDisabled={automaticCompletion && (!storageReady || sync.status !== "ready")}
           />
         ) : null}
-        {schemaModes && sync.status !== "ready" && (
+        {automaticCompletion && sync.status !== "ready" && (
           <p className="mt-4 text-sm text-muted-foreground" role="status">
             {sync.status === "loading" ? (
               "Loading your profile…"
@@ -1354,7 +1393,7 @@ function TestFlow({
             onAdd={addToDossier}
             saveStatus={saveStatus}
             onSave={() =>
-              schemaModes ? setRetryCompletion((value) => value + 1) : void saveToAccount()
+              automaticCompletion ? setRetryCompletion((value) => value + 1) : void saveToAccount()
             }
             onRetake={() => {
               if (privateResult) {
@@ -1718,18 +1757,20 @@ function TestFlow({
         ) : null}
         {test.slug === "dark-triad" ? <DarkTriadEducation /> : null}
 
-        {test.slug === SCHEMA_MODES_SLUG && phase !== "quiz" ? (
+        {automaticCompletion && phase !== "quiz" ? (
           <section className="panel mt-8 p-6 sm:p-8">
             <SectionTitle kicker="COMMON QUESTIONS">Frequently Asked Questions</SectionTitle>
             <div className="mt-5 divide-y divide-primary/15">
-              {schemaModesFaq.map(({ question, answer }) => (
-                <details key={question} className="py-4">
-                  <summary className="cursor-pointer text-sm font-medium text-gold">
-                    {question}
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
-                </details>
-              ))}
+              {(test.slug === SCHEMA_MODES_SLUG ? schemaModesFaq : machiavellianStrategyFaq).map(
+                ({ question, answer }) => (
+                  <details key={question} className="py-4">
+                    <summary className="cursor-pointer text-sm font-medium text-gold">
+                      {question}
+                    </summary>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+                  </details>
+                ),
+              )}
             </div>
           </section>
         ) : null}
@@ -1964,7 +2005,7 @@ function Intro({
           </span>
           <span>
             <span className="text-primary/80">Privacy:</span>{" "}
-            {test.slug === SCHEMA_MODES_SLUG
+            {usesAssessmentCompletion(test.slug)
               ? "scored in your browser; completed scores are automatically saved to your Dossier and signed-in account (Person 1), or kept on this browser for guests."
               : "scored in your browser; results are sent only if you choose to save them"}
           </span>
@@ -2215,7 +2256,7 @@ function Results({
   const relational = test.slug === "relational-apperception";
   const symbolic = test.slug === "symbolic-metaphor";
   const psychopathy = test.slug === "psychopathy-traits";
-  const schemaModes = test.slug === SCHEMA_MODES_SLUG;
+  const automaticCompletion = usesAssessmentCompletion(test.slug);
 
   const unavailableLabel = (key: string) =>
     inkblot ? perceptualUnavailableLabel(scores, key) : undefined;
@@ -2239,7 +2280,9 @@ function Results({
 
   return (
     <div className="mt-10 space-y-8">
-      {schemaModes ? (
+      {test.slug === MACHIAVELLIAN_STRATEGY_SLUG ? (
+        <MachiavellianStrategyResults scores={scores} />
+      ) : test.slug === SCHEMA_MODES_SLUG ? (
         <SchemaModesResults scores={scores} />
       ) : psychopathy ? (
         <PsychopathyTraitsResults scores={scores} />
@@ -2719,7 +2762,7 @@ function Results({
       {inkblot ? <PerceptualFingerprint scores={scores} /> : null}
 
       {grouped ? <GroupedProfile test={test} scores={scores} /> : null}
-      {!schemaModes &&
+      {!automaticCompletion &&
       !psychopathy &&
       !grouped &&
       (test.dimensions.length > 0 || details?.length) ? (
@@ -2782,7 +2825,7 @@ function Results({
         </p>
       ) : null}
 
-      {schemaModes ? (
+      {automaticCompletion ? (
         <div className="panel p-6" role="status">
           <h3 className="font-display text-xl text-gold">
             {saveStatus === "saved" ? "Automatically saved" : "Automatic saving"}
@@ -2860,7 +2903,7 @@ function Results({
 
       <div className="panel p-6 sm:p-8">
         <p className="tracking-cosmic text-[0.65rem] text-primary/80">THE DOSSIER CONNECTION</p>
-        {schemaModes ||
+        {automaticCompletion ||
         test.slug === "locus-of-control-agency" ||
         experientialInventory(test.slug) ? (
           <p className="mt-3 text-sm leading-relaxed text-foreground/85">{note.text}</p>
@@ -2895,7 +2938,7 @@ function Results({
                 : "Dossier unavailable. Reload to retry."}
             </p>
           )}
-          {!schemaModes && (
+          {!automaticCompletion && (
             <CButton
               onClick={onAdd}
               disabled={sync.status !== "ready" || added || (person === 2 && !session.p2)}
@@ -2944,7 +2987,7 @@ function Results({
         <CButton
           variant="ghost"
           onClick={onRetake}
-          disabled={schemaModes && saveStatus !== "saved"}
+          disabled={automaticCompletion && saveStatus !== "saved"}
         >
           Take it again
         </CButton>

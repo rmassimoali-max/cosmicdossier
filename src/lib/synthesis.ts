@@ -4,6 +4,8 @@ import { psychopathyFactorTakeaway, psychopathyReflection } from "./psychopathy-
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { experientialInventory } from "./tests/experiential-inventories";
 import { experientialReflection } from "./experiential-reflection";
+import { MACHIAVELLIAN_STRATEGY_SLUG } from "./tests/machiavellian-strategy";
+import { machiavellianStrategyLens } from "./machiavellian-strategy-lens";
 import { SCHEMA_MODES_SLUG } from "./tests/schema-modes";
 import { schemaModesExecutiveRead, schemaModesLens } from "./schema-modes-lens";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
@@ -702,6 +704,14 @@ function lensSections(p: Profile): ReportSection[] {
           });
         } catch {
           // Ignore incomplete or incompatible saved snapshots.
+        }
+        continue;
+      }
+      if (test.slug === MACHIAVELLIAN_STRATEGY_SLUG) {
+        try {
+          out.push(machiavellianStrategyLens(scores, p.assessmentResults));
+        } catch {
+          // Ignore invalid or incomplete historical snapshots.
         }
         continue;
       }

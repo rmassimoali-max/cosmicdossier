@@ -217,7 +217,9 @@ function TestsHub() {
                   </h3>
                   <span aria-hidden="true" className="assessment-divider h-px flex-1" />
                 </div>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div
+                  className={`mt-5 grid gap-4 sm:grid-cols-2${category === "Dark Traits" ? " sm:auto-rows-fr" : ""}`}
+                >
                   {tests.map((test) => (
                     <Link
                       key={test.slug}

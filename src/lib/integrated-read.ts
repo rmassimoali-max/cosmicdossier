@@ -1,3 +1,4 @@
+import { machiavellianStrategyIntegratedRead } from "./machiavellian-strategy-lens";
 import { schemaModesIntegratedRead } from "./schema-modes-lens";
 import { psy5Reflection } from "./psy5-reflection";
 import { experientialReflection } from "./experiential-reflection";
@@ -21,6 +22,7 @@ const boundary =
 
 export function integratedRead(p: Profile): string {
   const schemaModesRead = schemaModesIntegratedRead(p);
+  const strategyRead = machiavellianStrategyIntegratedRead(p);
   const psy5Read = psy5Reflection(p)?.integrated;
   const core: string[] = [];
   const dynamics: string[] = [];
@@ -873,6 +875,7 @@ export function integratedRead(p: Profile): string {
     lenses.push(...experientialReads);
     if (psy5Read) lenses.push(psy5Read);
     if (psychopathyRead) lenses.push(psychopathyRead);
+    if (strategyRead) lenses.push(strategyRead);
     if (relational) lenses.push(relational);
     if (symbolic) perception.push(symbolic);
     if (agency) direction.push(agency.motivation, ...agency.connections.slice(0, 2));
@@ -907,6 +910,7 @@ export function integratedRead(p: Profile): string {
   lenses.push(...experientialReads);
   if (psy5Read) lenses.push(psy5Read);
   if (psychopathyRead) lenses.push(psychopathyRead);
+  if (strategyRead) lenses.push(strategyRead);
   if (relational) lenses.push(relational);
   if (symbolic) lenses.push(symbolic);
   if (agency) lenses.push(agency.motivation, ...agency.connections.slice(0, 2));
