@@ -179,7 +179,7 @@ try {
     cards.evaluateAll((links) =>
       links.map((link) => new URL(link.href).pathname.split("/").pop()).sort(),
     );
-  assert.equal(await cards.count(), 33);
+  assert.equal(await cards.count(), 34);
   const badges = free.getByText("Recommended for Dossier", { exact: true });
   assert.equal(await badges.count(), 6);
   assert.deepEqual(
@@ -227,12 +227,12 @@ try {
         "/archetype",
       );
     }
-    await desktop.getByRole("button", { name: "Show all 33 tests" }).click();
+    await desktop.getByRole("button", { name: "Show all 34 tests" }).click();
     await desktop.waitForFunction(
-      () => document.querySelectorAll("#free-assessments a.assessment-card").length === 33,
+      () => document.querySelectorAll("#free-assessments a.assessment-card").length === 34,
     );
   }
-  console.log("PASS: all three assessment paths, 33-test reset, six badges, and archetype link.");
+  console.log("PASS: all three assessment paths, 34-test reset, six badges, and archetype link.");
   await desktop.close();
 
   console.log(

@@ -1528,6 +1528,24 @@ function ArticlePage() {
           </aside>
         )}
 
+        {article.slug === "understanding-the-dark-triad" && (
+          <section className="panel mt-6 border-primary/40 p-6 sm:p-8">
+            <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>
+            <h2 className="mt-2 font-display text-2xl text-gold">
+              Explore strategic social patterns
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              The free Machiavellian Strategy &amp; Social Chess Inventory explores cynical
+              worldview, strategic calculation, emotional detachment and impression or alliance
+              management through 24 original statements. This educational reflection is unvalidated
+              and complements, rather than replaces, the Dark Triad inventory.
+            </p>
+            <GoldLink to="/tests/machiavellian-strategy" className="mt-5 inline-flex">
+              Take the 24-item assessment →
+            </GoldLink>
+          </section>
+        )}
+
         {article.slug === "schema-therapy" && (
           <section className="panel mt-6 border-primary/40 p-6 sm:p-8">
             <p className="tracking-cosmic text-xs text-primary/80">THE DOSSIER CONNECTION</p>

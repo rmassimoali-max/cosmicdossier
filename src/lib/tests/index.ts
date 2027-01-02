@@ -6,6 +6,7 @@ import { RELATIONAL_APPERCEPTION_TEST } from "./relational-apperception";
 import { SYMBOLIC_METAPHOR_TEST } from "./symbolic-metaphor";
 import { BIG_FIVE_TEST } from "./big-five";
 import { ATTACHMENT_TEST } from "./attachment-style";
+import { MACHIAVELLIAN_STRATEGY_TEST } from "./machiavellian-strategy";
 import { DARK_TRIAD_TEST } from "./dark-triad";
 import { PSYCHOPATHY_TRAITS_TEST } from "./psychopathy-traits";
 import { NARCISSISTIC_DYNAMICS_TEST } from "./narcissistic-dynamics";
@@ -59,6 +60,7 @@ export const TESTS: TestDef[] = [
   DARK_TRIAD_TEST,
   NARCISSISTIC_DYNAMICS_TEST,
   PSYCHOPATHY_TRAITS_TEST,
+  MACHIAVELLIAN_STRATEGY_TEST,
   HSP_TEST,
   EI_TEST,
   RESILIENCE_TEST,

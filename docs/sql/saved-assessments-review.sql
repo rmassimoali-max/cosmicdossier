@@ -30,7 +30,7 @@ create table if not exists public.saved_assessments (
       'relational-apperception',
       'emotional-identity-flux',
       'symbolic-metaphor', 'locus-of-control-agency',
-      'dissociative-absorption-experiences', 'codependency-fawn-response', 'schema-modes'
+      'dissociative-absorption-experiences', 'codependency-fawn-response', 'schema-modes', 'machiavellian-strategy'
     )),
   constraint saved_assessments_version_check check (result_version = 1),
   constraint saved_assessments_label_check

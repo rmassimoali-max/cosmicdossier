@@ -81,7 +81,7 @@ try {
     await guest.goto(base + "/tests");
     const category = guest.locator('[data-assessment-category="Schemas & Defense Patterns"]');
     assert.equal(await category.locator("a.assessment-card").count(), 4);
-    assert.equal(await guest.locator("#free-assessments a.assessment-card").count(), 33);
+    assert.equal(await guest.locator("#free-assessments a.assessment-card").count(), 34);
     await category.getByRole("link", { name: /Schema Modes Inventory/ }).click();
     async function complete(page) {
       await page.getByRole("button", { name: "Begin the test" }).click();
