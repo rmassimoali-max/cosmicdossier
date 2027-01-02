@@ -18,6 +18,7 @@ const overview = [
   "This collection examines cognitive biases, memory and perception, emotion, motivation, evolutionary hypotheses, and behavioral mechanisms through accessible, evidence-informed case files. Each dossier distinguishes established findings from theoretical explanations and everyday interpretations.",
   "Some phenomena overlap with personality and relationship patterns; others reflect situational influences that can affect anyone. A psychological effect is not a diagnosis, a fixed identity, or a reliable way to infer another person's intentions.",
   "Begin with our flagship case file on anthropomorphism: why an emotionally expressive machine can feel like a social partner, what attachment theory can and cannot explain about that response, and how to distinguish genuine human feeling from simulated reciprocity.",
+  "Our next case file explores limerence: how romantic uncertainty, reward learning, and attachment-related concerns can sustain an intense fixation, and how that experience differs from a grounded, reciprocal bond.",
 ];
 
 const collectionSchema = {

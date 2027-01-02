@@ -351,6 +351,17 @@ function AttachmentStylePage() {
             </p>
           )}
           <ul className="mt-4 space-y-3 text-sm">
+            {(style.slug === "anxious" || style.slug === "fearful-avoidant") && (
+              <li>
+                <Link
+                  to="/articles/$slug"
+                  params={{ slug: "limerence-vs-love-psychology" }}
+                  className="text-primary underline"
+                >
+                  Limerence vs. Love: The Neuroscience of Obsessive Infatuation
+                </Link>
+              </li>
+            )}
             <li>
               <Link
                 to="/articles/$slug"

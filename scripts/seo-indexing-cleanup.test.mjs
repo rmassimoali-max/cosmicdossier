@@ -107,14 +107,16 @@ test("sitemap excludes utility and disabled premium routes and preserves URL-lev
   }
   for (const pathname of [
     "/articles",
+    "/articles/limerence-vs-love-psychology",
     "/articles/psychology-of-anthropomorphism-attachment-ai",
     "/guides/psychological-phenomena",
     "/attachment",
     "/attachment/anxious",
-    "/attachment/dismissive-avoidant",
     "/attachment/fearful-avoidant",
-    "/attachment/secure",
   ]) {
+    assert.equal(entries.get(base + pathname), "2027-01-02", pathname);
+  }
+  for (const pathname of ["/attachment/dismissive-avoidant", "/attachment/secure"]) {
     assert.equal(entries.get(base + pathname), "2027-01-01", pathname);
   }
 });
