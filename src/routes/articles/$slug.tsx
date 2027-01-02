@@ -7,6 +7,7 @@ import { StarField } from "@/components/cosmic/StarField";
 import { GoldLink, SectionTitle } from "@/components/cosmic/ui";
 import { articleBySlug, dossierArticles } from "@/lib/articles";
 import { SOCIAL_MECHANICS_CATEGORY } from "@/lib/socialMechanicsArticles";
+import { PSYCHOLOGICAL_PHENOMENA_CATEGORY } from "@/lib/psychologicalPhenomenaArticles";
 import { PERSONALITY_DISORDERS } from "@/lib/personality-disorders";
 import { therapyDisorderLinks } from "@/lib/therapyDisorderLinks";
 import { DEPTH_GUIDES, depthGuideAssessments, depthGuideRelatedSlugs } from "@/lib/depthGuides";
@@ -508,6 +509,11 @@ const personalityCategories = new Set([
 
 // Editorial overrides provide complementary reading without repeating the contextual cards.
 const moreFileSlugs: Record<string, string[]> = {
+  "psychology-of-anthropomorphism-attachment-ai": [
+    "the-two-dimensions-of-attachment",
+    "why-some-people-need-reassurance-constantly",
+    "why-some-people-have-extremely-strong-inner-worlds",
+  ],
   "mbti-vs-big-five-whats-the-difference": [
     "what-the-big-five-actually-measures",
     "why-your-mbti-type-isnt-your-personality",
@@ -926,6 +932,11 @@ const personalityAssessmentCallouts: Record<
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "psychology-of-anthropomorphism-attachment-ai": [
+    "secure-attachment-vs-emotional-detachment",
+    "avoidance-vs-healthy-independence",
+    "emotional-intelligence-what-it-is-and-isnt",
+  ],
   "why-some-people-have-extremely-strong-inner-worlds": [
     "introversion-vs-social-anxiety",
     "the-orchid-hypothesis-sensitivity-as-temperament",
@@ -1244,53 +1255,62 @@ export const Route = createFileRoute("/articles/$slug")({
           }
         : {}),
       ...(depthGuideSlugs.has(loaderData.slug) ? { datePublished: loaderData.dateModified } : {}),
+      ...(loaderData.datePublished ? { datePublished: loaderData.datePublished } : {}),
+      ...(loaderData.category === PSYCHOLOGICAL_PHENOMENA_CATEGORY
+        ? { articleSection: loaderData.category }
+        : {}),
       ...(loaderData.dateModified ? { dateModified: loaderData.dateModified } : {}),
     };
     const faq = articleFaq(loaderData.content);
-    const socialMechanicsBreadcrumb =
+    const categoryGuidePath =
       loaderData.category === SOCIAL_MECHANICS_CATEGORY
-        ? {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: "https://www.cosmicdossier.com/",
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Articles",
-                item: "https://www.cosmicdossier.com/articles",
-              },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: SOCIAL_MECHANICS_CATEGORY,
-                item: "https://www.cosmicdossier.com/guides/social-mechanics-and-influence",
-              },
-              {
-                "@type": "ListItem",
-                position: 4,
-                name: loaderData.title,
-                item: canonical,
-              },
-            ],
-          }
-        : null;
+        ? "/guides/social-mechanics-and-influence"
+        : loaderData.category === PSYCHOLOGICAL_PHENOMENA_CATEGORY
+          ? "/guides/psychological-phenomena"
+          : null;
+    const categoryBreadcrumb = categoryGuidePath
+      ? {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://www.cosmicdossier.com/",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Articles",
+              item: "https://www.cosmicdossier.com/articles",
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: loaderData.category,
+              item: "https://www.cosmicdossier.com" + categoryGuidePath,
+            },
+            {
+              "@type": "ListItem",
+              position: 4,
+              name: loaderData.title,
+              item: canonical,
+            },
+          ],
+        }
+      : null;
     return {
       scripts: [
         {
           type: "application/ld+json",
           children: JSON.stringify(structuredArticle).replace(/</g, "\\u003c"),
         },
-        ...(socialMechanicsBreadcrumb
+        ...(categoryBreadcrumb
           ? [
               {
                 type: "application/ld+json",
-                children: JSON.stringify(socialMechanicsBreadcrumb).replace(/</g, "\\u003c"),
+                children: JSON.stringify(categoryBreadcrumb).replace(/</g, "\\u003c"),
               },
             ]
           : []),
@@ -1333,6 +1353,12 @@ export const Route = createFileRoute("/articles/$slug")({
               : loaderData.excerpt,
         },
         { property: "og:type", content: "article" },
+        ...(loaderData.datePublished
+          ? [{ property: "article:published_time", content: loaderData.datePublished }]
+          : []),
+        ...(loaderData.datePublished && loaderData.dateModified
+          ? [{ property: "article:modified_time", content: loaderData.dateModified }]
+          : []),
         { name: "twitter:card", content: "summary_large_image" },
       ],
     };
@@ -1398,6 +1424,12 @@ function ArticlePage() {
             className="ml-4 text-xs text-primary underline"
           >
             Social Mechanics &amp; Influence
+          </a>
+        )}
+
+        {article.category === PSYCHOLOGICAL_PHENOMENA_CATEGORY && (
+          <a href="/guides/psychological-phenomena" className="ml-4 text-xs text-primary underline">
+            Psychological Phenomena
           </a>
         )}
 
@@ -1683,6 +1715,7 @@ function ArticlePage() {
               if (
                 article.category === "Astrology & Synastry" ||
                 article.category === SOCIAL_MECHANICS_CATEGORY ||
+                article.category === PSYCHOLOGICAL_PHENOMENA_CATEGORY ||
                 depthGuideSlugs.has(article.slug) ||
                 article.slug === "mbti-vs-big-five-whats-the-difference" ||
                 // Dossiers #24 and #34 retain their existing prose rendering; share only the table path.

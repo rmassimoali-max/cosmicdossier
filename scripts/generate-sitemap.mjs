@@ -21,6 +21,7 @@ const ARTICLE_FILES = [
   "src/lib/therapyArticles.ts",
   "src/lib/depthGuides.ts",
   "src/lib/socialMechanicsArticles.ts",
+  "src/lib/psychologicalPhenomenaArticles.ts",
 ];
 
 function getArticleSlugs(filePath) {
@@ -216,6 +217,7 @@ for (const slug of [
 allUrls.add(`${SITE_URL}/guides/personality-development`);
 allUrls.add(`${SITE_URL}/guides/astrology-and-synastry`);
 allUrls.add(`${SITE_URL}/guides/social-mechanics-and-influence`);
+allUrls.add(`${SITE_URL}/guides/psychological-phenomena`);
 for (const slug of [
   "attachment-relationships",
   "personality-types-traits",

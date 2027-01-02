@@ -295,6 +295,15 @@ function AttachmentLanding() {
             <li>
               <Link
                 to="/articles/$slug"
+                params={{ slug: "psychology-of-anthropomorphism-attachment-ai" }}
+                className="text-primary underline"
+              >
+                Why we fall in love with machines: anthropomorphism, attachment, and AI
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
                 params={{ slug: "mentalization-based-treatment-mbt" }}
                 className="text-primary underline"
               >

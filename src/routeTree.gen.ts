@@ -55,6 +55,7 @@ import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthConfirmedRouteImport } from './routes/auth/confirmed'
 import { Route as GuidesAstrologyAndSynastryRouteImport } from './routes/guides/astrology-and-synastry'
 import { Route as GuidesPersonalityDevelopmentRouteImport } from './routes/guides/personality-development'
+import { Route as GuidesPsychologicalPhenomenaRouteImport } from './routes/guides/psychological-phenomena'
 import { Route as GuidesSocialMechanicsAndInfluenceRouteImport } from './routes/guides/social-mechanics-and-influence'
 import { Route as MbtiIndexRouteImport } from './routes/mbti/index'
 import { Route as MbtiTypeRouteImport } from './routes/mbti/$type'
@@ -319,6 +320,12 @@ const GuidesPersonalityDevelopmentRoute =
     path: '/guides/personality-development',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GuidesPsychologicalPhenomenaRoute =
+  GuidesPsychologicalPhenomenaRouteImport.update({
+    id: '/guides/psychological-phenomena',
+    path: '/guides/psychological-phenomena',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesSocialMechanicsAndInfluenceRoute =
   GuidesSocialMechanicsAndInfluenceRouteImport.update({
     id: '/guides/social-mechanics-and-influence',
@@ -471,6 +478,7 @@ export interface FileRoutesByFullPath {
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
+  '/guides/psychological-phenomena': typeof GuidesPsychologicalPhenomenaRoute
   '/guides/social-mechanics-and-influence': typeof GuidesSocialMechanicsAndInfluenceRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
@@ -540,6 +548,7 @@ export interface FileRoutesByTo {
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
+  '/guides/psychological-phenomena': typeof GuidesPsychologicalPhenomenaRoute
   '/guides/social-mechanics-and-influence': typeof GuidesSocialMechanicsAndInfluenceRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
@@ -610,6 +619,7 @@ export interface FileRoutesById {
   '/auth/confirmed': typeof AuthConfirmedRoute
   '/guides/astrology-and-synastry': typeof GuidesAstrologyAndSynastryRoute
   '/guides/personality-development': typeof GuidesPersonalityDevelopmentRoute
+  '/guides/psychological-phenomena': typeof GuidesPsychologicalPhenomenaRoute
   '/guides/social-mechanics-and-influence': typeof GuidesSocialMechanicsAndInfluenceRoute
   '/mbti/$type': typeof MbtiTypeRoute
   '/mood-disorders/$slug': typeof MoodDisordersSlugRoute
@@ -681,6 +691,7 @@ export interface FileRouteTypes {
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
+    | '/guides/psychological-phenomena'
     | '/guides/social-mechanics-and-influence'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
@@ -750,6 +761,7 @@ export interface FileRouteTypes {
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
+    | '/guides/psychological-phenomena'
     | '/guides/social-mechanics-and-influence'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
@@ -819,6 +831,7 @@ export interface FileRouteTypes {
     | '/auth/confirmed'
     | '/guides/astrology-and-synastry'
     | '/guides/personality-development'
+    | '/guides/psychological-phenomena'
     | '/guides/social-mechanics-and-influence'
     | '/mbti/$type'
     | '/mood-disorders/$slug'
@@ -889,6 +902,7 @@ export interface RootRouteChildren {
   AuthConfirmedRoute: typeof AuthConfirmedRoute
   GuidesAstrologyAndSynastryRoute: typeof GuidesAstrologyAndSynastryRoute
   GuidesPersonalityDevelopmentRoute: typeof GuidesPersonalityDevelopmentRoute
+  GuidesPsychologicalPhenomenaRoute: typeof GuidesPsychologicalPhenomenaRoute
   GuidesSocialMechanicsAndInfluenceRoute: typeof GuidesSocialMechanicsAndInfluenceRoute
   MbtiTypeRoute: typeof MbtiTypeRoute
   MoodDisordersSlugRoute: typeof MoodDisordersSlugRoute
@@ -1240,6 +1254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesPersonalityDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/psychological-phenomena': {
+      id: '/guides/psychological-phenomena'
+      path: '/guides/psychological-phenomena'
+      fullPath: '/guides/psychological-phenomena'
+      preLoaderRoute: typeof GuidesPsychologicalPhenomenaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/social-mechanics-and-influence': {
       id: '/guides/social-mechanics-and-influence'
       path: '/guides/social-mechanics-and-influence'
@@ -1439,6 +1460,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthConfirmedRoute: AuthConfirmedRoute,
   GuidesAstrologyAndSynastryRoute: GuidesAstrologyAndSynastryRoute,
   GuidesPersonalityDevelopmentRoute: GuidesPersonalityDevelopmentRoute,
+  GuidesPsychologicalPhenomenaRoute: GuidesPsychologicalPhenomenaRoute,
   GuidesSocialMechanicsAndInfluenceRoute:
     GuidesSocialMechanicsAndInfluenceRoute,
   MbtiTypeRoute: MbtiTypeRoute,
