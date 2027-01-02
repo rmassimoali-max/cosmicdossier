@@ -108,6 +108,7 @@ test("sitemap excludes utility and disabled premium routes and preserves URL-lev
   for (const pathname of [
     "/articles",
     "/articles/limerence-vs-love-psychology",
+    "/articles/pareidolia-why-we-see-faces",
     "/articles/psychology-of-anthropomorphism-attachment-ai",
     "/guides/psychological-phenomena",
     "/attachment",

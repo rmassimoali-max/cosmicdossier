@@ -509,6 +509,11 @@ const personalityCategories = new Set([
 
 // Editorial overrides provide complementary reading without repeating the contextual cards.
 const moreFileSlugs: Record<string, string[]> = {
+  "pareidolia-why-we-see-faces": [
+    "psychology-of-anthropomorphism-attachment-ai",
+    "limerence-vs-love-psychology",
+    "why-some-people-overanalyze-everything",
+  ],
   "limerence-vs-love-psychology": [
     "psychology-of-anthropomorphism-attachment-ai",
     "codependency-vs-anxious-attachment",
@@ -937,12 +942,17 @@ const personalityAssessmentCallouts: Record<
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "pareidolia-why-we-see-faces": [
+    "what-actually-happens-during-an-attachment-trigger",
+    "why-some-people-have-extremely-strong-inner-worlds",
+  ],
   "limerence-vs-love-psychology": [
     "the-two-dimensions-of-attachment",
     "disorganized-fearful-avoidant-attachment",
     "why-anxious-and-avoidant-people-become-addicted-to-each-other",
   ],
   "psychology-of-anthropomorphism-attachment-ai": [
+    "pareidolia-why-we-see-faces",
     "limerence-vs-love-psychology",
     "secure-attachment-vs-emotional-detachment",
     "avoidance-vs-healthy-independence",
