@@ -19,6 +19,7 @@ const overview = [
   "Some phenomena overlap with personality and relationship patterns; others reflect situational influences that can affect anyone. A psychological effect is not a diagnosis, a fixed identity, or a reliable way to infer another person's intentions.",
   "Begin with our flagship case file on anthropomorphism: why an emotionally expressive machine can feel like a social partner, what attachment theory can and cannot explain about that response, and how to distinguish genuine human feeling from simulated reciprocity.",
   "Our next case file explores limerence: how romantic uncertainty, reward learning, and attachment-related concerns can sustain an intense fixation, and how that experience differs from a grounded, reciprocal bond.",
+  "Our case file on pareidolia examines how familiar forms emerge from ambiguous visual and auditory information, from faces in clouds to apparent words in noise, and how perception differs from the meaning we assign to it.",
 ];
 
 const collectionSchema = {

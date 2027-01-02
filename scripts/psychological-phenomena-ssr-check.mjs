@@ -8,6 +8,7 @@ const canonical = "https://www.cosmicdossier.com";
 const hub = "/guides/psychological-phenomena";
 const article = "/articles/psychology-of-anthropomorphism-attachment-ai";
 const limerence = "/articles/limerence-vs-love-psychology";
+const pareidolia = "/articles/pareidolia-why-we-see-faces";
 const attachmentPages = [
   "/attachment",
   "/attachment/secure",
@@ -33,7 +34,7 @@ function schemas(html) {
 }
 
 const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
-for (const path of [hub, article, limerence]) {
+for (const path of [hub, article, limerence, pareidolia]) {
   assert.equal(sitemap.split("<loc>" + canonical + path + "</loc>").length, 2, path);
 }
 const directory = await readPage("/articles");
@@ -41,10 +42,12 @@ assertLink(directory, hub);
 const hubHtml = await readPage(hub);
 const articleHtml = await readPage(article);
 const limerenceHtml = await readPage(limerence);
+const pareidoliaHtml = await readPage(pareidolia);
 for (const [path, html] of [
   [hub, hubHtml],
   [article, articleHtml],
   [limerence, limerenceHtml],
+  [pareidolia, pareidoliaHtml],
 ]) {
   assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, path);
   assert.ok(html.includes('rel="canonical" href="' + canonical + path + '"'), path);
@@ -142,6 +145,112 @@ for (const path of ["/attachment", "/attachment/anxious", "/attachment/fearful-a
 assertLink(articleHtml, limerence);
 assertLink(articleHtml.split("RELATED FILES")[1] ?? "", limerence);
 
+// Dossier #89 uses the same shared article renderer and SEO metadata fallback.
+assertLink(hubHtml, pareidolia);
+assertLink(pareidoliaHtml, hub);
+assertLink(articleHtml, pareidolia);
+assertLink(articleHtml.split("RELATED FILES")[1] ?? "", pareidolia);
+assert.ok(hubHtml.includes("Dossier #89"));
+assert.ok(pareidoliaHtml.includes("DOSSIER #89"));
+assert.ok(
+  collection?.mainEntity.itemListElement.some((entry) => entry.url === canonical + pareidolia),
+);
+assert.ok(
+  sitemap.includes("<loc>" + canonical + pareidolia + "</loc><lastmod>2027-01-02</lastmod>"),
+);
+
+const pareidoliaTitle = "Pareidolia: Why the Human Brain Sees Faces in Shadows and Clouds";
+const seoTitle = "Pareidolia: Faces in Shadows & Clouds | Cosmic Dossier";
+const escapeHtml = (value) => value.replace(/&/g, "&amp;");
+assert.equal([...pareidoliaHtml.matchAll(/<h1(?:\s|>)/g)].length, 1);
+assert.ok(pareidoliaHtml.includes(pareidoliaTitle + "</h1>"));
+assert.ok(pareidoliaHtml.includes("<title>" + escapeHtml(seoTitle) + "</title>"));
+assert.ok(seoTitle.length < 60);
+const description = pareidoliaHtml.match(/<meta name="description" content="([^"]+)"/)?.[1];
+assert.ok(description && description.length >= 145 && description.length <= 155);
+assert.ok(description.includes("face pareidolia"));
+assert.ok(description.includes("auditory pareidolia"));
+for (const tag of [
+  'property="og:title" content="' + escapeHtml(seoTitle) + '"',
+  'property="og:description" content="' + description + '"',
+  'property="og:url" content="' + canonical + pareidolia + '"',
+  'property="og:type" content="article"',
+  'property="og:image"',
+  'name="twitter:card" content="summary_large_image"',
+  'name="twitter:title" content="' + escapeHtml(seoTitle) + '"',
+  'name="twitter:description" content="' + description + '"',
+  'name="twitter:image"',
+]) {
+  assert.ok(pareidoliaHtml.includes(tag), tag);
+}
+assert.ok(pareidoliaHtml.includes("Pareidolia vs. Anthropomorphism vs. Apophenia</h2>"));
+assert.ok(pareidoliaHtml.includes("Social Survival From Infancy</h3>"));
+const tables = [...pareidoliaHtml.matchAll(/<table[\s\S]*?<\/table>/g)];
+assert.equal(tables.length, 1);
+for (const label of ["Phenomenon", "Pareidolia", "Apophenia", "Anthropomorphism"]) {
+  assert.ok(tables[0][0].includes(label), label);
+}
+assert.ok(tables[0][0].includes('scope="col"'));
+assert.ok(tables[0][0].includes('scope="row"'));
+const pareidoliaSchemas = schemas(pareidoliaHtml);
+const pareidoliaNode = pareidoliaSchemas.find((node) => node["@type"] === "Article");
+assert.equal(pareidoliaNode?.headline, pareidoliaTitle);
+assert.equal(pareidoliaNode?.articleSection, "Psychological Phenomena");
+assert.equal(pareidoliaNode?.datePublished, "2027-01-02");
+assert.equal(pareidoliaNode?.dateModified, "2027-01-02");
+assert.equal(pareidoliaNode?.mainEntityOfPage, canonical + pareidolia);
+assert.equal(pareidoliaNode?.author.name, "Cosmic Dossier");
+assert.equal(pareidoliaNode?.publisher.name, "Cosmic Dossier");
+const pareidoliaFaq = pareidoliaSchemas.find((node) => node["@type"] === "FAQPage");
+assert.deepEqual(
+  pareidoliaFaq?.mainEntity.map((question) => question.name),
+  [
+    "Is seeing faces in objects a sign of a psychological disorder?",
+    "Why do some people experience pareidolia more strongly than others?",
+    "What is the difference between pareidolia and a hallucination?",
+  ],
+);
+const pareidoliaVisible = pareidoliaHtml
+  .replace(/<script[\s\S]*?<\/script>/g, "")
+  .replace(/<[^>]+>/g, "")
+  .replace(/&#x27;|&#39;|&apos;/g, "'")
+  .replace(/&amp;/g, "&")
+  .replace(/&quot;/g, '"');
+for (const question of pareidoliaFaq.mainEntity) {
+  assert.ok(pareidoliaVisible.includes(question.name), question.name);
+  assert.ok(
+    pareidoliaVisible.includes(question.acceptedAnswer.text),
+    question.name + " visible answer",
+  );
+}
+for (const path of [
+  article,
+  limerence,
+  "/articles/why-some-people-overanalyze-everything",
+  "/articles/what-actually-happens-during-an-attachment-trigger",
+  "/anxiety-disorders",
+]) {
+  assertLink(pareidoliaHtml, path);
+}
+for (const path of [article, limerence, "/articles/why-some-people-overanalyze-everything"]) {
+  assertLink(pareidoliaHtml.split("MORE FILES")[1] ?? "", path);
+}
+assertLink(
+  pareidoliaHtml.split("RELATED FILES")[1] ?? "",
+  "/articles/what-actually-happens-during-an-attachment-trigger",
+);
+for (const doi of [
+  "10.1097/WNR.0b013e328325a8e1",
+  "10.1177/0956797620924814",
+  "10.1016/j.cortex.2014.01.013",
+  "10.1016/0010-0277%2891%2990045-6",
+  "10.1098/rspb.2021.0966",
+  "10.1080/13546805.2022.2031945",
+  "10.1037/0033-2909.133.1.1",
+]) {
+  assertLink(pareidoliaHtml, "https://doi.org/" + doi);
+}
+
 console.log(
-  "PASS: Psychological Phenomena hub, Dossiers #87 and #88, sitemap, schema, tables, and reciprocal links.",
+  "PASS: Psychological Phenomena hub, Dossiers #87–#89, sitemap, metadata, schema, tables, and reciprocal links.",
 );
