@@ -14,6 +14,7 @@ function toDossier(r: Report): Dossier {
     dominantTraits: r.dominantTraits,
     sections: r.sections.map((s) => ({
       title: s.title,
+      ...(s.footer ? { footer: s.footer } : {}),
       body: [s.body, ...(s.bullets ?? []).map((b) => `• ${b}`)].filter(Boolean).join("\n\n"),
     })),
   };

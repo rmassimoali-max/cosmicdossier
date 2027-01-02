@@ -140,6 +140,34 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
     );
   };
 
+  // Keep a lens notice with its final bullet whenever both fit on one page.
+  const writeSectionBody = (body: string, footer?: string) => {
+    if (!footer) {
+      write(body, 11, "normal", 8);
+      return;
+    }
+    const paragraphs = dossierParagraphs(body);
+    const last = paragraphs.pop();
+    if (paragraphs.length) write(paragraphs.join("\n\n"), 11, "normal", 6);
+    doc.setFont("times", "normal");
+    doc.setFontSize(11);
+    const isBullet = /^\s*•\s+/.test(last ?? "");
+    const lastHeight = last
+      ? doc.splitTextToSize(last.replace(/^\s*•\s+/, ""), width - (isBullet ? 14 : 0)).length *
+          11 *
+          1.4 +
+        6
+      : 0;
+    doc.setFont("times", "italic");
+    doc.setFontSize(9);
+    const footerHeight = doc.splitTextToSize(footer, width).length * 9 * 1.4 + 8;
+    if (lastHeight + footerHeight <= pageH - margin * 2) ensure(lastHeight + footerHeight);
+    if (last) write(last, 11, "normal", 6);
+    doc.setTextColor(90, 90, 90);
+    write(footer, 9, "italic", 8);
+    doc.setTextColor(0, 0, 0);
+  };
+
   const rule = () => {
     ensure(18);
     doc.setDrawColor(200, 164, 93);
@@ -485,7 +513,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
 
       ensureSectionOpening(s.title, s.body);
       sectionHeading(s.title);
-      write(s.body, 11, "normal", 8);
+      writeSectionBody(s.body, s.footer);
     }
   }
 
@@ -516,7 +544,7 @@ export async function buildDossierPdf(args: DossierPdfArgs) {
         .trim();
       ensureSectionOpening(s.title, body);
       sectionHeading(s.title);
-      write(body, 11, "normal", 8);
+      writeSectionBody(body, s.footer);
     }
   }
 
