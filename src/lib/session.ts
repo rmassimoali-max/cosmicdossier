@@ -37,7 +37,7 @@ export type PersonInput = {
   assessmentSources?: Record<string, string> | undefined;
 };
 
-export type DossierSection = { title: string; body: string };
+export type DossierSection = { title: string; body: string; footer?: string };
 export type Dossier = {
   headline: string;
   synthesis: string;
@@ -67,7 +67,7 @@ export const emptyPerson = (): PersonInput => ({
   birthPlace: "",
 });
 
-export const DOSSIER_REVISION = 3;
+export const DOSSIER_REVISION = 4;
 
 const KEY = "cosmic-dossier-v1";
 const initial: SessionState = { p1: emptyPerson(), p2: null };

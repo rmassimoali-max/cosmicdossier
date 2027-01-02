@@ -9,6 +9,9 @@ import { scoreTest, encodeAnswers, decodeAnswers } from "./types";
 import { saveAssessmentSchema, deriveAssessmentPatch } from "../saved-assessments-validation";
 import { hydrateSavedResults, dossierSnapshot } from "../dossier-state";
 import { dossierFor } from "../synthesis";
+import { buildDossier } from "../generate";
+import { buildDossierPdf } from "../pdf";
+import { schemaModesLens } from "../schema-modes-lens";
 import { emptyPerson } from "../session";
 import { testsInCategory } from "./index";
 import { sameSchemaModeScores, schemaModesStorageKey } from "../schema-modes-completion";
@@ -124,10 +127,79 @@ describe("Schema Modes Inventory", () => {
     const text = JSON.stringify(report);
     expect(text).toContain("Schema Modes — Assessment Lens");
     expect(text).toContain("Healthy Adult Balance Ratio");
-    expect(text).toContain("Primary Activated Mode: Detached Protector Mode");
+    expect(text).toContain("Your leading mode is Detached Protector Mode");
+    const lens = report.sections.find(
+      (section) => section.title === "Schema Modes — Assessment Lens",
+    );
+    expect(lens?.bullets).toHaveLength(6);
+    expect(lens?.bullets?.[0]).toContain("Healthy Adult Mode: 6.00/6.00 (100%)");
+    expect(lens?.footer).toContain("not diagnostic");
+    expect(lens?.body).not.toContain("not diagnostic");
+    const rendered = buildDossier(state.p1).sections.find(
+      (section) => section.title === lens?.title,
+    );
+    expect(rendered?.body).toContain("• Healthy Adult Mode: 6.00/6.00 (100%)");
+    expect(rendered?.footer).toBe(lens?.footer);
     expect(JSON.stringify(dossierFor(emptyPerson()))).not.toContain(
       "Schema Modes — Assessment Lens",
     );
+  });
+  test("synthesis interprets tied leaders, strongest criticism, secondary coping and lower balance", () => {
+    const scores = scoreSchemaModes(answersFor([5, 6, 6, 3, 4, 2]));
+    const lens = schemaModesLens(scores);
+    expect(lens.body).toContain("Angry / Impulsive Child & Punitive / Demanding Critic (tied)");
+    expect(lens.body).toContain("Vulnerable Child (5.00/6.00)");
+    expect(lens.body).toContain("tightening standards and self-monitoring");
+    expect(lens.body).toContain("Overcompensator Mode may offer a complementary");
+    expect(lens.body).toContain("Healthy Adult Balance Ratio of 0.42:1");
+    expect(lens.body).toContain("noticeably outpaces");
+    expect(lens.bullets?.[0]).toContain("frustration may quickly turn into urgency");
+    expect(lens.bullets?.at(-1)).toContain("room to strengthen");
+    expect(lens.bullets?.join(" ")).not.toMatch(/frequently endorsed|Moderately endorsed/);
+  });
+  test("low, moderate and high profiles remain calibrated, with all coping ties represented", () => {
+    const low = schemaModesLens(scoreSchemaModes(answersFor([1, 1, 1, 1, 1, 1])));
+    expect(low.body).toContain("this low level");
+    expect(low.body).toContain("still infrequently endorsed");
+    expect(low.body).toContain("rather than strong grounding capacity");
+    expect(low.bullets?.every((bullet) => bullet.includes("1.00/6.00 (0%)"))).toBe(true);
+    const mixed = schemaModesLens(scoreSchemaModes(answersFor([1, 4, 3, 5, 5, 6])));
+    expect(mixed.body).toContain("Detached Protector & Overcompensator (tied)");
+    expect(mixed.body).toContain("does not establish concealed vulnerability");
+    expect(mixed.body).toContain("relative grounding resource");
+    expect(mixed.bullets?.find((bullet) => bullet.startsWith("Angry"))).toContain("sometimes");
+    expect(mixed.bullets?.find((bullet) => bullet.startsWith("Detached"))).toContain("frequently");
+    expect(mixed.bullets?.find((bullet) => bullet.startsWith("Vulnerable"))).toContain(
+      "infrequent",
+    );
+  });
+  test("invalid snapshots do not emit an assessment lens", () => {
+    const report = dossierFor({
+      ...emptyPerson(),
+      assessmentResults: { "schema-modes": { healthy_adult: 100 } },
+    });
+    expect(
+      report.sections.some((section) => section.title === "Schema Modes — Assessment Lens"),
+    ).toBe(false);
+  });
+  test("PDF renders the muted footer only after the six scored mode bullets", async () => {
+    const person = {
+      ...emptyPerson(),
+      assessmentResults: {
+        "schema-modes": scoreSchemaModes(answersFor([5, 6, 6, 3, 4, 2])),
+      },
+    };
+    const dossier = buildDossier(person);
+    const lens = dossier.sections.find(
+      (section) => section.title === "Schema Modes — Assessment Lens",
+    )!;
+    const doc = await buildDossierPdf({ person, dossier: { ...dossier, sections: [lens] } });
+    const output = doc.output();
+    const footer = "Unvalidated educational self-report; not diagnostic.";
+    expect(output.indexOf(footer)).toBeGreaterThan(output.indexOf("Healthy Adult Mode: 2.00/6.00"));
+    expect(output.split(footer)).toHaveLength(2);
+    const page = output.split("endstream").find((stream) => stream.includes(footer));
+    expect(page).toContain("Healthy Adult Mode: 2.00/6.00");
   });
   test("local persistence is scoped to account and person and scores compare independently of order", () => {
     expect(schemaModesStorageKey(null, 1)).not.toBe(schemaModesStorageKey("account", 1));

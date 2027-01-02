@@ -365,6 +365,11 @@ function DossierView({
                     {paragraphs.slice(openingLength).map(renderParagraph)}
                   </div>
                 )}
+                {s.footer && (
+                  <p className="mt-4 border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
+                    {s.footer}
+                  </p>
+                )}
               </article>
             );
           })}

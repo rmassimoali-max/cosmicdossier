@@ -5,6 +5,8 @@ export type ReportSection = {
   title: string;
   body: string;
   bullets?: string[];
+  /** Brief evidence or non-diagnostic note, rendered after the body and bullets. */
+  footer?: string;
   premium?: boolean;
 };
 
