@@ -509,6 +509,11 @@ const personalityCategories = new Set([
 
 // Editorial overrides provide complementary reading without repeating the contextual cards.
 const moreFileSlugs: Record<string, string[]> = {
+  "limerence-vs-love-psychology": [
+    "psychology-of-anthropomorphism-attachment-ai",
+    "codependency-vs-anxious-attachment",
+    "why-some-people-need-reassurance-constantly",
+  ],
   "psychology-of-anthropomorphism-attachment-ai": [
     "the-two-dimensions-of-attachment",
     "why-some-people-need-reassurance-constantly",
@@ -932,7 +937,13 @@ const personalityAssessmentCallouts: Record<
 };
 
 const relatedSlugs: Record<string, string[]> = {
+  "limerence-vs-love-psychology": [
+    "the-two-dimensions-of-attachment",
+    "disorganized-fearful-avoidant-attachment",
+    "why-anxious-and-avoidant-people-become-addicted-to-each-other",
+  ],
   "psychology-of-anthropomorphism-attachment-ai": [
+    "limerence-vs-love-psychology",
     "secure-attachment-vs-emotional-detachment",
     "avoidance-vs-healthy-independence",
     "emotional-intelligence-what-it-is-and-isnt",
@@ -2681,6 +2692,31 @@ function ArticlePage() {
                 </Link>
               ))}
             </div>
+            {article.slug === "limerence-vs-love-psychology" && (
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Explore the{" "}
+                <Link to="/attachment" className="text-primary underline">
+                  attachment theory guide
+                </Link>
+                , including{" "}
+                <Link
+                  to="/attachment/$slug"
+                  params={{ slug: "anxious" }}
+                  className="text-primary underline"
+                >
+                  anxious attachment
+                </Link>{" "}
+                and{" "}
+                <Link
+                  to="/attachment/$slug"
+                  params={{ slug: "fearful-avoidant" }}
+                  className="text-primary underline"
+                >
+                  fearful-avoidant attachment
+                </Link>
+                .
+              </p>
+            )}
           </section>
         ) : null}
 

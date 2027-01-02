@@ -295,6 +295,15 @@ function AttachmentLanding() {
             <li>
               <Link
                 to="/articles/$slug"
+                params={{ slug: "limerence-vs-love-psychology" }}
+                className="text-primary underline"
+              >
+                Limerence vs. Love: The Neuroscience of Obsessive Infatuation
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/articles/$slug"
                 params={{ slug: "psychology-of-anthropomorphism-attachment-ai" }}
                 className="text-primary underline"
               >
