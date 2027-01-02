@@ -48,6 +48,7 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:8080/ > /dev/null || { cat "$RUNNER_TEMP/analytics-preview.log"; exit 1; }
           CLINICAL_TEST_BASE=http://127.0.0.1:8080 node scripts/clinical-classification-ssr-check.mjs
+          CLINICAL_TEST_BASE=http://127.0.0.1:8080 node scripts/psychological-phenomena-ssr-check.mjs
           NAVIGATION_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/navigation-browser-check.mjs"
           NAVIGATION_TEST_BASE=http://127.0.0.1:8080 node "$RUNNER_TEMP/analytics-browser/scripts/experiential-inventories-browser-check.mjs"
           node "$RUNNER_TEMP/analytics-browser/scripts/signout-browser-check.mjs"
