@@ -226,8 +226,10 @@ test("combined dossier attributes the low psychopathy traits finding to its inve
       },
     }),
   );
-  expect(report.executiveSummary).toContain(DISSOCIATION_INVENTORY.test.name);
-  expect(report.executiveSummary).toContain(CODEPENDENCY_INVENTORY.test.name);
+  expect(report.executiveSummary).not.toContain(DISSOCIATION_INVENTORY.test.name);
+  expect(report.executiveSummary).not.toContain(CODEPENDENCY_INVENTORY.test.name);
+  expect(report.executiveSummary).toContain("Attention, immersion and emotional presence");
+  expect(report.executiveSummary).toContain("Maintaining a distinct sense of your own needs");
   expect(
     report.sections.find((section) => section.title === "The Integrated Read")?.body,
   ).toContain(

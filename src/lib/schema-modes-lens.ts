@@ -1,3 +1,5 @@
+import type { Profile } from "./profile";
+import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { GROUPS, type ReportSection } from "./report";
 import { schemaModesFromScores, type SchemaMode } from "./tests/schema-modes";
 
@@ -168,4 +170,112 @@ export function schemaModesLens(scores: Record<string, number>): ReportSection {
     footer:
       "Unvalidated educational self-report; not diagnostic. Percentages describe the possible score range, not population percentiles.",
   };
+}
+
+/** Connect the state-level mode profile to adjacent, distinct self-report constructs. */
+export function schemaModesIntegratedRead(p: Profile): string | undefined {
+  const results = p.assessmentResults ?? {};
+  const scores = results["schema-modes"];
+  if (!scores) return undefined;
+  let profile: ModeProfile;
+  try {
+    profile = schemaModesFromScores(scores);
+  } catch {
+    return undefined;
+  }
+
+  const endorsed = (key: SchemaMode) =>
+    profile.ranked.some((mode) => mode.key === key && tier(mode) !== "low");
+  const high = (value: number | undefined) => typeof value === "number" && value >= 66;
+  const schemas = results["maladaptive-schemas"];
+  const defenses = results["defense-mechanisms"];
+  const parts: string[] = [
+    tier(profile.primary[0]!) === "low"
+      ? "Schema Modes adds a state-level perspective, with relatively little reported activation of reactive or protective modes."
+      : `Schema Modes adds a state-level perspective: the leading ${modeList(profile.primary)} pattern highlights ${joinResponses(profile.primary.map((mode) => STRESS_RESPONSE[mode.key as Exclude<SchemaMode, "healthy_adult">]))}.`,
+  ];
+  if (
+    endorsed("vulnerable_child") &&
+    (high(schemas?.["abandonment"]) || high(schemas?.["mistrust"]))
+  ) {
+    parts.push(
+      "The Maladaptive Schemas results place relationship expectations alongside reported vulnerability; expectations about safety are distinct from emotional reactions when safety feels uncertain.",
+    );
+  } else if (endorsed("punitive_demanding_critic") && high(schemas?.["standards"])) {
+    parts.push(
+      "Demanding standards in Maladaptive Schemas provide context for critical self-monitoring in the moment; enduring expectations and activated inner criticism are not the same construct.",
+    );
+  } else if (endorsed("detached_protector") && high(schemas?.["inhibition"])) {
+    parts.push(
+      "Emotional inhibition in Maladaptive Schemas offers context for the Detached Protector response: a recurring expectation about expressing feelings differs from distancing in a stressful moment.",
+    );
+  } else if (schemas && Object.values(schemas).some(Number.isFinite)) {
+    parts.push(
+      "Read Maladaptive Schemas as recurring expectations and Schema Modes as situational responses to emotional demands, rather than treating the scores as interchangeable.",
+    );
+  }
+
+  if (endorsed("detached_protector") && high(defenses?.["isolation_affect"])) {
+    parts.push(
+      "The Defense Mechanisms pattern of isolating affect adds a parallel account of reported emotional distancing; neither result establishes an unconscious cause.",
+    );
+  } else if (endorsed("angry_impulsive_child") && high(defenses?.["displacement"])) {
+    parts.push(
+      "Reported displacement in Defense Mechanisms makes it worth noticing whether frustration is expressed toward the situation that originally evoked it.",
+    );
+  } else if (defenses && Object.values(defenses).some(Number.isFinite)) {
+    parts.push(
+      "Defense Mechanisms describes endorsed protective strategies, complementing the mode profile without establishing how or why a response occurs.",
+    );
+  }
+
+  const fluxScores = results["emotional-identity-flux"];
+  if (fluxScores) {
+    try {
+      const flux = emotionalIdentityFluxFromScores(fluxScores);
+      const elevated = (key: string) =>
+        flux.dimensions.some((entry) => entry.key === key && entry.mean >= 3.25);
+      if (endorsed("angry_impulsive_child") && elevated("affective")) {
+        parts.push(
+          "Emotional & Identity Flux adds context for rapid emotional shifts, separating the intensity of affect from the urge to act on it.",
+        );
+      } else if (endorsed("vulnerable_child") && elevated("abandonment")) {
+        parts.push(
+          "Emotional & Identity Flux adds a complementary perspective on sensitivity to threatened connection, without implying the origin of that sensitivity.",
+        );
+      } else {
+        parts.push(
+          "Emotional & Identity Flux describes variability in feelings and identity, while modes describe the kinds of responses that may become salient under stress.",
+        );
+      }
+    } catch {
+      // Ignore incompatible historical scores.
+    }
+  }
+
+  parts.push(
+    profile.balanceRatio < 0.8
+      ? "Grounded Healthy Adult responses are less frequently reported than the average of the other modes; the practical focus is making perspective and compassionate boundaries more accessible under pressure."
+      : profile.balanceRatio > 1.2
+        ? `Healthy Adult responses are relatively more frequent than the other modes on average${tier(profile.healthy) === "low" ? ", though still infrequent in absolute terms" : ", offering a possible resource for choosing a response rather than reacting immediately"}.`
+        : "Healthy Adult and other-mode responses are relatively close in average frequency; context may matter more than the ranking alone.",
+  );
+  return parts.join(" ");
+}
+
+export function schemaModesExecutiveRead(p: Profile): string | undefined {
+  const scores = p.assessmentResults?.["schema-modes"];
+  if (!scores) return undefined;
+  try {
+    const profile = schemaModesFromScores(scores);
+    if (tier(profile.primary[0]!) === "low")
+      return "Your reported stress-state patterns offer little indication of a recurring reactive or protective stance.";
+    if (profile.balanceRatio < 0.8)
+      return "Protective and reactive responses appear more accessible under strain than grounded self-regulation, making the distinction between an immediate response and a chosen response especially useful.";
+    if (profile.balanceRatio > 1.2)
+      return "Grounded responses appear relatively more frequent than your other endorsed stress-state patterns, suggesting that reaction and regulation need not be mutually exclusive.";
+    return "Your reported reactive and grounding responses coexist, inviting attention to the situations that bring each forward.";
+  } catch {
+    return undefined;
+  }
 }

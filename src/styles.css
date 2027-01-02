@@ -236,7 +236,13 @@ a.assessment-card:hover {
     page-break-after: avoid;
   }
 
-  .dossier-report .dossier-section-opening {
+  .dossier-report
+    :is(
+      .dossier-compact-card,
+      .dossier-section-opening,
+      .dossier-section-bullet,
+      .dossier-section-footer
+    ) {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -244,6 +250,19 @@ a.assessment-card:hover {
   .dossier-report .dossier-section-opening .dossier-section-paragraph:not(:last-child) {
     break-after: avoid;
     page-break-after: avoid;
+  }
+
+  .dossier-report .dossier-bullet-heading,
+  .dossier-report
+    .dossier-section-bullet:nth-last-child(2):has(+ .dossier-section-bullet:last-child),
+  .dossier-report div:has(> .dossier-section-bullet:last-child):has(+ .dossier-section-footer) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .dossier-report .dossier-section-footer {
+    margin-top: 0.5rem;
+    padding-top: 0.375rem;
   }
 
   .dossier-report .dossier-section-paragraph {

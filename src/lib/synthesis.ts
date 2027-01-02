@@ -1,11 +1,11 @@
 import { psy5Reflection } from "./psy5-reflection";
 import { agencyProfile, validAgencyScores } from "./tests/locus-of-control-agency";
-import { psychopathyReflection } from "./psychopathy-reflection";
+import { psychopathyFactorTakeaway, psychopathyReflection } from "./psychopathy-reflection";
 import { narcissisticDynamicsFromScores } from "./tests/narcissistic-dynamics";
 import { experientialInventory } from "./tests/experiential-inventories";
 import { experientialReflection } from "./experiential-reflection";
 import { SCHEMA_MODES_SLUG } from "./tests/schema-modes";
-import { schemaModesLens } from "./schema-modes-lens";
+import { schemaModesExecutiveRead, schemaModesLens } from "./schema-modes-lens";
 import { emotionalIdentityFluxFromScores } from "./tests/emotional-identity-flux";
 import { validateRelationalScores } from "./tests/relational-apperception";
 import { validateSymbolicScores } from "./tests/symbolic-metaphor";
@@ -592,17 +592,12 @@ function lensSections(p: Profile): ReportSection[] {
           out.push({
             group: GROUPS.lenses,
             title: `${test.name} — Assessment Lens`,
-            body: [
-              `Core Pattern: ${profile.profileLabel}.`,
-              profile.summary,
-              "Scores represent normalized response ranges, not population percentiles.",
-              test.disclaimer,
-            ]
-              .filter(Boolean)
-              .join(" "),
+            body: `${profile.summary} Core pattern: ${profile.profileLabel}.`,
+            footer: `Scores represent normalized response ranges, not population percentiles. ${test.disclaimer ?? ""}`,
             bullets: [
               ...[profile.primary, profile.secondary].map(
-                (entry) => `${entry.label}: ${entry.percentage.toFixed(1)}/100 (${entry.tier}).`,
+                (entry) =>
+                  `${entry.label}: ${entry.percentage.toFixed(1)}/100 (${entry.tier}). ${psychopathyFactorTakeaway(entry.key === "primary" ? "primary" : "secondary", entry.tier)}`,
               ),
               ...profile.subscales.map(
                 (entry) =>
@@ -625,24 +620,19 @@ function lensSections(p: Profile): ReportSection[] {
           out.push({
             group: GROUPS.lenses,
             title: `${test.name} — Assessment Lens`,
-            body: [
-              "Source: self-reported symbolic choices.",
-              `Archetypal Signature: ${profile.label}.`,
-              profile.summary,
-              test.disclaimer,
-            ]
-              .filter(Boolean)
-              .join(" "),
+            body: `${profile.summary} Archetypal signature: ${profile.label}.`,
+            footer: test.disclaimer!,
             bullets: [
               ...profile.ranked.map(
                 (orientation) =>
-                  `${orientation.label}: ${orientation.count}/12 (${orientation.percentage.toFixed(1)}%).`,
+                  `${orientation.label}: ${orientation.count}/12 (${orientation.percentage.toFixed(1)}%). ${symbolicScoreTakeaway(orientation.key, orientation.count)}`,
               ),
               ...[...profile.primary, ...profile.secondary].flatMap((orientation) => [
-                `${orientation.name}:`,
-                `Symbolic Gravity: ${orientation.gravity}`,
-                `Defensive Logic: ${orientation.defense}`,
-                `Shadow Integration: ${orientation.shadow}`,
+                ...(!profile.summary.includes(orientation.gravity)
+                  ? [`${orientation.name} — Symbolic Gravity: ${orientation.gravity}`]
+                  : []),
+                `${orientation.name} — Defensive Logic: ${orientation.defense}`,
+                `${orientation.name} — Shadow Integration: ${orientation.shadow}`,
               ]),
             ],
           });
@@ -660,28 +650,23 @@ function lensSections(p: Profile): ReportSection[] {
           out.push({
             group: GROUPS.lenses,
             title: `${test.name} — Assessment Lens`,
-            body: [
-              "Source: self-reported assessment.",
-              `Dominant Narrative Pattern: ${profile.label}.`,
-              profile.summary,
-              test.disclaimer,
-            ]
-              .filter(Boolean)
-              .join(" "),
+            body: `${profile.summary} Dominant narrative pattern: ${profile.label}.`,
+            footer: test.disclaimer!,
             bullets: [
               ...profile.ranked.map(
-                (lens) => `${lens.label}: ${lens.count}/16 (${lens.percentage}%).`,
+                (lens) =>
+                  `${lens.label}: ${lens.count}/16 (${lens.percentage}%). ${relationalScoreTakeaway(lens.key, lens.count)}`,
               ),
-              ...[...profile.primary, ...profile.secondary].map(
-                (lens) => `${lens.name}: ${lens.interpretation}`,
-              ),
-              `Narrative Agency Index: ${profile.resolution.grounded}/8 (${profile.agencyIndex}%).`,
-              `Caretaking resolutions: ${profile.caretakingResolutions}/8.`,
-              `Protective resolutions: ${profile.protectiveResolutions}/8.`,
+              ...[...profile.primary, ...profile.secondary]
+                .filter((lens) => !profile.summary.includes(lens.interpretation))
+                .map((lens) => `${lens.name}: ${lens.interpretation}`),
+              `Narrative Agency Index: ${profile.resolution.grounded}/8 (${profile.agencyIndex}%). ${choiceTakeaway(profile.resolution.grounded, 8, "resolutions grounded in mutual agency")}`,
+              `Caretaking resolutions: ${profile.caretakingResolutions}/8. ${choiceTakeaway(profile.caretakingResolutions, 8, "resolutions centered on caring for the other person")}`,
+              `Protective resolutions: ${profile.protectiveResolutions}/8. ${choiceTakeaway(profile.protectiveResolutions, 8, "resolutions centered on anticipating rejection or protecting autonomy")}`,
               "Tension vs. Resolution:",
               ...profile.ranked.map(
                 (lens) =>
-                  `${lens.label}: ${lens.tension}/8 initial interpretations; ${lens.resolution}/8 expected outcomes.`,
+                  `${lens.label}: ${lens.tension}/8 initial interpretations; ${lens.resolution}/8 expected outcomes. This theme ${lens.resolution > lens.tension ? "becomes more prominent" : lens.resolution < lens.tension ? "becomes less prominent" : "has the same frequency"} in your imagined outcomes.`,
               ),
             ],
           });
@@ -1312,25 +1297,82 @@ function finalDossier(p: Profile): ReportSection {
   };
 }
 
+const relationalThemes = {
+  hypervigilant: "monitoring a possible loss of connection",
+  autonomous: "protecting independence and personal boundaries",
+  caretaking: "taking responsibility for restoring relational harmony",
+  grounded: "clarifying needs through reciprocal participation",
+} as const;
+
+function choiceTakeaway(count: number, total: number, theme: string): string {
+  if (!count) return `None of your selections emphasized ${theme}.`;
+  if (count === total) return `All of your selections emphasized ${theme}.`;
+  if (count > total / 2) return `Most of your selections emphasized ${theme}.`;
+  if (count >= total / 4) return `A recurring theme in your selections was ${theme}.`;
+  return `A smaller share of your selections emphasized ${theme}.`;
+}
+
+function relationalScoreTakeaway(key: keyof typeof relationalThemes, count: number): string {
+  return choiceTakeaway(count, 16, relationalThemes[key]);
+}
+
+const symbolicThemes = {
+  architect: "restoring agency through structure and clear boundaries",
+  seeker: "finding orientation through meaning and insight",
+  sentinel: "protecting meaningful bonds and continuity",
+  wayfarer: "preserving freedom through adaptation and renewal",
+} as const;
+
+function symbolicScoreTakeaway(key: keyof typeof symbolicThemes, count: number): string {
+  return choiceTakeaway(count, 12, symbolicThemes[key]);
+}
+
 function executiveSummary(p: Profile): string {
   const m = matched(p);
-  const reflection = psychologicalReflection(p);
+  const results = p.assessmentResults ?? {};
   const experiential = experientialReflection(p);
+  const reflection = psychologicalReflection(p);
+  const high = (value: number | undefined) => typeof value === "number" && value >= 66;
+  const low = (value: number | undefined) => typeof value === "number" && value <= 35;
+  const alex = results["alexithymia"];
+  const compassion = results["self-compassion"];
+  const schemas = results["maladaptive-schemas"];
+  const social = results["social-anxiety-traits"];
+  const flexibility = results["psychological-flexibility"];
+  // Executive themes are independent of the detailed pairwise findings. Do
+  // not paste psychologicalReflection().connections into the summary.
   return join([
+    low(alex?.["identifying"]) && high(compassion?.["overidentification"])
+      ? "A central distinction in your profile is between insight and regulation: understanding a feeling may come more readily than maintaining perspective when it becomes intense."
+      : high(alex?.["identifying"])
+        ? "Making sense of your own emotional experience may require deliberate attention, particularly before choosing how to respond."
+        : "",
+    high(schemas?.["inhibition"]) || high(social?.["avoidance"])
+      ? "Self-protection may influence how much of your private experience becomes visible or how readily you engage with others."
+      : "",
     experiential.dissociation?.takeaways.synthesis,
     experiential.codependency?.takeaways.synthesis,
+    schemaModesExecutiveRead(p),
+    low(results["resilience"]?.["resilience"]) && high(compassion?.["judgment"])
+      ? "The way you evaluate yourself after setbacks may matter as much as the time and space available for recovery."
+      : "",
+    high(flexibility?.["values"])
+      ? high(flexibility?.["action"])
+        ? "Your reported values and follow-through suggest a foundation for intentional action."
+        : "A meaningful direction appears important to you; the practical question is how consistently it can guide choices under everyday pressure."
+      : "",
     ...reflection.cognitive.slice(0, 1),
-    ...reflection.connections
-      .filter((connection) => !experiential.connections.includes(connection))
-      .slice(0, 2),
-    ...reflection.motivation.slice(0, 1),
+    ...(!high(flexibility?.["values"]) ? reflection.motivation.slice(0, 1) : []),
+    // Preserve the established paid-inventory summaries and validity boundaries.
     evolutionaryReflection(p)?.summary,
     psy5Reflection(p)?.synthesis,
     p.mbti && p.ennea
-      ? `Possible type and motivational patterns include ${p.mbti.type} and Enneagram Type ${p.ennea.type}${p.wing ? `w${p.wing}` : ""}.`
+      ? `Your reported preferences (${p.mbti.type}) and Enneagram Type ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} offer complementary perspectives on how you approach experience and what you find motivating.`
       : p.mbti
-        ? `An MBTI preference pattern is available: ${p.mbti.type}.`
-        : "",
+        ? `Your reported ${p.mbti.type} preferences offer a starting point for understanding how you approach information and decisions.`
+        : p.ennea
+          ? `Your Enneagram Type ${p.ennea.type}${p.wing ? `w${p.wing}` : ""} offers a motivational perspective on what matters to you.`
+          : "",
     p.attachment ? `A relational pattern to consider is ${p.attachment.style.toLowerCase()}.` : "",
     p.bigFive ? bigFiveHeadline(p) : "",
     p.chart
@@ -1342,7 +1384,7 @@ function executiveSummary(p: Profile): string {
     m.tension.length ||
     m.unresolved.length ||
     m.contradiction.length
-      ? `The cross-assessment section contains ${m.convergence.length + m.construct_overlap.length + m.complementary.length} possible overlap or complementary finding${m.convergence.length + m.construct_overlap.length + m.complementary.length === 1 ? "" : "s"} and ${m.tension.length + m.unresolved.length + m.contradiction.length} possible tension or unresolved difference${m.tension.length + m.unresolved.length + m.contradiction.length === 1 ? "" : "s"}.`
+      ? "The detailed cross-assessment findings explore where preferences reinforce one another and where different contexts may reveal tension, without treating overlapping self-reports as independent confirmation."
       : "",
   ]);
 }

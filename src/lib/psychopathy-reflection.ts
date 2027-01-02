@@ -1,5 +1,5 @@
 import type { Profile } from "./profile";
-import { psychopathyTraitsFromScores } from "./tests/psychopathy-traits";
+import { psychopathyTraitsFromScores, type PsychopathyTier } from "./tests/psychopathy-traits";
 import { dimensionalPersonalityProfile } from "./tests/dimensional-personality-style";
 
 export function psychopathyReflection(p: Profile) {
@@ -90,4 +90,32 @@ export function psychopathyReflection(p: Profile) {
     stress,
     integrated,
   };
+}
+
+/** Factor-level behavioral takeaways, using the existing descriptive tiers. */
+export function psychopathyFactorTakeaway(
+  factor: "primary" | "secondary",
+  tier: PsychopathyTier,
+): string {
+  const descriptions: Record<typeof factor, Record<PsychopathyTier, string>> = {
+    primary: {
+      Low: "You report little reliance on emotional distance or strategic interpersonal advantage.",
+      Mild: "Emotional compartmentalization and strategic considerations may arise occasionally.",
+      Moderate: "Emotional distance and strategic self-interest may noticeably shape decisions.",
+      Elevated:
+        "Emotional compartmentalization and personal advantage frequently influence your reported choices.",
+      Marked:
+        "You strongly endorse emotional distance and instrumental decision-making; consider their consequences for reciprocity and accountability.",
+    },
+    secondary: {
+      Low: "You report little tendency for frustration or immediate rewards to override deliberation.",
+      Mild: "Urgency or frustration may occasionally influence choices without dominating them.",
+      Moderate: "Immediate rewards and emotional pressure may compete with deliberate decisions.",
+      Elevated:
+        "Frustration and immediate rewards frequently compete with restraint and longer-term intentions.",
+      Marked:
+        "You strongly endorse rapid reactions and reward-driven choices; reflective pauses may support more deliberate responses.",
+    },
+  };
+  return descriptions[factor][tier];
 }

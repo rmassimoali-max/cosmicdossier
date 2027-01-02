@@ -1,3 +1,4 @@
+import { schemaModesIntegratedRead } from "./schema-modes-lens";
 import { psy5Reflection } from "./psy5-reflection";
 import { experientialReflection } from "./experiential-reflection";
 import { agencyReflection } from "./agency-reflection";
@@ -19,6 +20,7 @@ const boundary =
   "Read this synthesis as an interpretive map across self-report and symbolic frameworks rather than a fixed verdict or clinical diagnosis.";
 
 export function integratedRead(p: Profile): string {
+  const schemaModesRead = schemaModesIntegratedRead(p);
   const psy5Read = psy5Reflection(p)?.integrated;
   const core: string[] = [];
   const dynamics: string[] = [];
@@ -867,6 +869,7 @@ export function integratedRead(p: Profile): string {
     const lenses: string[] = [];
     if (narcissisticRead) lenses.push(narcissisticRead);
     if (fluxRead) lenses.push(fluxRead);
+    if (schemaModesRead) lenses.push(schemaModesRead);
     lenses.push(...experientialReads);
     if (psy5Read) lenses.push(psy5Read);
     if (psychopathyRead) lenses.push(psychopathyRead);
@@ -900,6 +903,7 @@ export function integratedRead(p: Profile): string {
   const lenses: string[] = [];
   if (narcissisticRead) lenses.push(narcissisticRead);
   if (fluxRead) lenses.push(fluxRead);
+  if (schemaModesRead) lenses.push(schemaModesRead);
   lenses.push(...experientialReads);
   if (psy5Read) lenses.push(psy5Read);
   if (psychopathyRead) lenses.push(psychopathyRead);
